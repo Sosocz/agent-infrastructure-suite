@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { catalogue } from "@/lib/lab/catalogue.ts";
 import { EQUATIONS } from "@/lib/lab/math.ts";
-import { rows, sentence, stage } from "@/lib/lab/view.ts";
+import { ACCESS, rows, sentence, stage, standing } from "@/lib/lab/view.ts";
 import { Chart } from "../chart.tsx";
 import { Maths } from "../maths.tsx";
 import { Runner } from "../runner.tsx";
@@ -25,9 +25,11 @@ export default async function Experiment(props: Props) {
   const Widget = WIDGETS[p.id];
   return <article className="lab-page">
     <header className="page-head"><p className="eyebrow">{p.title}</p><h1>{p.question}</h1><p className="lead">{p.summary}</p>
-      <p className="stage"><strong>{stage(p).label}.</strong> {stage(p).means}</p></header>
+      <p className="stage"><strong>{stage(p).label}.</strong> {stage(p).means}</p>
+      {p.access && ACCESS[p.access] ? <p className="stage"><strong>{ACCESS[p.access].label}.</strong> {ACCESS[p.access].means}</p> : null}</header>
     {p.findings.length ? <div className="findings">{p.findings.map(f => <section key={f.text} className={f.kind}>
       <h2>{f.kind === "result" ? "What was found" : "What did not work"}</h2><p>{sentence(f, results)}</p>
+      {standing(f) ? <p className="standing">{standing(f)}</p> : null}
     </section>)}</div> : <div className="alert info">Not measured yet. The engine can be tried below.</div>}
     {p.figures.length ? <section><h2>Measurements</h2><div className="figures">{p.figures.map(f =>
       <Chart key={f.title} title={f.title} note={f.note} evidence={f.evidence} kind={f.kind} columns={f.columns} rows={rows(f, results)} target={f.target} x={f.x?.label} />)}</div></section> : null}

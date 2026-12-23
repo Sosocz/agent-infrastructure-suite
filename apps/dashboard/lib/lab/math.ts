@@ -54,4 +54,25 @@ export const EQUATIONS: Record<string, Equation[]> = {
     say: "k agents whose failures have mean correlation phi count as k over one plus k minus one times phi agents.",
     mathml: r(sub(i("k"), text("eff")), o("="), frac(i("k"), r(n(1), o("+"), par(i("k"), o("−"), n(1)), i("φ")))),
   }],
+  portfolio: [{
+    say: "The next agent is the one with the largest expected number of newly solved tasks per unit of cost.",
+    mathml: r(sub(i("a"), text("next")), o("="), under(text("arg max"), i("a")), frac(n(1), sub(i("c"), i("a"))), sum(i("t")), sub(i("U"), i("t")), sub(i("p"), r(i("a"), o(","), i("t")))),
+  }, {
+    say: "After its attempt, each task stays unsolved with the probability that this agent fails.",
+    mathml: r(sub(i("U"), i("t")), o("←"), sub(i("U"), i("t")), par(n(1), o("−"), sub(i("p"), r(i("a"), o(","), i("t"))))),
+  }],
+  locate: [{
+    say: "The probability that the true set of stale memories S star ever falls below alpha times the weighted mean likelihood is at most alpha.",
+    mathml: r(P(text("some "), i("t"), o(":"), text(" "), sub(i("L"), i("t")), par(sup(i("S"), o("*"))), o("<"), i("α"), sum(i("T")), i("w"), par(i("T")), sub(i("L"), i("t")), par(i("T"))), o("≤"), i("α")),
+  }, {
+    say: "Final check: the expected change of the evidence is one when a memory called fresh is stale, so it confirms wrongly with probability at most alpha.",
+    mathml: r(i("d"), frac(i("b"), i("d")), o("+"), par(n(1), o("−"), i("d")), frac(r(n(1), o("−"), i("b")), r(n(1), o("−"), i("d"))), o("="), n(1)),
+  }],
+  equilibrium: [{
+    say: "The share q of right memories moves towards v plus one minus v times f of q, where v is the share checked and f the success of the agent.",
+    mathml: r(i("q"), o("←"), i("v"), o("+"), par(n(1), o("−"), i("v")), i("f"), par(i("q"))),
+  }, {
+    say: "Lineage: an answer copied from another is right only if its line of copies goes back to a checked one, with h the chance that a copy keeps the meaning.",
+    mathml: r(i("q"), o("="), frac(i("v"), r(n(1), o("−"), par(n(1), o("−"), i("v")), i("h")))),
+  }],
 };

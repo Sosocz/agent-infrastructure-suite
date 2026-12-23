@@ -3,7 +3,8 @@
 export type Format = "pct" | "pts" | "num" | "int" | "yes" | "text" | "list" | "table";
 export type Kind = "real" | "fault" | "model" | "synthetic";
 export type Column = { label: string; at: string; as: Format };
-export type Finding = { kind: "result" | "negative"; text: string; values: { result: string; at: string; as: Format }[] };
+export type Access = "outcomes" | "text" | "agent" | "states";
+export type Finding = { kind: "result" | "negative"; status?: "exploratory" | "confirmed"; origin?: "published" | "reproduced" | "ais"; text: string; values: { result: string; at: string; as: Format }[] };
 export type Figure = {
   kind: "bars" | "interval" | "line" | "record"; title: string; evidence: Kind; result: string; at: string;
   columns: Column[]; note?: string; target?: number; x?: { at: string; label: string };
@@ -11,7 +12,7 @@ export type Figure = {
 export type Control = { at: string; label: string } & (
   { control: "slider"; min: number; max: number; step: number } | { control: "choice"; options: string[] } | { control: "toggle" } | { control: "json" });
 export type Page = {
-  lab: 1; order: number; id: string; title: string; question: string; summary: string; equation: string;
+  lab: 1; order: number; access?: Access; id: string; title: string; question: string; summary: string; equation: string;
   findings: Finding[]; figures: Figure[]; limits: string[]; prior: [string, string][]; bench: string[]; files: string[];
   form?: Control[]; examples?: { name: string; payload: Json }[]; show?: Column[];
   sweep?: { at: string; label: string; values: number[]; lines: Column[] }; trace?: { at: string; label: string; threshold: number };
@@ -30,6 +31,21 @@ export const EVIDENCE: Record<Kind, { label: string; tone: string; means: string
   model: { label: "Exhaustive model", tone: "info", means: "Every history of a small declared model was explored. True inside the model only." },
   synthetic: { label: "Simulation", tone: "warn", means: "Random numbers from a known law. Shows how a method behaves, not how agents behave." },
 };
+
+/** What an engine must be able to see. None of them names a model family. */
+export const ACCESS: Record<Access, { label: string; means: string }> = {
+  outcomes: { label: "Any system", means: "Only needs to know whether tasks succeeded and what they cost. Works with any model, any provider, or no model at all." },
+  text: { label: "Any text API", means: "Needs to choose what goes into the prompt or to read the answers. Works with any provider." },
+  agent: { label: "Agent loop", means: "Needs to sit between the agent and its tools or messages. A plain text API is not enough." },
+  states: { label: "Model internals", means: "Needs the internal state of the model. Only possible with a model you run yourself." },
+};
+
+/** Only stated when the page says it: older findings keep no label. */
+export function standing(f: Finding): string | null {
+  const status = f.status === "confirmed" ? "Criterion fixed before measuring" : f.status === "exploratory" ? "Exploratory, seen before it was stated" : null;
+  const origin = f.origin === "published" ? "published by others" : f.origin === "reproduced" ? "published by others, reproduced here" : null;
+  return [status, origin].filter(Boolean).join(", ") || null;
+}
 
 export const STATES: Record<State, { label: string; tone: string }> = {
   untested: { label: "Not tested", tone: "warn" }, being_tested: { label: "Test under way", tone: "info" },
