@@ -296,7 +296,7 @@ def holm(out):
         limit = 0.05 / (len(rows) - rank)
         open_ = open_ and rows[k][1] <= limit
         table[k] = {"criterion_met": rows[k][0], "p": rows[k][1], "limit": round(limit, 5), "confirmed": open_ and rows[k][0]}  # fmt: skip
-    return table | {k: {"criterion_met": v[0], "p": None, "limit": None, "confirmed": False} for k, v in rows.items() if k not in table}  # fmt: skip
+    return table | {k: {"criterion_met": v[0] if out.get(k) or (k == "E1") else None, "p": None, "limit": None, "confirmed": False} for k, v in rows.items() if k not in table}  # fmt: skip
 
 
 def read_result(name):

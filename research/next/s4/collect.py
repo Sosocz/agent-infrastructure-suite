@@ -157,13 +157,13 @@ def classify(texts, codes, shown, i, look_again=False):
     """shown: [(text number, class)], the most useful last. Returns the class said (or None) and the tokens paid."""
     lines = "\n".join(f"- {texts[j]} => {codes[c]}" for j, c in shown)
     text = f"Customer messages already handled, each with its routing code:\n{lines or '(none yet)'}\n\nNew message: {texts[i]}\nWhich code fits the new message? Reply with one code only."
-    g = ask(text, 24)
+    g = ask(text, 200)
     paid, cut = g["in"] + g["out"], g["cut"]
     if look_again:
         before = [{"role": "user", "content": text}, {"role": "assistant", "content": g["text"]}]
         g = ask(
             "Check your answer again. Keep it if it is right, correct it if it is wrong. Reply with one code only.",
-            24,
+            200,
             before=before,
         )
         paid, cut = paid + g["in"] + g["out"], cut or g["cut"]

@@ -1,6 +1,83 @@
 {
  "C1": {},
- "E2": {},
+ "E2": {
+  "granite": {
+   "E1_holds": false,
+   "E2_holds": false,
+   "curve": {
+    "0": {
+     "success": 0.0067
+    },
+    "0.2": {
+     "success": 0.2467
+    },
+    "0.4": {
+     "success": 0.4533
+    },
+    "0.6": {
+     "success": 0.7067
+    },
+    "0.8": {
+     "success": 0.9
+    },
+    "1": {
+     "success": 0.9267
+    }
+   },
+   "cut": 21,
+   "ends": {
+    "start 100%, verified 0%": {
+     "inside": true,
+     "lineage": 0.0,
+     "observed": 0.8,
+     "random_errors": 0.9154
+    },
+    "start 100%, verified 15%": {
+     "inside": true,
+     "lineage": 0.6546,
+     "observed": 0.81,
+     "random_errors": 0.9173
+    },
+    "start 100%, verified 40%": {
+     "inside": false,
+     "lineage": 0.8348,
+     "observed": 0.955,
+     "random_errors": 0.9203
+    },
+    "start 100%, verified 5%": {
+     "inside": true,
+     "lineage": 0.3872,
+     "observed": 0.815,
+     "random_errors": 0.916
+    },
+    "start 20%, verified 0%": {
+     "inside": true,
+     "lineage": 0.0,
+     "observed": 0.325,
+     "random_errors": 0.9154
+    },
+    "start 20%, verified 15%": {
+     "inside": true,
+     "lineage": 0.6546,
+     "observed": 0.665,
+     "random_errors": 0.9173
+    },
+    "start 20%, verified 40%": {
+     "inside": true,
+     "lineage": 0.8348,
+     "observed": 0.92,
+     "random_errors": 0.9203
+    },
+    "start 20%, verified 5%": {
+     "inside": false,
+     "lineage": 0.3872,
+     "observed": 0.28,
+     "random_errors": 0.916
+    }
+   },
+   "largest_gap_to_random_errors": 0.636
+  }
+ },
  "L1": {
   "granite": {
    "cut": 0,
@@ -56,7 +133,7 @@
  "main_hypotheses": {
   "C1": {
    "confirmed": false,
-   "criterion_met": true,
+   "criterion_met": null,
    "limit": null,
    "p": null
   },
@@ -74,9 +151,9 @@
   },
   "E2": {
    "confirmed": false,
-   "criterion_met": true,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.0125,
+   "p": 1.0
   },
   "L1": {
    "confirmed": false,
@@ -86,7 +163,7 @@
   },
   "M1": {
    "confirmed": false,
-   "criterion_met": true,
+   "criterion_met": null,
    "limit": null,
    "p": null
   },
@@ -104,7 +181,7 @@
   },
   "R1": {
    "confirmed": false,
-   "criterion_met": false,
+   "criterion_met": null,
    "limit": null,
    "p": null
   },
@@ -117,7 +194,9 @@
  },
  "models": {
   "C1": [],
-  "E2": [],
+  "E2": [
+   "granite"
+  ],
   "L1": [
    "granite"
   ],
