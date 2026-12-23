@@ -1,12 +1,12 @@
 """Sections A3, D and E1 of s3/PROTOCOLE.md, on answers of a real local model collected by s3/collect_model.py.
 
-python bench_model3.py reason | credit | cache
+python bench_model3.py reason | credit | cache | windows | doubt
 """
 
 import json
 import random
 import sys
-from math import comb
+from math import comb, exp, log
 from statistics import mean
 
 from common import HERE, engine, save
@@ -170,6 +170,117 @@ def cache():
     save("s3_cache_large", {
         "data": "real", "model": MODEL, "files": len(base), "prompt_tokens": round(mean(r["prompt"] for r in base)),
         "question": "which function is defined right after this one", "types": out,
+    })  # fmt: skip
+
+
+# ---------------------------------------------------------------- E2b and I
+def windows():
+    rows = [r for stream in load("windows-local") for r in stream]
+    arms, out = list(rows[0]["right"]), {}
+    for arm in arms:
+        part = lambda late, key="right", arm=arm: round(
+            mean(r[key][arm] for r in rows if (r["task"] >= 50) == late), 4
+        )
+        out[arm] = {
+            "before_the_change": part(False), "after_the_change": part(True),
+            "tokens_per_task": round(mean(r["tokens"][arm] for r in rows), 1),
+        }  # fmt: skip
+    streams = {}
+    for r in rows:
+        streams.setdefault((r["domain"], r["repeat"]), []).append(r)
+    rng, gaps = random.Random(SEED), {}
+    for arm in arms[1:]:  # paired by task inside each stream, blocks of ten tasks
+        blocks = [
+            mean(r["right"][arm] - r["right"]["last_10"] for r in s[k : k + 10])
+            for s in streams.values() for k in range(0, len(s), 10)
+        ]  # fmt: skip
+        draws = sorted(mean(rng.choices(blocks, k=len(blocks))) for _ in range(4000))
+        gaps[arm] = {
+            "gap": round(mean(blocks), 4),
+            "from": round(draws[100], 4),
+            "to": round(draws[3899], 4),
+        }
+    save("s3_windows", {
+        "data": "real", "model": MODEL + ", reasoning off, temperature 0", "streams": len(streams), "tasks": len(rows),
+        "arms": out, "difference_with_last_10": gaps,
+        "alarms": [{"stream": f"{d} {n}", "at_task": [r["task"] for r in s if r["alarm"]]} for (d, n), s in streams.items()],
+    })  # fmt: skip
+
+
+# ---------------------------------------------------------------- G
+def fit(xs, ys, ridge=1.0, steps=30):
+    """Logistic regression by Newton's method, small ridge, intercept free."""
+    k = len(xs[0]) + 1
+    w, rows = [0.0] * k, [[1.0, *x] for x in xs]
+    for _ in range(steps):
+        g = [-ridge * w[i] if i else 0.0 for i in range(k)]
+        h = [
+            [(ridge if i == j and i else 1e-9 if i == j else 0.0) for j in range(k)]
+            for i in range(k)
+        ]
+        for r, y in zip(rows, ys):
+            p = guess(w, r)
+            for i in range(k):
+                g[i] += (y - p) * r[i]
+                for j in range(k):
+                    h[i][j] += p * (1 - p) * r[i] * r[j]
+        for i in range(k):  # solve h d = g
+            for j in range(i + 1, k):
+                f = h[j][i] / h[i][i]
+                g[j] -= f * g[i]
+                h[j] = [a - f * b for a, b in zip(h[j], h[i])]
+        d = [0.0] * k
+        for i in reversed(range(k)):
+            d[i] = (g[i] - sum(h[i][j] * d[j] for j in range(i + 1, k))) / h[i][i]
+        w = [a + b for a, b in zip(w, d)]
+    return w
+
+
+def guess(w, row):
+    return 1 / (1 + exp(-max(-30.0, min(30.0, sum(a * b for a, b in zip(w, row))))))
+
+
+def doubt():
+    rows = load("doubt-local")
+    data = []
+    for r in rows:
+        yes = sum(exp(p) for t, p in r["first"] if t.strip().lower() == "yes")
+        no = sum(exp(p) for t, p in r["first"] if t.strip().lower() == "no")
+        said = (yes + 1e-6) / (yes + no + 2e-6)
+        data.append(
+            (
+                r["said"].count(r["kept"]) / len(r["said"]),
+                log(said / (1 - said)) / 4,
+                int(r["kept"] == r["truth"]),
+            )
+        )
+    rng = random.Random(SEED)
+    order = rng.sample(range(len(data)), len(data))
+    models = {
+        "votes": lambda d: [d[0]],
+        "declared": lambda d: [d[1]],
+        "votes_and_declared": lambda d: [d[0], d[1]],
+    }
+    loss = {k: [0.0] * len(data) for k in (*models, "average_rate")}
+    for fold in range(10):
+        test = set(order[fold::10])
+        learn = [d for i, d in enumerate(data) if i not in test]
+        rate = (sum(d[2] for d in learn) + 0.5) / (len(learn) + 1)
+        for i in test:
+            loss["average_rate"][i] = -log(rate if data[i][2] else 1 - rate)
+        for k, f in models.items():
+            w = fit([f(d) for d in learn], [d[2] for d in learn])
+            for i in test:
+                p = min(1 - 1e-6, max(1e-6, guess(w, [1.0, *f(data[i])])))
+                loss[k][i] = -log(p if data[i][2] else 1 - p)
+    gain = [a - b for a, b in zip(loss["votes"], loss["votes_and_declared"])]
+    draws = sorted(mean(rng.choices(gain, k=len(gain))) for _ in range(4000))
+    low, high = draws[100], draws[3899]
+    save("s3_doubt", {
+        "data": "real", "model": MODEL + ", reasoning off", "questions": len(rows), "answers_per_question": len(rows[0]["said"]),
+        "right": round(mean(d[2] for d in data), 4), "log_loss": {k: round(mean(v), 4) for k, v in loss.items()},
+        "gain_of_the_declared_doubt": {"gain": round(mean(gain), 4), "from": round(low, 4), "to": round(high, 4)},
+        "verdict": "refuted" if mean(gain) >= 0.01 and low > 0 else "supported" if high < 0.01 else "open",
     })  # fmt: skip
 
 
