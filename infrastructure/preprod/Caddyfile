@@ -1,0 +1,27 @@
+{
+	# Internal CA: browsers warn until its root (in the caddy-data volume) is trusted locally.
+	local_certs
+	admin off
+}
+
+preprod.localhost {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		X-Frame-Options DENY
+		Referrer-Policy same-origin
+		-Server
+	}
+	reverse_proxy dashboard:3000
+}
+
+api.preprod.localhost {
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		-Server
+	}
+	reverse_proxy api:8000
+}

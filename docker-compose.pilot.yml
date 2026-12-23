@@ -1,0 +1,7 @@
+services:
+  db:
+    volumes: !override
+      - pilot-data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/01-suite.sql:/docker-entrypoint-initdb.d/01-suite.sql:ro
+volumes:
+  pilot-data: {}

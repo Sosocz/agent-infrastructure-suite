@@ -1,0 +1,12 @@
+**
+!pyproject.toml
+!uv.lock
+!sdk/
+!sdk/python/
+!sdk/python/ais_client/
+!sdk/python/ais_client/**
+!third-party-licenses/
+!third-party-licenses/NOTICES.txt
+!third-party-licenses/sbom.cdx.json
+**/__pycache__/
+**/*.pyc

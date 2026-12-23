@@ -1,0 +1,74 @@
+{
+  "free": {
+    "label": "Free",
+    "modules": [
+      "coverage",
+      "contracts",
+      "economics",
+      "failures",
+      "datasets",
+      "transfers",
+      "experiments",
+      "knowledge",
+      "sync",
+      "verify",
+      "audit",
+      "independence",
+      "topology"
+    ],
+    "requests_per_month": 10000,
+    "hard_limit": true,
+    "max_api_keys": 10,
+    "self_service": true,
+    "monthly_price_micros": null,
+    "price_per_1000_requests_micros": null
+  },
+  "team": {
+    "label": "Team",
+    "modules": [
+      "coverage",
+      "contracts",
+      "economics",
+      "failures",
+      "datasets",
+      "transfers",
+      "experiments",
+      "knowledge",
+      "sync",
+      "verify",
+      "audit",
+      "independence",
+      "topology"
+    ],
+    "requests_per_month": 1000000,
+    "hard_limit": false,
+    "max_api_keys": 100,
+    "self_service": false,
+    "monthly_price_micros": null,
+    "price_per_1000_requests_micros": null
+  },
+  "enterprise": {
+    "label": "Enterprise",
+    "modules": [
+      "coverage",
+      "contracts",
+      "economics",
+      "failures",
+      "datasets",
+      "transfers",
+      "experiments",
+      "knowledge",
+      "sync",
+      "verify",
+      "audit",
+      "independence",
+      "topology"
+    ],
+    "requests_per_month": null,
+    "hard_limit": false,
+    "max_api_keys": 1000,
+    "self_service": false,
+    "monthly_price_micros": null,
+    "price_per_1000_requests_micros": null
+  }
+}

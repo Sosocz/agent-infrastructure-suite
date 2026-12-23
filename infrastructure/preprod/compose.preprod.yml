@@ -1,0 +1,55 @@
+# Preproduction overlay. Use with the base file:
+#   docker compose -f docker-compose.yml -f infrastructure/preprod/compose.preprod.yml \
+#     --project-name ais-preprod --env-file infrastructure/preprod/.env --profile dashboard --profile preprod up -d --build
+# Serves https://preprod.localhost (portal) and https://api.preprod.localhost (API) through Caddy with its
+# internal CA. Nothing is published beyond the loopback interface. Never reuse these settings for production
+# without a real certificate, a mail provider and a reviewed secrets store.
+name: ais-preprod
+services:
+  api:
+    environment:
+      AIS_DEV_MODE: "0"
+      AIS_PLANS_FILE: /config/plans.json
+      AIS_SESSION_TTL_HOURS: ${AIS_SESSION_TTL_HOURS:-24}
+      # Technical preprod limits (requests per second, 0 disables), not commercial terms.
+      AIS_RATE_KEY_PER_SECOND: ${AIS_RATE_KEY_PER_SECOND:-20}
+      AIS_RATE_ORG_PER_SECOND: ${AIS_RATE_ORG_PER_SECOND:-50}
+      # Account attempts per ten seconds, per client address and in total.
+      # Uvicorn takes the client address from X-Forwarded-For only when the peer is in this network
+      # (Caddy and the portal); nothing else can reach the API, which publishes no port.
+      FORWARDED_ALLOW_IPS: ${AIS_PREPROD_SUBNET:-172.30.53.0/24}
+      AIS_AUTH_PEER_PER_10S: ${AIS_AUTH_PEER_PER_10S:-12}
+      AIS_AUTH_TOTAL_PER_10S: ${AIS_AUTH_TOTAL_PER_10S:-40}
+      # Certificate issuer: private keys stay in this volume, only public keys go to PostgreSQL.
+      AIS_SIGNING_KEY_DIR: /srv/keys
+      # No mail provider in preprod: verification and invitations are delivered by an operator.
+      AIS_MAIL_BACKEND: disabled
+    volumes:
+      - ./infrastructure/preprod/plans.json:/config/plans.json:ro
+      - signing-keys:/srv/keys
+    ports: !reset []
+  dashboard:
+    environment:
+      AIS_PORTAL_INSECURE_COOKIES: "0"
+    ports: !reset []
+  proxy:
+    profiles: ["preprod"]
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    depends_on:
+      api:
+        condition: service_healthy
+      dashboard:
+        condition: service_started
+    ports:
+      - "127.0.0.1:443:443"
+    volumes:
+      - ./infrastructure/preprod/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${AIS_PREPROD_SUBNET:-172.30.53.0/24}
+volumes:
+  caddy-data: {}
+  signing-keys: {}
