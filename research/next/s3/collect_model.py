@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "s2"))
 from collect_model import ask, question
+from common import engine
 
 BASE, SEED = "http://127.0.0.1:8091", 730017
 
@@ -93,7 +94,7 @@ def route(service, urgent, shown, rng):
     return int(found == [yes if urgent else no]), use["prompt_tokens"] + use["completion_tokens"]
 
 
-def credit(calls=1600):
+def credit(calls=1200):
     """Ordinary use: each note of the service is shown with probability one half."""
 
     def one(t):
@@ -107,7 +108,7 @@ def credit(calls=1600):
         write("credit-local", list(pool.map(one, range(calls))))
 
 
-def effects(pairs=60):
+def effects(pairs=24):
     """Reference measures: for each note, paired replays with everything shown, and with the other notes drawn."""
     jobs = [(s, i, t) for s in RULES for i in NOTES[s] for t in range(pairs)]
 
@@ -130,7 +131,7 @@ def effects(pairs=60):
 CUTS, LONGEST = (32, 64, 128, 256, 512, 1024), 2048
 
 
-def reason(count=24):
+def reason(count=12):
     families, jobs = ("arithmetic", "letters", "dates", "ranking", "story"), []
     for family in families:
         rng = random.Random(f"{SEED}reason{family}")
@@ -223,6 +224,67 @@ def cache(kind, count=60, size=2000):
         f"cache-{kind}-local",
         {"kind": kind, "seconds": round(time.time() - start, 1), "rows": rows},
     )
+
+
+# ---------------------------------------------------------------- E2b: when to forget
+def windows():
+    """Same tasks as s2, section 8. The episodes of a window hold the right desk only through success or failure."""
+    from collect_model import CHANGE, DOMAINS, TASKS
+    from collect_model import SEED as FIRST
+
+    watch = engine("sentinel")
+
+    def stream(job):
+        domain, repeat = job
+        field, span, cut, label, names, desks = DOMAINS[domain]
+        rng = random.Random(f"{FIRST}{domain}{repeat}")
+        kept = {"last_10": [], "last_30": [], "last_30_with_alarm": []}
+        guard, rows = watch.Sentinel(0.4, 200), []
+        for t in range(TASKS):
+            x = rng.randint(*span)
+            truth = desks[0] if (x > cut) != (t >= CHANGE) else desks[1]
+            query = f"{label}: {rng.choice(names)}; {field}: {x}. Which desk?"
+            row = {
+                "domain": domain,
+                "repeat": repeat,
+                "task": t,
+                "right": {},
+                "tokens": {},
+                "alarm": False,
+            }
+            for arm, episodes in kept.items():
+                system = (
+                    f"You route {domain} to a desk. Reply with one word: {desks[0]} or {desks[1]}."
+                )
+                if episodes:
+                    system += "\n\nPast tasks:\n" + "\n".join(episodes)
+                text, use = ask(
+                    [{"role": "system", "content": system}, {"role": "user", "content": query}],
+                    6,
+                    0,
+                    1,
+                )
+                found = [d for d in desks if d.lower() in text.lower()]
+                said = found[0] if len(found) == 1 else "none"
+                right = said == truth
+                row["right"][arm], row["tokens"][arm] = (
+                    int(right),
+                    use["prompt_tokens"] + use["completion_tokens"],
+                )
+                episodes.append(
+                    f"{query} Answer given: {said}. Result: {'success' if right else 'failure'}."
+                )
+                del episodes[: -10 if arm == "last_10" else -30]
+                if arm == "last_30_with_alarm" and guard.see(1 - right):
+                    row["alarm"] = True
+                    del episodes[:-5]
+                    guard = watch.Sentinel(0.4, 200)
+            rows.append(row)
+        return rows
+
+    jobs = [(d, r) for r in range(2) for d in DOMAINS]
+    with ThreadPoolExecutor(4) as pool:
+        write("windows-local", list(pool.map(stream, jobs)))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,14 @@
+{
+ "id": "sentinel",
+ "version": "0.1.0",
+ "title": "Alarm for a promise that no longer holds",
+ "status": "experimental",
+ "contract": 1,
+ "input": ["losses", "limit", "every"],
+ "output": ["alarms", "path"],
+ "guarantee": "mean time before a false alarm, any law of the losses",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

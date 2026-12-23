@@ -1,0 +1,86 @@
+{
+ "arms": {
+  "bank_under_lifecycle": {
+   "after_the_change": 0.415,
+   "before_the_change": 0.445,
+   "last_25": 0.39,
+   "tokens_per_task": 611.7
+  },
+  "last_10_episodes": {
+   "after_the_change": 0.635,
+   "before_the_change": 0.72,
+   "last_25": 0.66,
+   "tokens_per_task": 319.3
+  },
+  "no_memory": {
+   "after_the_change": 0.38,
+   "before_the_change": 0.44,
+   "last_25": 0.36,
+   "tokens_per_task": 63.3
+  },
+  "reasoning_bank": {
+   "after_the_change": 0.435,
+   "before_the_change": 0.53,
+   "last_25": 0.39,
+   "tokens_per_task": 555.7
+  }
+ },
+ "data": "real",
+ "deviations": [
+  "retrieval by shared words, not by an embedding model",
+  "one induction every five tasks, on five trajectories",
+  "success is given by the environment, not by a language-model judge",
+  "one-word answers, no web page"
+ ],
+ "events": [
+  [],
+  [],
+  [],
+  [
+   {
+    "event": "promoted",
+    "task": 47
+   }
+  ]
+ ],
+ "lessons_kept": [
+  48,
+  48,
+  49,
+  46
+ ],
+ "model": "Qwen4-35B-A3B, UD-Q4_K_M, llama.cpp b13559, local, reasoning off",
+ "per_stream_after_the_change": [
+  {
+   "bank_under_lifecycle": 0.36,
+   "last_10_episodes": 0.68,
+   "no_memory": 0.36,
+   "reasoning_bank": 0.38
+  },
+  {
+   "bank_under_lifecycle": 0.36,
+   "last_10_episodes": 0.6,
+   "no_memory": 0.36,
+   "reasoning_bank": 0.44
+  },
+  {
+   "bank_under_lifecycle": 0.44,
+   "last_10_episodes": 0.7,
+   "no_memory": 0.44,
+   "reasoning_bank": 0.38
+  },
+  {
+   "bank_under_lifecycle": 0.5,
+   "last_10_episodes": 0.56,
+   "no_memory": 0.36,
+   "reasoning_bank": 0.54
+  }
+ ],
+ "prompt": {
+  "name": "ReasoningBank PARALLEL_SI, official text",
+  "sha256": "323008cd67cd545b300521e02f36c5e96c246b73c836551a3e7a581cb32b0ce5"
+ },
+ "setting": "invented routing tasks with a hidden rule, reversed after 50 of 100 tasks; answers come from the model",
+ "streams": 4,
+ "tasks": 400
+}

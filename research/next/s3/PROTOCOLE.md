@@ -47,7 +47,13 @@ Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questi
   Données : simulation à loi connue pour la couverture ; puis modèle local réel, règles de service inventées, souvenirs justes, périmés, redondants et hors sujet.
   Références : taux de réussite avec et sans le souvenir, sans hasard ; retrait d'un souvenir à la fois, rejoué.
   Critères : au plus 5 % d'expériences avec un verdict faux ; aucun souvenir périmé jugé utile ; à nombre d'appels égal, au moins autant de souvenirs correctement classés que le retrait un par un, et les paires redondantes conservées.
-- **E2, consolidation.** Écrit après lecture des résultats S2 section 8, avant toute mesure nouvelle.
+- **E2, oublier au bon moment (`sentinel`).** Écrit après lecture des résultats S2 section 8 : les leçons rédigées perdent, les dix derniers épisodes bruts gagnent (72 % puis 63,5 %, contre 53 % puis 43,5 % pour ReasoningBank). Même conclusion que [2605.12978](https://arxiv.org/abs/2605.12978). La question utile n'est donc plus de rédiger, mais de savoir quand des épisodes sont périmés.
+  Méthode : détecteur de changement par e-processus ([e-detectors](https://arxiv.org/abs/2203.03532), Shin, Ramdas et Rinaldo), sur la suite des erreurs. Promesse : taux d'erreur d'au plus r. Moins d'une fausse alarme toutes les A tâches en moyenne. La même alarme sert aux certificats de `frontier` ([suivi du risque d'un modèle déployé](https://arxiv.org/abs/2110.06177), idée déjà publiée).
+  E2a, simulation : délai moyen avant fausse alarme, délai de détection. Références : moyenne glissante sur 50 comparée à r plus deux écarts types, cumul CUSUM connaissant la vraie dégradation.
+  E2b, modèle local, mêmes flux qu'en S2 (règle inversée après 50 tâches) : fenêtre de 10 épisodes, fenêtre de 30, fenêtre de 30 vidée à l'alarme, sauf les 5 derniers épisodes. Promesse r = 0,4, A = 200, fixés maintenant.
+  Critères : délai moyen avant fausse alarme d'au moins A ; en E2b, la fenêtre avec alarme fait au moins aussi bien que la fenêtre de 10 avant l'inversion (marge 3 points) et mieux que la fenêtre de 30 après.
+
+**Matériel.** Le modèle officiel Q4_K_M déborde sur le disque (4 à 6 jetons par seconde et par file). A3, D, E1 et E2b utilisent la version GSQ-RCO-IQ3_S déjà installée, modifiée par un tiers. Les conclusions portent sur cette version. Effectifs ramenés à ce que la machine permet, avant mesure : D, 60 questions ; E1, 1 200 tâches et 24 rejeux par souvenir.
 
 ## F. Adaptive Gate contre REUSE (ajouté le 23 décembre, écrit après la mesure)
 

@@ -169,3 +169,21 @@ def test_levels_of_topmost_bad_nodes_never_add_up_to_more_than_alpha(allocation)
         return max(level, worst((*path, 1))) + worst((*path, 0))
 
     assert worst(()) <= 0.05 + 1e-12
+
+
+def test_sentinel_mean_of_the_detector_grows_by_one_per_unit_at_most():
+    """Defining property, by enumeration: at the limit the mean of M_t is t, below it is smaller."""
+    from itertools import product
+
+    s = engine("sentinel")
+    for p in (0.3, 0.1):
+        for t in range(1, 9):
+            total = 0.0
+            for losses in product((0, 1), repeat=t):
+                guard = s.Sentinel(0.3, 1e9)
+                for x in losses:
+                    guard.see(x)
+                total += guard.value() * p ** sum(losses) * (1 - p) ** (t - sum(losses))
+            assert total <= t + 1e-9
+            if p == 0.3:
+                assert total == pytest.approx(t)

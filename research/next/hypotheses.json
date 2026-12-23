@@ -67,7 +67,7 @@
  },
  {
   "id": "certificate_under_change",
-  "state": "untested",
+  "state": "being_tested",
   "claim": "A certificate can carry its own alarm: a cheap signal that says when the tasks have changed too much for it to hold.",
   "why": "Certified stopping rules exceeded their risk in 18 of 44 task changes. Recalibration works, but nobody is told when to do it.",
   "test": "Move from one task family to another. The alarm must sound before the promised loss is exceeded, and stay silent otherwise.",
@@ -75,8 +75,13 @@
    [
     "When does learning to stop help, 2026",
     "https://arxiv.org/abs/2606.30852"
+   ],
+   [
+    "E-detectors, 2022",
+    "https://arxiv.org/abs/2203.03532"
    ]
-  ]
+  ],
+  "page": "sentinel"
  },
  {
   "id": "ceiling_of_repetition",
