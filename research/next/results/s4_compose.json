@@ -1,0 +1,40 @@
+{
+ "C2": {
+  "holds": false,
+  "runs_saved": 0.1371
+ },
+ "agents": 63,
+ "arms": {
+  "fixed runs, higher mean wins": {
+   "promotions": 3.48,
+   "runs_per_agent": 89.0,
+   "streams_with_a_false_promotion": 0.346,
+   "success_of_the_final_agent": 0.7768
+  },
+  "gate alone": {
+   "promotions": 0.89,
+   "runs_per_agent": 89.0,
+   "streams_with_a_false_promotion": 0,
+   "success_of_the_final_agent": 0.6822
+  },
+  "gate and referee": {
+   "promotions": 3.71,
+   "runs_per_agent": 76.8,
+   "streams_with_a_false_promotion": 0.001,
+   "success_of_the_final_agent": 0.7842
+  },
+  "referee alone": {
+   "promotions": 3.74,
+   "runs_per_agent": 76.9,
+   "streams_with_a_false_promotion": 0.019,
+   "success_of_the_final_agent": 0.7841
+  }
+ },
+ "best_agent": 0.7843,
+ "data": "real",
+ "note": "orders of arrival are drawn again from the same agents: they are not independent studies",
+ "orders": 1000,
+ "source": "Terminal-Bench 2.0, public leaderboard runs, Apache-2.0",
+ "tasks": 89,
+ "trials": 5
+}

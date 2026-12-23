@@ -1,0 +1,14 @@
+{
+  "id": "equilibrium",
+  "version": "0.1.0",
+  "title": "Where a self-written memory ends up",
+  "status": "experimental",
+  "contract": 1,
+  "input": ["curve", "verified", "start", "target"],
+  "output": ["resting_points", "memory_ends_at", "least_verification_to_keep_a_healthy_memory"],
+  "guarantee": "exact for the interpolated curve, conditional on errors like those used to measure it",
+  "dependencies": [],
+  "timeout_seconds": 10,
+  "data_access": "none",
+  "can_execute": false
+}

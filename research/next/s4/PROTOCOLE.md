@@ -55,3 +55,13 @@ Journal E1 de S3 rejoué sur Granite et Gemma.
 
 ## Reproduction de résultats publiés
 - `sentinel` contre les détecteurs de [River](https://github.com/online-ml/river) (BSD-3) : ADWIN, DDM, Page-Hinkley. Mêmes flux réels. Exploratoire.
+
+## Ajouts datés
+
+**23 décembre, 23 h 45, après lecture de E1 sans modèle de langue, avant toute mesure de E1 avec modèle.**
+E1 est réfutée avec l'agent « vote des plus proches » : écart jusqu'à 48 points. Explication proposée, exploratoire : une réponse n'est juste que si sa lignée de copies remonte à une entrée vérifiée par des liens entre messages de même sens. Avec h la justesse quand toute la mémoire est juste, la part juste vaut alors q = v / (1 − (1 − v) h). C'est la vision duale du modèle du votant avec des agents obstinés (Mobilia 2003).
+- **E2 (ajoutée aux hypothèses principales, neuf au total).** Avec un vrai modèle de langue, la justesse finale tombe entre h·q de la loi de lignée, moins 3 points, et la prévision à erreurs au hasard, plus 3 points, dans tous les cas testés : deux départs, parts vérifiées de 0, 5, 15 et 40 %, trois modèles. Mémoire 150, 600 tâches, justesse sur les 200 dernières, 12 codes.
+
+**Chaîne complète, réglages fixés avant mesure.** 300 tâches, 12 codes, six codes permutés à la tâche 150. Le bon code est révélé une fois sur deux, au hasard, identique pour tous les bras ; seules les entrées vérifiées sont gardées (leçon de E1). M : 8 plus proches au lieu des 8 dernières. V : « vérifie ta réponse ». C : le vote des plus proches répond seul quand au moins 6 voix sur 8 concordent et que son taux d'erreur passé dans ce cas est certifié sous 20 % à 95 % par `frontier`. K : `sentinel`, perte moyenne tolérée 30 %, une fausse alarme pour 200 tâches vérifiées ; à l'alarme, seules les 8 dernières entrées restent. Bras complet lancé deux fois : bruit.
+
+**L1, réglages.** Question : somme des prix d'un groupe de faits, calcul détaillé autorisé, 300 jetons. Taux d'erreur par groupe mesurés d'abord sur 60 questions séparées. Au plus trois faits périmés supposés, deux en vrai. 40 épisodes par modèle.

@@ -1,0 +1,14 @@
+{
+  "id": "portfolio",
+  "version": "0.1.0",
+  "title": "Who should try next",
+  "status": "experimental",
+  "contract": 1,
+  "input": ["log", "attempts"],
+  "output": ["order", "steps", "fair_estimate"],
+  "guarantee": "cost within a factor 4 of the best order when the rates are known, none on estimated rates",
+  "dependencies": [],
+  "timeout_seconds": 20,
+  "data_access": "none",
+  "can_execute": false
+}
