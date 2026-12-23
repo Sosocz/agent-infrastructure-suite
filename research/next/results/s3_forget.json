@@ -1,0 +1,38 @@
+{
+ "cases": {
+  "5% of wrong labels": {
+   "answers_changed_by_deletion": 0,
+   "answers_compared": 11400,
+   "episodes_seen": 200,
+   "mean_kept": 6.23,
+   "most_kept": 16,
+   "next_task_answered_right": 0.7624
+  },
+  "one rule": {
+   "answers_changed_by_deletion": 0,
+   "answers_compared": 11400,
+   "episodes_seen": 200,
+   "mean_kept": 8.82,
+   "most_kept": 21,
+   "next_task_answered_right": 0.9504
+  },
+  "rule reversed halfway": {
+   "answers_changed_by_deletion": 0,
+   "answers_compared": 11400,
+   "episodes_seen": 200,
+   "mean_kept": 8.03,
+   "most_kept": 20,
+   "next_task_answered_right": 0.9152
+  },
+  "true rule outside the declared family": {
+   "answers_changed_by_deletion": 0,
+   "answers_compared": 11400,
+   "episodes_seen": 200,
+   "mean_kept": 4.61,
+   "most_kept": 14,
+   "next_task_answered_right": 0.5148
+  }
+ },
+ "data": "synthetic",
+ "undeclared_question": "How many episodes have been seen? The full memory knows, the small one cannot."
+}

@@ -1,0 +1,403 @@
+{
+ "changed": {
+  "next_8_tokens": {
+   "12.50% of the bytes": {
+    "bits": 0.9605,
+    "half_and_bits": 0.4452,
+    "mid_depth": 0.7412,
+    "own_layer": 0.6711,
+    "random": 0.9496,
+    "recent": 0.7675
+   },
+   "18.75% of the bytes": {
+    "bits": 0.6162,
+    "half_and_bits": 0.3026,
+    "mid_depth": 0.6404,
+    "own_layer": 0.5768,
+    "random": 0.8947,
+    "recent": 0.7193
+   },
+   "25.00% of the bytes": {
+    "bits": 0.3509,
+    "half_and_bits": 0.3048,
+    "mid_depth": 0.5439,
+    "own_layer": 0.4846,
+    "random": 0.8465,
+    "recent": 0.6645
+   },
+   "37.50% of the bytes": {
+    "bits": 0.1447,
+    "half_and_bits": null,
+    "mid_depth": 0.4496,
+    "own_layer": 0.3904,
+    "random": 0.7829,
+    "recent": 0.5943
+   },
+   "50.00% of the bytes": {
+    "bits": 0.1184,
+    "half_and_bits": null,
+    "mid_depth": 0.3596,
+    "own_layer": 0.2675,
+    "random": 0.6667,
+    "recent": 0.489
+   }
+  },
+  "next_token": {
+   "12.50% of the bytes": {
+    "bits": 0.3882,
+    "half_and_bits": 0.0724,
+    "mid_depth": 0.1732,
+    "own_layer": 0.1338,
+    "random": 0.3794,
+    "recent": 0.2303
+   },
+   "18.75% of the bytes": {
+    "bits": 0.1294,
+    "half_and_bits": 0.0439,
+    "mid_depth": 0.1272,
+    "own_layer": 0.1053,
+    "random": 0.3202,
+    "recent": 0.1908
+   },
+   "25.00% of the bytes": {
+    "bits": 0.0636,
+    "half_and_bits": 0.0351,
+    "mid_depth": 0.1096,
+    "own_layer": 0.068,
+    "random": 0.2741,
+    "recent": 0.1623
+   },
+   "37.50% of the bytes": {
+    "bits": 0.0197,
+    "half_and_bits": null,
+    "mid_depth": 0.0702,
+    "own_layer": 0.0482,
+    "random": 0.1974,
+    "recent": 0.1404
+   },
+   "50.00% of the bytes": {
+    "bits": 0.0197,
+    "half_and_bits": null,
+    "mid_depth": 0.0526,
+    "own_layer": 0.0395,
+    "random": 0.1425,
+    "recent": 0.0943
+   }
+  }
+ },
+ "choices": {
+  "next_8_tokens": {
+   "0.05": {
+    "certified_choice": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "observed_rate": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_bits": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_half_and_bits": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_mid_depth": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_own_layer": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_random": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_recent": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "pilot_then_one_walk": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    }
+   },
+   "0.1": {
+    "certified_choice": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "observed_rate": {
+     "bytes_read": 0.95,
+     "promise_broken_new_files": 0.1,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_bits": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_half_and_bits": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_mid_depth": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_own_layer": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_random": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_recent": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "pilot_then_one_walk": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    }
+   },
+   "0.2": {
+    "certified_choice": {
+     "bytes_read": 0.4975,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "observed_rate": {
+     "bytes_read": 0.375,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_bits": {
+     "bytes_read": 0.405,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_half_and_bits": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_mid_depth": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_own_layer": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_random": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_recent": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "pilot_then_one_walk": {
+     "bytes_read": 0.5006,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    }
+   }
+  },
+  "next_token": {
+   "0.05": {
+    "certified_choice": {
+     "bytes_read": 0.8287,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 0
+    },
+    "certified_fallback": {
+     "bytes_read": 0.3849,
+     "promise_broken_new_files": 0.005,
+     "promise_broken_reserved_folders": 0
+    },
+    "observed_rate": {
+     "bytes_read": 0.2059,
+     "promise_broken_new_files": 0.27,
+     "promise_broken_reserved_folders": 0.04
+    },
+    "only_bits": {
+     "bytes_read": 0.5269,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_half_and_bits": {
+     "bytes_read": 0.8903,
+     "promise_broken_new_files": 0.05,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_mid_depth": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_own_layer": {
+     "bytes_read": 0.9613,
+     "promise_broken_new_files": 0.075,
+     "promise_broken_reserved_folders": 0.065
+    },
+    "only_random": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_recent": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "pilot_then_one_walk": {
+     "bytes_read": 0.7816,
+     "promise_broken_new_files": 0.02,
+     "promise_broken_reserved_folders": 0
+    }
+   },
+   "0.1": {
+    "certified_choice": {
+     "bytes_read": 0.1928,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 0.065
+    },
+    "certified_fallback": {
+     "bytes_read": 0.2166,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 0.02
+    },
+    "observed_rate": {
+     "bytes_read": 0.125,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 1
+    },
+    "only_bits": {
+     "bytes_read": 0.2938,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0.65
+    },
+    "only_half_and_bits": {
+     "bytes_read": 0.1666,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 0.335
+    },
+    "only_mid_depth": {
+     "bytes_read": 0.4763,
+     "promise_broken_new_files": 0.01,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_own_layer": {
+     "bytes_read": 0.3159,
+     "promise_broken_new_files": 0.005,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_random": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_recent": {
+     "bytes_read": 1.0,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "pilot_then_one_walk": {
+     "bytes_read": 0.2706,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 0.14
+    }
+   },
+   "0.2": {
+    "certified_choice": {
+     "bytes_read": 0.125,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "certified_fallback": {
+     "bytes_read": 0.125,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "observed_rate": {
+     "bytes_read": 0.125,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_bits": {
+     "bytes_read": 0.1919,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_half_and_bits": {
+     "bytes_read": 0.125,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_mid_depth": {
+     "bytes_read": 0.1825,
+     "promise_broken_new_files": 0.035,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_own_layer": {
+     "bytes_read": 0.1291,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_random": {
+     "bytes_read": 0.6031,
+     "promise_broken_new_files": 0.015,
+     "promise_broken_reserved_folders": 0
+    },
+    "only_recent": {
+     "bytes_read": 0.3466,
+     "promise_broken_new_files": 0.035,
+     "promise_broken_reserved_folders": 0
+    },
+    "pilot_then_one_walk": {
+     "bytes_read": 0.1322,
+     "promise_broken_new_files": 0,
+     "promise_broken_reserved_folders": 0
+    }
+   }
+  }
+ },
+ "context_tokens": 1023,
+ "data": "real",
+ "files": {
+  "home": 456,
+  "reserved": 28
+ },
+ "model": "Qwen3-0.6B-Base, bfloat16, local",
+ "note": "scales of the quantiser and indices of the kept tokens are not counted in the bytes",
+ "same_cache_twice": {
+  "next_8_tokens": 0,
+  "next_token": 0
+ }
+}

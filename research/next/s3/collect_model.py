@@ -226,19 +226,55 @@ def cache(kind, count=60, size=2000):
     )
 
 
+# ---------------------------------------------------------------- G: declared doubt against votes
+def doubt(count=32, votes=5):
+    jobs = []
+    for family in ("arithmetic", "letters", "dates", "ranking", "story"):
+        rng = random.Random(f"{SEED}doubt{family}")
+        jobs += [(f"{family}-{i}", family, *question(family, rng)) for i in range(count)]
+    random.Random(SEED).shuffle(jobs)
+
+    def one(job):
+        name, family, text, truth = job
+        said = [
+            number(
+                ask(
+                    [{"role": "user", "content": text + " Answer with the number only."}],
+                    40,
+                    1.0,
+                    SEED + s,
+                )[0]
+            )
+            for s in range(votes)
+        ]
+        kept = max(said, key=said.count)
+        head = post("/apply-template", {
+            "messages": [{"role": "user", "content": f"{text}\nProposed answer: {kept}.\nIs the proposed answer correct? Reply yes or no."}],
+            "chat_template_kwargs": {"enable_thinking": False},
+        })["prompt"]  # fmt: skip
+        got = post("/completion", {"prompt": head, "n_predict": 1, "temperature": 0, "n_probs": 20})
+        first = got["completion_probabilities"][0]["top_logprobs"]
+        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept,
+                "first": [[t["token"], t["logprob"]] for t in first]}  # fmt: skip
+
+    with ThreadPoolExecutor(4) as pool:
+        write("doubt-local", list(pool.map(one, jobs)))
+
+
 # ---------------------------------------------------------------- E2b: when to forget
 def windows():
     """Same tasks as s2, section 8. The episodes of a window hold the right desk only through success or failure."""
     from collect_model import CHANGE, DOMAINS, TASKS
     from collect_model import SEED as FIRST
 
-    watch = engine("sentinel")
+    watch, trim = engine("sentinel"), engine("forget")
 
     def stream(job):
         domain, repeat = job
         field, span, cut, label, names, desks = DOMAINS[domain]
         rng = random.Random(f"{FIRST}{domain}{repeat}")
-        kept = {"last_10": [], "last_30": [], "last_30_with_alarm": []}
+        kept = {"last_10": [], "last_30": [], "last_30_with_alarm": [], "live_episodes": []}
+        facts = []  # of the last arm: (number, was the first desk right), in step with its episodes
         guard, rows = watch.Sentinel(0.4, 200), []
         for t in range(TASKS):
             x = rng.randint(*span)
@@ -274,6 +310,16 @@ def windows():
                 episodes.append(
                     f"{query} Answer given: {said}. Result: {'success' if right else 'failure'}."
                 )
+                if (
+                    arm == "live_episodes"
+                ):  # no limit on number: section I, only what can still matter
+                    if said == "none":
+                        episodes.pop()
+                    else:
+                        facts.append((x, int(truth == desks[0])))
+                        keep = trim.live(facts)
+                        facts, episodes[:] = [facts[i] for i in keep], [episodes[i] for i in keep]
+                    continue
                 del episodes[: -10 if arm == "last_10" else -30]
                 if arm == "last_30_with_alarm" and guard.see(1 - right):
                     row["alarm"] = True

@@ -37,8 +37,8 @@
  },
  {
   "id": "safe_forgetting",
-  "state": "untested",
-  "claim": "There is a checkable condition under which raw episodes can be deleted once a lesson has been written from them.",
+  "state": "being_tested",
+  "claim": "There is a checkable condition under which raw episodes can be deleted: no future and no declared question can tell the two memories apart.",
   "why": "Lessons rewritten again and again become worse than the episodes they came from. No published rule says when an episode is no longer needed.",
   "test": "Delete only what the condition allows, then ask questions unknown at that time. One wrong answer that the episodes would have prevented refutes the condition.",
   "sources": [
@@ -50,11 +50,12 @@
     "Agentic memory is a memo, 2026",
     "https://arxiv.org/abs/2604.27707"
    ]
-  ]
+  ],
+  "page": "forget"
  },
  {
   "id": "gain_times_need",
-  "state": "untested",
+  "state": "being_tested",
   "claim": "Under a token budget, the memories worth keeping are those with the largest product of measured effect and expected use.",
   "why": "The rule comes from a model of replay in the brain. Its two terms can now be measured for an agent, one by the Credit engine, the other by counting recalls.",
   "test": "Same token budget: gain times need, against recency, similarity and gain alone.",
@@ -63,7 +64,8 @@
     "Prioritized memory access explains planning and hippocampal replay, 2018",
     "https://www.nature.com/articles/s41593-018-0232-z"
    ]
-  ]
+  ],
+  "page": "credit"
  },
  {
   "id": "certificate_under_change",
@@ -112,7 +114,7 @@
  },
  {
   "id": "doubt_beyond_votes",
-  "state": "untested",
+  "state": "being_tested",
   "claim": "What a model says about its own doubt adds nothing once its repeated answers are known.",
   "why": "Both signals predict errors. Whether the second brings new information decides if a metacognitive module is worth its tokens.",
   "test": "Error prediction from votes alone, then from votes and declared doubt, on new questions.",
@@ -124,6 +126,10 @@
    [
     "Causal evidence for confidence-driven abstention, 2026",
     "https://arxiv.org/abs/2603.22161"
+   ],
+   [
+    "Language models (mostly) know what they know, 2022",
+    "https://arxiv.org/abs/2207.05221"
    ]
   ]
  }

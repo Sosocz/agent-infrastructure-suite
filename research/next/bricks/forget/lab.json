@@ -1,0 +1,398 @@
+{
+ "lab": 1,
+ "order": 158,
+ "question": "Which episodes can be deleted without changing any future answer?",
+ "summary": "Keeps only the episodes that can still matter for a declared kind of rule and question, even if the rule changes later.",
+ "equation": "delete e  ⟺  for every future F and declared question q:  A(E ∪ F, q) = A(E \\ e ∪ F, q)",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "Out of {0} episodes, {1} are enough on average. {2} answers compared, {3} changed, even when the rule is reversed halfway.",
+   "values": [
+    {
+     "result": "s3_forget",
+     "at": "/cases/rule reversed halfway/episodes_seen",
+     "as": "int"
+    },
+    {
+     "result": "s3_forget",
+     "at": "/cases/rule reversed halfway/mean_kept",
+     "as": "num"
+    },
+    {
+     "result": "s3_forget",
+     "at": "/cases/rule reversed halfway/answers_compared",
+     "as": "int"
+    },
+    {
+     "result": "s3_forget",
+     "at": "/cases/rule reversed halfway/answers_changed_by_deletion",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "It protects the answers, not their truth. When the real rule is outside the declared family, the next task is answered right {0} of the time, and what was deleted can no longer correct that. With 5% of wrong labels: {1}, against {2}.",
+   "values": [
+    {
+     "result": "s3_forget",
+     "at": "/cases/true rule outside the declared family/next_task_answered_right",
+     "as": "pct"
+    },
+    {
+     "result": "s3_forget",
+     "at": "/cases/5% of wrong labels/next_task_answered_right",
+     "as": "pct"
+    },
+    {
+     "result": "s3_forget",
+     "at": "/cases/one rule/next_task_answered_right",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Episodes kept, out of 200",
+   "evidence": "synthetic",
+   "result": "s3_forget",
+   "at": "/cases",
+   "columns": [
+    {
+     "label": "Average",
+     "at": "/mean_kept",
+     "as": "num"
+    },
+    {
+     "label": "Largest memory",
+     "at": "/most_kept",
+     "as": "num"
+    }
+   ],
+   "note": "The memory is purged after every task."
+  }
+ ],
+ "form": [
+  {
+   "at": "/episodes",
+   "control": "json",
+   "label": "Episodes: number, and whether the first choice was right (1 or 0)"
+  },
+  {
+   "at": "/ask",
+   "control": "json",
+   "label": "Numbers to ask about"
+  }
+ ],
+ "examples": [
+  {
+   "name": "The rule is reversed after 18 episodes",
+   "payload": {
+    "episodes": [
+     [
+      31,
+      0
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      93,
+      1
+     ],
+     [
+      51,
+      1
+     ],
+     [
+      62,
+      1
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      52,
+      1
+     ],
+     [
+      71,
+      1
+     ],
+     [
+      38,
+      0
+     ],
+     [
+      98,
+      1
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      29,
+      0
+     ],
+     [
+      67,
+      1
+     ],
+     [
+      69,
+      1
+     ],
+     [
+      47,
+      0
+     ],
+     [
+      36,
+      1
+     ],
+     [
+      100,
+      0
+     ],
+     [
+      23,
+      1
+     ],
+     [
+      14,
+      1
+     ],
+     [
+      34,
+      1
+     ],
+     [
+      28,
+      1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      83,
+      0
+     ],
+     [
+      34,
+      1
+     ],
+     [
+      35,
+      1
+     ],
+     [
+      25,
+      1
+     ]
+    ],
+    "ask": [
+     10,
+     40,
+     45,
+     90
+    ]
+   }
+  },
+  {
+   "name": "One stable rule",
+   "payload": {
+    "episodes": [
+     [
+      31,
+      0
+     ],
+     [
+      39,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      93,
+      1
+     ],
+     [
+      51,
+      1
+     ],
+     [
+      62,
+      1
+     ],
+     [
+      20,
+      0
+     ],
+     [
+      12,
+      0
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      52,
+      1
+     ],
+     [
+      71,
+      1
+     ],
+     [
+      38,
+      0
+     ],
+     [
+      98,
+      1
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      29,
+      0
+     ],
+     [
+      67,
+      1
+     ],
+     [
+      69,
+      1
+     ],
+     [
+      47,
+      1
+     ],
+     [
+      36,
+      0
+     ],
+     [
+      100,
+      1
+     ],
+     [
+      23,
+      0
+     ],
+     [
+      14,
+      0
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      28,
+      0
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      83,
+      1
+     ],
+     [
+      34,
+      0
+     ],
+     [
+      35,
+      0
+     ],
+     [
+      25,
+      0
+     ]
+    ],
+    "ask": [
+     10,
+     40,
+     45,
+     90
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Share kept",
+   "at": "/share_kept",
+   "as": "pct"
+  },
+  {
+   "label": "Episodes to keep",
+   "at": "/keep",
+   "as": "list"
+  },
+  {
+   "label": "Answers with everything",
+   "at": "/answers",
+   "as": "list"
+  },
+  {
+   "label": "Answers after deletion",
+   "at": "/answers_after_deletion",
+   "as": "list"
+  }
+ ],
+ "limits": [
+  "One declared family: a threshold on one number, in either direction.",
+  "Undeclared questions are lost. “How many episodes?” is enough to show it.",
+  "No protection against wrong labels."
+ ],
+ "prior": [
+  [
+   "Causal states, Shalizi and Crutchfield 1999",
+   "https://arxiv.org/abs/cond-mat/9907176"
+  ],
+  [
+   "Useful memories become faulty, 2026",
+   "https://arxiv.org/abs/2605.12978"
+  ]
+ ],
+ "bench": [
+  "bench_forget.py"
+ ]
+}

@@ -187,3 +187,21 @@ def test_sentinel_mean_of_the_detector_grows_by_one_per_unit_at_most():
             assert total <= t + 1e-9
             if p == 0.3:
                 assert total == pytest.approx(t)
+
+
+def test_forget_deletion_changes_no_answer_now_or_later():
+    """Enumeration: every past of up to 4 episodes, every future of up to 2, purged once in between."""
+    from itertools import product
+
+    f = engine("forget")
+    one = list(product((1, 2, 3), (0, 1)))
+    futures = [p for n in range(3) for p in product(one, repeat=n)]
+    for n in range(1, 4):
+        for past in product(one, repeat=n):
+            kept = f.live(list(past))
+            for future in futures:
+                full = [*past, *future]
+                dates = [*kept, *range(n, len(full))]
+                small = [full[i] for i in dates]
+                for x in (0.5, 1, 1.5, 2, 2.5, 3, 3.5):
+                    assert f.answer(full, list(range(len(full))), x) == f.answer(small, dates, x)

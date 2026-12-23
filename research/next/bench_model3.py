@@ -12,7 +12,7 @@ from statistics import mean
 from common import HERE, engine, save
 
 SEED, DELTA = 730017, 0.05
-MODEL = "Qwen4-35B-A3B, UD-Q4_K_M, llama.cpp b13559, local"
+MODEL = "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local"
 
 
 def load(name):
