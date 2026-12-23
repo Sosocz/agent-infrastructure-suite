@@ -67,15 +67,9 @@ def semantic(seed, name):
         used = len(set(tree.tree_.feature[tree.tree_.feature >= 0].tolist()))
         mine = lookup(out["fields"])
         limit = out["calibration"]["silent_error_at_most"]
-        both = (
-            [
-                s != t and s is not None
-                for q, t in zip(xc + xt, yc + yt)
-                for s in [e.table(xl, yl, out["fields"]).get(tuple(q[f] for f in out["fields"]))]
-            ]
-            if name != "digits"
-            else None
-        )
+        cells = e.table(xl, yl, out["fields"])
+        said = [cells.get(tuple(q[f] for f in out["fields"])) for q in xc + xt]
+        both = mean(a is not None and a != b for a, b in zip(said, yc + yt))
         rows.append(
             {
                 "contract": mine,
@@ -89,7 +83,7 @@ def semantic(seed, name):
                 },
                 "bound": limit,
                 "broken_on_test": mine["silent"] > limit,
-                "broken_on_all_new_rows": None if both is None else mean(both) > limit,
+                "broken_on_all_new_rows": both > limit,
                 "optimal": out["optimal"],
             }
         )
@@ -112,7 +106,7 @@ def semantic(seed, name):
             "arms": arms,
             "mean_bound_on_silent_errors": round(mean(q["bound"] for q in rows), 4),
             "bound_broken_on_test": round(mean(q["broken_on_test"] for q in rows), 4),
-            "bound_broken_on_all_new_rows": None if gone[0] is None else round(mean(gone), 4),
+            "bound_broken_on_all_new_rows": round(mean(gone), 4),
             "proved_minimal": round(mean(q["optimal"] for q in rows), 4),
         },
     )
@@ -260,7 +254,15 @@ def intent(_seed):
     out = {}
     for name, _m, _d, ask, (k, n), base, material in cases:
         c = out.setdefault(
-            name, {"cases": 0, "material": material, "recount": 0, "rate_only": 0, "explained": 0}
+            name,
+            {
+                "cases": 0,
+                "material": material,
+                "recount": 0,
+                "rate_only": 0,
+                "explained": 0,
+                "explanations": 0,
+            },
         )
         full = e.check(rows, ask, {"successes": k, "total": n})
         rate = e.check(rows, ask, {"rate": round(k / n, 3)})
