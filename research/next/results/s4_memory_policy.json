@@ -27,6 +27,7 @@
      "gap": 0.4235
     }
    },
+   "checked_share_shown": 0.05,
    "success": {
     "copies serve only without a checked one": {
      "10%": 0.6757,
@@ -95,6 +96,7 @@
      "gap": 0.3907
     }
    },
+   "checked_share_shown": 0.05,
    "success": {
     "copies serve only without a checked one": {
      "10%": 0.791,

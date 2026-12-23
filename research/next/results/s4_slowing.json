@@ -1,0 +1,60 @@
+{
+ "data": "real",
+ "runs": 40,
+ "sets": {
+  "banking77": {
+   "signals": {
+    "autocorrelation": {
+     "false_alarms": 0,
+     "found": 0.025,
+     "median_tasks_after_the_start": 1500.0
+    },
+    "rolling mean": {
+     "false_alarms": 0.025,
+     "found": 0.75,
+     "median_tasks_after_the_start": 1262.5
+    },
+    "rolling mean, 4 blocks": {
+     "false_alarms": 0.075,
+     "found": 0.8,
+     "median_tasks_after_the_start": 1250.0
+    },
+    "variance": {
+     "false_alarms": 0.05,
+     "found": 0.1,
+     "median_tasks_after_the_start": 1500.0
+    }
+   },
+   "success_at_the_end": 0.4319,
+   "success_before": 0.6198
+  },
+  "clinc150": {
+   "signals": {
+    "autocorrelation": {
+     "false_alarms": 0.15,
+     "found": 0.1,
+     "median_tasks_after_the_start": 1500.0
+    },
+    "rolling mean": {
+     "false_alarms": 0.1,
+     "found": 0.425,
+     "median_tasks_after_the_start": 1500.0
+    },
+    "rolling mean, 4 blocks": {
+     "false_alarms": 0.1,
+     "found": 0.45,
+     "median_tasks_after_the_start": 1500.0
+    },
+    "variance": {
+     "false_alarms": 0.1,
+     "found": 0.1,
+     "median_tasks_after_the_start": 1500.0
+    }
+   },
+   "success_at_the_end": 0.6561,
+   "success_before": 0.7827
+  }
+ },
+ "source": "Banking77 and CLINC150, codes replaced",
+ "supported": false
+}

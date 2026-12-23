@@ -79,7 +79,11 @@ def main():
                 "gap": round(mean(g), 4),
                 "error": round(stdev(g) / len(g) ** 0.5, 4),
             }
-        sets[name] = {"success": table, "checked_only_minus_everything": gaps}
+        sets[name] = {
+            "checked_share_shown": 0.05,
+            "success": table,
+            "checked_only_minus_everything": gaps,
+        }
     save("s4_memory_policy", {"data": "real", "source": "Banking77 (CC-BY-4.0) and CLINC150 (CC-BY-3.0), codes replaced", "classes": CLASSES, "room": ROOM,
                               "tasks": TASKS, "repeats": REPEATS, "sets": sets})  # fmt: skip
 
