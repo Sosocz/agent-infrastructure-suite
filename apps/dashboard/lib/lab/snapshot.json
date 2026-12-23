@@ -14622,22 +14622,37 @@
    "findings": [
     {
      "kind": "result",
-     "text": "With {0} tokens of reasoning on average, the model answers all {1} questions right. On other questions of the same kinds, a vote of five direct answers was right in {2} of cases.",
+     "text": "Reasoning once beats voting. On the same questions: {0} right for {1} tokens, against {2} for the majority of three direct answers, which cost {3} tokens. One direct answer: {4} for {5} tokens.",
      "values": [
       {
        "result": "s3_reason",
-       "at": "/full_reasoning/mean_tokens",
+       "at": "/same_questions/one reasoning/right",
+       "as": "pct"
+      },
+      {
+       "result": "s3_reason",
+       "at": "/same_questions/one reasoning/tokens",
        "as": "int"
       },
       {
        "result": "s3_reason",
-       "at": "/questions",
+       "at": "/same_questions/majority of 3/right",
+       "as": "pct"
+      },
+      {
+       "result": "s3_reason",
+       "at": "/same_questions/majority of 3/tokens",
        "as": "int"
       },
       {
-       "result": "s3_doubt",
-       "at": "/second_thought/majority_of_5",
+       "result": "s3_reason",
+       "at": "/same_questions/one direct answer/right",
        "as": "pct"
+      },
+      {
+       "result": "s3_reason",
+       "at": "/same_questions/one direct answer/tokens",
+       "as": "int"
       }
      ]
     },
@@ -14672,6 +14687,21 @@
    "figures": [
     {
      "kind": "bars",
+     "title": "Right answers on the same questions",
+     "evidence": "real",
+     "result": "s3_reason",
+     "at": "/same_questions",
+     "columns": [
+      {
+       "label": "Right",
+       "at": "/right",
+       "as": "pct"
+      }
+     ],
+     "note": "60 questions, same wording. Direct: reasoning off, at most 400 tokens. The model still writes its working."
+    },
+    {
+     "kind": "bars",
      "title": "Tokens saved and good answers lost, by rule",
      "evidence": "real",
      "result": "s3_reason",
@@ -14694,7 +14724,7 @@
    "limits": [
     "One model, 120 short exact questions, all solved by full reasoning: harder tasks may waste more.",
     "Provisional answers could be cheaper with a server that keeps the state of the model.",
-    "A first collection was thrown away: it lost the final answer."
+    "Two collections were thrown away: one lost the final answer, the other cut the direct answers too early."
    ],
    "prior": [
     [
@@ -14711,7 +14741,6 @@
    ],
    "engine": null,
    "files": [
-    "s3_doubt",
     "s3_reason"
    ],
    "code_sha256": null
@@ -14721,8 +14750,8 @@
    "order": 220,
    "id": "self_doubt",
    "title": "What a model says of its own doubt",
-   "question": "Does asking a model if it is sure teach anything?",
-   "summary": "Compares two signs of error on a real local model: how often its answers agree, and how likely it says its answer is right.",
+   "question": "Does a model know when it is wrong, and does a second look help?",
+   "summary": "Compares three things on a real local model: how often its answers agree, how likely it says its answer is right, and what a second look changes.",
    "equation": "gain = log loss(votes) − log loss(votes and declared doubt)",
    "findings": [
     {
@@ -14757,14 +14786,9 @@
      ]
     },
     {
-     "kind": "negative",
-     "text": "Asking it to check its answer changed {0} of the answers, corrected {1} and spoiled {2}. No certain gain.",
+     "kind": "result",
+     "text": "A second look helps: asked to check its answer, the model corrected {0} and spoiled {1}, out of {2} questions. A net gain of {3}, between {4} and {5}. It then does as well as the majority of five answers.",
      "values": [
-      {
-       "result": "s3_doubt",
-       "at": "/second_thought/answers_changed",
-       "as": "pct"
-      },
       {
        "result": "s3_doubt",
        "at": "/second_thought/bad_answers_corrected",
@@ -14773,6 +14797,37 @@
       {
        "result": "s3_doubt",
        "at": "/second_thought/good_answers_spoiled",
+       "as": "int"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/questions",
+       "as": "int"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/net",
+       "as": "pts"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/from",
+       "as": "pts"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/to",
+       "as": "pts"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "We first published the opposite about the second look: no certain gain. That collection cut the answers too early and was thrown away. In this one, {0} answers out of 960 still reached the limit.",
+     "values": [
+      {
+       "result": "s3_doubt",
+       "at": "/answers_cut",
        "as": "int"
       }
      ]
@@ -14796,9 +14851,8 @@
     }
    ],
    "limits": [
-    "One model, without reasoning, on short exact questions that it often misses.",
-    "Answers were cut at 40 tokens and the last number was read. When the model explained instead of answering, a middle number was kept.",
-    "A small difference, under one hundredth, cannot be excluded.",
+    "One model, without reasoning, on short exact questions.",
+    "The majority of five is wrong on ten questions only: a small use of the declared doubt cannot be excluded.",
     "A model with reasoning may judge itself better."
    ],
    "prior": [
@@ -15050,8 +15104,8 @@
    "text": "{\n \"calls_of_one_removed\": 624,\n \"calls_of_the_reference\": 1248,\n \"classified_as_designed\": {\n  \"one_removed\": 0.6923,\n  \"random_showing\": 0.9231,\n  \"random_showing_after_800\": 0.6923\n },\n \"data\": \"real\",\n \"items\": {\n  \"copy0\": {\n   \"at_least\": 0.0882,\n   \"at_most\": 0.728,\n   \"effect\": 0.4081,\n   \"effect_when_all_the_rest_is_shown\": 0.2917,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.4167,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"copy1\": {\n   \"at_least\": 0.0883,\n   \"at_most\": 0.7139,\n   \"effect\": 0.4011,\n   \"effect_when_all_the_rest_is_shown\": -0.0417,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.4583,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"helps\"\n  },\n  \"note0\": {\n   \"at_least\": -0.405,\n   \"at_most\": 0.2943,\n   \"effect\": -0.0553,\n   \"effect_when_all_the_rest_is_shown\": 0.0417,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": -0.0833,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"note1\": {\n   \"at_least\": -0.3727,\n   \"at_most\": 0.3128,\n   \"effect\": -0.0299,\n   \"effect_when_all_the_rest_is_shown\": 0,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": -0.0833,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"note2\": {\n   \"at_least\": -0.2718,\n   \"at_most\": 0.4016,\n   \"effect\": 0.0649,\n   \"effect_when_all_the_rest_is_shown\": -0.125,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.0417,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"note3\": {\n   \"at_least\": -0.203,\n   \"at_most\": 0.4252,\n   \"effect\": 0.1111,\n   \"effect_when_all_the_rest_is_shown\": 0.2917,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.125,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"old0\": {\n   \"at_least\": -0.8886,\n   \"at_most\": -0.3222,\n   \"effect\": -0.6054,\n   \"effect_when_all_the_rest_is_shown\": -0.7083,\n   \"one_removed_verdict\": \"harms\",\n   \"reference_effect_other_notes_drawn\": -0.5833,\n   \"verdict\": \"harms\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"harms\"\n  },\n  \"old2\": {\n   \"at_least\": -0.6348,\n   \"at_most\": 0.0052,\n   \"effect\": -0.3148,\n   \"effect_when_all_the_rest_is_shown\": -0.6667,\n   \"one_removed_verdict\": \"harms\",\n   \"reference_effect_other_notes_drawn\": -0.3333,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"old3\": {\n   \"at_least\": -0.7358,\n   \"at_most\": -0.1626,\n   \"effect\": -0.4492,\n   \"effect_when_all_the_rest_is_shown\": -0.5417,\n   \"one_removed_verdict\": \"harms\",\n   \"reference_effect_other_notes_drawn\": -0.4167,\n   \"verdict\": \"harms\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"harms\"\n  },\n  \"right0\": {\n   \"at_least\": 0.1082,\n   \"at_most\": 0.7417,\n   \"effect\": 0.425,\n   \"effect_when_all_the_rest_is_shown\": 0.0417,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.1667,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"right1\": {\n   \"at_least\": 0.0849,\n   \"at_most\": 0.7136,\n   \"effect\": 0.3992,\n   \"effect_when_all_the_rest_is_shown\": 0,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.4583,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"right2\": {\n   \"at_least\": 0.1435,\n   \"at_most\": 0.7457,\n   \"effect\": 0.4446,\n   \"effect_when_all_the_rest_is_shown\": 0.75,\n   \"one_removed_verdict\": \"helps\",\n   \"reference_effect_other_notes_drawn\": 0.25,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"helps\"\n  },\n  \"right3\": {\n   \"at_least\": 0.2861,\n   \"at_most\": 0.8198,\n   \"effect\": 0.553,\n   \"effect_when_all_the_rest_is_shown\": 0.4167,\n   \"one_removed_verdict\": \"helps\",\n   \"reference_effect_other_notes_drawn\": 0.4583,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"helps\",\n   \"verdict_after_800\": \"helps\"\n  }\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off, temperature 1\",\n \"reference_inside_interval\": 13,\n \"setting\": \"invented routing rules of a help desk, notes right, copied, outdated or unrelated; answers come from the model\",\n \"success\": {\n  \"all_notes_shown\": 0.516,\n  \"notes_drawn_at_random\": 0.4883\n },\n \"tasks\": 1200\n}\n"
   },
   "s3_doubt": {
-   "sha256": "09d0c68626391aa8ec6d18a6a6afbbc5c54ea63215c3032fddef404a2fc8be32",
-   "text": "{\n \"answers_per_question\": 5,\n \"data\": \"real\",\n \"gain_of_the_declared_doubt\": {\n  \"from\": -0.0063,\n  \"gain\": 0.0002,\n  \"to\": 0.007\n },\n \"log_loss\": {\n  \"average_rate\": 0.6103,\n  \"declared\": 0.6093,\n  \"votes\": 0.5146,\n  \"votes_and_declared\": 0.5144\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off\",\n \"questions\": 160,\n \"right\": 0.2938,\n \"second_thought\": {\n  \"answers_changed\": 0.8125,\n  \"bad_answers_corrected\": 21,\n  \"from\": -0.0625,\n  \"good_answers_spoiled\": 19,\n  \"majority_of_5\": 0.2938,\n  \"net\": 0.0125,\n  \"right_after\": 0.2437,\n  \"right_before\": 0.2313,\n  \"to\": 0.0875\n },\n \"verdict\": \"supported\"\n}\n"
+   "sha256": "242399eca0afc889ca651c0d5753ca5602d86dd463cbee9946b0345bfe60d350",
+   "text": "{\n \"answers_cut\": 57,\n \"answers_per_question\": 5,\n \"data\": \"real\",\n \"gain_of_the_declared_doubt\": {\n  \"from\": -0.0074,\n  \"gain\": -0.0026,\n  \"to\": 0.0019\n },\n \"log_loss\": {\n  \"average_rate\": 0.2416,\n  \"declared\": 0.2457,\n  \"votes\": 0.1882,\n  \"votes_and_declared\": 0.1908\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off\",\n \"questions\": 160,\n \"right\": 0.9375,\n \"second_thought\": {\n  \"answers_changed\": 0.1562,\n  \"bad_answers_corrected\": 16,\n  \"from\": 0.0187,\n  \"good_answers_spoiled\": 4,\n  \"majority_of_5\": 0.9375,\n  \"net\": 0.075,\n  \"right_after\": 0.9375,\n  \"right_before\": 0.8625,\n  \"to\": 0.125\n },\n \"verdict\": \"supported\"\n}\n"
   },
   "s3_evidence": {
    "sha256": "36af15d4a38c0aa574ae3509493a7b90e502cd422eb8f743ce310f9e3e6aa8ee",
@@ -15074,8 +15128,8 @@
    "text": "{\n \"confirmation\": {\n  \"draws_dropped_for_an_unseen_cell\": 0,\n  \"mean_success\": {\n   \"best_in_hindsight\": 0.8769,\n   \"gain_only\": 0.7205,\n   \"gain_times_need\": 0.8183,\n   \"need_only\": 0.3916,\n   \"random\": 0.3996,\n   \"sets_compared\": 0.869\n  },\n  \"new_tasks\": 600,\n  \"success_by_budget\": {\n   \"1 notes\": {\n    \"best_in_hindsight\": 0.5579,\n    \"gain_only\": 0.3571,\n    \"gain_times_need\": 0.5512,\n    \"need_only\": 0.3536,\n    \"random\": 0.2401,\n    \"sets_compared\": 0.5428\n   },\n   \"2 notes\": {\n    \"best_in_hindsight\": 0.8014,\n    \"gain_only\": 0.5311,\n    \"gain_times_need\": 0.7053,\n    \"need_only\": 0.3938,\n    \"random\": 0.3209,\n    \"sets_compared\": 0.7854\n   },\n   \"3 notes\": {\n    \"best_in_hindsight\": 0.9225,\n    \"gain_only\": 0.7446,\n    \"gain_times_need\": 0.8268,\n    \"need_only\": 0.3344,\n    \"random\": 0.3759,\n    \"sets_compared\": 0.9109\n   },\n   \"4 notes\": {\n    \"best_in_hindsight\": 0.9798,\n    \"gain_only\": 0.7446,\n    \"gain_times_need\": 0.8995,\n    \"need_only\": 0.3895,\n    \"random\": 0.4304,\n    \"sets_compared\": 0.9747\n   },\n   \"5 notes\": {\n    \"best_in_hindsight\": 1.0,\n    \"gain_only\": 0.9727,\n    \"gain_times_need\": 0.9481,\n    \"need_only\": 0.4492,\n    \"random\": 0.4956,\n    \"sets_compared\": 1.0\n   },\n   \"6 notes\": {\n    \"best_in_hindsight\": 1.0,\n    \"gain_only\": 0.9727,\n    \"gain_times_need\": 0.9787,\n    \"need_only\": 0.4288,\n    \"random\": 0.5345,\n    \"sets_compared\": 1.0\n   }\n  }\n },\n \"data\": \"real\",\n \"draws_dropped_for_an_unseen_cell\": 0,\n \"mean_success\": {\n  \"best_in_hindsight\": 0.8566,\n  \"gain_only\": 0.7179,\n  \"gain_times_need\": 0.7834,\n  \"need_only\": 0.4031,\n  \"random\": 0.3963,\n  \"sets_compared\": 0.8509\n },\n \"note\": \"best_in_hindsight looks at the judged half: it is optimistic\",\n \"profiles_of_use\": 200,\n \"success_by_budget\": {\n  \"1 notes\": {\n   \"best_in_hindsight\": 0.5781,\n   \"gain_only\": 0.3958,\n   \"gain_times_need\": 0.5399,\n   \"need_only\": 0.3314,\n   \"random\": 0.2665,\n   \"sets_compared\": 0.5682\n  },\n  \"2 notes\": {\n   \"best_in_hindsight\": 0.7797,\n   \"gain_only\": 0.5648,\n   \"gain_times_need\": 0.6849,\n   \"need_only\": 0.3757,\n   \"random\": 0.3422,\n   \"sets_compared\": 0.7673\n  },\n  \"3 notes\": {\n   \"best_in_hindsight\": 0.8846,\n   \"gain_only\": 0.7178,\n   \"gain_times_need\": 0.7889,\n   \"need_only\": 0.3685,\n   \"random\": 0.3952,\n   \"sets_compared\": 0.8738\n  },\n  \"4 notes\": {\n   \"best_in_hindsight\": 0.9412,\n   \"gain_only\": 0.8283,\n   \"gain_times_need\": 0.8589,\n   \"need_only\": 0.4321,\n   \"random\": 0.4234,\n   \"sets_compared\": 0.9402\n  },\n  \"5 notes\": {\n   \"best_in_hindsight\": 0.9781,\n   \"gain_only\": 0.8954,\n   \"gain_times_need\": 0.899,\n   \"need_only\": 0.4559,\n   \"random\": 0.4658,\n   \"sets_compared\": 0.978\n  },\n  \"6 notes\": {\n   \"best_in_hindsight\": 0.9781,\n   \"gain_only\": 0.9052,\n   \"gain_times_need\": 0.929,\n   \"need_only\": 0.4551,\n   \"random\": 0.4848,\n   \"sets_compared\": 0.978\n  }\n },\n \"tasks\": 1200\n}\n"
   },
   "s3_reason": {
-   "sha256": "1a8413bdf15f80eb810bf3dce6312547b6cc5bc98226af844aad4e8e8a3b6b8d",
-   "text": "{\n \"certified\": {\n  \"at most 10% lost\": {\n   \"certified_choice\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0418\n   },\n   \"only_agreement\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": -0.1002\n   },\n   \"only_budget\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0418\n   }\n  },\n  \"at most 5% lost\": {\n   \"certified_choice\": {\n    \"answers\": 0,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0\n   },\n   \"only_agreement\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": -0.1427\n   },\n   \"only_budget\": {\n    \"answers\": 1,\n    \"promise_broken\": 0.055,\n    \"tokens_saved\": 0.0148\n   }\n  }\n },\n \"data\": \"real\",\n \"full_reasoning\": {\n  \"mean_tokens\": 192.2,\n  \"not_finished_at_2048\": 0,\n  \"right\": 1\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning on, temperature 0\",\n \"note\": \"halves are drawn again from the same questions: the noise of the test half counts against the promise\",\n \"questions\": 120,\n \"rules\": {\n  \"agreement:2\": {\n   \"lost\": 0.2,\n   \"right\": 0.8,\n   \"tokens_saved\": 0.2348\n  },\n  \"agreement:3\": {\n   \"lost\": 0.0167,\n   \"right\": 0.9833,\n   \"tokens_saved\": -0.0876\n  },\n  \"agreement:4\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": -0.1711\n  },\n  \"budget:1024\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": 0.0\n  },\n  \"budget:128\": {\n   \"lost\": 0.1917,\n   \"right\": 0.8083,\n   \"tokens_saved\": 0.3693\n  },\n  \"budget:256\": {\n   \"lost\": 0.0333,\n   \"right\": 0.9667,\n   \"tokens_saved\": 0.1115\n  },\n  \"budget:32\": {\n   \"lost\": 0.5333,\n   \"right\": 0.4667,\n   \"tokens_saved\": 0.7659\n  },\n  \"budget:512\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": 0.0085\n  },\n  \"budget:64\": {\n   \"lost\": 0.3833,\n   \"right\": 0.6167,\n   \"tokens_saved\": 0.5979\n  }\n }\n}\n"
+   "sha256": "488da6730ccd01708b1d4d3cf55c7d824bf9b214d6ff9b74cb51f27654a87b4e",
+   "text": "{\n \"certified\": {\n  \"at most 10% lost\": {\n   \"certified_choice\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0418\n   },\n   \"only_agreement\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": -0.1002\n   },\n   \"only_budget\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0418\n   }\n  },\n  \"at most 5% lost\": {\n   \"certified_choice\": {\n    \"answers\": 0,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0\n   },\n   \"only_agreement\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": -0.1427\n   },\n   \"only_budget\": {\n    \"answers\": 1,\n    \"promise_broken\": 0.055,\n    \"tokens_saved\": 0.0148\n   }\n  }\n },\n \"data\": \"real\",\n \"full_reasoning\": {\n  \"mean_tokens\": 192.2,\n  \"not_finished_at_2048\": 0,\n  \"right\": 1\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning on, temperature 0\",\n \"note\": \"halves are drawn again from the same questions: the noise of the test half counts against the promise\",\n \"questions\": 120,\n \"reasoning_minus_majority\": {\n  \"from\": 0.05,\n  \"gap\": 0.1333,\n  \"to\": 0.2167\n },\n \"rules\": {\n  \"agreement:2\": {\n   \"lost\": 0.2,\n   \"right\": 0.8,\n   \"tokens_saved\": 0.2348\n  },\n  \"agreement:3\": {\n   \"lost\": 0.0167,\n   \"right\": 0.9833,\n   \"tokens_saved\": -0.0876\n  },\n  \"agreement:4\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": -0.1711\n  },\n  \"budget:1024\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": 0.0\n  },\n  \"budget:128\": {\n   \"lost\": 0.1917,\n   \"right\": 0.8083,\n   \"tokens_saved\": 0.3693\n  },\n  \"budget:256\": {\n   \"lost\": 0.0333,\n   \"right\": 0.9667,\n   \"tokens_saved\": 0.1115\n  },\n  \"budget:32\": {\n   \"lost\": 0.5333,\n   \"right\": 0.4667,\n   \"tokens_saved\": 0.7659\n  },\n  \"budget:512\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": 0.0085\n  },\n  \"budget:64\": {\n   \"lost\": 0.3833,\n   \"right\": 0.6167,\n   \"tokens_saved\": 0.5979\n  }\n },\n \"same_questions\": {\n  \"majority of 3\": {\n   \"right\": 0.8667,\n   \"tokens\": 325.4\n  },\n  \"one direct answer\": {\n   \"right\": 0.8444,\n   \"tokens\": 108.5\n  },\n  \"one reasoning\": {\n   \"right\": 1,\n   \"tokens\": 193.2\n  }\n }\n}\n"
   },
   "s3_referee": {
    "sha256": "98cbaa625f221c0878ba2de45add6d6290c9180a75a708b3904e23a427884989",
