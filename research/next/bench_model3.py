@@ -154,6 +154,9 @@ def cache():
     runs = {
         p.name.split("-")[1]: load(p.name[:-5]) for p in (HERE / "data").glob("cache-*-local.json")
     }
+    for run in runs.values():  # the model sometimes writes the name in bold
+        for r in run["rows"]:
+            r["said"] = r["said"].strip("*`() \n")
     base = runs["f16"]["rows"]
     out = {}
     for kind, run in runs.items():

@@ -136,7 +136,7 @@ def effects(pairs=24):
 CUTS, LONGEST = (32, 64, 128, 256, 512, 1024), 2048
 
 
-def reason(count=12):
+def reason(count=24):
     families, jobs = ("arithmetic", "letters", "dates", "ranking", "story"), []
     for family in families:
         rng = random.Random(f"{SEED}reason{family}")
@@ -152,8 +152,10 @@ def reason(count=12):
         )["prompt"]
         body = {"temperature": 0, "cache_prompt": True, "return_tokens": True}
         full = post("/completion", body | {"prompt": head, "n_predict": LONGEST})
-        tokens, closed = full["tokens"], "</think>" in full["content"]
-        words, _, tail = full["content"].partition("</think>")
+        # "</think>" is a special token: the server leaves it out of "content", not out of the tokens
+        tokens, whole = full["tokens"], post("/detokenize", {"tokens": full["tokens"]})["content"]
+        words, _, tail = whole.partition("</think>")
+        closed, tail = "</think>" in whole, tail.replace("<|im_end|>", "")
         thought = post("/tokenize", {"content": words})["tokens"]
         answers = {}
         for cut in CUTS:
@@ -170,7 +172,7 @@ def reason(count=12):
             }
         return {
             "id": name, "family": family, "truth": str(truth), "thinking": len(thought), "total": len(tokens),
-            "closed": closed, "final": number(tail) if closed else "none", "cuts": answers,
+            "closed": closed, "final": number(tail) if closed else "none", "tail": tail, "cuts": answers,
         }  # fmt: skip
 
     path = ROOT / "data" / "reason-local.jsonl"
@@ -186,15 +188,22 @@ def number(text, first=False):
 
 
 # ---------------------------------------------------------------- A3: cache types on the large model
+COMMIT = "3a68bd6"
+
+
 def cache(kind, count=60, size=2000):
     """A real source file, then: which function is defined right after this one? One right answer, read in the file."""
-    root, jobs = ROOT.parents[1], []
-    names = subprocess.run(
-        ["git", "ls-files", "*.py"], cwd=root, capture_output=True, text=True, check=True
-    ).stdout.split()
+
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=ROOT.parents[1], capture_output=True, encoding="utf-8", errors="ignore", check=True
+        ).stdout  # fmt: skip
+
+    jobs = []  # files read at one fixed commit: every cache type sees the same text
+    names = [n for n in git("ls-tree", "-r", "--name-only", COMMIT).split() if n.endswith(".py")]
     random.Random(SEED).shuffle(names)
     for name in names:
-        text = root.joinpath(name).read_text(encoding="utf-8", errors="ignore")
+        text = git("show", f"{COMMIT}:{name}")
         ids = post("/tokenize", {"content": text})["tokens"]
         if len(ids) < size:
             continue
