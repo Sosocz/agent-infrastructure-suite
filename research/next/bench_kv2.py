@@ -162,6 +162,17 @@ def walk(e, units, names, position, limit, delta):
     return None if got is None else names[got]
 
 
+def piloted(e, units, families, position, limit):
+    """A third of the calibration files only fixes one list for all families: at each size, the family that lost least.
+    The list is then walked once, at the full level, on the other files."""
+    pilot, rest = units[: len(units) // 3], units[len(units) // 3 :]
+    line = []
+    for s in SHARES:
+        names = [n for ns in families.values() for n in ns if share(n) == s]
+        line.append(min(names, key=lambda n: sum(u[n][position] for u in pilot)))
+    return walk(e, rest, line, position, limit, DELTA)
+
+
 def routed(e, units, name, position, limit, delta):
     """Cheapest confidence threshold under which the full cache is read again, certified. None: always read again."""
     steps = [1.01, 0.95, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0]
@@ -204,6 +215,7 @@ def score():
                     for n in ns
                     if mean(u[n][position] for u in learn) <= limit
                 ]
+                row["pilot_then_one_walk"] = piloted(e, learn, families, position, limit)
                 row["observed_rate"] = min(seen, key=share) if seen else None
                 got = {
                     k: (

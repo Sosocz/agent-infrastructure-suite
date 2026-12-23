@@ -3,8 +3,8 @@
  "order": 210,
  "id": "cache_compression",
  "title": "Cache compression",
- "question": "How small can a model’s working memory get before its next word changes?",
- "summary": "Quantises the key-value cache of a real local model and asks Frontier for a setting that holds.",
+ "question": "How small can a model’s working memory get before its answers change?",
+ "summary": "Quantises the key-value cache of a real local model, or drops part of it, at equal size, and asks Frontier for a setting that holds.",
  "equation": "loss = [ next token with b bits ≠ next token at full precision ]",
  "findings": [
   {
@@ -34,8 +34,72 @@
    ]
   },
   {
+   "kind": "result",
+   "text": "At one eighth of the size, keeping half of the tokens at twice the precision changes the next token in {0} of files. Low precision alone: {1}. Dropping tokens alone, by the attention of their own layer: {2}.",
+   "values": [
+    {
+     "result": "s3_kv",
+     "at": "/changed/next_token/12.50% of the bytes/half_and_bits",
+     "as": "pct"
+    },
+    {
+     "result": "s3_kv",
+     "at": "/changed/next_token/12.50% of the bytes/bits",
+     "as": "pct"
+    },
+    {
+     "result": "s3_kv",
+     "at": "/changed/next_token/12.50% of the bytes/own_layer",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "result",
+   "text": "For a promise of 5%, reading the full cache again only when the compressed one hesitates reads {0} of the bytes, against {1} for the best single method that keeps the promise.",
+   "values": [
+    {
+     "result": "s3_kv",
+     "at": "/choices/next_token/0.05/certified_fallback/bytes_read",
+     "as": "pct"
+    },
+    {
+     "result": "s3_kv",
+     "at": "/choices/next_token/0.05/only_bits/bytes_read",
+     "as": "pct"
+    }
+   ]
+  },
+  {
    "kind": "negative",
-   "text": "One small model, one token ahead, 319 tokens of context. Quantisation itself is a published method; only the choice of setting is tested here.",
+   "text": "Certifying six families at once costs too much: {0} of the bytes for a promise of 5%, when one family fixed in advance needs {1}. The target was at most a tenth more. Missed.",
+   "values": [
+    {
+     "result": "s3_kv",
+     "at": "/choices/next_token/0.05/certified_choice/bytes_read",
+     "as": "pct"
+    },
+    {
+     "result": "s3_kv",
+     "at": "/choices/next_token/0.05/only_bits/bytes_read",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Over the next eight tokens the same compression changes far more: {0} of files at half the size, with quantisation. No setting could be certified at 10%.",
+   "values": [
+    {
+     "result": "s3_kv",
+     "at": "/changed/next_8_tokens/50.00% of the bytes/bits",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "One small model. Certifying a compressed cache with a fallback was already published for eviction in September 2026: only the comparison between families is ours.",
    "values": []
   }
  ],
@@ -62,11 +126,67 @@
     "at": "/settings_bits",
     "label": "Bits per value"
    }
+  },
+  {
+   "kind": "bars",
+   "title": "Next token changed, by method, at equal size",
+   "evidence": "real",
+   "result": "s3_kv",
+   "at": "/changed/next_token",
+   "columns": [
+    {
+     "label": "Low precision",
+     "at": "/bits",
+     "as": "pct"
+    },
+    {
+     "label": "Half the tokens, twice the bits",
+     "at": "/half_and_bits",
+     "as": "pct"
+    },
+    {
+     "label": "Drop, own attention",
+     "at": "/own_layer",
+     "as": "pct"
+    },
+    {
+     "label": "Drop, middle layer",
+     "at": "/mid_depth",
+     "as": "pct"
+    },
+    {
+     "label": "Drop, oldest first",
+     "at": "/recent",
+     "as": "pct"
+    }
+   ],
+   "note": "Qwen3-0.6B, contexts of 1,023 tokens from real files. The mix was not measured above a quarter of the size. Random dropping is in the data file."
+  },
+  {
+   "kind": "bars",
+   "title": "Bytes read to keep a promise of 5%",
+   "evidence": "real",
+   "result": "s3_kv",
+   "at": "/choices/next_token/0.05",
+   "columns": [
+    {
+     "label": "Share of the full cache",
+     "at": "/bytes_read",
+     "as": "pct"
+    },
+    {
+     "label": "Promise broken on new files",
+     "at": "/promise_broken_new_files",
+     "as": "pct"
+    }
+   ],
+   "note": "pilot_then_one_walk was added after the first reading of these results: exploratory."
   }
  ],
  "limits": [
-  "Errors may accumulate over a long answer: not measured.",
-  "Reserved folders are few: 76 files."
+  "Eight tokens ahead at most. Longer answers are not measured.",
+  "Reserved folders are few: 28 files. The promise does not cover them.",
+  "The scales of the quantiser and the list of kept tokens are not counted."
  ],
  "prior": [
   [
@@ -76,9 +196,18 @@
   [
    "KVQuant",
    "https://arxiv.org/abs/2401.18079"
+  ],
+  [
+   "Risk-controlled KV-cache eviction, 2026",
+   "https://arxiv.org/abs/2609.27981"
+  ],
+  [
+   "Layer at mid-depth as judge, 2026",
+   "https://arxiv.org/abs/2611.02230"
   ]
  ],
  "bench": [
-  "bench_kv.py"
+  "bench_kv.py",
+  "bench_kv2.py"
  ]
 }
