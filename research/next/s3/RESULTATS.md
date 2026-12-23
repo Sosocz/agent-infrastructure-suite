@@ -1,0 +1,41 @@
+# Cycle S3 : résultats
+
+23 décembre 2026. Critères dans [PROTOCOLE.md](PROTOCOLE.md), énoncés et preuves dans [MATHS.md](MATHS.md). Graine de validation 730017. Chaque chiffre vient de `../results`. **Aucune nouveauté scientifique revendiquée.** Rien n'est intégré au cœur.
+
+Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifiée par un tiers. Les conclusions portent sur cette version et sur des tâches inventées.
+
+## Vue d'ensemble
+
+| Sujet | Critère | Résultat | Avis |
+|---|---|---|---|
+| Familles de compression du cache KV, à octets égaux | Coût au plus 10 % au-dessus de la meilleure famille | **Manqué** dans 3 cas sur 4 | Fixer une famille d'avance |
+| Repli sur le cache complet | 15 % d'octets lus en moins | Tenu pour une promesse de 5 % (38,5 % contre 52,7 %), pas pour 10 % ni 20 % | Utile aux promesses strictes |
+| `referee`, comparaison sur un lot | 10 points de mieux que `settle` | Tenu : 53,3 % d'essais économisés contre 19,7 %, verdict faux 0,07 % | **Pas nouveau** : BranchCert |
+| `referee` avec historique | 3 points de plus | **Manqué** : 2 points | Leur prédicteur fait mieux |
+| Plafond des votes (`horizon`) | Couverture 95 %, mesure dans l'intervalle | Tenu, 6 groupes sur 6 | Intervalle large |
+| `credit`, effet d'un souvenir | Classement au moins égal au retrait un par un | Tenu : 92 % contre 69 %, aucun verdict faux, 13 effets sur 13 confirmés par rejeu | **À poursuivre** |
+| Gain fois besoin | 2 points au-dessus de chaque terme seul | Tenu : 78,3 %, contre 71,8 % et 40,3 % | À poursuivre |
+| `sentinel`, alarme | Délai moyen avant fausse alarme au moins A | Tenu : 918 pour 500 demandés | Lent sur les petites dérives |
+| `forget`, oubli certifié | Aucune réponse changée | Tenu : 11 400 réponses, 8 épisodes gardés sur 200 | Une seule famille de règles |
+| `evidence`, preuve entre organisations | Au plus 5 % de fausses preuves | Tenu : 0,7 %, contre 12,6 % pour le test habituel | **À poursuivre** |
+| Adaptive Gate contre REUSE | Exploratoire | 2,9 vraies promotions contre 1,9, l'inverse quand les bons candidats sont rares | À confirmer par un autre agent |
+
+<!-- SUITE -->
+## Ce qui a changé d'avis en route
+
+- **Priorité perdue.** Trois méthodes que nous pensions peu couvertes ont une antériorité directe, trouvée après mesure : certification du cache ([2609.27981](https://arxiv.org/abs/2609.27981)), contrôle des promotions ([PACE](https://arxiv.org/abs/2606.08106), [REUSE](https://arxiv.org/abs/2609.33180)), arbitre sur lot fini ([BranchCert](https://arxiv.org/abs/2611.41181), publié le 18 décembre). Chercher plus longtemps avant de coder.
+- **Mémoire.** Les leçons rédigées perdent contre les épisodes bruts. Le travail utile est de savoir lesquels montrer (`credit`), lesquels effacer (`forget`) et quand tout est périmé (`sentinel`).
+- **Preuve portable.** Notre première fusion, prudente, perd beaucoup de puissance quand des tâches sont communes (47,5 % de vraies améliorations démontrées contre 76,4 %). Écarter les tâches déjà vues rend toute la puissance (76,6 %). Ce remède a été trouvé après la première lecture : exploratoire.
+
+## Une infrastructure commune d'évaluation
+
+Les moteurs s'emboîtent par leurs données, sans dépendre les uns des autres :
+
+1. `settle` puis `referee` : choisir une version avec le moins d'essais possible.
+2. `adaptive_gate` : garder la garantie quand le même banc sert des centaines de fois.
+3. `frontier` : fixer le réglage le moins cher qui tient une promesse.
+4. `evidence` : transmettre la preuve obtenue, voir [RECU-DE-PREUVE.md](RECU-DE-PREUVE.md).
+5. `sentinel` : surveiller en service, et rouvrir l'évaluation à l'alarme.
+6. `credit` : apprendre de l'usage quels souvenirs garder.
+
+Les risques s'additionnent : une chaîne de trois étapes à 5 % promet 15 %, pas 5 %. La chaîne complète n'a pas été mesurée d'un seul tenant.
