@@ -1,42 +1,47 @@
-# Laboratoire de fiabilité du site AIS : conception
+# Laboratoire du site AIS
 
-Étude seulement. Aucun fichier de `apps/dashboard` n'est modifié. À reprendre quand le gel du frontend est levé.
+Branche `research/laboratoire-site`, dossier `E:/Projects/ais-labo`. Non fusionnée, non publiée. Le portail commercial ne change que d'une entrée de menu.
 
-## Principe
+## Fonctionnement
 
-Chaque élément affiché porte une étiquette visible : **réel**, **synthétique**, **modèle exhaustif** ou **exemple**. Chaque chiffre renvoie au fichier de résultats, à la graine, à la commande et à l'empreinte du code. Un résultat négatif occupe la même place qu'un résultat positif.
+```
+bricks/*/lab.json + studies/*.json + results/*.json → catalogue.py → serve.py (127.0.0.1:8095) → /lab
+                                                              └────→ export_lab.py → snapshot.json (si le service est absent)
+```
 
-## Écrans
+- Le site ne connaît aucun moteur par avance. Questions, chiffres, figures, formulaires et limites viennent du catalogue, relu à chaque requête.
+- Service absent : copie figée affichée, état annoncé, calcul désactivé. Jamais de résultat de remplacement.
+- Chaque figure porte son origine : données réelles, système réel avec pannes provoquées, modèle exhaustif, simulation. Un calcul lancé par le visiteur est annoncé comme tel.
+- Un échec a la même place qu'un succès.
 
-| Route proposée | Contenu | Source disponible aujourd'hui | Manque |
-|---|---|---|---|
-| `/lab` | Entrée et étiquettes de preuve | Résultats de `research/next/results` | Page |
-| `/lab/effects` | L'utilisateur choisit une stratégie et avance pas à pas jusqu'au doublon | `effects.json`, historique le plus court | Lecteur d'étapes |
-| `/lab/judge` | Curseurs : erreurs du juge, nombre de labels. Intervalles des quatre méthodes | `calibrate.json`, 26 lots réels | Calcul par l'hôte ou table précalculée |
-| `/lab/selection` | Deux agents identiques, montrer le gain fictif | `adaptive_gate.json` | Animation |
-| `/lab/propagation` | Graphe : cliquer une source fausse, voir les conclusions à revoir | Moteurs Independence, Preview et Web de conclusions | Vue de graphe |
-| `/lab/coordination` | Baux, files et transferts d'un espace Sync dans le temps | Routes Sync, compte de l'utilisateur seulement | Chronologie |
-| `/lab/compare` | Même protocole, plusieurs méthodes, protocole affiché avant les résultats | Tous les bancs | Tableau commun |
-| `/verify` (existe) | Déposer un certificat, vérifier la signature, lire portée et limites | Vérificateur existant | Lien partageable, voir ci-dessous |
-| `/docs/maths` | Hypothèses, énoncé, preuve, contre-exemple, code et test de chaque garantie | `research/mathematics`, `research/proofs` | Relecture, rendu des formules |
+| Page | Contenu |
+|---|---|
+| `/lab` | Expériences, filtre par origine des données |
+| `/lab/<moteur>` | Question, résultat, échec, figures et tableaux, moteur exécutable, équation, limites, travaux antérieurs, empreintes |
+| `/lab/compare` | Deux expériences côte à côte |
+| `/lab/maths` | Énoncé et garantie de chaque moteur |
+| `/lab/library` | Travaux utilisés, contrôles indépendants de Codex 1 |
+| `/lab/data/<fichier>` | Fichier mesuré, octet pour octet |
 
-## Choix techniques
+Deux compléments propres à un moteur existent, en option, dans `widgets.tsx` : jouer les pannes d'Effects, voir le hasard d'une sélection.
 
-- **Graphes** : SVG rendu par React jusqu'à environ 200 nœuds, disposition calculée côté serveur, liste accessible équivalente au clavier. Pas de nouvelle bibliothèque avant qu'une mesure la justifie.
-- **Démonstrations publiques** : résultats précalculés et figés. Aucun calcul anonyme coûteux. Le calcul libre passe par un compte, avec quota et crédits.
-- **Certificats consultables** : vérification dans le navigateur. Un lien public est un choix explicite du propriétaire, révocable, et montre seulement empreintes, portée, date et état actuel. Jamais le contenu de la mission.
-- **Formules** : MathML natif, sans dépendance. Texte alternatif obligatoire.
-- **Reproduction** : bouton « Refaire » qui donne la commande et l'empreinte attendue.
+## Lancer
 
-## Ordre conseillé
+```powershell
+$env:AIS_LAB_REGISTRY = "E:/Projects/ais-rd/research/laboratoire/validation-independante/index.json"; E:/Projects/agent-infrastructure-suite/.venv/Scripts/python.exe E:/Projects/ais-labo/research/next/serve.py
+```
+```powershell
+$env:AIS_LAB_URL = "http://127.0.0.1:8095"; npm --prefix E:/Projects/ais-labo/apps/dashboard run dev -- --port 3100
+```
 
-1. `/lab/effects` : exact, compréhensible, aucun serveur requis.
-2. `/lab/judge` : données réelles, ouvre le besoin de Calibrate.
-3. `/lab/propagation` : relie le laboratoire aux produits existants.
-4. Documentation mathématique, puis coordination et comparaisons.
+## Vérifié le 23 décembre
 
-## Critères d'acceptation
+- Toutes les pages, 390, 768, 1024 et 1440 px, clair et sombre : ni débordement, ni erreur, ni contraste sous 4,5, ni champ sans nom. Contrôle écrit pour l'occasion, plus limité qu'axe.
+- Moteur ajouté pendant que le site tournait : visible et exécutable aussitôt.
+- Service coupé : pages lisibles, état annoncé.
 
-- Aucun chiffre écrit à la main dans une page : lecture du fichier de résultats, test qui compare les deux.
-- Accessibilité WCAG AA, 390 à 1 440 px, clair et sombre, animation désactivable.
-- Le visiteur peut dire, sans lire la documentation, si un résultat est réel ou simulé.
+## Reste
+
+- Le service n'a ni compte ni quota : usage local seulement. Une mise en ligne exige les droits, l'isolation en conteneur et la mesure d'usage d'AIS.
+- Formules en MathML pour les sept premiers moteurs, en texte pour les autres.
+- Propagation d'une conclusion fausse et chronologie Sync, prévues dans la première étude, non faites.
