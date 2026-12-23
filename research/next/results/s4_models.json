@@ -1,7 +1,25 @@
 {
  "C1": {},
  "E2": {},
- "L1": {},
+ "L1": {
+  "granite": {
+   "cut": 0,
+   "episodes": 40,
+   "failure_with_a_stale_memory": 0.9839,
+   "failure_without": 0.629,
+   "fewer_questions": -2.3333,
+   "found": 0,
+   "holds": false,
+   "one_by_one": 24,
+   "one_by_one_found": 0.975,
+   "one_by_one_tokens": 4935,
+   "p": 1.0,
+   "questions": 80,
+   "tokens": 19492,
+   "wrong_sets": 0.0
+  }
+ },
+ "L2": {},
  "M1": {},
  "R1": {},
  "T1": {
@@ -51,7 +69,7 @@
   "E1": {
    "confirmed": false,
    "criterion_met": false,
-   "limit": 0.00833,
+   "limit": 0.01,
    "p": 1.0
   },
   "E2": {
@@ -62,9 +80,9 @@
   },
   "L1": {
    "confirmed": false,
-   "criterion_met": true,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.00833,
+   "p": 1.0
   },
   "M1": {
    "confirmed": false,
@@ -100,7 +118,9 @@
  "models": {
   "C1": [],
   "E2": [],
-  "L1": [],
+  "L1": [
+   "granite"
+  ],
   "M1": [],
   "R1": []
  }

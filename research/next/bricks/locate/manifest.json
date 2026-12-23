@@ -1,6 +1,6 @@
 {
   "id": "locate",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "Which memory went stale",
   "status": "experimental",
   "contract": 1,

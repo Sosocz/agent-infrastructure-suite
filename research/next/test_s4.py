@@ -36,6 +36,24 @@ def test_truth_is_excluded_with_probability_at_most_alpha(truth):
     assert risk(L.Locate(n, most, detect, noise, alpha), 9) <= alpha
 
 
+def test_sizes_that_fail_too_often_are_avoided():
+    flat, steep = (
+        L.Locate(12, 2, 0.95, 0.05),
+        L.Locate(12, 2, [0.99, 0.97, 0.97, 0.97], [0.01, 0.1, 0.6, 0.9]),
+    )
+    assert (
+        len(flat.next_group(12)[0]) > len(steep.next_group(12)[0])
+        and len(steep.next_group(12)[0]) <= 2
+    )
+
+
+def test_rates_by_size_are_used_in_the_belief():
+    state = L.Locate(3, 1, [0.9, 0.8], [0.1, 0.3])
+    state.see([0, 1], True)
+    raw = [w * (0.8 if s & 3 else 0.3) for s, w in zip(state.family, state.start)]
+    assert all(isclose(b, r / sum(raw)) for b, r in zip(state.belief, raw))
+
+
 def test_final_check_confirms_wrongly_with_probability_at_most_alpha():
     """One stale memory among those called fresh, whatever `most` said: all sequences of twelve checks."""
     detect, noise, alpha = 0.8, 0.2, 0.1

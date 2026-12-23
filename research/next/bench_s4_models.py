@@ -88,7 +88,7 @@ def transfer(reader, source, draws=300):
 def stale(d):
     e, n = d["episodes"], len(d["episodes"])
     tasks = [x["tasks"] for x in e]
-    z = (mean(tasks) - 0.6 * 24) / (stdev(tasks) / sqrt(n))
+    z = (mean(tasks) - 0.6 * 24) / max(stdev(tasks) / sqrt(n), 1e-9)
     false = sum(x["done"] and not x["right"] for x in e)
     return {
         "failure_with_a_stale_memory": round(d["detect"], 4),
@@ -105,6 +105,20 @@ def stale(d):
         "cut": sum(x["cut"] for x in e) + sum(x["cut"] for x in d["rates"]),
         "holds": false / n <= 0.05 and mean(tasks) <= 0.6 * 24,
         "p": round(NormalDist().cdf(z), 4) if false / n <= 0.05 else 1.0,
+    }
+
+
+def stale2(d):
+    e = d["episodes"]
+    return {
+        "failure_with_a_stale_memory": {str(i + 1): round(x, 3) for i, x in enumerate(d["detect"])},
+        "failure_without": {str(i + 1): round(x, 3) for i, x in enumerate(d["noise"])},
+        "episodes": len(e),
+        "questions": round(mean(x["tasks"] for x in e), 2),
+        "one_by_one": 24,
+        "tokens": round(mean(x["tokens"] for x in e)),
+        "wrong_sets": round(mean(x["done"] and not x["right"] for x in e), 4),
+        "found": round(mean(x["done"] and x["right"] for x in e), 4),
     }
 
 
@@ -302,6 +316,7 @@ def main():
         m: {"success": round(mean(r["y"] for r in x), 4)} for m, x in logs.items()
     }
     for key, function, names in (("L1", stale, {m: f"s4-stale-{m}" for m in MODELS}), ("R1", review, {m: f"s4-review-{m}" for m in MODELS}),
+                                 ("L2", stale2, {m: f"s4-stale2-{m}" for m in MODELS}),
                                  ("M1", policy, {m: f"s4-policy-{m}-banking77" for m in MODELS}),
                                  ("E2", selfwritten, {m: f"s4-self-{m}-banking77" for m in MODELS}),
                                  ("C1", chain, {f"{m} {s}": f"s4-chain-{m}-{s}-0" for m in MODELS for s in SETS})):  # fmt: skip

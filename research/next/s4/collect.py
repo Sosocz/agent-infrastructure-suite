@@ -1,11 +1,13 @@
-"""Collects real answers of a local model for s4/PROTOCOLE.md. One file per model and experiment, raw outputs kept.
+"""Collects real answers of a local model for s4/PROTOCOLE.md. One file per model and experiment. Raw answers stay in s4/raw, out of Git.
 
 python s4/collect.py <name of the model> <experiment>
 Any server that speaks the common "chat completions" format on 127.0.0.1:8091 will do: nothing here is tied to a model
 family. Every answer carries its tokens in and out, and `cut` when the limit stopped it.
 """
 
+import gzip
 import json
+import os
 import random
 import re
 import sys
@@ -13,10 +15,18 @@ import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "s2")]
-URL, SEED, SLOTS = "http://127.0.0.1:8091/v1/chat/completions", 4042026, 16
+URL, SEED = "http://127.0.0.1:8091/v1/chat/completions", 4042026
+SLOTS = int(
+    os.environ.get("AIS_PARALLEL", "16")
+)  # requests in flight, as many as the server takes at once
+
+
+LOCK, RAW = Lock(), ROOT / "s4" / "raw" / f"{'-'.join(sys.argv[1:]) or 'none'}.jsonl.gz"
+RAW.parent.mkdir(exist_ok=True)
 
 
 def ask(text, limit=400, temperature=0.0, seed=0, before=()):
@@ -28,6 +38,21 @@ def ask(text, limit=400, temperature=0.0, seed=0, before=()):
     with urllib.request.urlopen(call, timeout=600) as r:
         got = json.load(r)
     choice, usage = got["choices"][0], got["usage"]
+    with (
+        LOCK,
+        gzip.open(RAW, "at", encoding="utf-8") as f,
+    ):  # kept on this computer, to look again without asking again
+        f.write(
+            json.dumps(
+                [
+                    sys.argv[1:],
+                    messages[-1]["content"][-400:],
+                    choice["message"]["content"],
+                    choice["finish_reason"],
+                ]
+            )
+            + "\n"
+        )
     return {"text": choice["message"]["content"] or "", "in": usage["prompt_tokens"], "out": usage["completion_tokens"], "cut": choice["finish_reason"] == "length"}  # fmt: skip
 
 
@@ -274,8 +299,6 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
             rows.append(row)
         return {"arm": arm, "rows": rows}  # right, tokens, answered by the rule, cut, alarm
 
-    global SLOTS
-    SLOTS = len(ARMS)
     write(f"s4-chain-{model}-{name}-{seed}", each(run, ARMS))
 
 
@@ -391,6 +414,55 @@ def stale(model, episodes=40, largest=8):
             "rates": rates,
             "episodes": each(episode, range(episodes)),
         },
+    )
+
+
+# ---------------------------------------------------------------- L2, exploratory: failure rates by size of group
+def stale2(model, episodes=16, sizes=5, cap=60):
+    """Written after L1 failed: long sums fail even with right notes. The engine now knows the rate of each size."""
+    from common import engine
+
+    locate = engine("locate")
+
+    def calibrate(job):
+        size, holds, _ = job
+        rng = random.Random(f"{SEED}rates2{job}")
+        names, true, bad, note = prices(rng)
+        group = rng.sample([x for x in names if x not in bad], size - holds) + bad[:holds]
+        return size, holds, total(note, group)[0] != sum(true[x] for x in group)
+
+    rates = each(
+        calibrate, [(s, h, n) for s in range(1, sizes + 1) for h in (0, 1) for n in range(24)]
+    )
+    share = lambda s, h: (sum(f for a, b, f in rates if (a, b) == (s, h)) + 0.5) / 25
+    detect, noise = (
+        [share(s, 1) for s in range(1, sizes + 1)],
+        [share(s, 0) for s in range(1, sizes + 1)],
+    )
+
+    def episode(n):
+        rng = random.Random(f"{SEED}episode2{n}")
+        names, true, bad, note = prices(rng)
+        state, paid = locate.Locate(24, 3, detect, noise), 0
+        for t in range(1, cap + 1):
+            group = [names[i] for i in state.next_group(sizes)[0]]
+            said, tokens, _ = total(note, group)
+            paid += tokens
+            state.see([names.index(x) for x in group], said != sum(true[x] for x in group))
+            v = state.verdict()
+            if len(v["stale"]) + len(v["fresh"]) == 24:
+                break
+        done = len(v["stale"]) + len(v["fresh"]) == 24
+        return {
+            "tasks": t,
+            "tokens": paid,
+            "done": done,
+            "right": sorted(names[i] for i in v["stale"]) == sorted(bad),
+        }
+
+    write(
+        f"s4-stale2-{model}",
+        {"detect": detect, "noise": noise, "episodes": each(episode, range(episodes))},
     )
 
 

@@ -3,7 +3,8 @@
 A task uses a group of memories and ends well or badly. A bad ending says that one of the group may be stale, not which.
 This is noisy group testing (Dorfman 1943; Cuturi, Teboul and Vert 2020 for the Bayesian choice of groups).
 
-Two declared rates: `detect` = P(task fails | the group holds a stale memory), `noise` = P(task fails | it holds none).
+Declared rates: `detect` = P(task fails | the group holds a stale memory), `noise` = P(task fails | it holds none).
+Both may depend on the size of the group: long tasks fail more often, and the best size is then often a small one.
 At most `most` memories are stale. Every possible set S of stale memories has a likelihood L(S). With weights w fixed
 beforehand, sum of w(T) L(T) / L(S) is a martingale of mean 1 when S is the truth, for groups chosen in any way from the
 past. By Ville's inequality the sets with  L(S) >= alpha * sum of w(T) L(T)  hold the truth at every time, together, with
@@ -43,16 +44,29 @@ def entropy(p):
 
 class Locate:
     def __init__(self, n, most, detect, noise, alpha=0.05):
-        if not (0 < noise < detect < 1 and 0 < alpha < 1 and 1 <= most <= n):
+        """detect, noise: one rate, or one per size of group (1, 2, 3...), the last one serving for larger groups."""
+        self.rates = list(
+            zip(*(r if isinstance(r, (list, tuple)) else [r] for r in (detect, noise)), strict=True)
+        )
+        if not (
+            self.rates
+            and all(0 < b < d < 1 for d, b in self.rates)
+            and 0 < alpha < 1
+            and 1 <= most <= n
+        ):
             raise ValueError("need 0 < noise < detect < 1 and 1 <= most <= items")
-        self.n, self.detect, self.noise, self.alpha = n, detect, noise, alpha
+        self.n, self.alpha = n, alpha
         self.family = sets(n, most)
         self.start = prior(self.family, n, most)
         self.belief = self.start[:]  # start * likelihood, rescaled
 
+    def rate(self, size):
+        return self.rates[min(size, len(self.rates)) - 1]
+
     def see(self, group, failed):
         g = sum(1 << i for i in group)
-        hit, miss = (self.detect, self.noise) if failed else (1 - self.detect, 1 - self.noise)
+        detect, noise = self.rate(len(group))
+        hit, miss = (detect, noise) if failed else (1 - detect, 1 - noise)
         self.belief = [b * (hit if s & g else miss) for b, s in zip(self.belief, self.family)]
         total = sum(self.belief)
         self.belief = [b / total for b in self.belief]
@@ -75,11 +89,12 @@ class Locate:
         }
 
     def next_group(self, largest):
-        """Greedy: add the memory that raises the information most, stop when none does."""
-        group, best = 0, 0.0
-        spread = entropy(self.detect) - entropy(self.noise)
+        """Greedy: add one memory at a time, keep the size that teaches the most."""
+        group, best, kept = 0, 0.0, 0
         live = [(s, b) for s, b in zip(self.family, self.belief) if b > 1e-9]
         while group.bit_count() < largest:
+            detect, noise = self.rate(group.bit_count() + 1)
+            spread = entropy(detect) - entropy(noise)
             base = sum(b for s, b in live if s & group)
             out = [(s, b) for s, b in live if not s & group]
             gain = [0.0] * self.n
@@ -92,13 +107,15 @@ class Locate:
             for i in range(self.n):
                 if not group >> i & 1:
                     hit = base + gain[i]
-                    fail = hit * self.detect + (1 - hit) * self.noise
-                    options.append((entropy(fail) - entropy(self.noise) - hit * spread, -i))
+                    fail = hit * detect + (1 - hit) * noise
+                    options.append((entropy(fail) - entropy(noise) - hit * spread, -i))
             info, i = max(options)
-            if info <= best + 1e-12:
-                break
-            group, best = group | 1 << -i, info
-        return [i for i in range(self.n) if group >> i & 1], best
+            if info <= best + 1e-12 and len(self.rates) == 1:
+                break  # same rates for every size: going on teaches less and less
+            group |= 1 << -i
+            if info > best + 1e-12:
+                kept, best = group, info
+        return [i for i in range(self.n) if kept >> i & 1], best
 
 
 def confirm(checks, detect, noise, alpha):
@@ -131,7 +148,7 @@ def run(payload):
     group, info = state.next_group(int(payload.get("largest_group", len(items))))
     done = len(found["stale"]) + len(found["fresh"]) == len(items)
     sure = (
-        confirm(payload.get("checks", []), state.detect, state.noise, state.alpha)
+        confirm(payload.get("checks", []), *state.rate(len(found["fresh"])), state.alpha)
         if done
         else "search first"
     )
