@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "ais-team": {
+      "command": ".venv/Scripts/python",
+      "args": [
+        "integrations/agent_team/run.py",
+        "server"
+      ],
+      "env": {
+        "AIS_TEAM_CONFIG": "${AIS_TEAM_CONFIG:-.local/agent-team/claude.json}"
+      }
+    },
+    "graphify": {
+      "command": "graphify-mcp",
+      "args": [
+        "--transport",
+        "stdio",
+        "graphify-out/graph.json"
+      ]
+    }
+  }
+}

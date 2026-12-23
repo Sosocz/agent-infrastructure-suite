@@ -1,0 +1,1 @@
+Concept 08: observation_requests.py and collection tests, observation tools/methods only in sdk/python and sdk/typescript. OpenAPI regeneration by integrator.

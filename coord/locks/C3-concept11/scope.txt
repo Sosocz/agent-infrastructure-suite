@@ -1,0 +1,2 @@
+Codex3 concept 11: backend/engines/computation.py, tests/independent/test_computation_bitsets.py, ComputationSpec in sdk/typescript/src/index.ts, computation enum in sdk/python/ais_client/mcp.py, computation paragraph docs/analysis-capabilities.md.
+schemas/openapi.json: CalculationNode operation enum only

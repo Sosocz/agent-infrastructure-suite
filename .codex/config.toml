@@ -1,0 +1,12 @@
+# Project-scoped Codex configuration (trusted projects only). Launch each Codex session with its own
+# identity, for example:  AIS_TEAM_CONFIG=.local/agent-team/codex1.json codex
+[mcp_servers.ais-team]
+command = ".venv/Scripts/python"
+args = ["integrations/agent_team/run.py", "server"]
+env_vars = ["AIS_TEAM_CONFIG"]
+
+[mcp_servers.ais-graphify]
+command = "E:/Projects/agent-infrastructure-suite/.local/t76/env/Scripts/python.exe"
+args = ["-m", "graphify.serve", "--graph", "E:/Projects/agent-infrastructure-suite/graphify-out/graph.json"]
+cwd = "E:/Projects/agent-infrastructure-suite"
+enabled_tools = ["query_graph", "affected", "get_node", "get_neighbors", "get_community", "god_nodes", "graph_stats", "shortest_path", "import_cycles"]

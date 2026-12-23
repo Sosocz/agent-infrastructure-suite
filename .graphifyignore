@@ -1,0 +1,4 @@
+apps/
+*.zip
+third-party-licenses/
+research/v2/reference/

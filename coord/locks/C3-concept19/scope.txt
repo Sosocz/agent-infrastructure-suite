@@ -1,0 +1,2 @@
+Concept 19: MCP catalogue ais_replay_job, visible(), tests/api/test_mcp.py, docs/mcp.md.
+tests/api/test_replay_restart.py
