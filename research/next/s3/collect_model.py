@@ -275,30 +275,27 @@ def doubt(count=32, votes=5):
 
     def one(job):
         name, family, text, truth = job
-        said = [
-            number(
-                ask(
-                    [{"role": "user", "content": text + " Answer with the number only."}],
-                    40,
-                    1.0,
-                    SEED + s,
-                )[0]
-            )
-            for s in range(votes)
+        ask_for = text + " Finish with the number only."
+        got = [
+            ask([{"role": "user", "content": ask_for}], 400, 1.0, SEED + s) for s in range(votes)
         ]
+        said = [number(t) for t, _ in got]
         kept = max(said, key=said.count)
-        again = number(ask([  # section K: the first answer, reconsidered
-            {"role": "user", "content": text + " Answer with the number only."},
-            {"role": "assistant", "content": said[0]},
-            {"role": "user", "content": "Check your answer again. Keep it if it is right, correct it if it is wrong. Answer with the number only."},
-        ], 40, 1.0, SEED + 99)[0])  # fmt: skip
+        again, used = ask([  # section K: the first answer, reconsidered
+            {"role": "user", "content": ask_for},
+            {"role": "assistant", "content": got[0][0]},
+            {"role": "user", "content": "Check your answer again. Keep it if it is right, correct it if it is wrong. Finish with the number only."},
+        ], 400, 1.0, SEED + 99)  # fmt: skip
+        cut = sum(u["completion_tokens"] >= 400 for _, u in [*got, (again, used)])
         head = post("/apply-template", {
             "messages": [{"role": "user", "content": f"{text}\nProposed answer: {kept}.\nIs the proposed answer correct? Reply yes or no."}],
             "chat_template_kwargs": {"enable_thinking": False},
         })["prompt"]  # fmt: skip
-        got = post("/completion", {"prompt": head, "n_predict": 1, "temperature": 0, "n_probs": 20})
-        first = got["completion_probabilities"][0]["top_logprobs"]
-        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept, "again": again,
+        sure = post(
+            "/completion", {"prompt": head, "n_predict": 1, "temperature": 0, "n_probs": 20}
+        )
+        first = sure["completion_probabilities"][0]["top_logprobs"]
+        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept, "again": number(again), "cut": cut,
                 "first": [[t["token"], t["logprob"]] for t in first]}  # fmt: skip
 
     with ThreadPoolExecutor(4) as pool:

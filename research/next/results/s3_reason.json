@@ -44,6 +44,11 @@
  "model": "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning on, temperature 0",
  "note": "halves are drawn again from the same questions: the noise of the test half counts against the promise",
  "questions": 120,
+ "reasoning_minus_majority": {
+  "from": 0.05,
+  "gap": 0.1333,
+  "to": 0.2167
+ },
  "rules": {
   "agreement:2": {
    "lost": 0.2,
@@ -89,6 +94,20 @@
    "lost": 0.3833,
    "right": 0.6167,
    "tokens_saved": 0.5979
+  }
+ },
+ "same_questions": {
+  "majority of 3": {
+   "right": 0.8667,
+   "tokens": 325.4
+  },
+  "one direct answer": {
+   "right": 0.8444,
+   "tokens": 108.5
+  },
+  "one reasoning": {
+   "right": 1,
+   "tokens": 193.2
   }
  }
 }

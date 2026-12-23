@@ -1,30 +1,31 @@
 {
+ "answers_cut": 57,
  "answers_per_question": 5,
  "data": "real",
  "gain_of_the_declared_doubt": {
-  "from": -0.0063,
-  "gain": 0.0002,
-  "to": 0.007
+  "from": -0.0074,
+  "gain": -0.0026,
+  "to": 0.0019
  },
  "log_loss": {
-  "average_rate": 0.6103,
-  "declared": 0.6093,
-  "votes": 0.5146,
-  "votes_and_declared": 0.5144
+  "average_rate": 0.2416,
+  "declared": 0.2457,
+  "votes": 0.1882,
+  "votes_and_declared": 0.1908
  },
  "model": "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off",
  "questions": 160,
- "right": 0.2938,
+ "right": 0.9375,
  "second_thought": {
-  "answers_changed": 0.8125,
-  "bad_answers_corrected": 21,
-  "from": -0.0625,
-  "good_answers_spoiled": 19,
-  "majority_of_5": 0.2938,
-  "net": 0.0125,
-  "right_after": 0.2437,
-  "right_before": 0.2313,
-  "to": 0.0875
+  "answers_changed": 0.1562,
+  "bad_answers_corrected": 16,
+  "from": 0.0187,
+  "good_answers_spoiled": 4,
+  "majority_of_5": 0.9375,
+  "net": 0.075,
+  "right_after": 0.9375,
+  "right_before": 0.8625,
+  "to": 0.125
  },
  "verdict": "supported"
 }

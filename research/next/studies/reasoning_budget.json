@@ -9,22 +9,37 @@
  "findings": [
   {
    "kind": "result",
-   "text": "With {0} tokens of reasoning on average, the model answers all {1} questions right. On other questions of the same kinds, a vote of five direct answers was right in {2} of cases.",
+   "text": "Reasoning once beats voting. On the same questions: {0} right for {1} tokens, against {2} for the majority of three direct answers, which cost {3} tokens. One direct answer: {4} for {5} tokens.",
    "values": [
     {
      "result": "s3_reason",
-     "at": "/full_reasoning/mean_tokens",
+     "at": "/same_questions/one reasoning/right",
+     "as": "pct"
+    },
+    {
+     "result": "s3_reason",
+     "at": "/same_questions/one reasoning/tokens",
      "as": "int"
     },
     {
      "result": "s3_reason",
-     "at": "/questions",
+     "at": "/same_questions/majority of 3/right",
+     "as": "pct"
+    },
+    {
+     "result": "s3_reason",
+     "at": "/same_questions/majority of 3/tokens",
      "as": "int"
     },
     {
-     "result": "s3_doubt",
-     "at": "/second_thought/majority_of_5",
+     "result": "s3_reason",
+     "at": "/same_questions/one direct answer/right",
      "as": "pct"
+    },
+    {
+     "result": "s3_reason",
+     "at": "/same_questions/one direct answer/tokens",
+     "as": "int"
     }
    ]
   },
@@ -59,6 +74,21 @@
  "figures": [
   {
    "kind": "bars",
+   "title": "Right answers on the same questions",
+   "evidence": "real",
+   "result": "s3_reason",
+   "at": "/same_questions",
+   "columns": [
+    {
+     "label": "Right",
+     "at": "/right",
+     "as": "pct"
+    }
+   ],
+   "note": "60 questions, same wording. Direct: reasoning off, at most 400 tokens. The model still writes its working."
+  },
+  {
+   "kind": "bars",
    "title": "Tokens saved and good answers lost, by rule",
    "evidence": "real",
    "result": "s3_reason",
@@ -81,7 +111,7 @@
  "limits": [
   "One model, 120 short exact questions, all solved by full reasoning: harder tasks may waste more.",
   "Provisional answers could be cheaper with a server that keeps the state of the model.",
-  "A first collection was thrown away: it lost the final answer."
+  "Two collections were thrown away: one lost the final answer, the other cut the direct answers too early."
  ],
  "prior": [
   [
