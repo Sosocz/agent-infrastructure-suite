@@ -4,8 +4,57 @@
  "question": "The model already said the same thing five times. Ask again?",
  "summary": "Stops repeated sampling when the vote can no longer change, or when a certified lead is reached.",
  "equation": "certain stop:  leader − second > samples left",
- "findings": [],
- "figures": [],
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On 240 questions to a real local model, stopping early under a 5% promise used {0} answers instead of nine, and changed the decision in {1} of cases.",
+   "values": [
+    {
+     "result": "s2_votes",
+     "at": "/certified_margin/0.05/known_families/samples",
+     "as": "num"
+    },
+    {
+     "result": "s2_votes",
+     "at": "/certified_margin/0.05/known_families/decision_changed",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "On a kind of question never seen before, it still used {0} answers out of nine: less than the 15% saving fixed in advance. The answers were cut at 12 tokens, so the scores say nothing about the level of the model.",
+   "values": [
+    {
+     "result": "s2_votes",
+     "at": "/certified_margin/0.05/reserved_family/samples",
+     "as": "num"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Answers asked before deciding, out of nine",
+   "evidence": "real",
+   "result": "s2_votes",
+   "at": "/rules",
+   "columns": [
+    {
+     "label": "Known kinds of question",
+     "at": "/known_families/samples",
+     "as": "num"
+    },
+    {
+     "label": "Reserved kind",
+     "at": "/reserved_family/samples",
+     "as": "num"
+    }
+   ],
+   "note": "300 questions, 9 answers each, one local model. Certain stop and adaptive consistency never changed a decision here."
+  }
+ ],
  "form": [
   {
    "at": "/limit",
