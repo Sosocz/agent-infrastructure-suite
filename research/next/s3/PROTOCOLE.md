@@ -47,7 +47,7 @@ Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questi
 
 **Première collecte jetée, 23 décembre.** Le serveur n'écrit pas la fin de réflexion dans le texte : la réponse finale était perdue, le raisonnement complet affichait 0 % de réussite. Aucune conclusion tirée. Collecteur corrigé, 120 questions au lieu de 60 car les réflexions sont courtes (196 jetons en moyenne). Critère inchangé.
 
-**D2, répéter ou réfléchir (écrit avant mesure).** La comparaison avec le vote portait sur d'autres questions et des réponses coupées à 40 jetons. On reprend les 120 mêmes questions, cinq réponses sans raisonnement, 400 jetons au plus, même consigne. Mesures : justesse d'une réponse et de la majorité, jetons payés. Règle : réfléchir une fois est meilleur si sa justesse dépasse celle de la majorité avec un intervalle apparié positif, à jetons au plus égaux.
+**D2, répéter ou réfléchir (écrit avant mesure).** La comparaison avec le vote portait sur d'autres questions et des réponses coupées à 40 jetons. On reprend les 120 mêmes questions, cinq réponses sans raisonnement, 400 jetons au plus, même consigne. Mesures : justesse d'une réponse et de la majorité, jetons payés. Réduit avant lecture de toute réponse à 60 questions et trois réponses : sans raisonnement activé, le modèle détaille quand même son calcul, environ 300 jetons par réponse. Règle : réfléchir une fois est meilleur si sa justesse dépasse celle de la majorité avec un intervalle apparié positif, à jetons au plus égaux.
 
 ## E. Mémoire et apprentissage
 

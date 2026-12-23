@@ -97,14 +97,14 @@ def reason():
     extra = {}
     if (HERE / "data" / "direct-local.json").exists():
         voted, rng = {r["id"]: r for r in load("direct-local")}, random.Random(SEED)
-        pairs = [(r, voted[r["id"]]) for r in rows]
+        pairs = [(r, voted[r["id"]]) for r in rows if r["id"] in voted]
         top = lambda d: max(d["said"], key=d["said"].count) == d["truth"]
         gap = [int(r["final"] == r["truth"]) - int(top(d)) for r, d in pairs]
         draws = sorted(mean(rng.choices(gap, k=len(gap))) for _ in range(4000))
         extra["same_questions"] = {
             "one reasoning": {"right": round(mean(r["final"] == r["truth"] for r, _ in pairs), 4), "tokens": round(mean(r["total"] for r, _ in pairs), 1)},
             "one direct answer": {"right": round(mean(x == d["truth"] for _, d in pairs for x in d["said"]), 4), "tokens": round(mean(x for _, d in pairs for x in d["tokens"]), 1)},
-            "majority of five": {"right": round(mean(top(d) for _, d in pairs), 4), "tokens": round(mean(sum(d["tokens"]) for _, d in pairs), 1)},
+            f"majority of {len(pairs[0][1]['said'])}": {"right": round(mean(top(d) for _, d in pairs), 4), "tokens": round(mean(sum(d["tokens"]) for _, d in pairs), 1)},
         }  # fmt: skip
         extra["reasoning_minus_majority"] = {
             "gap": round(mean(gap), 4),

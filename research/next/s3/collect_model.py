@@ -182,7 +182,7 @@ def reason(count=24):
             f.flush()
 
 
-def direct(count=24, votes=5):
+def direct(count=12, votes=3):
     """The questions of `reason`, answered without reasoning. Long enough answers: nothing is cut."""
     jobs = []
     for family in ("arithmetic", "letters", "dates", "ranking", "story"):
