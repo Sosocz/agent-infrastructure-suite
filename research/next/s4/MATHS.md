@@ -44,3 +44,17 @@ C'est le modèle du votant avec agents obstinés vu à rebours (Mobilia 2003). A
 
 ## 5. `portfolio` : ordre glouton
 Couverture séquentielle. Si les probabilités de réussite par tâche sont connues et les essais indépendants, l'ordre glouton paie au plus 4 fois le coût moyen du meilleur ordre (Feige, Lovász et Tetali 2004 ; Munagala et coll. 2005 ; Streeter et Golovin 2008). Contrôlé contre tous les ordres sur 60 cas tirés au hasard. Aucune garantie quand les taux sont estimés.
+
+## Pourquoi pas de troisième loi de la mémoire
+
+Deux lois ont échoué : erreurs au hasard (E1), lignées de copies (E2). Avant d'en écrire une troisième, il faut savoir si ses grandeurs sont observables.
+
+**Proposition (symétrie).** Soit un agent qui répond par vote sur les codes de ses souvenirs et qui garde ses réponses. Soit π une permutation des codes. Remplacer chaque code stocké c par π(c) change chaque réponse r en π(r), et ne change ni les votes, ni les marges, ni les souvenirs utilisés, ni les parents de chaque souvenir.
+
+*Preuve.* Par récurrence sur les tâches. Les voisins dépendent des textes seuls. Le vote compte des égalités entre codes, conservées par une bijection ; l'égalité est départagée par le rang du voisin, qui ne dépend pas du code. La réponse est donc π(r), et le souvenir ajouté est le même à π près. ∎
+
+**Conséquence.** Une mémoire juste et une mémoire dont deux sens sont échangés partout produisent exactement les mêmes signaux internes, avec des réussites différentes. Aucune fonction des votes, des marges ou de la provenance ne peut les distinguer : sans vérification, la santé de la mémoire n'est pas identifiable. Une loi qui prédit la réussite à partir de ces signaux suppose donc quelque chose qu'on ne voit pas.
+
+**Ce qu'une vérification apporte.** Si une part w des réponses est fausse, m vérifications tirées au hasard n'en trouvent aucune avec probabilité (1 − w)^m. Voir une erreur touchant 5 % des réponses, à 95 %, demande 59 vérifications, quelle que soit la politique interne. Une politique qui choisit ses vérifications d'après les marges peut faire mieux sur les erreurs hésitantes, jamais sur les erreurs unanimes : elles ont la marge d'une réponse juste.
+
+Limites : un modèle de langage n'est pas exactement symétrique dans les codes. La proposition vaut pour un vote ; pour un modèle, elle est une hypothèse raisonnable quand les codes sont tirés au hasard.

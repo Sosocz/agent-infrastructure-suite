@@ -106,3 +106,10 @@ Agent sans modèle de langage : une confirmation ici ne vaut que pour ce type d'
 **24 décembre, 00 h 51. L3 sur Granite, et correction de l'explication de L1.**
 Lecture juste dans 97,5 à 100 % des cas, addition de nombres donnés juste dans 90 à 100 %, les deux ensemble 100 %, 100 %, 72,5 %, 30 % et 90 % (1, 2, 4, 8, 12 prix). Le modèle sait donc additionner : il annonce le total sans écrire les étapes. À 8 prix, 11 justes sur 11 avec étapes, 1 sur 29 sans. La consigne « briefly » de L1 y poussait. **L'explication donnée le 23 (« ne sait pas additionner ») est fausse.** L1 reste réfutée telle qu'elle était écrite : la question faisait partie de l'expérience.
 Avec le calcul confié au code : 30 séries justes sur 30, 16,5 questions en moyenne au lieu de 24. Critères de L3 atteints sur Granite. Gemma suit.
+
+**24 décembre, 00 h 52. Activation conditionnelle : hypothèse A1, écrite avant la fin de la chaîne refaite (l'échantillon de qualification seul est connu, sans lecture de justesse).**
+- **A1** (hors des dix hypothèses de Holm, exploratoire). La chaîne conditionnelle M-Ck, sans seconde lecture, règle apprise seulement une fois certifiée, alarme armée seulement une fois la promesse certifiée, perd au plus 2 points sur la chaîne complète MVCK et coûte au moins 30 % de jetons en moins, sur chaque jeu et chaque modèle mesuré.
+- Contributions : effet moyen de chaque pièce sur les huit paires qui ne diffèrent que par elle, puis interactions deux à deux, blocs de 25 tâches retirés 2 000 fois.
+- Seconde lecture à la demande : mêmes souvenirs dans les bras M--- et MV--, donc réponses appariées question par question. Règle fixée ici : seconde lecture seulement si moins de six souvenirs proches sur huit portent le même code. Comparée à jamais et à toujours.
+
+**24 décembre, 00 h 52. Note sur A1.** Pour vérifier le code d'analyse, il a tourné sur la chaîne annulée : la chaîne conditionnelle y perd 6 points. A1 n'est donc plus aveugle pour Banking77 sur Granite. Critère inchangé.
