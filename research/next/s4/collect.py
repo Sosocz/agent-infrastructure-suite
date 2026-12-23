@@ -1,59 +1,33 @@
-"""Collects real answers of a local model for s4/PROTOCOLE.md. One file per model and experiment. Raw answers stay in s4/raw, out of Git.
+"""Collects real answers of a local model for s4/PROTOCOLE.md. One file per model and experiment.
+Raw answers stay in s4/raw/answers.sqlite, out of Git. A small sample goes first (`Harness.qualify`), see harness.py.
 
 python s4/collect.py <name of the model> <experiment>
 Any server that speaks the common "chat completions" format on 127.0.0.1:8091 will do: nothing here is tied to a model
 family. Every answer carries its tokens in and out, and `cut` when the limit stopped it.
 """
 
-import gzip
 import json
 import os
 import random
 import re
 import sys
 import time
-import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "s2")]
-URL, SEED = "http://127.0.0.1:8091/v1/chat/completions", 4042026
+from harness import Harness, Invalid
+
+SEED, SAMPLE = 4042026, 40
 SLOTS = int(
     os.environ.get("AIS_PARALLEL", "16")
 )  # requests in flight, as many as the server takes at once
+H = None  # set by the command line: answers kept, invalid runs stopped, interrupted runs resumed
 
 
-LOCK, RAW = Lock(), ROOT / "s4" / "raw" / f"{'-'.join(sys.argv[1:]) or 'none'}.jsonl.gz"
-RAW.parent.mkdir(exist_ok=True)
-
-
-def ask(text, limit=400, temperature=0.0, seed=0, before=()):
-    messages = [*before, {"role": "user", "content": text}]
-    body = {"messages": messages, "max_tokens": limit, "temperature": temperature, "seed": seed, "chat_template_kwargs": {"enable_thinking": False}}  # fmt: skip
-    call = urllib.request.Request(
-        URL, json.dumps(body).encode(), {"Content-Type": "application/json"}
-    )
-    with urllib.request.urlopen(call, timeout=600) as r:
-        got = json.load(r)
-    choice, usage = got["choices"][0], got["usage"]
-    with (
-        LOCK,
-        gzip.open(RAW, "at", encoding="utf-8") as f,
-    ):  # kept on this computer, to look again without asking again
-        f.write(
-            json.dumps(
-                [
-                    sys.argv[1:],
-                    messages[-1]["content"][-400:],
-                    choice["message"]["content"],
-                    choice["finish_reason"],
-                ]
-            )
-            + "\n"
-        )
-    return {"text": choice["message"]["content"] or "", "in": usage["prompt_tokens"], "out": usage["completion_tokens"], "cut": choice["finish_reason"] == "length"}  # fmt: skip
+def ask(text, limit=400, temperature=0.0, seed=0, before=(), again=0):
+    return H.ask(text, limit, temperature, seed, before, again)
 
 
 def write(name, value):
@@ -112,6 +86,10 @@ def review(model):
             SEED + 99,
             first,
         )
+        bad = lambda g: g["cut"] or last_value(g["text"]) is None
+        for arm, answers in (("second look", (got[0], again)), ("more answers", got)):
+            for g in answers:
+                H.note(arm, bad(g))
         row = lambda g: {
             "said": last_value(g["text"]),
             "in": g["in"],
@@ -126,6 +104,17 @@ def review(model):
             "sample": got[0]["text"][-200:],
         }
 
+    sample = each(one, tasks[:: max(1, len(tasks) // 15)])
+    arm = lambda rows, answers: [{"task": r["id"], "cut": any(a["cut"] for a in answers(r)), "unreadable": any(a["said"] is None for a in answers(r)),
+                                  "tokens": sum(a["in"] + a["out"] for a in answers(r)), "right": answers(r)[-1]["said"] == r["truth"]} for r in rows]  # fmt: skip
+    H.qualify({
+        "arms": {"second look": arm(sample, lambda r: [r["votes"][0], r["again"]]), "more answers": arm(sample, lambda r: r["votes"])},
+        "planned": len(tasks), "effect": 0.1, "settings": {k: {"limit": 2000, "temperature": 0.7} for k in ("second look", "more answers")},
+    })  # fmt: skip
+    H.planned = {
+        "second look": 2 * len(tasks),
+        "more answers": VOTES * len(tasks),
+    }  # counted by answer
     write(f"s4-review-{model}", each(one, tasks))
 
 
@@ -153,11 +142,11 @@ def world(name, seed, classes=12):
     return [t for t, _ in rows], [c for _, c in rows], codes, near, rng
 
 
-def classify(texts, codes, shown, i, look_again=False):
+def classify(texts, codes, shown, i, look_again=False, again=0):
     """shown: [(text number, class)], the most useful last. Returns the class said (or None) and the tokens paid."""
     lines = "\n".join(f"- {texts[j]} => {codes[c]}" for j, c in shown)
     text = f"Customer messages already handled, each with its routing code:\n{lines or '(none yet)'}\n\nNew message: {texts[i]}\nWhich code fits the new message? Reply with one code only."
-    g = ask(text, 200)
+    g = ask(text, 200, again=again)
     paid, cut = g["in"] + g["out"], g["cut"]
     if look_again:
         before = [{"role": "user", "content": text}, {"role": "assistant", "content": g["text"]}]
@@ -165,6 +154,7 @@ def classify(texts, codes, shown, i, look_again=False):
             "Check your answer again. Keep it if it is right, correct it if it is wrong. Reply with one code only.",
             200,
             before=before,
+            again=again,
         )
         paid, cut = paid + g["in"] + g["out"], cut or g["cut"]
     found = [c for c in re.findall(r"[A-Z]\d\d", g["text"]) if c in codes]
@@ -262,7 +252,7 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
     revealed = [rng.random() < 0.5 for _ in range(steps)]
     right_code = lambda t: after.get(truth[t], truth[t]) if t >= change else truth[t]
 
-    def run(arm):
+    def run(arm, steps=steps):
         use = {x: x in arm for x in "MVCKk"}
         stored, guard, rows = {}, sentinel.Sentinel(0.3, 200), []
         armed, losses = use["K"], []
@@ -282,9 +272,12 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
                 said, paid, cut = top, 0, False
             else:
                 shown = close[::-1] if use["M"] else list(stored.items())[-8:]
-                said, paid, cut = classify(texts, codes, shown, t, use["V"])
+                said, paid, cut = classify(
+                    texts, codes, shown, t, use["V"], again=int("again" in arm)
+                )
+                H.note(arm, cut or (said is None and bool(shown)))
             good = right_code(t)
-            row = [int(said == good), paid, int(allowed), int(cut), 0]
+            row = [int(said == good), paid, int(allowed), int(cut), 0, int(said is None)]
             if revealed[t]:
                 if sure:
                     past.append(int(top == good))
@@ -297,8 +290,21 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
                     stored = dict(list(stored.items())[-8:])
                     guard, past, losses, armed = sentinel.Sentinel(0.3, 200), [], [], use["K"]
             rows.append(row)
-        return {"arm": arm, "rows": rows}  # right, tokens, answered by the rule, cut, alarm
+        return {"arm": arm, "rows": rows}  # right, tokens, answered by the rule, cut, alarm, unread
 
+    def skill(n):
+        """Eight right memories of the same meaning at hand: does the model use them?"""
+        same = [j for j in near[n] if j != n][:8]
+        return classify(texts, codes, [(j, truth[j]) for j in same][::-1], n)[0] == truth[n]
+
+    known = each(skill, range(steps, steps + SAMPLE))
+    sample = each(lambda arm: run(arm, SAMPLE), ARMS)
+    H.qualify({
+        "arms": {x["arm"]: [{"task": t, "cut": r[3], "unreadable": r[5] and t > 8, "tokens": r[1], "right": r[0]} for t, r in enumerate(x["rows"])] for x in sample},
+        "planned": steps, "max_invalid": 0.02, "skills": {"use right memories": {"right": sum(known), "asked": SAMPLE, "needed": 0.7}},
+        "repeat": H.noise([f"Reply with the word {w} only." for w in codes], limit=20),
+        "settings": {x["arm"]: {"limit": 200, "temperature": 0.0, "tasks": seed} for x in sample},
+    })  # fmt: skip
     write(f"s4-chain-{model}-{name}-{seed}", each(run, ARMS))
 
 
@@ -466,5 +472,105 @@ def stale2(model, episodes=16, sizes=5, cap=60):
     )
 
 
+# ---------------------------------------------------------------- L3, exploratory: which skill fails, and what if code adds up
+PARTS = (1, 2, 4, 8, 12)
+
+
+def looked_up(note, group):
+    """The model only reads its notes. Returns {name: price} as it says them."""
+    listed = "\n".join(f"{n}: {p}" for n, p in note.items())
+    g = ask(
+        f"Price list:\n{listed}\n\nCopy the prices of: {', '.join(group)}. One line each, like name: price. Nothing else.",
+        200,
+    )
+    H.note("search", g["cut"])
+    return {
+        n.lower(): int(p) for n, p in re.findall(r"([a-z]+)\W{1,6}(\d+)", g["text"], re.IGNORECASE)
+    }, g["in"] + g["out"]
+
+
+def split(model, episodes=30, each_part=40, largest=12):
+    from common import engine
+
+    locate = engine("locate")
+
+    def part(job):
+        """The same group and right notes, three ways: read, add given numbers, do both."""
+        size, n = job
+        rng = random.Random(f"{SEED}split{size}{n}")
+        names, true, _, _ = prices(rng)
+        group = rng.sample(names, size)
+        read, _ = looked_up(true, group)
+        g = ask(
+            f"What is {' + '.join(str(true[x]) for x in group)}? Add step by step, briefly. Finish with: Total: <number>",
+            400,
+        )
+        found = re.findall(r"total\D{0,12}(\d+)", g["text"], re.IGNORECASE)
+        good = sum(true[x] for x in group)
+        return {
+            "size": size,
+            "read": all(read.get(x) == true[x] for x in group),
+            "added": bool(found) and int(found[-1]) == good,
+            "both": total(true, group)[0] == good,
+        }
+
+    parts = each(part, [(s, n) for s in PARTS for n in range(each_part)])
+    rate = {
+        k: {s: mean_of([p[k] for p in parts if p["size"] == s]) for s in PARTS}
+        for k in ("read", "added", "both")
+    }
+    write(f"s4-split-{model}", {"rates": rate, "episodes": []})
+    big = [p["read"] for p in parts if p["size"] >= 8]
+    H.qualify({"arms": {"search": [{"task": n, "cut": 0, "unreadable": 0, "tokens": 250, "right": int(p["read"])} for n, p in enumerate(parts)]},
+               "planned": episodes * 40, "skills": {"read up to twelve notes": {"right": sum(big), "asked": len(big), "needed": 0.9}}})  # fmt: skip
+    # noise: a misread note. Smoothed, never decreasing with the size.
+    noise, last = [], 0.0
+    for size in range(1, largest + 1):
+        known = min(s for s in PARTS if s >= size)
+        last = max(
+            last, (sum(not p["read"] for p in parts if p["size"] == known) + 0.5) / (each_part + 1)
+        )
+        noise.append(last)
+    detect = [0.98] * largest
+
+    def episode(n):
+        rng = random.Random(f"{SEED}episode3{n}")
+        names, true, bad, note = prices(rng)
+        state, paid = locate.Locate(24, 3, detect, noise), 0
+
+        def failed(group):
+            read, tokens = looked_up(
+                note, group
+            )  # code adds up what the model read; only right or wrong comes back
+            return sum(read.get(x, 0) for x in group) != sum(true[x] for x in group), tokens
+
+        for t in range(1, 61):
+            group = [names[i] for i in state.next_group(largest)[0]]
+            wrong, tokens = failed(group)
+            paid += tokens
+            state.see([names.index(x) for x in group], wrong)
+            v = state.verdict()
+            if len(v["stale"]) + len(v["fresh"]) == 24:
+                break
+        alone = [failed([x]) for x in names]
+        return {"tasks": t, "tokens": paid, "done": len(v["stale"]) + len(v["fresh"]) == 24, "right": sorted(names[i] for i in v["stale"]) == sorted(bad),
+                "alone_right": sorted(x for x, (w, _) in zip(names, alone) if w) == sorted(bad), "alone_tokens": sum(k for _, k in alone)}  # fmt: skip
+
+    write(
+        f"s4-split-{model}",
+        {"rates": rate, "noise": noise, "episodes": each(episode, range(episodes))},
+    )
+
+
+def mean_of(x):
+    return round(sum(x) / len(x), 4)
+
+
 if __name__ == "__main__":
-    globals()[sys.argv[2]](sys.argv[1], *sys.argv[3:])
+    H = Harness(sys.argv[1], "-".join(sys.argv[2:]), slots=SLOTS)
+    try:
+        globals()[sys.argv[2]](sys.argv[1], *sys.argv[3:])
+    except Invalid as why:
+        print("STOPPED", *sys.argv[1:], why, flush=True)
+    print(H.asked, "answers used,", H.reused, "already known,", H.tokens, "tokens", flush=True)
+    H.close()

@@ -1,0 +1,35 @@
+{
+ "chain_cut_answers": {
+  "sample_verdict": {
+   "20": "go",
+   "40": "stop",
+   "60": "stop"
+  },
+  "task_where_the_loss_was_certain": 38,
+  "tasks_planned": 300,
+  "tokens_of_the_sample": 207803,
+  "tokens_saved_by_the_live_stop": 0.8874,
+  "tokens_saved_by_the_sample": 0.8806,
+  "tokens_spent_for_nothing": 1739723
+ },
+ "data": "real",
+ "draws": 400,
+ "sample": 40,
+ "search_without_the_skill": {
+  "sample_verdicts": {
+   "go": 0,
+   "more": 0,
+   "stop": 1
+  },
+  "success_of_the_skill": 0.3667,
+  "tokens_of_the_sample": 9395,
+  "tokens_spent_for_nothing": 977090
+ },
+ "sound_collection": {
+  "sample_verdicts": {
+   "go": 1,
+   "more": 0,
+   "stop": 0
+  }
+ }
+}

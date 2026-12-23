@@ -97,7 +97,33 @@
   }
  },
  "L2": {},
- "M1": {},
+ "M1": {
+  "granite": {
+   "by_share": {
+    "15% checked": {
+     "checked only": 0.924,
+     "everything": 0.9,
+     "from": -0.06,
+     "gain": -0.0,
+     "marked": 0.9,
+     "p": 0.9995,
+     "to": 0.06
+    },
+    "5% checked": {
+     "checked only": 0.936,
+     "everything": 0.9,
+     "from": -0.12,
+     "gain": -0.064,
+     "marked": 0.836,
+     "p": 1.0,
+     "to": -0.008
+    }
+   },
+   "cut": 9,
+   "holds": false,
+   "p": 1.0
+  }
+ },
  "R1": {},
  "T1": {
   "granite reads, chosen with qwen": {
@@ -146,13 +172,13 @@
   "E1": {
    "confirmed": false,
    "criterion_met": false,
-   "limit": 0.01,
+   "limit": 0.0125,
    "p": 1.0
   },
   "E2": {
    "confirmed": false,
    "criterion_met": false,
-   "limit": 0.0125,
+   "limit": 0.01667,
    "p": 1.0
   },
   "L1": {
@@ -163,9 +189,9 @@
   },
   "M1": {
    "confirmed": false,
-   "criterion_met": null,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.01,
+   "p": 1.0
   },
   "P1": {
    "confirmed": false,
@@ -200,7 +226,9 @@
   "L1": [
    "granite"
   ],
-  "M1": [],
+  "M1": [
+   "granite"
+  ],
   "R1": []
  }
 }
