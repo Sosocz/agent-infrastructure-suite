@@ -77,3 +77,5 @@ E1 est réfutée avec l'agent « vote des plus proches » : écart jusqu'à 48 p
 - La correction de Holm porte donc sur dix hypothèses.
 
 **23 décembre, 23 h 33. Correction.** L’écart maximal de E1 sans modèle est de 65 points (CLINC150) ; le chiffre de 48 points cité plus haut ne vaut que pour Banking77.
+
+**23 décembre, 23 h 34. Ajout à C1, après un essai à blanc avec un faux modèle, avant toute mesure.** L'essai montre que l'alarme sonne sans cesse quand l'agent n'a jamais tenu la promesse de 30 % de pertes : elle efface alors ce qu'il apprend. Les seize bras et le critère de C1 ne changent pas. Deux bras exploratoires s'ajoutent, MVCk et M-Ck : l'alarme ne s'arme qu'une fois la perte certifiée sous 30 % à 95 %.

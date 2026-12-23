@@ -2,6 +2,7 @@
  "C1": {},
  "E2": {},
  "L1": {},
+ "M1": {},
  "R1": {},
  "T1": {
   "granite reads, chosen with qwen": {
@@ -33,5 +34,74 @@
    "success": 0.4883
   }
  },
- "data": "real"
+ "data": "real",
+ "main_hypotheses": {
+  "C1": {
+   "confirmed": false,
+   "criterion_met": true,
+   "limit": null,
+   "p": null
+  },
+  "C2": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.00714,
+   "p": 1.0
+  },
+  "E1": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.00833,
+   "p": 1.0
+  },
+  "E2": {
+   "confirmed": false,
+   "criterion_met": true,
+   "limit": null,
+   "p": null
+  },
+  "L1": {
+   "confirmed": false,
+   "criterion_met": true,
+   "limit": null,
+   "p": null
+  },
+  "M1": {
+   "confirmed": false,
+   "criterion_met": true,
+   "limit": null,
+   "p": null
+  },
+  "P1": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.00556,
+   "p": 0.05847
+  },
+  "P2": {
+   "confirmed": true,
+   "criterion_met": true,
+   "limit": 0.005,
+   "p": 0.0005
+  },
+  "R1": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": null,
+   "p": null
+  },
+  "T1": {
+   "confirmed": false,
+   "criterion_met": true,
+   "limit": 0.00625,
+   "p": 0.2259
+  }
+ },
+ "models": {
+  "C1": [],
+  "E2": [],
+  "L1": [],
+  "M1": [],
+  "R1": []
+ }
 }

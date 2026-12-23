@@ -219,7 +219,12 @@ def policy(model, name="banking77", start=40, room=150, steps=500):
 
 
 # ---------------------------------------------------------------- C1: the whole chain, sixteen ways
-ARMS = [f"{m}{v}{c}{k}" for m in "-M" for v in "-V" for c in "-C" for k in "-K"] + ["MVCK again"]
+ARMS = [f"{m}{v}{c}{k}" for m in "-M" for v in "-V" for c in "-C" for k in "-K"]
+ARMS += [
+    "MVCK again",
+    "MVCk",
+    "M-Ck",
+]  # k: the alarm is armed only once the promise has been certified
 
 
 def chain(model, name="banking77", seed="0", steps=300, change=150):
@@ -233,8 +238,9 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
     right_code = lambda t: after.get(truth[t], truth[t]) if t >= change else truth[t]
 
     def run(arm):
-        use = {x: x in arm for x in "MVCK"}
+        use = {x: x in arm for x in "MVCKk"}
         stored, guard, rows = {}, sentinel.Sentinel(0.3, 200), []
+        armed, losses = use["K"], []
         past = []  # outcomes of the learned rule on verified tasks, whether or not it was allowed to answer
         for t in range(steps):
             close = [(j, stored[j]) for j in near[t] if j in stored][:8]
@@ -258,10 +264,13 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
                 if sure:
                     past.append(int(top == good))
                 stored[t] = good
-                if use["K"] and guard.see(float(said != good)):
+                losses.append(int(said != good))
+                if use["k"] and not armed:
+                    armed = frontier.p_value(sum(losses), len(losses), 0.3) <= 0.05
+                elif armed and guard.see(float(said != good)):
                     row[4] = 1
                     stored = dict(list(stored.items())[-8:])
-                    guard, past = sentinel.Sentinel(0.3, 200), []
+                    guard, past, losses, armed = sentinel.Sentinel(0.3, 200), [], [], use["K"]
             rows.append(row)
         return {"arm": arm, "rows": rows}  # right, tokens, answered by the rule, cut, alarm
 

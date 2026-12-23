@@ -257,6 +257,38 @@ def review(d):
     }
 
 
+# ---------------------------------------------------------------- the ten main hypotheses together
+def holm(out):
+    """Holm at 5 %. A claim about every model takes its worst p, "two models out of three" twice the second smallest."""
+    stored = {k: read_result(k) for k in ("s4_portfolio", "s4_compose")}
+    worst = lambda rows: max((r["p"] for r in rows), default=None)
+    r1 = sorted(r["p"] for r in out["R1"].values() if not r["void"])
+    rows = {
+        "P1": (stored["s4_portfolio"]["P1"]["holds"], stored["s4_portfolio"]["P1"]["p"]),
+        "P2": (stored["s4_portfolio"]["P2"]["holds"], stored["s4_portfolio"]["P2"]["p"]),
+        "C2": (stored["s4_compose"]["C2"]["holds"], 1.0),
+        "L1": (all(r["holds"] for r in out["L1"].values()), worst(out["L1"].values())),
+        "M1": (all(r["holds"] for r in out["M1"].values()), worst(out["M1"].values())),
+        "C1": (all(r["holds"] for r in out["C1"].values()), worst(out["C1"].values())),
+        "R1": (sum(r["gain"] > 0 for r in out["R1"].values()) >= 2, min(1.0, 2 * r1[1]) if len(r1) > 1 else None),
+        "T1": (all(r["lost"] <= 0.03 for k, r in out["T1"].items() if k.endswith("with qwen")),
+               max((r["p_lost_more_than_3_points"] for k, r in out["T1"].items() if k.endswith("with qwen")), default=None)),
+        "E1": (False, 1.0),  # refuted without any language model
+        "E2": (all(r["E2_holds"] for r in out["E2"].values()), None if all(r["E2_holds"] for r in out["E2"].values()) else 1.0),
+    }  # fmt: skip
+    table, open_ = {}, True
+    known = sorted((k for k in rows if rows[k][1] is not None), key=lambda k: rows[k][1])
+    for rank, k in enumerate(known):
+        limit = 0.05 / (len(rows) - rank)
+        open_ = open_ and rows[k][1] <= limit
+        table[k] = {"criterion_met": rows[k][0], "p": rows[k][1], "limit": round(limit, 5), "confirmed": open_ and rows[k][0]}  # fmt: skip
+    return table | {k: {"criterion_met": v[0], "p": None, "limit": None, "confirmed": False} for k, v in rows.items() if k not in table}  # fmt: skip
+
+
+def read_result(name):
+    return json.loads((HERE / "results" / f"{name}.json").read_text("utf-8"))
+
+
 def main():
     out, s3 = {"data": "real"}, read("credit-local")
     logs = {"qwen": s3} | {m: r for m in ("granite", "gemma") if (r := read(f"s4-reader-{m}"))}
@@ -274,6 +306,10 @@ def main():
                                  ("E2", selfwritten, {m: f"s4-self-{m}-banking77" for m in MODELS}),
                                  ("C1", chain, {f"{m} {s}": f"s4-chain-{m}-{s}-0" for m in MODELS for s in SETS})):  # fmt: skip
         out[key] = {k: function(d) for k, n in names.items() if (d := read(n))}
+    out["models"] = {
+        k: sorted({n.split()[0] for n in out[k]}) for k in ("L1", "R1", "M1", "E2", "C1")
+    }
+    out["main_hypotheses"] = holm(out)
     save("s4_models", out)
 
 
