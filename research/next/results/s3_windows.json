@@ -1,0 +1,72 @@
+{
+ "alarms": [
+  {
+   "at_task": [
+    56
+   ],
+   "stream": "invoices 0"
+  },
+  {
+   "at_task": [
+    9,
+    68
+   ],
+   "stream": "parcels 0"
+  },
+  {
+   "at_task": [
+    56
+   ],
+   "stream": "invoices 1"
+  },
+  {
+   "at_task": [
+    55
+   ],
+   "stream": "parcels 1"
+  }
+ ],
+ "arms": {
+  "last_10": {
+   "after_the_change": 0.545,
+   "before_the_change": 0.605,
+   "tokens_per_task": 319.3
+  },
+  "last_30": {
+   "after_the_change": 0.33,
+   "before_the_change": 0.715,
+   "tokens_per_task": 744.3
+  },
+  "last_30_with_alarm": {
+   "after_the_change": 0.53,
+   "before_the_change": 0.775,
+   "tokens_per_task": 649.9
+  },
+  "live_episodes": {
+   "after_the_change": 0.565,
+   "before_the_change": 0.65,
+   "tokens_per_task": 250.3
+  }
+ },
+ "data": "real",
+ "difference_with_last_10": {
+  "last_30": {
+   "from": -0.1525,
+   "gap": -0.0525,
+   "to": 0.05
+  },
+  "last_30_with_alarm": {
+   "from": 0.0,
+   "gap": 0.0775,
+   "to": 0.1475
+  },
+  "live_episodes": {
+   "from": -0.0325,
+   "gap": 0.0325,
+   "to": 0.0975
+  }
+ },
+ "model": "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off, temperature 0",
+ "streams": 4,
+ "tasks": 400
+}

@@ -7,6 +7,37 @@
  "findings": [
   {
    "kind": "result",
+   "text": "A real local model with 30 past episodes solves {0} of the tasks, then {1} once the rule changes. Emptying that memory when the alarm sounds gives {2} and {3}. The change was noticed in all {4} streams.",
+   "values": [
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_30/before_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_30/after_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_30_with_alarm/before_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_30_with_alarm/after_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/streams",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "result",
    "text": "Asked for at most one false alarm every {0} tasks, it gave one every {1} at the exact limit. When losses jump from 5% to 30%, it takes {2} tasks to say so.",
    "values": [
     {
@@ -41,9 +72,50 @@
      "as": "num"
     }
    ]
+  },
+  {
+   "kind": "negative",
+   "text": "Against a plain window of ten episodes, the gain of {0} is not certain: between {1} and {2}. One alarm sounded before any change.",
+   "values": [
+    {
+     "result": "s3_windows",
+     "at": "/difference_with_last_10/last_30_with_alarm/gap",
+     "as": "pts"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/difference_with_last_10/last_30_with_alarm/from",
+     "as": "pts"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/difference_with_last_10/last_30_with_alarm/to",
+     "as": "pts"
+    }
+   ]
   }
  ],
  "figures": [
+  {
+   "kind": "bars",
+   "title": "Tasks solved by a real local model, by kind of memory",
+   "evidence": "real",
+   "result": "s3_windows",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Before the rule changes",
+     "at": "/before_the_change",
+     "as": "pct"
+    },
+    {
+     "label": "After",
+     "at": "/after_the_change",
+     "as": "pct"
+    }
+   ],
+   "note": "400 invented routing tasks, 4 streams, rule reversed after 50 tasks. last 10 or 30: raw episodes shown. live episodes: only those that Forget keeps."
+  },
   {
    "kind": "bars",
    "title": "Tasks needed to notice the change",
@@ -451,6 +523,7 @@
   ]
  ],
  "bench": [
-  "bench_sentinel.py"
+  "bench_sentinel.py",
+  "bench_model3.py"
  ]
 }

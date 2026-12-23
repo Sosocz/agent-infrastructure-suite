@@ -15,10 +15,24 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 | Plafond des votes (`horizon`) | Couverture 95 %, mesure dans l'intervalle | Tenu, 6 groupes sur 6 | Intervalle large |
 | `credit`, effet d'un souvenir | Classement au moins égal au retrait un par un | Tenu : 92 % contre 69 %, aucun verdict faux, 13 effets sur 13 confirmés par rejeu | **À poursuivre** |
 | Gain fois besoin | 2 points au-dessus de chaque terme seul | Tenu : 78,3 %, contre 71,8 % et 40,3 % | À poursuivre |
-| `sentinel`, alarme | Délai moyen avant fausse alarme au moins A | Tenu : 918 pour 500 demandés | Lent sur les petites dérives |
-| `forget`, oubli certifié | Aucune réponse changée | Tenu : 11 400 réponses, 8 épisodes gardés sur 200 | Une seule famille de règles |
+| `sentinel`, alarme | Délai moyen avant fausse alarme au moins A | Tenu : 918 pour 500 demandés | Lent sur les petites dérives, utile en vrai |
+| `forget`, oubli certifié | Aucune réponse changée ; épreuve réelle | Tenu : 11 400 réponses, 8 épisodes gardés sur 200. **Un critère réel manqué** | Une seule famille de règles |
 | `evidence`, preuve entre organisations | Au plus 5 % de fausses preuves | Tenu : 0,7 %, contre 12,6 % pour le test habituel | **À poursuivre** |
 | Adaptive Gate contre REUSE | Exploratoire | 2,9 vraies promotions contre 1,9, l'inverse quand les bons candidats sont rares | À confirmer par un autre agent |
+
+## Mémoire sous changement de règle, modèle local (E2b et I)
+
+400 tâches, 4 flux, règle inversée après 50 (`s3_windows.json`).
+
+| Mémoire | Avant | Après | Jetons par tâche |
+|---|---|---|---|
+| 10 derniers épisodes | 60,5 % | 54,5 % | 319 |
+| 30 derniers épisodes | 71,5 % | 33 % | 744 |
+| 30, vidée à l'alarme de `sentinel` | **77,5 %** | 53 % | 650 |
+| Épisodes gardés par `forget` | 65 % | **56,5 %** | **250** |
+
+- `sentinel` : critère tenu. Changement vu 5 à 18 tâches après, dans les 4 flux ; une alarme avant tout changement. Face à la fenêtre de 10, gain moyen de 7,8 points, intervalle de 0 à 14,8 : non concluant.
+- `forget` : **critère manqué** avant l'inversion (65 % contre 71,5 % pour 30 épisodes). Tenu après, et avec trois fois moins de jetons. Ce qui suffit à un raisonneur parfait n'est pas ce qui aide le plus ce modèle.
 
 <!-- SUITE -->
 ## Ce qui a changé d'avis en route
