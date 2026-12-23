@@ -3,8 +3,8 @@
  "order": 220,
  "id": "self_doubt",
  "title": "What a model says of its own doubt",
- "question": "Does asking a model if it is sure teach anything?",
- "summary": "Compares two signs of error on a real local model: how often its answers agree, and how likely it says its answer is right.",
+ "question": "Does a model know when it is wrong, and does a second look help?",
+ "summary": "Compares three things on a real local model: how often its answers agree, how likely it says its answer is right, and what a second look changes.",
  "equation": "gain = log loss(votes) − log loss(votes and declared doubt)",
  "findings": [
   {
@@ -39,14 +39,9 @@
    ]
   },
   {
-   "kind": "negative",
-   "text": "Asking it to check its answer changed {0} of the answers, corrected {1} and spoiled {2}. No certain gain.",
+   "kind": "result",
+   "text": "A second look helps: asked to check its answer, the model corrected {0} and spoiled {1}, out of {2} questions. A net gain of {3}, between {4} and {5}. It then does as well as the majority of five answers.",
    "values": [
-    {
-     "result": "s3_doubt",
-     "at": "/second_thought/answers_changed",
-     "as": "pct"
-    },
     {
      "result": "s3_doubt",
      "at": "/second_thought/bad_answers_corrected",
@@ -55,6 +50,37 @@
     {
      "result": "s3_doubt",
      "at": "/second_thought/good_answers_spoiled",
+     "as": "int"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/questions",
+     "as": "int"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/net",
+     "as": "pts"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/from",
+     "as": "pts"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/to",
+     "as": "pts"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "We first published the opposite about the second look: no certain gain. That collection cut the answers too early and was thrown away. In this one, {0} answers out of 960 still reached the limit.",
+   "values": [
+    {
+     "result": "s3_doubt",
+     "at": "/answers_cut",
      "as": "int"
     }
    ]
@@ -78,9 +104,8 @@
   }
  ],
  "limits": [
-  "One model, without reasoning, on short exact questions that it often misses.",
-  "Answers were cut at 40 tokens and the last number was read. When the model explained instead of answering, a middle number was kept.",
-  "A small difference, under one hundredth, cannot be excluded.",
+  "One model, without reasoning, on short exact questions.",
+  "The majority of five is wrong on ten questions only: a small use of the declared doubt cannot be excluded.",
   "A model with reasoning may judge itself better."
  ],
  "prior": [

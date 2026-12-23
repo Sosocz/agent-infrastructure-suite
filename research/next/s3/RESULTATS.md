@@ -20,8 +20,8 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 | `sentinel`, alarme | Délai moyen avant fausse alarme au moins A | Tenu : 918 pour 500 demandés | Lent sur les petites dérives, utile en vrai |
 | `forget`, oubli certifié | Aucune réponse changée ; épreuve réelle | Tenu : 11 400 réponses, 8 épisodes gardés sur 200. **Un critère réel manqué** | Une seule famille de règles |
 | `evidence`, preuve entre organisations | Au plus 5 % de fausses preuves | Tenu : 0,7 %, contre 12,6 % pour le test habituel | **À poursuivre** |
-| Doute déclaré contre votes | Gain d'au moins 0,01 pour réfuter | Gain 0,0002, de −0,006 à 0,007 : le doute déclaré n'ajoute rien ici | Ne pas payer ce module |
-| Seconde réflexion | Gain net au-dessus de 3 points | **Non concluant** : 21 corrigées, 19 gâchées sur 160 | Préférer des réponses indépendantes |
+| Doute déclaré contre votes | Gain d'au moins 0,01 pour réfuter | Gain −0,003, de −0,007 à 0,002 : le doute déclaré n'ajoute rien ici | Ne pas payer ce module |
+| Seconde réflexion | Gain net au-dessus de 3 points, intervalle positif | Tenu : 16 corrigées, 4 gâchées sur 160, +7,5 points, de 1,9 à 12,5 | **À poursuivre** : une relecture vaut cinq votes |
 | Couper le raisonnement | 20 % de jetons économisés, 10 % de perte | **Manqué** : 4 % | Sans intérêt pour ce modèle |
 | Adaptive Gate contre REUSE | Exploratoire | 2,9 vraies promotions contre 1,9, l'inverse quand les bons candidats sont rares | À confirmer par un autre agent |
 
@@ -43,9 +43,19 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 
 120 questions, raisonnement activé (`s3_reason.json`).
 
-- Réflexion complète : 120 réponses justes sur 120, 192 jetons en moyenne. Sur d'autres questions des mêmes familles, le vote de cinq réponses directes donne 29 %. Mieux vaut laisser réfléchir une fois que répéter.
+- Réflexion complète : 120 réponses justes sur 120, 192 jetons en moyenne.
+- Répéter ou réfléchir (D2, 60 mêmes questions) : une réflexion, 100 % pour 193 jetons ; majorité de trois réponses directes, 86,7 % pour 325 jetons ; une réponse directe, 84,4 % pour 109 jetons. Écart de 13,3 points, intervalle de 5 à 21,7. **Réfléchir une fois l'emporte**, règle tenue.
+- Correction : une version précédente de ce bilan annonçait 29 % pour le vote. Chiffre faux, dû à des réponses coupées à 40 jetons.
 - **Critère manqué** : 4 % de jetons économisés à perte certifiée de 10 %, pour 20 % visés. À 5 %, 1,5 %. Ce modèle s'arrête déjà de lui-même.
 - Les sondes coûtent plus qu'elles n'économisent : trois réponses concordantes, 9 % de jetons en plus.
+
+## Doute déclaré et seconde réflexion (G et K)
+
+160 questions, cinq réponses directes, 400 jetons au plus (`s3_doubt.json`).
+
+- Une réponse : 86,3 %. Relue : 93,8 %. Majorité de cinq : 93,8 %. La relecture fait donc aussi bien en deux appels.
+- Doute déclaré : aucun apport une fois les votes connus. Puissance faible, dix erreurs seulement.
+- **Correction.** Première collecte jetée, réponses coupées à 40 jetons : elle annonçait la relecture « non concluante ». Conclusion inversée par des données propres. 57 réponses sur 960 atteignent encore la limite.
 
 ## Types de cache sur grand modèle (A3)
 
@@ -66,6 +76,8 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 - **Priorité perdue.** Trois méthodes que nous pensions peu couvertes ont une antériorité directe, trouvée après mesure : certification du cache ([2609.27981](https://arxiv.org/abs/2609.27981)), contrôle des promotions ([PACE](https://arxiv.org/abs/2606.08106), [REUSE](https://arxiv.org/abs/2609.33180)), arbitre sur lot fini ([BranchCert](https://arxiv.org/abs/2611.41181), publié le 18 décembre). Chercher plus longtemps avant de coder.
 - **Mémoire.** Les leçons rédigées perdent contre les épisodes bruts. Le travail utile est de savoir lesquels montrer (`credit`), lesquels effacer (`forget`) et quand tout est périmé (`sentinel`).
 - **Preuve portable.** Notre première fusion, prudente, perd beaucoup de puissance quand des tâches sont communes (47,5 % de vraies améliorations démontrées contre 76,4 %). Écarter les tâches déjà vues rend toute la puissance (76,6 %). Ce remède a été trouvé après la première lecture : exploratoire.
+
+- **Trois collectes défectueuses le même jour**, toutes sur la lecture des réponses, pas sur la statistique : fin de réflexion perdue, réponses coupées à 12 puis à 40 jetons. Règle adoptée : compter les réponses coupées, et relire des réponses brutes avant tout calcul.
 
 ## Une infrastructure commune d'évaluation
 

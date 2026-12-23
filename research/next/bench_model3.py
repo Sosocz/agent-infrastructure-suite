@@ -308,7 +308,7 @@ def doubt():
             "net": round(mean(net), 4), "from": round(moves[100], 4), "to": round(moves[3899], 4),
             "majority_of_5": round(mean(r["kept"] == r["truth"] for r in rows), 4),
         },
-        "data": "real", "model": MODEL + ", reasoning off", "questions": len(rows), "answers_per_question": len(rows[0]["said"]),
+        "data": "real", "model": MODEL + ", reasoning off", "questions": len(rows), "answers_per_question": len(rows[0]["said"]), "answers_cut": sum(r["cut"] for r in rows),
         "right": round(mean(d[2] for d in data), 4), "log_loss": {k: round(mean(v), 4) for k, v in loss.items()},
         "gain_of_the_declared_doubt": {"gain": round(mean(gain), 4), "from": round(low, 4), "to": round(high, 4)},
         "verdict": "refuted" if mean(gain) >= 0.01 and low > 0 else "supported" if high < 0.01 else "open",

@@ -74,6 +74,8 @@ Données : modèle local, 160 questions neuves des cinq familles, cinq réponses
 Méthode : régression logistique en validation croisée par questions, part des votes seule, puis part des votes et doute déclaré. Mesure : perte logarithmique par question, intervalle bootstrap apparié à 95 %.
 Règle : gain d'au moins 0,01 avec borne basse positive, l'hypothèse « le doute n'ajoute rien » est réfutée. Borne haute sous 0,01, elle est soutenue. Sinon, elle reste ouverte.
 
+**Première collecte jetée, 23 décembre (G et K).** Limite de 40 jetons trop courte : le modèle détaille son calcul même sans raisonnement activé, et un nombre intermédiaire était lu comme réponse. Justesse affichée 23 % pour une réponse, contre 84 % sans coupure sur des questions des mêmes familles. Les conclusions publiées (« le doute n'ajoute rien », « 21 corrigées, 19 gâchées ») sont retirées. Nouvelle collecte : mêmes 160 questions, 400 jetons au plus, réponses coupées comptées. Règles de G et de K inchangées.
+
 ## H. Gain fois besoin (écrit avant lecture du journal E1)
 
 Question : sous budget de souvenirs, faut-il garder ceux dont le produit effet mesuré par usage attendu est le plus grand ? Origine : [Mattar et Daw 2018](https://www.nature.com/articles/s41593-018-0232-z), modèle du rejeu hippocampique.
