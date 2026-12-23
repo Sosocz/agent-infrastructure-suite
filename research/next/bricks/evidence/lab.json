@@ -1,0 +1,441 @@
+{
+ "lab": 1,
+ "order": 138,
+ "question": "Can several teams add up their proof without sharing their data?",
+ "summary": "Each team sends a number and the fingerprints of its tasks. The engine joins them, and never counts a shared task twice.",
+ "equation": "disjoint tasks: e = e₁ × e₂,   shared tasks: average of the products over disjoint groups,   P(e ≥ 1/α) ≤ α",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "With up to {0} teams that each go on after reading the others, a claim that is false was declared proven in {1} of draws. Redoing the usual test at each arrival: {2}. Accepting the first team that succeeds: {3}.",
+   "values": [
+    {
+     "result": "s3_evidence",
+     "at": "/teams_at_most",
+     "as": "int"
+    },
+    {
+     "result": "s3_evidence",
+     "at": "/false_proof/evidence/proven",
+     "as": "pct"
+    },
+    {
+     "result": "s3_evidence",
+     "at": "/false_proof/test_redone_on_all_data_at_each_arrival/proven",
+     "as": "pct"
+    },
+    {
+     "result": "s3_evidence",
+     "at": "/false_proof/one_team_is_enough/proven",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Safety costs power. A true gain of 10 points is proven in {0} of draws, against {1} if all raw outcomes were shared. Leaving out the tasks already used by others brings it to {2}: a remedy found after the first reading.",
+   "values": [
+    {
+     "result": "s3_evidence",
+     "at": "/true_gain_of_10_points/evidence/proven",
+     "as": "pct"
+    },
+    {
+     "result": "s3_evidence",
+     "at": "/true_gain_of_10_points/one_e_value_on_all_data/proven",
+     "as": "pct"
+    },
+    {
+     "result": "s3_evidence",
+     "at": "/true_gain_of_10_points/evidence_on_new_tasks_only_exploratory/proven",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "False claims declared proven",
+   "evidence": "real",
+   "result": "s3_evidence",
+   "at": "/false_proof",
+   "columns": [
+    {
+     "label": "Average over agents",
+     "at": "/proven",
+     "as": "pct"
+    },
+    {
+     "label": "Worst agent",
+     "at": "/most_for_one_agent",
+     "as": "pct"
+    }
+   ],
+   "note": "Outcomes of four real agents on telecom tasks, drawn again. The teams are ours. Limit: 5%.",
+   "target": 0.05
+  },
+  {
+   "kind": "bars",
+   "title": "True gains of 10 points that were proven",
+   "evidence": "real",
+   "result": "s3_evidence",
+   "at": "/true_gain_of_10_points",
+   "columns": [
+    {
+     "label": "Average over agents",
+     "at": "/proven",
+     "as": "pct"
+    }
+   ],
+   "note": "The three rules without guarantee are above because they also accept false claims."
+  }
+ ],
+ "form": [
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Accepted risk",
+   "min": 0.01,
+   "max": 0.2,
+   "step": 0.01
+  },
+  {
+   "at": "/receipts",
+   "control": "json",
+   "label": "Receipts"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Three teams, some shared tasks",
+   "payload": {
+    "alpha": 0.05,
+    "receipts": [
+     {
+      "claim": {
+       "agent": "support-v2",
+       "metric": "solved",
+       "above": 0.6
+      },
+      "by": "Lab A",
+      "tasks": [
+       "task-000",
+       "task-001",
+       "task-002",
+       "task-003",
+       "task-004",
+       "task-005",
+       "task-006",
+       "task-007",
+       "task-008",
+       "task-009",
+       "task-010",
+       "task-011",
+       "task-012",
+       "task-013",
+       "task-014",
+       "task-015",
+       "task-016",
+       "task-017",
+       "task-018",
+       "task-019",
+       "task-020",
+       "task-021",
+       "task-022",
+       "task-023",
+       "task-024",
+       "task-025",
+       "task-026",
+       "task-027",
+       "task-028",
+       "task-029",
+       "task-030",
+       "task-031",
+       "task-032",
+       "task-033",
+       "task-034",
+       "task-035",
+       "task-036",
+       "task-037",
+       "task-038",
+       "task-039"
+      ],
+      "e": 6.2
+     },
+     {
+      "claim": {
+       "agent": "support-v2",
+       "metric": "solved",
+       "above": 0.6
+      },
+      "by": "Lab B",
+      "tasks": [
+       "task-030",
+       "task-031",
+       "task-032",
+       "task-033",
+       "task-034",
+       "task-035",
+       "task-036",
+       "task-037",
+       "task-038",
+       "task-039",
+       "task-040",
+       "task-041",
+       "task-042",
+       "task-043",
+       "task-044",
+       "task-045",
+       "task-046",
+       "task-047",
+       "task-048",
+       "task-049",
+       "task-050",
+       "task-051",
+       "task-052",
+       "task-053",
+       "task-054",
+       "task-055",
+       "task-056",
+       "task-057",
+       "task-058",
+       "task-059",
+       "task-060",
+       "task-061",
+       "task-062",
+       "task-063",
+       "task-064",
+       "task-065",
+       "task-066",
+       "task-067",
+       "task-068",
+       "task-069"
+      ],
+      "e": 4.1
+     },
+     {
+      "claim": {
+       "agent": "support-v2",
+       "metric": "solved",
+       "above": 0.6
+      },
+      "by": "Lab C",
+      "tasks": [
+       "task-070",
+       "task-071",
+       "task-072",
+       "task-073",
+       "task-074",
+       "task-075",
+       "task-076",
+       "task-077",
+       "task-078",
+       "task-079",
+       "task-080",
+       "task-081",
+       "task-082",
+       "task-083",
+       "task-084",
+       "task-085",
+       "task-086",
+       "task-087",
+       "task-088",
+       "task-089",
+       "task-090",
+       "task-091",
+       "task-092",
+       "task-093",
+       "task-094",
+       "task-095",
+       "task-096",
+       "task-097",
+       "task-098",
+       "task-099",
+       "task-100",
+       "task-101",
+       "task-102",
+       "task-103",
+       "task-104",
+       "task-105",
+       "task-106",
+       "task-107",
+       "task-108",
+       "task-109"
+      ],
+      "e": 3.5
+     }
+    ]
+   }
+  },
+  {
+   "name": "The same receipt sent twice",
+   "payload": {
+    "alpha": 0.05,
+    "receipts": [
+     {
+      "claim": {
+       "agent": "support-v2",
+       "metric": "solved",
+       "above": 0.6
+      },
+      "by": "Lab A",
+      "tasks": [
+       "task-000",
+       "task-001",
+       "task-002",
+       "task-003",
+       "task-004",
+       "task-005",
+       "task-006",
+       "task-007",
+       "task-008",
+       "task-009",
+       "task-010",
+       "task-011",
+       "task-012",
+       "task-013",
+       "task-014",
+       "task-015",
+       "task-016",
+       "task-017",
+       "task-018",
+       "task-019",
+       "task-020",
+       "task-021",
+       "task-022",
+       "task-023",
+       "task-024",
+       "task-025",
+       "task-026",
+       "task-027",
+       "task-028",
+       "task-029",
+       "task-030",
+       "task-031",
+       "task-032",
+       "task-033",
+       "task-034",
+       "task-035",
+       "task-036",
+       "task-037",
+       "task-038",
+       "task-039"
+      ],
+      "e": 6.2
+     },
+     {
+      "claim": {
+       "agent": "support-v2",
+       "metric": "solved",
+       "above": 0.6
+      },
+      "by": "Lab A again",
+      "tasks": [
+       "task-000",
+       "task-001",
+       "task-002",
+       "task-003",
+       "task-004",
+       "task-005",
+       "task-006",
+       "task-007",
+       "task-008",
+       "task-009",
+       "task-010",
+       "task-011",
+       "task-012",
+       "task-013",
+       "task-014",
+       "task-015",
+       "task-016",
+       "task-017",
+       "task-018",
+       "task-019",
+       "task-020",
+       "task-021",
+       "task-022",
+       "task-023",
+       "task-024",
+       "task-025",
+       "task-026",
+       "task-027",
+       "task-028",
+       "task-029",
+       "task-030",
+       "task-031",
+       "task-032",
+       "task-033",
+       "task-034",
+       "task-035",
+       "task-036",
+       "task-037",
+       "task-038",
+       "task-039"
+      ],
+      "e": 6.2
+     }
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Proven",
+   "at": "/proven",
+   "as": "yes"
+  },
+  {
+   "label": "Joint evidence",
+   "at": "/e",
+   "as": "num"
+  },
+  {
+   "label": "Needed",
+   "at": "/needed",
+   "as": "num"
+  },
+  {
+   "label": "If shared tasks were ignored",
+   "at": "/product_if_overlap_were_ignored",
+   "as": "num"
+  },
+  {
+   "label": "Distinct tasks",
+   "at": "/distinct_tasks",
+   "as": "int"
+  },
+  {
+   "label": "Tasks counted twice",
+   "at": "/tasks_counted_twice",
+   "as": "int"
+  },
+  {
+   "label": "Parts",
+   "at": "/parts",
+   "as": "table"
+  }
+ ],
+ "limits": [
+  "Nothing proves here that a receipt is honest. Signatures and independent observers are a separate need, covered by AIS certificates.",
+  "A hidden failed attempt is not visible: teams must announce their receipts before running.",
+  "The mathematics are published. The exchange format is ours, and our search for a similar one was short."
+ ],
+ "prior": [
+  [
+   "Safe testing, Grünwald, de Heide and Koolen 2019",
+   "https://arxiv.org/abs/1906.07801"
+  ],
+  [
+   "The only admissible way of merging e-values, Wang 2024",
+   "https://arxiv.org/abs/2409.19888"
+  ],
+  [
+   "Evidence reconstructability, 2026",
+   "https://arxiv.org/abs/2607.12469"
+  ]
+ ],
+ "bench": [
+  "bench_evidence.py"
+ ]
+}

@@ -205,3 +205,32 @@ def test_forget_deletion_changes_no_answer_now_or_later():
                 small = [full[i] for i in dates]
                 for x in (0.5, 1, 1.5, 2, 2.5, 3, 3.5):
                     assert f.answer(full, list(range(len(full))), x) == f.answer(small, dates, x)
+
+
+def test_evidence_joint_value_has_mean_at_most_one_even_with_shared_tasks():
+    """Exact, by enumeration of all outcomes of six tasks at the bar. The third receipt shares tasks with the others."""
+    from itertools import product
+
+    v = engine("evidence")
+    owned = ([0, 1, 2], [3, 4], [2, 3, 5])
+    total = 0.0
+    for ys in product((0, 1), repeat=6):
+        receipts = [
+            {
+                "claim": "c",
+                "by": str(i),
+                "tasks": [str(t) for t in ts],
+                "e": v.betting([ys[t] for t in ts], 0.3),
+            }
+            for i, ts in enumerate(owned)
+        ]
+        total += v.combine(receipts, 0.05)["e"] * 0.3 ** sum(ys) * 0.7 ** (6 - sum(ys))
+    assert total == pytest.approx(1)
+
+
+def test_evidence_refuses_mixed_claims_and_ignores_a_repeated_receipt():
+    v = engine("evidence")
+    r = {"claim": "c", "by": "a", "tasks": ["1", "2"], "e": 5.0}
+    assert v.combine([r, r], 0.05)["e"] == pytest.approx(5)
+    with pytest.raises(ValueError, match="different_claims"):
+        v.combine([r, r | {"claim": "d"}], 0.05)

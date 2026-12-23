@@ -30,6 +30,8 @@ Antériorités trouvées ensuite : [PACE](https://arxiv.org/abs/2606.08106) (e-p
 
 **B2, mémoire des évaluations (ajouté avant mesure).** Les résultats d'anciens agents sur les mêmes tâches prédisent-ils assez la difficulté pour payer moins d'essais ? Un troisième pari porte sur l'écart entre le nouveau score et la moyenne des anciens, connue pour tout le lot. Toute prédiction fixée avant les essais garde la garantie, même fausse. C'est une variable de contrôle classique ; CELEUS utilise un prédicteur appris. Critère : au moins 3 points d'essais économisés de plus que `referee` sans historique, et au plus 1 point perdu quand l'historique est tiré au hasard.
 
+**Antériorité trouvée après mesure, 23 décembre.** [BranchCert](https://arxiv.org/abs/2611.41181) (Wang et al., version du 18 décembre 2026) : lot fini, ordre commun, suites de confiance sans remise, parent payé une seule fois, et prédiction par l'historique qui garde la garantie. C'est `referee` et B2, avec une décision sur tout un lot de candidats en plus. Leur prédicteur, fondé sur les tours précédents d'une même boucle, divise le coût par deux (19,4 % contre 39,9 % des cases lues). Le nôtre, moyenne d'autres modèles, gagne 2 points. `referee` n'est donc pas une contribution nouvelle, mais une réalisation indépendante de la même idée.
+
 ## C. Plafond des votes (`horizon`, option `votes`)
 
 Question : interroger plus de fois le même modèle peut-il encore aider, ou faut-il un meilleur modèle ?
@@ -81,3 +83,12 @@ Question : quand peut-on effacer un épisode ? Réponse formelle classique : deu
 Prototype : questions déclarées de la forme « que donne la règle pour x ? », règles à seuil sur un nombre. Un épisode est effaçable si aucune règle encore possible n'est exclue par lui seul. Pour le changement de règle, la mémoire garde aussi les épisodes nécessaires à toute règle valable depuis une date t, pour chaque t parmi un nombre borné de reculs déclarés.
 Critères : par énumération, mêmes réponses qu'avec tous les épisodes, pour toute suite future ; part d'épisodes gardés publiée ; contre-exemple publié si la règle réelle sort de la famille déclarée.
 Épreuve réelle, ajoutée à E2b avant son lancement : quatrième mémoire, seulement les épisodes que `forget` garde, sans limite de nombre, même texte. Critère : au moins aussi bien que la fenêtre de 30 avant l'inversion et que la fenêtre de 10 après (marge 3 points), avec moins de jetons que la fenêtre de 30.
+
+## J. Preuve portable entre organisations (`evidence`, écrit avant mesure)
+
+Problème : trois équipes évaluent le même agent. Comment réunir leurs résultats sans échanger les données, sans compter deux fois une tâche, et sans perdre la garantie quand chacune décide de continuer au vu des autres ?
+Antériorités : le produit de e-valeurs indépendantes reste valide sous continuation facultative ([Grünwald, de Heide et Koolen](https://arxiv.org/abs/1906.07801)), la méta-analyse vivante en découle ([ALL-IN](https://ir.cwi.nl/pub/35891)), et la moyenne pondérée est la seule fusion admissible sous dépendance quelconque ([Wang 2024](https://arxiv.org/abs/2409.19888)). [2607.12469](https://arxiv.org/abs/2607.12469) mesure la reconstructibilité des preuves, sans e-valeur. Je n'ai pas trouvé de format de reçu qui porte la e-valeur, l'affirmation testée et l'empreinte des tâches ; la recherche a été courte.
+Méthode : un reçu contient l'affirmation, la e-valeur, l'empreinte de chaque tâche, l'auteur. Reçus aux tâches disjointes : produit. Reçus qui partagent des tâches : moyenne, à poids fixés par le nombre de tâches, des produits sur les groupes disjoints maximaux. Affirmations différentes : refus.
+Données : essais réels tau2, télécoms, une tâche tirée avec remise pour chaque observation, score recentré à la frontière pour mesurer les fausses preuves. Jusqu'à six équipes de 40 tâches, un tiers de tâches communes avec l'équipe précédente, arrêt dès que la preuve suffit.
+Références : test z refait sur les données réunies à chaque arrivée ; une équipe suffit si son propre test passe à 5 % ; produit qui ignore les tâches communes.
+Critères : au plus 5 % de fausses preuves pour `evidence` ; part de vraies améliorations de 10 points démontrées publiée face aux références, perte comprise.

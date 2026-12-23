@@ -108,6 +108,11 @@
      "as": "pct"
     },
     {
+     "label": "Sets compared, exploratory",
+     "at": "/sets_compared_exploratory",
+     "as": "pct"
+    },
+    {
      "label": "Best, known afterwards",
      "at": "/best_in_hindsight",
      "as": "pct"
@@ -4316,7 +4321,8 @@
  "limits": [
   "The draw must be honest and its probability recorded.",
   "The effect is an average over the tasks where the item was proposed, with the other items drawn at random.",
-  "A memory that has no effect is never proved useless: it stays undecided."
+  "A memory that has no effect is never proved useless: it stays undecided.",
+  "Two copies of the same note share its effect. Comparing whole sets corrects this, but only while few notes compete for the same task."
  ],
  "prior": [
   [

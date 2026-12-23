@@ -402,9 +402,14 @@
  "limits": [
   "The order of the tasks must be random and fixed before the first result.",
   "The verdict is about this suite, run once. It says nothing about other tasks.",
-  "The old version must have been run on the whole suite."
+  "The old version must have been run on the whole suite.",
+  "Not new: BranchCert decides a whole batch of candidates with the same guarantee, and its use of past scores saves more than ours."
  ],
  "prior": [
+  [
+   "BranchCert: pay once, certify every round, 2026. Same idea, found after our measures",
+   "https://arxiv.org/abs/2611.41181"
+  ],
   [
    "Confidence sequences for sampling without replacement, Waudby-Smith and Ramdas 2020",
    "https://arxiv.org/abs/2006.04347"
