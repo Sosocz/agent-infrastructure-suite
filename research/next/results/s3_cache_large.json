@@ -1,0 +1,39 @@
+{
+ "data": "real",
+ "files": 60,
+ "model": "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local",
+ "prompt_tokens": 2049,
+ "question": "which function is defined right after this one",
+ "types": {
+  "f16": {
+   "answer_changed": 0,
+   "good_answers_lost": 0,
+   "right": 0.7167,
+   "seconds": 241.6
+  },
+  "f16b": {
+   "answer_changed": 0.1167,
+   "good_answers_lost": 1,
+   "right": 0.7,
+   "seconds": 240.2
+  },
+  "q4_0": {
+   "answer_changed": 0.1833,
+   "good_answers_lost": 3,
+   "right": 0.6833,
+   "seconds": 244.4
+  },
+  "q5_0": {
+   "answer_changed": 0.1333,
+   "good_answers_lost": 0,
+   "right": 0.7167,
+   "seconds": 240.9
+  },
+  "q8_0": {
+   "answer_changed": 0.0833,
+   "good_answers_lost": 0,
+   "right": 0.75,
+   "seconds": 240.6
+  }
+ }
+}

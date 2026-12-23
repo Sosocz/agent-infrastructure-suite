@@ -205,3 +205,50 @@ def test_forget_deletion_changes_no_answer_now_or_later():
                 small = [full[i] for i in dates]
                 for x in (0.5, 1, 1.5, 2, 2.5, 3, 3.5):
                     assert f.answer(full, list(range(len(full))), x) == f.answer(small, dates, x)
+
+
+def test_evidence_joint_value_has_mean_at_most_one_even_with_shared_tasks():
+    """Exact, by enumeration of all outcomes of six tasks at the bar. The third receipt shares tasks with the others."""
+    from itertools import product
+
+    v = engine("evidence")
+    owned = ([0, 1, 2], [3, 4], [2, 3, 5])
+    total = 0.0
+    for ys in product((0, 1), repeat=6):
+        receipts = [
+            {
+                "claim": "c",
+                "by": str(i),
+                "tasks": [str(t) for t in ts],
+                "e": v.betting([ys[t] for t in ts], 0.3),
+            }
+            for i, ts in enumerate(owned)
+        ]
+        total += v.combine(receipts, 0.05)["e"] * 0.3 ** sum(ys) * 0.7 ** (6 - sum(ys))
+    assert total == pytest.approx(1)
+
+
+def test_evidence_refuses_mixed_claims_and_ignores_a_repeated_receipt():
+    v = engine("evidence")
+    r = {"claim": "c", "by": "a", "tasks": ["1", "2"], "e": 5.0}
+    assert v.combine([r, r], 0.05)["e"] == pytest.approx(5)
+    with pytest.raises(ValueError, match="different_claims"):
+        v.combine([r, r | {"claim": "d"}], 0.05)
+
+
+def test_credit_choice_leaves_out_copies_and_follows_use():
+    """Two kinds of tasks with exact outcomes. "a" and its copy "b" are worth the same once, "z" harms."""
+    from itertools import product
+
+    c, log = engine("credit"), []
+    for a, b, z in product((True, False), repeat=3):
+        log += [
+            {"y": max(0, int(a or b) - 0.5 * z), "shown": {"a": a, "b": b, "z": z}, "q": 0.5}
+        ] * 3
+    for n in (True, False):
+        log += [{"y": float(n), "shown": {"n": n}, "q": 0.5}] * 4
+    assert c.choose(log, 1)["items"] in (["a"], ["b"])
+    two = c.choose(log, 4)
+    assert len(two["items"]) == 2
+    assert "n" in two["items"]
+    assert two["expected_on_the_log"] == pytest.approx(1)

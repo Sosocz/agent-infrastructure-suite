@@ -35,14 +35,26 @@ def value(table, need, chosen):
     return total
 
 
-if __name__ == "__main__":
-    log = json.loads((HERE / "data" / "credit-local.json").read_text(encoding="utf-8"))
-    e, rng = engine("credit"), random.Random(SEED)
-    got, unseen = {b: {k: [] for k in (*RULES, "best_in_hindsight")} for b in BUDGETS}, 0
-    items = sorted({i for r in log for i in r["shown"]})
+def greedy(table, need, items, budget):
+    best, left = [], list(items)
+    for _ in range(budget):
+        options = [(v, i) for i in left if (v := value(table, need, [*best, i])) is not None]
+        now = value(table, need, best)
+        if not options or (now is not None and max(options)[0] <= now):
+            break
+        best.append(max(options)[1])
+        left.remove(best[-1])
+    return best
+
+
+def judge(split):
+    """split(rng) -> rows to learn from, rows to judge on."""
+    rng, names = random.Random(SEED), (*RULES, "sets_compared", "best_in_hindsight")
+    e, unseen = engine("credit"), 0
+    got = {b: {k: [] for k in names} for b in BUDGETS}
     for _ in range(PROFILES):
-        mix = rng.sample(log, len(log))
-        learn, test = mix[: len(mix) // 2], tables(mix[len(mix) // 2 :])
+        learn, late = split(rng)
+        test, items = tables(late), sorted({i for r in learn for i in r["shown"]})
         effect = {i: v["effect"] for i, v in e.credit(learn, 0.05, 0.5)["items"].items()}
         weights = {s: rng.random() ** 2 + 0.02 for s in test}  # uneven use of the services
         need = {s: w / sum(weights.values()) for s, w in weights.items()}
@@ -53,27 +65,36 @@ if __name__ == "__main__":
             "random": {i: rng.random() for i in items},
         }
         for b in BUDGETS:
-            row = {}
-            for k, s in score.items():
-                order = sorted(items, key=s.get, reverse=True)[:b]
-                row[k] = value(test, need, [i for i in order if s[i] > 0])
-            best, left = [], list(items)  # greedy, on the judged half itself
-            for _ in range(b):
-                options = [(v, i) for i in left if (v := value(test, need, [*best, i])) is not None]
-                now = value(test, need, best)
-                if not options or (now is not None and max(options)[0] <= now):
-                    break
-                best.append(max(options)[1])
-                left.remove(best[-1])
-            row["best_in_hindsight"] = value(test, need, best)
+            row = {
+                k: value(test, need, [i for i in sorted(items, key=s.get, reverse=True)[:b] if s[i] > 0])
+                for k, s in score.items()
+            }  # fmt: skip
+            # added after the first reading of the first log: whole sets are compared, so copies are seen
+            row["sets_compared"] = value(test, need, greedy(tables(learn), need, items, b))
+            row["best_in_hindsight"] = value(test, need, greedy(test, need, items, b))
             if None in row.values():
                 unseen += 1
                 continue
             for k, v in row.items():
                 got[b][k].append(v)
-    save("s3_need", {
-        "data": "real", "tasks": len(log), "profiles_of_use": PROFILES, "draws_dropped_for_an_unseen_cell": unseen,
+    return {
+        "draws_dropped_for_an_unseen_cell": unseen,
         "success_by_budget": {f"{b} notes": {k: round(mean(v), 4) for k, v in r.items()} for b, r in got.items()},
-        "mean_success": {k: round(mean(x for r in got.values() for x in r[k]), 4) for k in got[1]},
-        "note": "best_in_hindsight looks at the judged half: it is optimistic",
-    })  # fmt: skip
+        "mean_success": {k: round(mean(x for r in got.values() for x in r[k]), 4) for k in names},
+    }  # fmt: skip
+
+
+if __name__ == "__main__":
+    read = lambda name: json.loads((HERE / "data" / f"{name}.json").read_text(encoding="utf-8"))
+    log = read("credit-local")
+
+    def halves(rng):
+        mix = rng.sample(log, len(log))
+        return mix[: len(mix) // 2], mix[len(mix) // 2 :]
+
+    out = {"data": "real", "tasks": len(log), "profiles_of_use": PROFILES} | judge(halves)
+    out["note"] = "best_in_hindsight looks at the judged half: it is optimistic"
+    if (HERE / "data" / "confirm-local.json").exists():
+        new = read("confirm-local")
+        out["confirmation"] = {"new_tasks": len(new)} | judge(lambda rng: (log, new))
+    save("s3_need", out)

@@ -1,0 +1,103 @@
+{
+ "lab": 1,
+ "order": 220,
+ "id": "self_doubt",
+ "title": "What a model says of its own doubt",
+ "question": "Does asking a model if it is sure teach anything?",
+ "summary": "Compares two signs of error on a real local model: how often its answers agree, and how likely it says its answer is right.",
+ "equation": "gain = log loss(votes) − log loss(votes and declared doubt)",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "Once five repeated answers are known, the declared doubt adds nothing: a gain of {0} per question, between {1} and {2}. The votes alone predict errors: {3}, against {4} for the average rate.",
+   "values": [
+    {
+     "result": "s3_doubt",
+     "at": "/gain_of_the_declared_doubt/gain",
+     "as": "num"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/gain_of_the_declared_doubt/from",
+     "as": "num"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/gain_of_the_declared_doubt/to",
+     "as": "num"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/log_loss/votes",
+     "as": "num"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/log_loss/average_rate",
+     "as": "num"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Asking it to check its answer changed {0} of the answers, corrected {1} and spoiled {2}. No certain gain.",
+   "values": [
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/answers_changed",
+     "as": "pct"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/bad_answers_corrected",
+     "as": "int"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/good_answers_spoiled",
+     "as": "int"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Error of each predictor, lower is better",
+   "evidence": "real",
+   "result": "s3_doubt",
+   "at": "/log_loss",
+   "columns": [
+    {
+     "label": "Log loss per question",
+     "at": "",
+     "as": "num"
+    }
+   ],
+   "note": "160 questions with a computable answer, five answers each, reasoning off, ten-fold cross-validation."
+  }
+ ],
+ "limits": [
+  "One model, without reasoning, on short exact questions that it often misses.",
+  "Answers were cut at 40 tokens and the last number was read. When the model explained instead of answering, a middle number was kept.",
+  "A small difference, under one hundredth, cannot be excluded.",
+  "A model with reasoning may judge itself better."
+ ],
+ "prior": [
+  [
+   "Language models (mostly) know what they know, 2022",
+   "https://arxiv.org/abs/2207.05221"
+  ],
+  [
+   "Evidence for limited metacognition in language models",
+   "https://arxiv.org/abs/2509.21545"
+  ],
+  [
+   "Causal evidence for confidence-driven abstention, 2026",
+   "https://arxiv.org/abs/2603.22161"
+  ]
+ ],
+ "bench": [
+  "bench_model3.py"
+ ]
+}

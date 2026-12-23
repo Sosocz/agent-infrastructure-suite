@@ -1,14 +1,22 @@
 {
- "id": "credit",
- "version": "0.1.0",
- "title": "Which memory causes success",
- "status": "experimental",
- "contract": 1,
- "input": ["log", "alpha"],
- "output": ["items", "keep", "remove", "undecided"],
- "guarantee": "statistical, all items together, at every time",
- "dependencies": [],
- "timeout_seconds": 20,
- "data_access": "none",
- "can_execute": false
+  "id": "credit",
+  "version": "0.2.0",
+  "title": "Which memory causes success",
+  "status": "experimental",
+  "contract": 1,
+  "input": [
+    "log",
+    "alpha"
+  ],
+  "output": [
+    "items",
+    "keep",
+    "remove",
+    "undecided"
+  ],
+  "guarantee": "statistical, all items together, at every time",
+  "dependencies": [],
+  "timeout_seconds": 20,
+  "data_access": "none",
+  "can_execute": false
 }

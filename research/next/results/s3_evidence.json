@@ -1,0 +1,73 @@
+{
+ "agents": 4,
+ "data": "real",
+ "draws_per_agent": 400,
+ "false_proof": {
+  "evidence": {
+   "most_for_one_agent": 0.0125,
+   "proven": 0.0069,
+   "teams_needed": 2.82
+  },
+  "evidence_on_new_tasks_only_exploratory": {
+   "most_for_one_agent": 0.0175,
+   "proven": 0.0112,
+   "teams_needed": 2.94
+  },
+  "one_e_value_on_all_data": {
+   "most_for_one_agent": 0.0125,
+   "proven": 0.0094,
+   "teams_needed": 3
+  },
+  "one_team_is_enough": {
+   "most_for_one_agent": 0.2825,
+   "proven": 0.25,
+   "teams_needed": 3.46
+  },
+  "product_ignoring_shared_tasks": {
+   "most_for_one_agent": 0.0475,
+   "proven": 0.0306,
+   "teams_needed": 3.47
+  },
+  "test_redone_on_all_data_at_each_arrival": {
+   "most_for_one_agent": 0.135,
+   "proven": 0.1256,
+   "teams_needed": 2.57
+  }
+ },
+ "note": "one_e_value_on_all_data needs everyone to share raw outcomes: it is what a single organisation could do",
+ "tasks_per_team": 40,
+ "tasks_shared_with_the_previous_team": 13,
+ "teams_at_most": 6,
+ "true_gain_of_10_points": {
+  "evidence": {
+   "most_for_one_agent": 0.54,
+   "proven": 0.475,
+   "teams_needed": 3.28
+  },
+  "evidence_on_new_tasks_only_exploratory": {
+   "most_for_one_agent": 0.835,
+   "proven": 0.7662,
+   "teams_needed": 3.17
+  },
+  "one_e_value_on_all_data": {
+   "most_for_one_agent": 0.8225,
+   "proven": 0.7644,
+   "teams_needed": 3.23
+  },
+  "one_team_is_enough": {
+   "most_for_one_agent": 0.97,
+   "proven": 0.945,
+   "teams_needed": 2.04
+  },
+  "product_ignoring_shared_tasks": {
+   "most_for_one_agent": 0.8775,
+   "proven": 0.8019,
+   "teams_needed": 3.02
+  },
+  "test_redone_on_all_data_at_each_arrival": {
+   "most_for_one_agent": 0.9925,
+   "proven": 0.98,
+   "teams_needed": 2.06
+  }
+ }
+}

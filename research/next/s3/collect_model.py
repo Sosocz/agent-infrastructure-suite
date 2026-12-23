@@ -94,18 +94,23 @@ def route(service, urgent, shown, rng):
     return int(found == [yes if urgent else no]), use["prompt_tokens"] + use["completion_tokens"]
 
 
-def credit(calls=1200):
+def credit(calls=1200, name="credit"):
     """Ordinary use: each note of the service is shown with probability one half."""
 
     def one(t):
-        rng = random.Random(f"{SEED}credit{t}")
+        rng = random.Random(f"{SEED}{name}{t}")
         service = rng.choice(list(RULES))
         shown = {i: rng.random() < 0.5 for i in NOTES[service]}
         y, tokens = route(service, rng.random() < 0.5, {i for i, a in shown.items() if a}, rng)
         return {"y": y, "shown": shown, "q": 0.5, "tokens": tokens}
 
     with ThreadPoolExecutor(4) as pool:
-        write("credit-local", list(pool.map(one, range(calls))))
+        write(f"{name}-local", list(pool.map(one, range(calls))))
+
+
+def confirm():
+    """New draws, for the confirmation of section H."""
+    credit(600, "confirm")
 
 
 def effects(pairs=24):
@@ -131,7 +136,7 @@ def effects(pairs=24):
 CUTS, LONGEST = (32, 64, 128, 256, 512, 1024), 2048
 
 
-def reason(count=12):
+def reason(count=24):
     families, jobs = ("arithmetic", "letters", "dates", "ranking", "story"), []
     for family in families:
         rng = random.Random(f"{SEED}reason{family}")
@@ -147,8 +152,10 @@ def reason(count=12):
         )["prompt"]
         body = {"temperature": 0, "cache_prompt": True, "return_tokens": True}
         full = post("/completion", body | {"prompt": head, "n_predict": LONGEST})
-        tokens, closed = full["tokens"], "</think>" in full["content"]
-        words, _, tail = full["content"].partition("</think>")
+        # "</think>" is a special token: the server leaves it out of "content", not out of the tokens
+        tokens, whole = full["tokens"], post("/detokenize", {"tokens": full["tokens"]})["content"]
+        words, _, tail = whole.partition("</think>")
+        closed, tail = "</think>" in whole, tail.replace("<|im_end|>", "")
         thought = post("/tokenize", {"content": words})["tokens"]
         answers = {}
         for cut in CUTS:
@@ -165,7 +172,7 @@ def reason(count=12):
             }
         return {
             "id": name, "family": family, "truth": str(truth), "thinking": len(thought), "total": len(tokens),
-            "closed": closed, "final": number(tail) if closed else "none", "cuts": answers,
+            "closed": closed, "final": number(tail) if closed else "none", "tail": tail, "cuts": answers,
         }  # fmt: skip
 
     path = ROOT / "data" / "reason-local.jsonl"
@@ -175,21 +182,53 @@ def reason(count=12):
             f.flush()
 
 
+def direct(count=12, votes=3):
+    """The questions of `reason`, answered without reasoning. Long enough answers: nothing is cut."""
+    jobs = []
+    for family in ("arithmetic", "letters", "dates", "ranking", "story"):
+        rng = random.Random(f"{SEED}reason{family}")
+        jobs += [(f"{family}-{i}", family, *question(family, rng)) for i in range(count)]
+
+    def one(job):
+        name, family, text, truth = job
+        got = [
+            ask(
+                [{"role": "user", "content": text + " Finish with the number only."}],
+                400,
+                1.0,
+                SEED + s,
+            )
+            for s in range(votes)
+        ]
+        return {"id": name, "family": family, "truth": str(truth), "said": [number(t) for t, _ in got],
+                "tokens": [u["completion_tokens"] for _, u in got]}  # fmt: skip
+
+    with ThreadPoolExecutor(4) as pool:
+        write("direct-local", list(pool.map(one, jobs)))
+
+
 def number(text, first=False):
     found = re.findall(r"-?\d+", text.replace(",", ""))
     return "none" if not found else found[0 if first else -1]
 
 
 # ---------------------------------------------------------------- A3: cache types on the large model
+COMMIT = "3a68bd6"
+
+
 def cache(kind, count=60, size=2000):
     """A real source file, then: which function is defined right after this one? One right answer, read in the file."""
-    root, jobs = ROOT.parents[1], []
-    names = subprocess.run(
-        ["git", "ls-files", "*.py"], cwd=root, capture_output=True, text=True, check=True
-    ).stdout.split()
+
+    def git(*args):
+        return subprocess.run(
+            ["git", *args], cwd=ROOT.parents[1], capture_output=True, encoding="utf-8", errors="ignore", check=True
+        ).stdout  # fmt: skip
+
+    jobs = []  # files read at one fixed commit: every cache type sees the same text
+    names = [n for n in git("ls-tree", "-r", "--name-only", COMMIT).split() if n.endswith(".py")]
     random.Random(SEED).shuffle(names)
     for name in names:
-        text = root.joinpath(name).read_text(encoding="utf-8", errors="ignore")
+        text = git("show", f"{COMMIT}:{name}")
         ids = post("/tokenize", {"content": text})["tokens"]
         if len(ids) < size:
             continue
@@ -248,13 +287,18 @@ def doubt(count=32, votes=5):
             for s in range(votes)
         ]
         kept = max(said, key=said.count)
+        again = number(ask([  # section K: the first answer, reconsidered
+            {"role": "user", "content": text + " Answer with the number only."},
+            {"role": "assistant", "content": said[0]},
+            {"role": "user", "content": "Check your answer again. Keep it if it is right, correct it if it is wrong. Answer with the number only."},
+        ], 40, 1.0, SEED + 99)[0])  # fmt: skip
         head = post("/apply-template", {
             "messages": [{"role": "user", "content": f"{text}\nProposed answer: {kept}.\nIs the proposed answer correct? Reply yes or no."}],
             "chat_template_kwargs": {"enable_thinking": False},
         })["prompt"]  # fmt: skip
         got = post("/completion", {"prompt": head, "n_predict": 1, "temperature": 0, "n_probs": 20})
         first = got["completion_probabilities"][0]["top_logprobs"]
-        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept,
+        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept, "again": again,
                 "first": [[t["token"], t["logprob"]] for t in first]}  # fmt: skip
 
     with ThreadPoolExecutor(4) as pool:

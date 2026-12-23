@@ -32,6 +32,48 @@
    ]
   },
   {
+   "kind": "result",
+   "text": "Given only these episodes, a real local model solves {0} of the tasks after the rule changes, against {1} with the last ten, for {2} tokens per task instead of {3}.",
+   "values": [
+    {
+     "result": "s3_windows",
+     "at": "/arms/live_episodes/after_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_10/after_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/live_episodes/tokens_per_task",
+     "as": "int"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_10/tokens_per_task",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Before the change it stays below a memory of thirty episodes: {0} against {1}. Target missed. What is enough for a perfect reasoner is not what helps this model most.",
+   "values": [
+    {
+     "result": "s3_windows",
+     "at": "/arms/live_episodes/before_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s3_windows",
+     "at": "/arms/last_30/before_the_change",
+     "as": "pct"
+    }
+   ]
+  },
+  {
    "kind": "negative",
    "text": "It protects the answers, not their truth. When the real rule is outside the declared family, the next task is answered right {0} of the time, and what was deleted can no longer correct that. With 5% of wrong labels: {1}, against {2}.",
    "values": [
@@ -54,6 +96,26 @@
   }
  ],
  "figures": [
+  {
+   "kind": "bars",
+   "title": "Tasks solved by a real local model, by kind of memory",
+   "evidence": "real",
+   "result": "s3_windows",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Before the rule changes",
+     "at": "/before_the_change",
+     "as": "pct"
+    },
+    {
+     "label": "After",
+     "at": "/after_the_change",
+     "as": "pct"
+    }
+   ],
+   "note": "400 invented routing tasks, 4 streams, rule reversed after 50 tasks. last 10 or 30: raw episodes shown. live episodes: only those that Forget keeps."
+  },
   {
    "kind": "bars",
    "title": "Episodes kept, out of 200",
@@ -393,6 +455,7 @@
   ]
  ],
  "bench": [
-  "bench_forget.py"
+  "bench_forget.py",
+  "bench_model3.py"
  ]
 }

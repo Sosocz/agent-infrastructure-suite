@@ -1,0 +1,94 @@
+{
+ "certified": {
+  "at most 10% lost": {
+   "certified_choice": {
+    "answers": 1,
+    "promise_broken": 0,
+    "tokens_saved": 0.0418
+   },
+   "only_agreement": {
+    "answers": 1,
+    "promise_broken": 0,
+    "tokens_saved": -0.1002
+   },
+   "only_budget": {
+    "answers": 1,
+    "promise_broken": 0,
+    "tokens_saved": 0.0418
+   }
+  },
+  "at most 5% lost": {
+   "certified_choice": {
+    "answers": 0,
+    "promise_broken": 0,
+    "tokens_saved": 0.0
+   },
+   "only_agreement": {
+    "answers": 1,
+    "promise_broken": 0,
+    "tokens_saved": -0.1427
+   },
+   "only_budget": {
+    "answers": 1,
+    "promise_broken": 0.055,
+    "tokens_saved": 0.0148
+   }
+  }
+ },
+ "data": "real",
+ "full_reasoning": {
+  "mean_tokens": 192.2,
+  "not_finished_at_2048": 0,
+  "right": 1
+ },
+ "model": "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning on, temperature 0",
+ "note": "halves are drawn again from the same questions: the noise of the test half counts against the promise",
+ "questions": 120,
+ "rules": {
+  "agreement:2": {
+   "lost": 0.2,
+   "right": 0.8,
+   "tokens_saved": 0.2348
+  },
+  "agreement:3": {
+   "lost": 0.0167,
+   "right": 0.9833,
+   "tokens_saved": -0.0876
+  },
+  "agreement:4": {
+   "lost": 0,
+   "right": 1,
+   "tokens_saved": -0.1711
+  },
+  "budget:1024": {
+   "lost": 0,
+   "right": 1,
+   "tokens_saved": 0.0
+  },
+  "budget:128": {
+   "lost": 0.1917,
+   "right": 0.8083,
+   "tokens_saved": 0.3693
+  },
+  "budget:256": {
+   "lost": 0.0333,
+   "right": 0.9667,
+   "tokens_saved": 0.1115
+  },
+  "budget:32": {
+   "lost": 0.5333,
+   "right": 0.4667,
+   "tokens_saved": 0.7659
+  },
+  "budget:512": {
+   "lost": 0,
+   "right": 1,
+   "tokens_saved": 0.0085
+  },
+  "budget:64": {
+   "lost": 0.3833,
+   "right": 0.6167,
+   "tokens_saved": 0.5979
+  }
+ }
+}

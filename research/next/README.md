@@ -2,14 +2,15 @@
 
 23 décembre 2026. Rien n'est intégré : `backend/`, `apps/` et `sdk/` sont inchangés sur cette branche. Tout est ici, isolé, au statut expérimental.
 
-- **Résultats à jour** : [s2/RESULTATS.md](s2/RESULTATS.md). Protocole figé avant mesure : [s2/PROTOCOLE.md](s2/PROTOCOLE.md).
+- **Résultats à jour** : cycle S3, [s3/RESULTATS.md](s3/RESULTATS.md) ; cycle S2, [s2/RESULTATS.md](s2/RESULTATS.md). Critères : `s3/PROTOCOLE.md`, `s2/PROTOCOLE.md`. Preuves : [s3/MATHS.md](s3/MATHS.md).
+- **Format d'échange proposé** : [s3/RECU-DE-PREUVE.md](s3/RECU-DE-PREUVE.md), expérimental.
 - **Laboratoire du site** : [LABO-SITE.md](LABO-SITE.md), branche `research/laboratoire-site`.
 - **Ce document** est la première étude. Ses sections 1 à 4, 6 et 7 restent valables. Les chiffres de la section 5 décrivent les moteurs 0.1 et ne sont plus ceux des fichiers `results/`.
 
 ### Ajouter un moteur
 
 1. Un dossier `bricks/<nom>` : `engine.py` (JSON en entrée, JSON en sortie), `manifest.json` (contrat 1), `lab.json` (page, contrat `lab: 1`).
-2. `python -m pytest test_next.py test_lab.py` : contrat, isolation, exemples exécutés, chiffres retrouvés dans les fichiers de résultats.
+2. `python -m pytest test_next.py test_s3.py test_lab.py` : contrat, isolation, exemples exécutés, chiffres retrouvés dans les fichiers de résultats.
 3. `python serve.py` : le moteur apparaît dans le laboratoire, sans reconstruire le site. Une page fautive est écartée et signalée, les autres restent.
 
 ## 1. Conclusion

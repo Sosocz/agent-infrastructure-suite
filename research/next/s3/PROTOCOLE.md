@@ -30,6 +30,8 @@ Antériorités trouvées ensuite : [PACE](https://arxiv.org/abs/2606.08106) (e-p
 
 **B2, mémoire des évaluations (ajouté avant mesure).** Les résultats d'anciens agents sur les mêmes tâches prédisent-ils assez la difficulté pour payer moins d'essais ? Un troisième pari porte sur l'écart entre le nouveau score et la moyenne des anciens, connue pour tout le lot. Toute prédiction fixée avant les essais garde la garantie, même fausse. C'est une variable de contrôle classique ; CELEUS utilise un prédicteur appris. Critère : au moins 3 points d'essais économisés de plus que `referee` sans historique, et au plus 1 point perdu quand l'historique est tiré au hasard.
 
+**Antériorité trouvée après mesure, 23 décembre.** [BranchCert](https://arxiv.org/abs/2611.41181) (Wang et al., version du 18 décembre 2026) : lot fini, ordre commun, suites de confiance sans remise, parent payé une seule fois, et prédiction par l'historique qui garde la garantie. C'est `referee` et B2, avec une décision sur tout un lot de candidats en plus. Leur prédicteur, fondé sur les tours précédents d'une même boucle, divise le coût par deux (19,4 % contre 39,9 % des cases lues). Le nôtre, moyenne d'autres modèles, gagne 2 points. `referee` n'est donc pas une contribution nouvelle, mais une réalisation indépendante de la même idée.
+
 ## C. Plafond des votes (`horizon`, option `votes`)
 
 Question : interroger plus de fois le même modèle peut-il encore aider, ou faut-il un meilleur modèle ?
@@ -42,6 +44,10 @@ Critère : couverture d'au moins 95 % en simulation, et sur données réelles la
 État de l'art lu : [Conformal Thinking](https://arxiv.org/abs/2602.03814), [2606.30852](https://arxiv.org/abs/2606.30852). Le second conclut qu'aucune famille ne gagne partout.
 Question : sur le grand modèle local, raisonnement activé, combien de jetons sont inutiles à risque certifié ? Familles : budget fixe ; arrêt quand deux réponses provisoires successives concordent. Coût des sondes compté.
 Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questions réussies par le raisonnement complet. Petit effectif, donc étude exploratoire annoncée comme telle.
+
+**Première collecte jetée, 23 décembre.** Le serveur n'écrit pas la fin de réflexion dans le texte : la réponse finale était perdue, le raisonnement complet affichait 0 % de réussite. Aucune conclusion tirée. Collecteur corrigé, 120 questions au lieu de 60 car les réflexions sont courtes (196 jetons en moyenne). Critère inchangé.
+
+**D2, répéter ou réfléchir (écrit avant mesure).** La comparaison avec le vote portait sur d'autres questions et des réponses coupées à 40 jetons. On reprend les 120 mêmes questions, cinq réponses sans raisonnement, 400 jetons au plus, même consigne. Mesures : justesse d'une réponse et de la majorité, jetons payés. Réduit avant lecture de toute réponse à 60 questions et trois réponses : sans raisonnement activé, le modèle détaille quand même son calcul, environ 300 jetons par réponse. Règle : réfléchir une fois est meilleur si sa justesse dépasse celle de la majorité avec un intervalle apparié positif, à jetons au plus égaux.
 
 ## E. Mémoire et apprentissage
 
@@ -75,9 +81,25 @@ Données : journal E1, aucune mesure nouvelle. Une moitié sert à estimer les e
 Références : gain seul, besoin seul, hasard, meilleur choix connu sur la moitié d'évaluation.
 Critère : gain fois besoin fait au moins 2 points de mieux que gain seul et que besoin seul, en moyenne sur les budgets de 1 à 6 souvenirs. Limite connue d'avance : l'additivité des effets est supposée, les copies la violent.
 
+**Confirmation (écrite après la première lecture, avant collecte).** Première lecture : gain fois besoin 78,3 %, gain seul 71,8 %, besoin seul 40,3 %. Comparer des ensembles entiers, règle ajoutée après coup, donne 85,1 %. On collecte 600 réponses neuves (`confirm-local.json`). Apprentissage sur l'ancien journal, jugement sur le nouveau. Critère : ensembles comparés au moins 2 points au-dessus de gain fois besoin, et gain fois besoin au moins 2 points au-dessus de gain seul.
+
 ## I. Oublier sans risque (`forget`)
 
 Question : quand peut-on effacer un épisode ? Réponse formelle classique : deux mémoires sont interchangeables si aucune suite d'épisodes et aucune question déclarée ne les distingue (équivalence de Myhill-Nerode, états causaux de [Shalizi et Crutchfield](https://arxiv.org/abs/cond-mat/9907176)). Sans liste de questions déclarée, rien n'est effaçable : la question « quel était cet épisode ? » suffit à réfuter.
 Prototype : questions déclarées de la forme « que donne la règle pour x ? », règles à seuil sur un nombre. Un épisode est effaçable si aucune règle encore possible n'est exclue par lui seul. Pour le changement de règle, la mémoire garde aussi les épisodes nécessaires à toute règle valable depuis une date t, pour chaque t parmi un nombre borné de reculs déclarés.
 Critères : par énumération, mêmes réponses qu'avec tous les épisodes, pour toute suite future ; part d'épisodes gardés publiée ; contre-exemple publié si la règle réelle sort de la famille déclarée.
 Épreuve réelle, ajoutée à E2b avant son lancement : quatrième mémoire, seulement les épisodes que `forget` garde, sans limite de nombre, même texte. Critère : au moins aussi bien que la fenêtre de 30 avant l'inversion et que la fenêtre de 10 après (marge 3 points), avec moins de jetons que la fenêtre de 30.
+
+## J. Preuve portable entre organisations (`evidence`, écrit avant mesure)
+
+Problème : trois équipes évaluent le même agent. Comment réunir leurs résultats sans échanger les données, sans compter deux fois une tâche, et sans perdre la garantie quand chacune décide de continuer au vu des autres ?
+Antériorités : le produit de e-valeurs indépendantes reste valide sous continuation facultative ([Grünwald, de Heide et Koolen](https://arxiv.org/abs/1906.07801)), la méta-analyse vivante en découle ([ALL-IN](https://ir.cwi.nl/pub/35891)), et la moyenne pondérée est la seule fusion admissible sous dépendance quelconque ([Wang 2024](https://arxiv.org/abs/2409.19888)). [2607.12469](https://arxiv.org/abs/2607.12469) mesure la reconstructibilité des preuves, sans e-valeur. Je n'ai pas trouvé de format de reçu qui porte la e-valeur, l'affirmation testée et l'empreinte des tâches ; la recherche a été courte.
+Méthode : un reçu contient l'affirmation, la e-valeur, l'empreinte de chaque tâche, l'auteur. Reçus aux tâches disjointes : produit. Reçus qui partagent des tâches : moyenne, à poids fixés par le nombre de tâches, des produits sur les groupes disjoints maximaux. Affirmations différentes : refus.
+Données : essais réels tau2, télécoms, une tâche tirée avec remise pour chaque observation, score recentré à la frontière pour mesurer les fausses preuves. Jusqu'à six équipes de 40 tâches, un tiers de tâches communes avec l'équipe précédente, arrêt dès que la preuve suffit.
+Références : test z refait sur les données réunies à chaque arrivée ; une équipe suffit si son propre test passe à 5 % ; produit qui ignore les tâches communes.
+Critères : au plus 5 % de fausses preuves pour `evidence` ; part de vraies améliorations de 10 points démontrées publiée face aux références, perte comprise.
+
+## K. Seconde réflexion (écrit avant mesure)
+
+Question posée par Dot dans S1 : reconsidérer une réponse aide-t-il, ou dégrade-t-il les bonnes ? Mêmes 160 questions que G. La première réponse est représentée au modèle, avec une consigne neutre de vérification. Comptes : justes devenues fausses, fausses devenues justes. À côté, la majorité de cinq réponses indépendantes, qui coûte plus d'appels.
+Règle : aide si le gain net dépasse 3 points avec intervalle apparié à 95 % positif ; nuit si l'inverse ; sinon indécis.

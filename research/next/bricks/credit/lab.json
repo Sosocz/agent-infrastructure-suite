@@ -7,6 +7,32 @@
  "findings": [
   {
    "kind": "result",
+   "text": "On {0} real answers of a local model, {1} of the notes were judged as designed, with no wrong verdict, copies included. Removing one note at a time, replayed on {2} calls: {3}.",
+   "values": [
+    {
+     "result": "s3_credit_real",
+     "at": "/tasks",
+     "as": "int"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/classified_as_designed/random_showing",
+     "as": "pct"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/calls_of_one_removed",
+     "as": "int"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/classified_as_designed/one_removed",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "result",
    "text": "In a simulation with twelve memories, {0} were classified correctly after 3,200 tasks. Removing one memory at a time stops at {1}: when the same rule is written twice, removing either copy changes nothing.",
    "values": [
     {
@@ -36,9 +62,86 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "result",
+   "text": "When only a few notes fit, comparing whole sets of notes gives {0} of right answers on {4} new tasks. Effect times use: {1}. Effect alone: {2}. Use alone: {3}. The order was fixed in advance after a first study.",
+   "values": [
+    {
+     "result": "s3_need",
+     "at": "/confirmation/mean_success/sets_compared",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/confirmation/mean_success/gain_times_need",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/confirmation/mean_success/gain_only",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/confirmation/mean_success/need_only",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/confirmation/new_tasks",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "It is slow: after 800 answers only {0} of the notes were settled. All notes shown together give {1} of right answers, hardly more than notes drawn at random, {2}: outdated notes undo the good ones.",
+   "values": [
+    {
+     "result": "s3_credit_real",
+     "at": "/classified_as_designed/random_showing_after_800",
+     "as": "pct"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/success/all_notes_shown",
+     "as": "pct"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/success/notes_drawn_at_random",
+     "as": "pct"
+    }
+   ]
   }
  ],
  "figures": [
+  {
+   "kind": "interval",
+   "title": "Effect of each note on right answers",
+   "evidence": "real",
+   "result": "s3_credit_real",
+   "at": "/items",
+   "columns": [
+    {
+     "label": "At least",
+     "at": "/at_least",
+     "as": "pts"
+    },
+    {
+     "label": "At most",
+     "at": "/at_most",
+     "as": "pts"
+    },
+    {
+     "label": "Replayed separately",
+     "at": "/reference_effect_other_notes_drawn",
+     "as": "pts"
+    }
+   ],
+   "note": "right: correct rule. copy: same rule written twice. old: outdated rule. note: unrelated. One local model, invented rules."
+  },
   {
    "kind": "bars",
    "title": "Memories classified correctly",
@@ -63,6 +166,41 @@
     }
    ],
    "note": "Twelve memories: rules, copies, outdated rules, unrelated notes. Same number of calls for each method."
+  },
+  {
+   "kind": "bars",
+   "title": "Right answers by number of notes kept",
+   "evidence": "real",
+   "result": "s3_need",
+   "at": "/confirmation/success_by_budget",
+   "columns": [
+    {
+     "label": "Sets compared",
+     "at": "/sets_compared",
+     "as": "pct"
+    },
+    {
+     "label": "Effect times use",
+     "at": "/gain_times_need",
+     "as": "pct"
+    },
+    {
+     "label": "Effect alone",
+     "at": "/gain_only",
+     "as": "pct"
+    },
+    {
+     "label": "Use alone",
+     "at": "/need_only",
+     "as": "pct"
+    },
+    {
+     "label": "Best, known afterwards",
+     "at": "/best_in_hindsight",
+     "as": "pct"
+    }
+   ],
+   "note": "Chosen on 1,200 answers of one local model, judged on 600 new ones. Invented rules. The best known afterwards is optimistic."
   }
  ],
  "form": [
@@ -73,6 +211,14 @@
    "min": 0.01,
    "max": 0.3,
    "step": 0.01
+  },
+  {
+   "at": "/budget",
+   "control": "slider",
+   "label": "Items to keep at most",
+   "min": 1,
+   "max": 6,
+   "step": 1
   },
   {
    "at": "/log",
@@ -3687,7 +3833,8 @@
      }
     ],
     "alpha": 0.05,
-    "floor": 0.5
+    "floor": 0.5,
+    "budget": 2
    }
   },
   {
@@ -4236,7 +4383,8 @@
      }
     ],
     "alpha": 0.05,
-    "floor": 0.5
+    "floor": 0.5,
+    "budget": 2
    }
   }
  ],
@@ -4260,12 +4408,23 @@
    "label": "Effects",
    "at": "/items",
    "as": "table"
+  },
+  {
+   "label": "Best set for this budget",
+   "at": "/best_set/items",
+   "as": "list"
+  },
+  {
+   "label": "Expected outcome with it",
+   "at": "/best_set/expected_on_the_log",
+   "as": "pct"
   }
  ],
  "limits": [
   "The draw must be honest and its probability recorded.",
   "The effect is an average over the tasks where the item was proposed, with the other items drawn at random.",
-  "A memory that has no effect is never proved useless: it stays undecided."
+  "A memory that has no effect is never proved useless: it stays undecided.",
+  "Two copies of the same note share its effect. Comparing whole sets corrects this, but only while few notes compete for the same task."
  ],
  "prior": [
   [
@@ -4279,9 +4438,19 @@
   [
    "MemAudit, 2026",
    "https://arxiv.org/abs/2605.23723"
+  ],
+  [
+   "Prioritized memory access, Mattar and Daw 2018",
+   "https://www.nature.com/articles/s41593-018-0232-z"
+  ],
+  [
+   "MemUse: delivered, not used, 2026",
+   "https://arxiv.org/abs/2611.01718"
   ]
  ],
  "bench": [
-  "bench_credit.py"
+  "bench_credit.py",
+  "bench_need.py",
+  "bench_model3.py"
  ]
 }

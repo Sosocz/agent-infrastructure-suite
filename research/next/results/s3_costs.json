@@ -1,0 +1,141 @@
+{
+ "computer": "12 threads, 16 GB of memory, no graphics card used",
+ "data": "real",
+ "engines": {
+  "adaptive_gate": {
+   "failed_runs": 0,
+   "input_bytes": 194,
+   "lines_of_code": 97,
+   "memory_mb": 17.0,
+   "seconds": 0.054
+  },
+  "blame": {
+   "failed_runs": 0,
+   "input_bytes": 100,
+   "lines_of_code": 131,
+   "memory_mb": 17.4,
+   "seconds": 0.053
+  },
+  "calibrate": {
+   "failed_runs": 0,
+   "input_bytes": 121,
+   "lines_of_code": 128,
+   "memory_mb": 17.5,
+   "seconds": 0.054
+  },
+  "cascade": {
+   "failed_runs": 0,
+   "input_bytes": 155,
+   "lines_of_code": 67,
+   "memory_mb": 17.1,
+   "seconds": 0.066
+  },
+  "compute_controller": {
+   "failed_runs": 0,
+   "input_bytes": 7120,
+   "lines_of_code": 81,
+   "memory_mb": 17.1,
+   "seconds": 0.061
+  },
+  "credit": {
+   "failed_runs": 0,
+   "input_bytes": 41070,
+   "lines_of_code": 122,
+   "memory_mb": 17.6,
+   "seconds": 0.055
+  },
+  "effects": {
+   "failed_runs": 0,
+   "input_bytes": 39,
+   "lines_of_code": 141,
+   "memory_mb": 17.3,
+   "seconds": 0.054
+  },
+  "epistemic_boundary": {
+   "failed_runs": 0,
+   "input_bytes": 154,
+   "lines_of_code": 68,
+   "memory_mb": 17.1,
+   "seconds": 0.054
+  },
+  "evidence": {
+   "failed_runs": 0,
+   "input_bytes": 1787,
+   "lines_of_code": 96,
+   "memory_mb": 17.4,
+   "seconds": 0.054
+  },
+  "forget": {
+   "failed_runs": 0,
+   "input_bytes": 306,
+   "lines_of_code": 91,
+   "memory_mb": 17.0,
+   "seconds": 0.053
+  },
+  "frontier": {
+   "failed_runs": 0,
+   "input_bytes": 1851,
+   "lines_of_code": 39,
+   "memory_mb": 16.8,
+   "seconds": 0.052
+  },
+  "horizon": {
+   "failed_runs": 0,
+   "input_bytes": 49,
+   "lines_of_code": 176,
+   "memory_mb": 17.9,
+   "seconds": 0.063
+  },
+  "intent_integrity": {
+   "failed_runs": 0,
+   "input_bytes": 933,
+   "lines_of_code": 100,
+   "memory_mb": 17.7,
+   "seconds": 0.057
+  },
+  "labels": {
+   "failed_runs": 0,
+   "input_bytes": 98,
+   "lines_of_code": 125,
+   "memory_mb": 21.1,
+   "seconds": 0.064
+  },
+  "referee": {
+   "failed_runs": 0,
+   "input_bytes": 321,
+   "lines_of_code": 146,
+   "memory_mb": 17.3,
+   "seconds": 0.054
+  },
+  "semantic_contract": {
+   "failed_runs": 0,
+   "input_bytes": 539,
+   "lines_of_code": 161,
+   "memory_mb": 17.5,
+   "seconds": 0.054
+  },
+  "sentinel": {
+   "failed_runs": 0,
+   "input_bytes": 580,
+   "lines_of_code": 49,
+   "memory_mb": 16.9,
+   "seconds": 0.052
+  },
+  "settle": {
+   "failed_runs": 0,
+   "input_bytes": 501,
+   "lines_of_code": 75,
+   "memory_mb": 17.5,
+   "seconds": 0.057
+  },
+  "skill_lifecycle": {
+   "failed_runs": 0,
+   "input_bytes": 363,
+   "lines_of_code": 83,
+   "memory_mb": 17.0,
+   "seconds": 0.053
+  }
+ },
+ "python_start_alone_seconds": 0.038,
+ "runs": 5
+}
