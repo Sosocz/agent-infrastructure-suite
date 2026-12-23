@@ -17,6 +17,7 @@ main:has(> .lab) { padding: 0; }
 .tiers dt { font-weight: 600; } .tiers dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
 .stage { color: var(--muted); font-size: 13.5px; } .stage strong { color: var(--text); font-weight: 600; }
 .lab-list .stage { margin-top: 8px; }
+.failed { display: grid; gap: 12px; align-content: start; }
 .open-list { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
 .open-list > li { border-bottom: 1px solid var(--line); padding: 28px 0; display: grid; grid-template-columns: 5fr 7fr; gap: 10px 40px; }
 .open-list h2 { margin: 0; line-height: 1.35; } .open-list > li > p { margin: 0; grid-column: 1; }

@@ -47,6 +47,7 @@
   "apps/dashboard/app/lab/chart.tsx",
   "apps/dashboard/app/lab/compare/page.tsx",
   "apps/dashboard/app/lab/data/[name]/route.ts",
+  "apps/dashboard/app/lab/failures/page.tsx",
   "apps/dashboard/app/lab/lab.css",
   "apps/dashboard/app/lab/labnav.tsx",
   "apps/dashboard/app/lab/layout.tsx",
