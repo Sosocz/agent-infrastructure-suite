@@ -1,0 +1,207 @@
+"""Independent checks of the prototypes: brute force on small cases, tampering, host contract.
+
+python -m pytest research/next/test_next.py -q
+"""
+
+import json
+import random
+import shutil
+import subprocess
+import sys
+from itertools import combinations, product
+from pathlib import Path
+
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import host
+from common import engine
+from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+ROOT = HERE.parents[1]
+
+
+def test_calibrate_covers_by_enumeration_of_every_sample():
+    e = engine("calibrate")
+    for size, drawn, risk in ((8, 3, 0.05), (9, 5, 0.1), (10, 4, 0.025)):
+        for good in range(size + 1):
+            items = [1] * good + [0] * (size - good)
+            draws = [sum(items[i] for i in c) for c in combinations(range(size), drawn)]
+            spans = [e.bounds(size, drawn, h, risk) for h in draws]
+            assert sum(lo > good for lo, _ in spans) <= risk * len(draws)
+            assert sum(hi < good for _, hi in spans) <= risk * len(draws)
+
+
+def test_calibrate_two_strata_cover_by_enumeration():
+    e = engine("calibrate")
+    for a, b in product(range(7), range(6)):
+        miss = total = 0
+        for x in combinations(range(6), 3):
+            for y in combinations(range(5), 3):
+                s = [
+                    {"size": 6, "labelled": 3, "successes": sum(i < a for i in x)},
+                    {"size": 5, "labelled": 3, "successes": sum(i < b for i in y)},
+                ]
+                lo, hi = e.certify(s, 0.2)
+                total += 1
+                miss += not lo - 1e-12 <= (a + b) / 11 <= hi + 1e-12
+        assert miss <= 0.2 * total
+
+
+def test_allocation_spends_the_budget():
+    e = engine("calibrate")
+    rng = random.Random(1)
+    for _ in range(300):
+        sizes = [rng.randint(0, 40) for _ in range(3)]
+        live = sum(s > 0 for s in sizes)
+        if not live:
+            continue
+        budget = rng.randint(live, sum(sizes))
+        out = e.allocate(sizes, budget)
+        assert sum(out) == budget and all(0 <= o <= s and (o or not s) for o, s in zip(out, sizes))
+
+
+def test_gate_levels_never_exceed_the_risk():
+    e = engine("adaptive_gate")
+    from math import comb
+
+    for b in (1, 2, 5):
+        spent = sum(
+            sum(comb(i - 1, j) for j in range(b)) * e.level(i, b, 0.05) for i in range(1, 2000)
+        )
+        assert spent < 0.05
+
+
+def test_gate_sign_test_is_exact():
+    e = engine("adaptive_gate")
+    for n in range(1, 11):
+        for wins in range(n + 1):
+            brute = sum(sum(o) >= wins for o in product((0, 1), repeat=n)) / 2**n
+            assert e.sign_p(wins, n - wins) == brute
+
+
+def test_effects_claims_and_shortest_counter_examples():
+    e = engine("effects")
+    r = {s: e.explore(s) for s in e.STRATEGIES}
+    assert {s for s in r if r[s]["max_effects"] == 1} == {
+        "record_unknown",
+        "key_forever",
+        "expiring",
+    }
+    assert {s for s in r if r[s]["can_end_unknown"]} == {"record_unknown"}
+    assert not any(x["false_done"] for x in r.values()) and all(
+        x["can_end_done"] for x in r.values()
+    )
+    assert "request applied, response lost" in r["lookup"]["duplicate_history"]
+
+
+def test_blame_is_calibrated_on_average():
+    e = engine("blame")
+    rng, wrong = random.Random(5), 0
+    for _ in range(300):
+        s, replays = rng.randint(1, 16), []
+        while (d := e.decide(16, 0.8, 0.2, 0.1, replays))["step"] is None:
+            t = d["replay_from"]
+            replays.append((t, rng.random() < (0.8 if t < s else 0.2)))
+        wrong += d["step"] != s
+    assert wrong / 300 < 0.1 + 3 * (0.09 / 300) ** 0.5
+
+
+def test_labels_release_needs_the_owner_and_the_exact_body():
+    e = engine("labels")
+    keys = {
+        n: Ed25519PrivateKey.from_private_bytes(bytes([i]) * 32)
+        for i, n in enumerate(("a", "b"), 1)
+    }
+    public = {
+        n: k.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
+        for n, k in keys.items()
+    }
+    root = e.seal(keys["a"], "a", "0" * 64, ["web"], ["salary"])
+    parent = e.digest(root["body"])
+    child = e.seal(keys["b"], "b", "1" * 64, ["web"], [], [parent])
+    with pytest.raises(ValueError, match="label_downgrade"):
+        e.verify([root, child], public, {"salary": "a"})
+    child["releases"] = [e.release(keys["b"], "b", "salary", child["body"])]
+    with pytest.raises(ValueError, match="bad_release"):
+        e.verify([root, child], public, {"salary": "a"})
+    child["releases"] = [e.release(keys["a"], "a", "salary", child["body"])]
+    assert (
+        e.verify([root, child], public, {"salary": "a"})[e.digest(child["body"])]["secrets"] == []
+    )
+    other = e.seal(keys["b"], "b", "2" * 64, ["web"], [], [parent], child["releases"])
+    with pytest.raises(ValueError, match="bad_release"):
+        e.verify([root, other], public, {"salary": "a"})
+
+
+REQUESTS = {
+    "calibrate": {"strata": [{"size": 50, "labelled": 10, "successes": 9}], "alpha": 0.05},
+    "adaptive_gate": {
+        "incumbent": [0] * 9,
+        "candidates": [[1] * 9],
+        "max_promotions": 1,
+        "alpha": 0.05,
+    },
+    "effects": {"strategy": "expiring"},
+    "blame": {"steps": 8, "high": 0.9, "low": 0.1, "delta": 0.05, "replays": [[4, True]]},
+    "labels": {
+        "envelopes": [],
+        "keys": {},
+        "owners": {},
+        "subject": "x",
+        "max_secrets": [],
+        "accept_taint": [],
+    },
+}
+
+
+@pytest.mark.parametrize("name", sorted(p.name for p in host.BRICKS.iterdir()))
+def test_every_brick_honours_the_host_contract(name):
+    first, second = host.run(name, REQUESTS[name]), host.run(name, REQUESTS[name])
+    assert first == second and first["result"]["assumptions"]
+
+
+def test_host_refuses_bad_bricks(tmp_path):
+    def brick(code=None, **change):
+        folder = tmp_path / "effects"
+        shutil.rmtree(folder, ignore_errors=True)
+        shutil.copytree(host.BRICKS / "effects", folder)
+        path = folder / "manifest.json"
+        path.write_text(json.dumps(json.loads(path.read_text()) | change))
+        if code:
+            (folder / "engine.py").write_text(code)
+
+    def refused(match):
+        with pytest.raises(host.Refused, match=match):
+            host.run("effects", {"strategy": "replay"}, tmp_path)
+
+    brick(can_execute=True)
+    refused("only_pure")
+    brick(surprise=1)
+    refused("invalid_manifest")
+    brick("from backend import missions")
+    refused("undeclared_import:backend")
+    brick("import time; time.sleep(30)", timeout_seconds=1)
+    refused("timeout")
+    brick("print('{}')")
+    refused("incomplete_output")
+    with pytest.raises(host.Refused, match="unknown_brick"):
+        host.run("../effects", {}, tmp_path)
+
+
+def test_core_and_portal_are_byte_identical_to_the_pilot_reference():
+    changed = subprocess.run(
+        ["git", "diff", "--name-only", "AIS-PILOTE-20261223", "--", "backend", "apps", "sdk"],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    ).stdout.split()  # fmt: skip
+    # The tag holds the pilot source archive only. Files it never contained are not a change of the core.
+    pilot = set(
+        subprocess.run(
+            ["git", "ls-tree", "-r", "--name-only", "AIS-PILOTE-20261223"],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        ).stdout.split()
+    )  # fmt: skip
+    assert not [p for p in changed if p in pilot]

@@ -1,0 +1,21 @@
+{
+ "id": "effects",
+ "version": "0.1.0",
+ "title": "Recovery strategies for one external effect",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "strategy"
+ ],
+ "output": [
+  "max_effects",
+  "duplicate_history",
+  "can_end_unknown",
+  "can_end_done"
+ ],
+ "guarantee": "exhaustive over a bounded model",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

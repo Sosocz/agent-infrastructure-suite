@@ -1,0 +1,20 @@
+{
+ "id": "calibrate",
+ "version": "0.1.0",
+ "title": "Certified rate from a cheap judge and few exact labels",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "strata",
+  "alpha"
+ ],
+ "output": [
+  "lower",
+  "upper"
+ ],
+ "guarantee": "statistical, finite sample, exact",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

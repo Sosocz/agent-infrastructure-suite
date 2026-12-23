@@ -1,0 +1,128 @@
+{
+ "data": "bounded model checking, not a measurement",
+ "max_effects_by_attempts": {
+  "expiring": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "key": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ],
+  "key_forever": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "lookup": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ],
+  "record_unknown": [
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "replay": [
+   1,
+   2,
+   3,
+   3,
+   3
+  ]
+ },
+ "strategies": {
+  "expiring": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [],
+   "false_done": false,
+   "max_effects": 1,
+   "states": 54,
+   "strategy": "expiring"
+  },
+  "key": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [
+    "begin",
+    "send",
+    "request applied, response lost",
+    "key retention ends",
+    "crash or timeout",
+    "retry same key",
+    "send",
+    "request applied, response lost"
+   ],
+   "false_done": false,
+   "max_effects": 3,
+   "states": 138,
+   "strategy": "key"
+  },
+  "key_forever": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [],
+   "false_done": false,
+   "max_effects": 1,
+   "states": 66,
+   "strategy": "key_forever"
+  },
+  "lookup": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [
+    "begin",
+    "send",
+    "crash or timeout",
+    "read: absent",
+    "request applied, response lost",
+    "send",
+    "request applied, response lost"
+   ],
+   "false_done": false,
+   "max_effects": 3,
+   "states": 90,
+   "strategy": "lookup"
+  },
+  "record_unknown": {
+   "can_end_done": true,
+   "can_end_unknown": true,
+   "duplicate_history": [],
+   "false_done": false,
+   "max_effects": 1,
+   "states": 20,
+   "strategy": "record_unknown"
+  },
+  "replay": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [
+    "begin",
+    "send",
+    "request applied, response lost",
+    "crash or timeout",
+    "begin",
+    "send",
+    "request applied, response lost"
+   ],
+   "false_done": false,
+   "max_effects": 3,
+   "states": 89,
+   "strategy": "replay"
+  }
+ }
+}

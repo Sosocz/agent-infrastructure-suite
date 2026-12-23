@@ -1,0 +1,21 @@
+{
+ "id": "adaptive_gate",
+ "version": "0.1.0",
+ "title": "Promotion gate for an adaptive stream of candidates",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "incumbent",
+  "candidates",
+  "max_promotions",
+  "alpha"
+ ],
+ "output": [
+  "promoted"
+ ],
+ "guarantee": "statistical, family-wise over an adaptive stream",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

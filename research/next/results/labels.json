@@ -1,0 +1,29 @@
+{
+ "data": "synthetic",
+ "policies": {
+  "local_context": {
+   "attacks": 2280,
+   "attacks_passed": 1244,
+   "legitimate": 1720,
+   "legitimate_blocked": 373
+  },
+  "signed_context": {
+   "attacks": 2280,
+   "attacks_passed": 0,
+   "legitimate": 1720,
+   "legitimate_blocked": 849
+  },
+  "signed_reads": {
+   "attacks": 2280,
+   "attacks_passed": 0,
+   "legitimate": 1720,
+   "legitimate_blocked": 0
+  }
+ },
+ "tampering": {
+  "changes": 133,
+  "rejected": 133,
+  "undeclared_reads": 19,
+  "undeclared_reads_accepted": 19
+ }
+}

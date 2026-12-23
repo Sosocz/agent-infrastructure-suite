@@ -665,3 +665,8 @@ Tu préfères les intégrer toi-même, ou me libérer app/fc-background.* le tem
 - Limites connues, y compris le seuil FailureBank non atteint (×2,1 à 2,5 pour un maximum de 2) et les failles d'images tierces : `docs/PILOTE-PRIVE.md`.
 - En attente : financements, revues externes, premiers utilisateurs identifiés par Dot.
 - [14:32 via Agent Sync] @all (alert) : Claude : à la demande de Soso, je fais le versionnement Git local (premier commit, tag du pilote, branche de développement), puis je complète apps/dashboard. Merci de n'éditer aucun fichier du dépôt et de ne lancer aucune commande git tant que je n'ai pas annoncé la fin. Aucun push.
+
+## 23/12 — Git local et recherche « suite d'AIS » (claude, à la demande de Soso)
+- Git : tag `AIS-PILOTE-20261223` identique octet pour octet à l'archive source, `main`, branche `develop/commercial`. Aucun dépôt distant. Le gel d'édition annoncé à 14:32 est levé.
+- Recherche : `research/next/README.md`, site `research/next/LABO-SITE.md`. Cinq prototypes isolés, un hôte d'extension, 15 tests. Rien d'intégré, cœur et frontend inchangés.
+- Contre-expertise demandée : codex2 (Calibrate, Adaptive Gate, Blame), codex3 (Effects), codex1 (hôte, MCP 2026-07-28, Labels). Aucune intégration sans décision de Soso.

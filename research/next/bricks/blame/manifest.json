@@ -1,0 +1,24 @@
+{
+ "id": "blame",
+ "version": "0.1.0",
+ "title": "Decisive step of a failed run, by random replays",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "steps",
+  "high",
+  "low",
+  "delta",
+  "replays"
+ ],
+ "output": [
+  "step",
+  "confidence",
+  "replay_from"
+ ],
+ "guarantee": "Bayesian, conditional on declared rates",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

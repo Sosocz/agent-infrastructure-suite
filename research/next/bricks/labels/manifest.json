@@ -1,0 +1,26 @@
+{
+ "id": "labels",
+ "version": "0.1.0",
+ "title": "Signed information-flow labels across agents",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "envelopes",
+  "keys",
+  "owners",
+  "subject",
+  "max_secrets",
+  "accept_taint"
+ ],
+ "output": [
+  "allowed",
+  "reason"
+ ],
+ "guarantee": "deterministic, conditional on declared reads",
+ "dependencies": [
+  "cryptography"
+ ],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}
