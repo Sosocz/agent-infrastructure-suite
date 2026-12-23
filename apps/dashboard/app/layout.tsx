@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const NAV: [string, string][] = [
   ["/products", "Products"], ["/missions", "Missions"], ["/docs", "Docs"],
-  ["/playground", "Playground"], ["/research", "Research"], ["/pricing", "Pricing"],
+  ["/playground", "Playground"], ["/research", "Research"], ["/lab", "Lab"], ["/pricing", "Pricing"],
 ];
 
 const FOOTER: Record<string, [string, string][]> = {
