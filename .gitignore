@@ -1,0 +1,49 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.local/
+node_modules/
+.next/
+dist/
+*.tsbuildinfo
+*.log
+coverage.xml
+.coverage
+
+# Secrets and private key material, wherever they appear
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+id_rsa*
+id_ed25519*
+credentials*.json
+infrastructure/pilot/state/
+.claude/settings.local.json
+
+# Databases and dumps
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+*.graphify-bak
+
+# Test and tool output
+.hypothesis/
+.mypy_cache/
+playwright-report/
+test-results/
+
+# Rebuilt locally: `graphify update .` and `graphify install` (Apache-2.0 / MIT, https://github.com/Graphify-Labs/graphify)
+graphify-out/
+.claude/skills/graphify/
+
+# Bundles for exchange. Release archives stay in dist/, their digests in releases/.
+/*.zip

@@ -1,0 +1,4 @@
+# Release archives and evidence are compared byte for byte: Git never rewrites line endings here.
+* -text
+*.zip binary
+*.woff2 binary
