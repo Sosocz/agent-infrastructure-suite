@@ -19,6 +19,8 @@ def test_every_page_points_to_existing_numbers_and_every_example_runs():
     assert not built["skipped"] and {p.name for p in host.BRICKS.iterdir()} <= {
         p["id"] for p in built["pages"]
     }
+    wanted = json.loads((catalogue.HERE / "hypotheses.json").read_text(encoding="utf-8"))
+    assert built["hypotheses"] == wanted  # none refused, no link to a missing page
     for page in built["pages"]:
         for example in page.get("examples", []):
             result = host.run(page["id"], example["payload"])["result"]

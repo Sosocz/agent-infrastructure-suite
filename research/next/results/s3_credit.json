@@ -1,0 +1,131 @@
+{
+ "alpha": 0.05,
+ "success_when_everything_is_shown": 0.5288,
+ "success_without_outdated_items": 0.9,
+ "synthetic": {
+  "1600 calls": {
+   "leave_one_out_replay": {
+    "any_false_verdict": 0.0333,
+    "outdated_item_found": 1.0,
+    "useful_item_removed": 0.0014,
+    "well_classified": 0.6646
+   },
+   "random_showing": {
+    "all_intervals_right": 1.0,
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 0.6972,
+    "success_during_use": 0.4952,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.8569
+   },
+   "success_rate_when_shown": {
+    "any_false_verdict": 1.0,
+    "outdated_item_found": 0.0,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.5007
+   }
+  },
+  "200 calls": {
+   "leave_one_out_replay": {
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 0.1306,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.2847
+   },
+   "random_showing": {
+    "all_intervals_right": 1.0,
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 0.0,
+    "success_during_use": 0.4947,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.2507
+   },
+   "success_rate_when_shown": {
+    "any_false_verdict": 0.4917,
+    "outdated_item_found": 0.0,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.5354
+   }
+  },
+  "3200 calls": {
+   "leave_one_out_replay": {
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 1.0,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.6681
+   },
+   "random_showing": {
+    "all_intervals_right": 1.0,
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 0.9972,
+    "success_during_use": 0.4925,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.9993
+   },
+   "success_rate_when_shown": {
+    "any_false_verdict": 1.0,
+    "outdated_item_found": 0.0,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.5
+   }
+  },
+  "400 calls": {
+   "leave_one_out_replay": {
+    "any_false_verdict": 0.0083,
+    "outdated_item_found": 0.7056,
+    "useful_item_removed": 0.0014,
+    "well_classified": 0.4944
+   },
+   "random_showing": {
+    "all_intervals_right": 1.0,
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 0.0056,
+    "success_during_use": 0.4957,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.3292
+   },
+   "success_rate_when_shown": {
+    "any_false_verdict": 0.9167,
+    "outdated_item_found": 0.0,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.6104
+   }
+  },
+  "800 calls": {
+   "leave_one_out_replay": {
+    "any_false_verdict": 0.0083,
+    "outdated_item_found": 0.9917,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.6472
+   },
+   "random_showing": {
+    "all_intervals_right": 1.0,
+    "any_false_verdict": 0.0,
+    "outdated_item_found": 0.1722,
+    "success_during_use": 0.4901,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.4958
+   },
+   "success_rate_when_shown": {
+    "any_false_verdict": 1.0,
+    "outdated_item_found": 0.0,
+    "useful_item_removed": 0.0,
+    "well_classified": 0.5417
+   }
+  }
+ },
+ "true_effects": {
+  "copy0": 0.3081,
+  "copy1": 0.3,
+  "note1": 0.0,
+  "note2": 0.0,
+  "note3": 0.0,
+  "old0": -0.3781,
+  "old2": -0.2888,
+  "old3": -0.2612,
+  "right0": 0.3081,
+  "right1": 0.3,
+  "right2": 0.5437,
+  "right3": 0.6162
+ }
+}

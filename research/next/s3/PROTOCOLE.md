@@ -12,6 +12,8 @@
 - **A2, repli par requête.** Cache comprimé d'abord, puis relecture du cache complet si l'écart entre les deux meilleurs jetons passe sous un seuil certifié. Coût compté : octets lus, comprimé plus complet quand il est relu. Le cache complet doit rester en mémoire hôte. Antériorités : QuantSpec (décodage spéculatif, sans perte), 2605.20868. Critère : au moins 15 % d'octets lus en moins que la meilleure configuration fixe certifiée, à promesse égale.
 - **A3, grand modèle.** Qwen4-35B-A3B par llama.cpp, types de cache natifs f16, q8_0, q5_0, q4_0. Contextes longs réels et questions à réponse vérifiable. Témoin obligatoire : f16 contre f16, pour mesurer le bruit du serveur. Critère : même ordre des configurations que sur le petit modèle, ou l'écart est publié.
 
+**Recadrage avant mesure, 23 décembre.** Lecture de [Risk-Controlled KV-Cache Eviction](https://arxiv.org/abs/2609.27981) (Kang et al., septembre 2026) : la certification Learn-then-Test d'une politique d'éviction, avec repli sur le cache complet, y est déjà faite, sur de plus gros modèles et de vrais bancs. Notre section 7 du cycle S2 n'est donc pas nouvelle. WitCert (2607.28699) couvre les bornes d'attention à l'exécution. Ce que les auteurs laissent ouvert : le choix entre plusieurs suites de politiques, et la quantification comparée à l'éviction aux mêmes octets. A1 et A2 portent seulement là-dessus.
+
 ## B. Arbitre commun d'évaluation (`referee`)
 
 État de l'art lu : [CELEUS](https://arxiv.org/abs/2606.20820), intervalles valides à tout instant par e-processus sur un lot fini ; [AgentAssay](https://arxiv.org/abs/2603.02601), test séquentiel de Wald pour les régressions d'agents ; Waudby-Smith et Ramdas, paris sans remise.
@@ -23,6 +25,8 @@ Références : tout exécuter, `settle`, test de Wald, test z regardé à chaque
 Critères : verdict faux dans au plus 5 % des tirages, y compris sur des lots construits exactement à la frontière ; au moins 10 points d'essais économisés de plus que `settle` ; sélection : la vraie meilleure éliminée dans au plus 5 % des tirages.
 
 **Correction avant validation, 23 décembre.** Le tour de développement (graine 51001) a montré 7,75 % de verdicts faux à la frontière : α était dépensé une fois par sens. Il est désormais partagé en deux. Critère inchangé.
+
+Antériorités trouvées ensuite : [PACE](https://arxiv.org/abs/2606.08106) (e-processus apparié pour accepter une modification d'agent) et [REUSE](https://arxiv.org/abs/2609.33180) (réutilisation d'un banc par un agent qui s'améliore). Ils raisonnent sur la population des tâches ; ici le lot est fini et sans remise. La différence est étroite et se dit ainsi.
 
 ## C. Plafond des votes (`horizon`, option `votes`)
 
@@ -39,4 +43,8 @@ Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questi
 
 ## E. Mémoire et apprentissage
 
-Écrit après lecture des résultats S2 section 8, avant toute mesure nouvelle.
+- **E1, créditer un souvenir (`credit`).** Question : parmi les souvenirs montrés à un agent, lesquels causent la réussite, lesquels nuisent ? L'observation simple est biaisée : un souvenir est rappelé quand la tâche lui ressemble. Méthode : chaque souvenir candidat est montré avec une probabilité connue, tirée au sort. L'effet est estimé par pondération inverse, intervalle valide à tout instant (martingale de Bernstein empirique, Howard et al. 2021). Un même appel renseigne sur tous les souvenirs. À probabilité un demi, la quantité estimée est l'indice de Banzhaf ([Data Banzhaf](https://arxiv.org/abs/2205.15466)) ; [ContextCite](https://arxiv.org/abs/2409.00729) retire aussi des morceaux de contexte au hasard, hors ligne. [MemAudit](https://arxiv.org/abs/2605.23723) rejoue sans le souvenir. L'enquête [2606.30306](https://arxiv.org/abs/2606.30306) et sa voisine [2603.07670](https://arxiv.org/abs/2603.07670) classent le rappel fondé sur la causalité parmi les problèmes ouverts.
+  Données : simulation à loi connue pour la couverture ; puis modèle local réel, règles de service inventées, souvenirs justes, périmés, redondants et hors sujet.
+  Références : taux de réussite avec et sans le souvenir, sans hasard ; retrait d'un souvenir à la fois, rejoué.
+  Critères : au plus 5 % d'expériences avec un verdict faux ; aucun souvenir périmé jugé utile ; à nombre d'appels égal, au moins autant de souvenirs correctement classés que le retrait un par un, et les paires redondantes conservées.
+- **E2, consolidation.** Écrit après lecture des résultats S2 section 8, avant toute mesure nouvelle.
