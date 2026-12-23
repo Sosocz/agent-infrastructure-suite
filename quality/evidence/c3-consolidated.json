@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-18",
+  "delta_sha256": "646c7626b3ac18388064d3511087ce12ad5ce55e5831bccce52d43037ae210ec",
+  "source_preimages_matched": 4,
+  "consolidated_files": {
+    "demos/recover_booking.py": "cb38ae5b9edb37014ffd4a12b4e054dbf0be5b13ff4c1c55a61c4f1b15f398eb",
+    "tests/independent/test_c3_observer_scope.py": "2d956a82f4271d37f1d4ddb2955480a1a930619ab0ab768b0df83e32d8e9babb",
+    "tests/independent/test_topology.py": "506943f7bc9bd0122f8e6d9ba6f7c7fd275d299d34060fd0b5296ef798fc3a1c",
+    "tests/test_r15_audit.py": "6a6fb4e8b603c7ff9a6edf606bc655028f2598df3a06652050dfdd8ea0c26b48",
+    "docs/distribution.md": "5c74e8cfeff5679795bb3aa50a64ae0319c200ac5d8551779fedb4ef7f08aed0"
+  },
+  "core_python": {
+    "tests": 659,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 131.039
+  },
+  "typescript": {
+    "passed": 8,
+    "extracted_build": true
+  },
+  "schemathesis": {
+    "tests": 119,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 43.49
+  },
+  "properties": {
+    "passed": 3
+  },
+  "inspector": {
+    "sync": {
+      "tools": [
+        "ais_sync_add_task",
+        "ais_sync_create_workspace",
+        "ais_sync_read_messages",
+        "ais_sync_release",
+        "ais_sync_reserve",
+        "ais_sync_revise_task",
+        "ais_sync_send_message",
+        "ais_sync_task_status"
+      ],
+      "called": "ais_sync_create_workspace",
+      "list_ms": 818.093,
+      "call_ms": 880.726,
+      "success": true
+    },
+    "transfers": {
+      "tools": [
+        "ais_export_transfer",
+        "ais_import_transfer",
+        "ais_list",
+        "ais_revalidate_transfer",
+        "ais_validate_transfer"
+      ],
+      "called": "ais_validate_transfer",
+      "list_ms": 727.192,
+      "call_ms": 732.791,
+      "success": true
+    },
+    "audit": {
+      "tools": [
+        "ais_audit_certificate",
+        "ais_audit_finalize",
+        "ais_audit_prepare",
+        "ais_audit_progress",
+        "ais_audit_reevaluation_plan",
+        "ais_audit_reevaluation_result",
+        "ais_audit_start"
+      ],
+      "called": "ais_audit_reevaluation_plan",
+      "list_ms": 730.852,
+      "call_ms": 732.362,
+      "success": true
+    },
+    "verify": {
+      "tools": [
+        "ais_verify_certificate",
+        "ais_verify_finalize",
+        "ais_verify_prepare",
+        "ais_verify_runtime_status",
+        "ais_verify_status"
+      ],
+      "called": "ais_verify_prepare",
+      "list_ms": 717.867,
+      "call_ms": 731.131,
+      "success": true
+    },
+    "topology": {
+      "tools": [
+        "ais_topology_fixed_risk",
+        "ais_topology_result",
+        "ais_topology_solve"
+      ],
+      "called": "ais_topology_fixed_risk",
+      "list_ms": 735.954,
+      "call_ms": 753.451,
+      "success": true
+    },
+    "independence": {
+      "tools": [
+        "ais_independence_analyze",
+        "ais_independence_result"
+      ],
+      "called": "ais_independence_analyze",
+      "list_ms": 728.616,
+      "call_ms": 727.799,
+      "success": true
+    }
+  },
+  "osv": {
+    "exit_code": 0,
+    "lockfiles": 5
+  },
+  "ruff": "passed",
+  "demo_extracted": {
+    "after_disconnect": "unknown",
+    "final": "confirmed",
+    "external_bookings": 1,
+    "blocked_resends": 1,
+    "contract": "accept",
+    "replay": true,
+    "credits_held_after_disconnect": 10,
+    "credits_spent": 7,
+    "credits_free": 93,
+    "journal_rebuild": true,
+    "sync_epochs": [
+      1,
+      2
+    ],
+    "sync_state": "reviewed",
+    "elapsed_ms": 3170
+  },
+  "archives": {
+    "client": {
+      "path": "dist\\c3-consolidated-20261218\\ais-v6-client.zip",
+      "sha256": "648acd02b1383fa26097e9e60452f03707a0f4a6736deca2e8b97472741317ab",
+      "bytes": 263970,
+      "manifest_verified": true
+    },
+    "server": {
+      "path": "dist\\c3-consolidated-20261218\\ais-v6-server.zip",
+      "sha256": "c7464238c1c99f853de4e8cac7179b9bd3de18111f4bf398e422db585805fa28",
+      "bytes": 368393,
+      "manifest_verified": true
+    }
+  },
+  "process_isolation": {
+    "c2_test_postgres": 21562,
+    "c3_test_postgres": 55973,
+    "team_service": 8790,
+    "child_environment_test": "passed",
+    "same_os_account": true
+  }
+}

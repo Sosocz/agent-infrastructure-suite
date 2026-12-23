@@ -1,0 +1,52 @@
+{
+  "scope": "installed Windows native files verified against wheel RECORD; not a native redistribution or container attestation",
+  "packages": [
+    {
+      "name": "ortools",
+      "version": "9.15.6755",
+      "native_file_hashes": {
+        "ortools/.libs/abseil_dll.dll": "095aba29b5a2698e09c532542b1ec57aa7e1635877451a6690c5f23693533127",
+        "ortools/.libs/bz2.dll": "13fea707865bf44fc0a34ba04034ebdbc98ab74489ecad8949182489d1b61562",
+        "ortools/.libs/highs.dll": "d1e8df4e73f115176afd3f0d764251d2b77e7c237696db57a461b9af41dd6975",
+        "ortools/.libs/libprotobuf.dll": "58cb1e5ba158d5cb00169d72f5925627dbfa0898006ad40af17a7267ff8b01ab",
+        "ortools/.libs/libscip.dll": "d585cfb0af05b189e6c3cb3b4b3c7e78199e3d75a1186a517a744e3bf06a57bd",
+        "ortools/.libs/libutf8_validity.dll": "5df2cf39e3406644ba2576971085d83dfc12d8cb2c5c803c78f7e7848bdd89e8",
+        "ortools/.libs/ortools.dll": "509bd135d9774419447838d4b9cfe72073343a4145db3ddec850dfdcd7f9c819",
+        "ortools/.libs/re2.dll": "d7cdadfd3bec1538e6b73cc4ef5d283b379f22d7fe519ff817b66ca6ee25dced",
+        "ortools/.libs/zlib1.dll": "4ca2fa0364c54694c97f3a321dbed05d6c93812473c9717eab502e627fc52da4",
+        "ortools/algorithms/python/knapsack_solver.cp313-win_amd64.pyd": "db4fc13d5642589e809d12180c1c97ecf6d170bb1fc333ad2dc37e8ce62a6cf8",
+        "ortools/constraint_solver/_pywrapcp.pyd": "f9c80a664b4b70abb4378babf1e7721d14cabb533029a797d98cef25e53fd5b2",
+        "ortools/graph/python/linear_sum_assignment.cp313-win_amd64.pyd": "7a6e758f5784ccca42b767d414a97b5da8b4e75322a21e9381be31c4b9396c57",
+        "ortools/graph/python/max_flow.cp313-win_amd64.pyd": "f9d8b80c89e79f9311f6d92518be97a4b7e92683d67982901d6e570fbe578c88",
+        "ortools/graph/python/min_cost_flow.cp313-win_amd64.pyd": "44961b88741ad131d4a57c37ab1aff0cabe4d352e98ff64d76af32f2d93b73b9",
+        "ortools/init/python/init.cp313-win_amd64.pyd": "cd85cc06420c53eec27930f780151ad16ffa4805f4fe98cb93fe9dbe7868b29b",
+        "ortools/linear_solver/_pywraplp.pyd": "b0d821f0b132055473ef663810b660cedda2e4fe46f327dd86954f6c0f5bc5dc",
+        "ortools/linear_solver/python/model_builder_helper.cp313-win_amd64.pyd": "fb43d3a9f96d0db8a0cbc1a71b9fab63ec7f439e85b7c0432999fa86062e57ab",
+        "ortools/math_opt/core/python/solver.cp313-win_amd64.pyd": "dbbef723b7026ee7e703809551cb81e2083e1d2c5ce80c03522a476f0265917e",
+        "ortools/math_opt/elemental/python/cpp_elemental.cp313-win_amd64.pyd": "ec67f9b97a267b3d1e9ea446ae5162b3ac164a96a28ad5bb15e3794a2530f5d6",
+        "ortools/math_opt/io/python/mps_converter.cp313-win_amd64.pyd": "c75971c4a3ed4bb6dbdeaa809121df1a2ca1efb5b456ef6ae04667a37ee8ed25",
+        "ortools/pdlp/python/pdlp.cp313-win_amd64.pyd": "72dc0ed32c49d4913707393590af3c58f45d3d898b8fe45620707461d17cf0be",
+        "ortools/sat/python/cp_model_helper.cp313-win_amd64.pyd": "8689a43bd15a692549ab227cf6cbc701c22e78b805bc7c3794800524985cdc38",
+        "ortools/scheduling/python/rcpsp.cp313-win_amd64.pyd": "c4c5b649389fdb9bea646be0708fc15e5395353bc9fd153f85cd5a080f4377e0",
+        "ortools/set_cover/python/set_cover.cp313-win_amd64.pyd": "e8f3bde6c9418bf8aa53df3bc1b3cd282c8f97676c44b55141932b0c2dd780da",
+        "ortools/util/python/pybind_solve_interrupter.cp313-win_amd64.pyd": "853587442ab2ea4f8b0ff911838e28167bea9ac4053548833bedea1e0c701d77",
+        "ortools/util/python/pybind_solve_interrupter_testing.cp313-win_amd64.pyd": "cc47f0be6d61f0b8f1979a2a46e74cfd65fcace2f3b859557fb25a304efc8a42",
+        "ortools/util/python/sorted_interval_list.cp313-win_amd64.pyd": "bc9253a9af6a068841b43bba39a7f6281008ca6f7cda77e47c9930fc9f8ebfc9",
+        "pybind11_abseil/status.cp313-win_amd64.pyd": "b5c4bc789724046ebfedbd2a0f6faf57f0246126b03c9661a8ecb8908a389822"
+      },
+      "license_paths": [
+        "ortools-9.15.6755.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "protobuf",
+      "version": "6.33.6",
+      "native_file_hashes": {
+        "google/_upb/_message.pyd": "72970bb66676a4e34ba5fe6ffd8f853b78ea1ef7e4ad1082bb80287a78d47923"
+      },
+      "license_paths": [
+        "protobuf-6.33.6.dist-info/LICENSE"
+      ]
+    }
+  ]
+}

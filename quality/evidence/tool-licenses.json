@@ -1,0 +1,256 @@
+{
+  "scope": "development tool declarations; not a redistribution clearance",
+  "python": [
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "declared_license": "MPL-2.0",
+      "notice_paths": [
+        "certifi-2026.11.20.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "charset_normalizer-3.5.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "declared_license": "BSD-3-Clause",
+      "notice_paths": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "declared_license": "BSD License",
+      "notice_paths": [
+        "colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "graphql-core",
+      "version": "3.3.2",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "graphql_core-3.3.2.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "harfile",
+      "version": "0.7.1",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "harfile-0.7.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "hypothesis",
+      "version": "6.177.1",
+      "declared_license": "MPL-2.0",
+      "notice_paths": [
+        "hypothesis-6.177.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "hypothesis-graphql",
+      "version": "0.13.7",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "hypothesis_graphql-0.13.7.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "declared_license": "BSD-3-Clause",
+      "notice_paths": [
+        "idna-3.22.dist-info/licenses/LICENSE.md"
+      ]
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "iniconfig-2.3.1.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "jsonschema_rs",
+      "version": "0.66.1",
+      "declared_license": "MIT",
+      "notice_paths": []
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "declared_license": "MIT License",
+      "notice_paths": [
+        "markdown_it_py-4.4.0.dist-info/licenses/LICENSE",
+        "markdown_it_py-4.4.0.dist-info/licenses/LICENSE.markdown-it"
+      ]
+    },
+    {
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "declared_license": "BSD-3-Clause",
+      "notice_paths": [
+        "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "declared_license": "MIT License",
+      "notice_paths": [
+        "mdurl-0.1.2.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "declared_license": "Apache-2.0 OR BSD-2-Clause",
+      "notice_paths": [
+        "packaging-26.4.dist-info/licenses/LICENSE",
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD"
+      ]
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "pluggy-1.7.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.0",
+      "declared_license": "BSD-2-Clause",
+      "notice_paths": [
+        "pygments-2.21.0.dist-info/licenses/AUTHORS",
+        "pygments-2.21.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pyrate-limiter",
+      "version": "4.6.0",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "pyrate_limiter-4.6.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "pytest-9.2.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "pyyaml-6.0.5.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "declared_license": "Apache-2.0",
+      "notice_paths": [
+        "requests-2.34.2.dist-info/licenses/LICENSE",
+        "requests-2.34.2.dist-info/licenses/NOTICE"
+      ]
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "rich-15.0.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "schemathesis",
+      "version": "4.36.3",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "schemathesis-4.36.3.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "declared_license": "Apache 2.0",
+      "notice_paths": [
+        "sortedcontainers-2.4.0.dist-info/LICENSE"
+      ]
+    },
+    {
+      "name": "tomli",
+      "version": "2.5.0",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "tomli-2.5.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "declared_license": "PSF-2.0",
+      "notice_paths": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ]
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "declared_license": "MIT",
+      "notice_paths": [
+        "urllib3-2.8.1.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "Werkzeug",
+      "version": "3.1.9",
+      "declared_license": "BSD-3-Clause",
+      "notice_paths": [
+        "werkzeug-3.1.9.dist-info/licenses/LICENSE.txt"
+      ]
+    },
+    {
+      "name": "z3-solver",
+      "version": "5.5.0.0",
+      "declared_license": "MIT License",
+      "notice_paths": []
+    }
+  ],
+  "inspector_npm_license_counts": {
+    "MIT": 130,
+    "Apache-2.0": 6,
+    "SEE LICENSE IN LICENSE": 1,
+    "BSD-3-Clause": 2,
+    "BlueOak-1.0.0": 1,
+    "ISC": 6,
+    "MPL-2.0": 12,
+    "(MIT OR CC0-1.0)": 1
+  }
+}

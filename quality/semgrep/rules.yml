@@ -1,0 +1,38 @@
+rules:
+  - id: ais-python-unsafe-execution
+    message: Review dynamic code execution in production paths.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+  - id: ais-python-shell-execution
+    message: Review subprocess operations using a shell.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: subprocess.$F(..., shell=True, ...)
+      - pattern: os.system(...)
+  - id: ais-python-tls-disabled
+    message: Review disabled TLS certificate verification.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: requests.$F(..., verify=False, ...)
+      - pattern: httpx.$F(..., verify=False, ...)
+  - id: ais-python-unsafe-deserialization
+    message: Review deserialization of executable Python objects.
+    languages: [python]
+    severity: ERROR
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.unsafe_load(...)
+  - id: ais-python-statically-concatenated-text-query
+    message: Review dynamic SQL text. Parameterize request-derived values.
+    languages: [python]
+    severity: WARNING
+    pattern-either:
+      - pattern: sqlalchemy.text(f"...")
+      - pattern: text(f"...")
+      - pattern: $CONN.exec_driver_sql(f"...")

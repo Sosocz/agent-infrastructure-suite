@@ -1,0 +1,8 @@
+{
+  "name": "ais-local-mcp-inspector",
+  "private": true,
+  "version": "0.1.0",
+  "dependencies": {
+    "@modelcontextprotocol/inspector": "2.20.0"
+  }
+}

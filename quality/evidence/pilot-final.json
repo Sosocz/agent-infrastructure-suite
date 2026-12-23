@@ -1,0 +1,201 @@
+{
+  "date": "2026-12-18",
+  "capabilities": 31,
+  "python": {
+    "tests": 659,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 147.775
+  },
+  "typescript": {
+    "tests": 8,
+    "clean_npm_install": true
+  },
+  "final_packaging_and_native_tests": 6,
+  "properties": 3,
+  "schemathesis": {
+    "tests": 119,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 47.986
+  },
+  "inspector": {
+    "sync": true,
+    "transfers": true,
+    "audit": true,
+    "verify": true,
+    "topology": true,
+    "independence": true
+  },
+  "osv_lockfiles": 5,
+  "osv_findings": 0,
+  "windows_clean_install": {
+    "client": true,
+    "server": true,
+    "typescript": true
+  },
+  "linux_built_profiles": [
+    "base",
+    "topology",
+    "client",
+    "postgres"
+  ],
+  "isolation": {
+    "decision": "accept",
+    "certificate_verified": true,
+    "isolated_workers": 6,
+    "runtime_nonowner": true,
+    "revoked_denied": true,
+    "foreign_denied": true,
+    "producer_denied": true,
+    "database_network_hidden": true,
+    "database_port_unreachable": true,
+    "read_only_root": true,
+    "tls_verified": true
+  },
+  "compose": {
+    "six_profiles": true,
+    "rls": true,
+    "restart": true,
+    "independent_logical_restore": true,
+    "revoked_keys": true,
+    "db_nonroot": true
+  },
+  "booking_demo": {
+    "after_disconnect": "unknown",
+    "final": "confirmed",
+    "external_bookings": 1,
+    "blocked_resends": 1,
+    "contract": "accept",
+    "replay": true,
+    "credits_held_after_disconnect": 10,
+    "credits_spent": 7,
+    "credits_free": 93,
+    "journal_rebuild": true,
+    "sync_epochs": [
+      1,
+      2
+    ],
+    "sync_state": "reviewed",
+    "elapsed_ms": 3815
+  },
+  "trivy": {
+    "version": "0.77.0",
+    "release_zip_sha256": "a9edb7f1fa8cc1617368dc9012a949448f37e0649f3995028bf15d0915115ceb",
+    "before": {
+      "client": {
+        "severity": {
+          "LOW": 93,
+          "HIGH": 67,
+          "MEDIUM": 98,
+          "UNKNOWN": 17
+        },
+        "fixed_version_available": 73,
+        "language_findings": 13
+      },
+      "server": {
+        "severity": {
+          "LOW": 93,
+          "HIGH": 67,
+          "MEDIUM": 98,
+          "UNKNOWN": 17
+        },
+        "fixed_version_available": 73,
+        "language_findings": 13
+      },
+      "postgres": {
+        "severity": {
+          "LOW": 179,
+          "HIGH": 115,
+          "MEDIUM": 210,
+          "UNKNOWN": 42,
+          "CRITICAL": 2
+        },
+        "fixed_version_available": 143,
+        "language_findings": 66
+      }
+    },
+    "after": {
+      "client": {
+        "severity": {
+          "LOW": 68,
+          "HIGH": 51,
+          "MEDIUM": 66,
+          "UNKNOWN": 17
+        },
+        "fixed_version_available": 0,
+        "language_findings": 0
+      },
+      "server": {
+        "severity": {
+          "LOW": 68,
+          "HIGH": 51,
+          "MEDIUM": 66,
+          "UNKNOWN": 17
+        },
+        "fixed_version_available": 0,
+        "language_findings": 0
+      },
+      "base": {
+        "severity": {
+          "LOW": 68,
+          "HIGH": 51,
+          "MEDIUM": 66,
+          "UNKNOWN": 17
+        },
+        "fixed_version_available": 0,
+        "language_findings": 0
+      },
+      "db": {
+        "severity": {},
+        "fixed_version_available": 0,
+        "language_findings": 0
+      }
+    }
+  },
+  "archives": {
+    "client": {
+      "file": "ais-v6-client.zip",
+      "sha256": "2d0182fea43f4c06669d74b18cfeaf436169d61715e81641a73b70f84c1ac4b3",
+      "bytes": 265957
+    },
+    "server": {
+      "file": "ais-v6-server.zip",
+      "sha256": "57f0eeb644fe30fa11e02ea507c44a9d3e4ce02730bf0adfa986e5f74dc3dbde",
+      "bytes": 375390
+    }
+  },
+  "image_inventories": {
+    "base": {
+      "image": "sha256:b54b5ae362f3eb630f636614a59f887d555bd52e961028ee3e16759aa95029c1",
+      "native_files": 494,
+      "notice_files": 121
+    },
+    "topology": {
+      "image": "sha256:3131d9c17a5a85faa8c8dea11be148013d0b0537bd6c2583efe6f8d2eb33ae1d",
+      "native_files": 686,
+      "notice_files": 169
+    },
+    "client": {
+      "image": "sha256:432a3fd31d06a51bda313460759774f44acc6e1b34209fd9200caa8e1dc9ab43",
+      "native_files": 470,
+      "notice_files": 121
+    },
+    "db-extended": {
+      "image": "sha256:32b72df9d9885cde9fab689b814d9eb9e56d04dec927f2c5ff02531d6c8445a5",
+      "native_files": 171,
+      "notice_files": 0
+    }
+  },
+  "native_locked_wheels": {
+    "numpy": 20,
+    "ortools": 126,
+    "pandas": 45,
+    "psycopg-binary": 16
+  },
+  "limitations": [
+    "Debian base has 51 HIGH findings per image with no fixed version in the scanned advisory database. Containers share a kernel and trusted Docker operator. Booking demo uses scripted same-account processes; separately confined Verify scenario uses six containers. No credential, native wheel or binary image distributed. Image redistribution still requires exact source/notice and relinking review for bundled native and OS components, including missing Alpine notices. No real external provider, IdP or payment system was authorized or validated."
+  ]
+}

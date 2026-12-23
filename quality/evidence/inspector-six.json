@@ -1,0 +1,80 @@
+{
+  "sync": {
+    "tools": [
+      "ais_sync_add_task",
+      "ais_sync_create_workspace",
+      "ais_sync_read_messages",
+      "ais_sync_release",
+      "ais_sync_reserve",
+      "ais_sync_revise_task",
+      "ais_sync_send_message",
+      "ais_sync_task_status"
+    ],
+    "called": "ais_sync_create_workspace",
+    "list_ms": 918.341,
+    "call_ms": 848.809,
+    "success": true
+  },
+  "transfers": {
+    "tools": [
+      "ais_export_transfer",
+      "ais_import_transfer",
+      "ais_list",
+      "ais_revalidate_transfer",
+      "ais_validate_transfer"
+    ],
+    "called": "ais_validate_transfer",
+    "list_ms": 728.701,
+    "call_ms": 731.128,
+    "success": true
+  },
+  "audit": {
+    "tools": [
+      "ais_audit_certificate",
+      "ais_audit_finalize",
+      "ais_audit_prepare",
+      "ais_audit_progress",
+      "ais_audit_reevaluation_plan",
+      "ais_audit_reevaluation_result",
+      "ais_audit_start"
+    ],
+    "called": "ais_audit_reevaluation_plan",
+    "list_ms": 719.436,
+    "call_ms": 719.75,
+    "success": true
+  },
+  "verify": {
+    "tools": [
+      "ais_verify_certificate",
+      "ais_verify_finalize",
+      "ais_verify_prepare",
+      "ais_verify_runtime_status",
+      "ais_verify_status"
+    ],
+    "called": "ais_verify_prepare",
+    "list_ms": 760.963,
+    "call_ms": 768.897,
+    "success": true
+  },
+  "topology": {
+    "tools": [
+      "ais_topology_fixed_risk",
+      "ais_topology_result",
+      "ais_topology_solve"
+    ],
+    "called": "ais_topology_fixed_risk",
+    "list_ms": 737.877,
+    "call_ms": 735.546,
+    "success": true
+  },
+  "independence": {
+    "tools": [
+      "ais_independence_analyze",
+      "ais_independence_result"
+    ],
+    "called": "ais_independence_analyze",
+    "list_ms": 749.281,
+    "call_ms": 732.191,
+    "success": true
+  }
+}

@@ -1,0 +1,15 @@
+.git
+.local
+.agents
+.claude
+.codex
+.mcp.json
+dist
+graphify-out
+**/node_modules
+**/.next
+**/__pycache__
+**/.venv
+*.zip
+**/.pytest_cache
+**/.ruff_cache

@@ -1,0 +1,29 @@
+{
+  "tools": [
+    "ais_audit_certificate",
+    "ais_audit_finalize",
+    "ais_audit_prepare",
+    "ais_audit_progress",
+    "ais_audit_reevaluation_plan",
+    "ais_audit_reevaluation_result",
+    "ais_audit_start"
+  ],
+  "list_ms": 764.619,
+  "call_ms": 792.568,
+  "result": {
+    "scope": "conditional_reevaluation_targets_only",
+    "authorizes_action": false,
+    "loss_denominator": 1000000000000,
+    "baseline_loss_numerator": 1000000000000,
+    "target_loss_numerator": 200000000000,
+    "best_possible_loss_numerator": 100000000000,
+    "status": "optimal",
+    "method": "fractional_bound",
+    "selected": [
+      "new"
+    ],
+    "cost_micros": 4,
+    "cost_lower_bound_micros": 4,
+    "planned_loss_numerator": 100000000000
+  }
+}

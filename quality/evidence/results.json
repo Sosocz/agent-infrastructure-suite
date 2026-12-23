@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-18",
+  "core_python": {
+    "tests": 638,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 133.271
+  },
+  "typescript": {
+    "passed": 8,
+    "failures": 0
+  },
+  "schemathesis": {
+    "before": {
+      "tests": 119,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "time": 42.586
+    },
+    "after": {
+      "tests": 119,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "time": 42.765
+    },
+    "regression": "GET /v1/jobs?limit=50&offset=9223372036854775808: 500 -> 422"
+  },
+  "properties": {
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "time": 0.428
+  },
+  "hypothesis_examples": {
+    "hypergeom": 150,
+    "uniform_ppr": 100
+  },
+  "z3": "UNSAT for violation of modeled settlement conservation under stated preconditions",
+  "inspector": {
+    "sync": {
+      "tools": [
+        "ais_sync_add_task",
+        "ais_sync_create_workspace",
+        "ais_sync_read_messages",
+        "ais_sync_release",
+        "ais_sync_reserve",
+        "ais_sync_revise_task",
+        "ais_sync_send_message",
+        "ais_sync_task_status"
+      ],
+      "called": "ais_sync_create_workspace",
+      "list_ms": 918.341,
+      "call_ms": 848.809,
+      "success": true
+    },
+    "transfers": {
+      "tools": [
+        "ais_export_transfer",
+        "ais_import_transfer",
+        "ais_list",
+        "ais_revalidate_transfer",
+        "ais_validate_transfer"
+      ],
+      "called": "ais_validate_transfer",
+      "list_ms": 728.701,
+      "call_ms": 731.128,
+      "success": true
+    },
+    "audit": {
+      "tools": [
+        "ais_audit_certificate",
+        "ais_audit_finalize",
+        "ais_audit_prepare",
+        "ais_audit_progress",
+        "ais_audit_reevaluation_plan",
+        "ais_audit_reevaluation_result",
+        "ais_audit_start"
+      ],
+      "called": "ais_audit_reevaluation_plan",
+      "list_ms": 719.436,
+      "call_ms": 719.75,
+      "success": true
+    },
+    "verify": {
+      "tools": [
+        "ais_verify_certificate",
+        "ais_verify_finalize",
+        "ais_verify_prepare",
+        "ais_verify_runtime_status",
+        "ais_verify_status"
+      ],
+      "called": "ais_verify_prepare",
+      "list_ms": 760.963,
+      "call_ms": 768.897,
+      "success": true
+    },
+    "topology": {
+      "tools": [
+        "ais_topology_fixed_risk",
+        "ais_topology_result",
+        "ais_topology_solve"
+      ],
+      "called": "ais_topology_fixed_risk",
+      "list_ms": 737.877,
+      "call_ms": 735.546,
+      "success": true
+    },
+    "independence": {
+      "tools": [
+        "ais_independence_analyze",
+        "ais_independence_result"
+      ],
+      "called": "ais_independence_analyze",
+      "list_ms": 749.281,
+      "call_ms": 732.191,
+      "success": true
+    }
+  },
+  "osv": {
+    "scanner": "2.8.0",
+    "previous_findings": [
+      {
+        "lock": "semgrep-evaluation/uv.lock",
+        "package": "mcp",
+        "version": "1.29.0",
+        "ids": [
+          "GHSA-5h93-6whr-6q8j",
+          "GHSA-84m7-p3x7-pcfv",
+          "GHSA-qx49-fqc8-xw99",
+          "GHSA-rwrf-2pqf-9j8j",
+          "GHSA-w4fh-qvv9-3v23"
+        ]
+      },
+      {
+        "lock": "semgrep-evaluation/uv.lock",
+        "package": "wcmatch",
+        "version": "8.5.2",
+        "ids": [
+          "GHSA-53pm-wgxf-c6qf"
+        ]
+      },
+      {
+        "lock": "uv.lock",
+        "package": "protobuf",
+        "version": "6.31.1",
+        "ids": [
+          "PYSEC-2026-1805",
+          "GHSA-7gcm-g887-7qv7"
+        ]
+      }
+    ],
+    "active_findings": [],
+    "scanned_lockfiles": [
+      "uv.lock",
+      "package-lock.json",
+      "integrations/mcp_v2/uv.lock",
+      "quality/uv.lock",
+      "quality/inspector/package-lock.json"
+    ]
+  },
+  "semgrep": {
+    "engine": "1.190.0",
+    "scanned_files": 80,
+    "errors": 0,
+    "findings": [
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\admin.py",
+        "line": 63,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      },
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\admin.py",
+        "line": 64,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      },
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\admin.py",
+        "line": 78,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      },
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\admin.py",
+        "line": 81,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      },
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\admin.py",
+        "line": 82,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      },
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\admin.py",
+        "line": 83,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      },
+      {
+        "rule": "quality.semgrep.ais-python-statically-concatenated-text-query",
+        "path": "backend\\issuers.py",
+        "line": 62,
+        "review": "fixed SQL or PostgreSQL identifier quoted by dialect"
+      }
+    ],
+    "status": "evaluation-only; dependency advisories make installation unsuitable as active gate"
+  },
+  "ortools": {
+    "previous": "9.14.6206",
+    "current": "9.15.6755",
+    "previous_protobuf": "6.31.1",
+    "current_protobuf": "6.33.6",
+    "same_sample_objectives": true
+  },
+  "opentelemetry": {
+    "off": 2136.5,
+    "on": 2147.35
+  },
+  "booking_extracted": {
+    "after_disconnect": "unknown",
+    "final": "confirmed",
+    "external_bookings": 1,
+    "blocked_resends": 1,
+    "contract": "accept",
+    "replay": true,
+    "credits_held_after_disconnect": 10,
+    "credits_spent": 7,
+    "credits_free": 93,
+    "journal_rebuild": true,
+    "sync_epochs": [
+      1,
+      2
+    ],
+    "sync_state": "reviewed",
+    "elapsed_ms": 3118
+  },
+  "archives": {
+    "client": "59706439bf5cbd141450b4fea60701742d30fcc1a72f2bb95d8cec03ff475111",
+    "server": "c70c1beed0528d56b2720f960b027054c6883065927a29655b105dd8f379e04f"
+  },
+  "limitations": "Docker daemon unavailable; native Linux image rebuild and Trivy inspection pending. No new billing or orchestration service, no external deployment."
+}
