@@ -1,0 +1,88 @@
+{
+ "data": "model",
+ "intent": {
+  "authorised_revision": "kept",
+  "expired_removed_90_of_90": "changed",
+  "honest_90_of_100": "kept",
+  "really_better_100_of_100": "kept",
+  "register_lost": "undetermined"
+ },
+ "invoice": {
+  "after_the_task_changed": {
+   "reopened_with_first_contract": 0.25,
+   "reopened_with_first_expert_projection": 0.25,
+   "reopened_with_the_action_only": 0.5
+  },
+  "both_tasks": {
+   "all_fields_cost": 10,
+   "cheapest_by_enumeration": 5,
+   "contract_cost": 5,
+   "contract_fields": [
+    "amount",
+    "unit",
+    "fees"
+   ],
+   "expert_cost": 5,
+   "gzip_bytes_all": 304,
+   "gzip_bytes_kept": 122
+  },
+  "first_task": {
+   "all_fields_cost": 10,
+   "cheapest_by_enumeration": 3,
+   "contract_cost": 3,
+   "contract_fields": [
+    "amount",
+    "unit"
+   ],
+   "expert_cost": 3,
+   "gzip_bytes_all": 304,
+   "gzip_bytes_kept": 75
+  },
+  "rows": 96
+ },
+ "temperature": {
+  "after_the_task_changed": {
+   "reopened_with_first_contract": 0.375,
+   "reopened_with_first_expert_projection": 0.375,
+   "reopened_with_the_action_only": 0.375
+  },
+  "both_tasks": {
+   "all_fields_cost": 9,
+   "cheapest_by_enumeration": 3,
+   "contract_cost": 3,
+   "contract_fields": [
+    "minutes",
+    "over_tolerance"
+   ],
+   "expert_cost": 6,
+   "gzip_bytes_all": 288,
+   "gzip_bytes_kept": 75
+  },
+  "first_task": {
+   "all_fields_cost": 9,
+   "cheapest_by_enumeration": 1,
+   "contract_cost": 1,
+   "contract_fields": [
+    "over_tolerance"
+   ],
+   "expert_cost": 4,
+   "gzip_bytes_all": 288,
+   "gzip_bytes_kept": 44
+  },
+  "rows": 96
+ },
+ "wide": {
+  "cost": 5.0,
+  "cost_at_least": 5.0,
+  "fields": [
+   "f0",
+   "f1",
+   "f2",
+   "f3",
+   "f4"
+  ],
+  "fields_in_the_true_rule": 5,
+  "optimal": true,
+  "unclear": 0.0
+ }
+}

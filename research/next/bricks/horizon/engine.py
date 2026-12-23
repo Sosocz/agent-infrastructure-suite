@@ -2,7 +2,8 @@
 
 Each task has its own unknown success rate p. "Succeeds k times in a row" has probability E[p^k] over tasks, which is
 not (E[p])^k. With m trials per task the data only inform the first m moments of p. Every law of p compatible with
-them is admitted, and the smallest and largest E[p^k] are computed. No shape is assumed for the law.
+them is admitted, and the smallest and largest E[p^k] are computed. No shape is assumed for the law. The same method
+bounds the share of tasks that a majority vote of n answers would get right, which tells whether more votes can help.
 
 Confidence. The number of tasks with j successes out of m gives, for each j, an exact two-sided interval on the
 probability of j successes (Clopper and Pearson), at level alpha / (m + 1) each. The bounds are taken over all laws
@@ -98,8 +99,31 @@ def _enclosed_minimum(value, curvature):
     return cells[0][0]
 
 
-def _lowest(low, high, k, sign):
-    """Lower bound of E[sign * p^k] when P(j successes) lies in [low_j, high_j]."""
+def _streak(k):
+    """p^k and a bound of its second derivative on [a, b]."""
+    return lambda p: p**k, lambda a, b: k * (k - 1) * b ** max(k - 2, 0)
+
+
+def _majority(n):
+    """P(more than half of n independent votes are right), n odd, and a bound of its second derivative on [a, b]."""
+    h = (n + 1) // 2
+    slope = h * comb(n, h)  # first derivative: slope * (p (1 - p))^(h - 1)
+
+    def value(p):
+        return sum(comb(n, i) * p**i * (1 - p) ** (n - i) for i in range(h, n + 1))
+
+    def bend(a, b):
+        if h == 1:
+            return 0.0
+        top = 0.25 if a <= 0.5 <= b else max(a * (1 - a), b * (1 - b))
+        return slope * (h - 1) * top ** (h - 2) * max(abs(1 - 2 * a), abs(1 - 2 * b))
+
+    return value, bend
+
+
+def _lowest(low, high, goal, sign):
+    """Lower bound of E[sign * target(p)] when P(j successes) lies in [low_j, high_j]."""
+    target, target_bend = goal
     m = len(low) - 1
     grid = [i / (GRID - 1) for i in range(GRID)]
     weights = [[comb(m, j) * p**j * (1 - p) ** (m - j) for p in grid] for j in range(m + 1)]
@@ -112,7 +136,7 @@ def _lowest(low, high, k, sign):
             right.append(bound)
     rows.append([1.0] * GRID + [0.0] * size)
     right.append(1.0)
-    y = _simplex([sign * p**k for p in grid] + [0.0] * size, rows, right)
+    y = _simplex([sign * target(p) for p in grid] + [0.0] * size, rows, right)
     up = [max(0.0, -y[2 * j]) for j in range(m + 1)]
     down = [max(0.0, y[2 * j + 1]) for j in range(m + 1)]
     c = [d - u for d, u in zip(down, up)]
@@ -121,11 +145,11 @@ def _lowest(low, high, k, sign):
     )
 
     def gap(p):
-        return sign * p**k - sum(
+        return sign * target(p) - sum(
             c[j] * comb(m, j) * p**j * (1 - p) ** (m - j) for j in range(m + 1)
         )
 
-    shift = _enclosed_minimum(gap, lambda a, b: k * (k - 1) * b ** max(k - 2, 0) + bend)
+    shift = _enclosed_minimum(gap, lambda a, b: target_bend(a, b) + bend)
     return shift + sum(d * x for d, x in zip(down, low)) - sum(u * x for u, x in zip(up, high))
 
 
@@ -147,8 +171,14 @@ def _exact_interval(x, n, risk):
     return low, high
 
 
-def horizon(counts, k, alpha):
-    """counts[j]: number of tasks with j successes out of m = len(counts) - 1 trials."""
+def horizon(counts, k, alpha, votes=None):
+    """counts[j]: number of tasks with j successes out of m = len(counts) - 1 trials.
+
+    Bounds the share of tasks that succeed k times in a row, or, with `votes`, the share where a strict majority of
+    that many answers is right.
+    """
+    if votes is not None and not (1 <= votes <= 99 and votes % 2):
+        raise ValueError("invalid_request")
     m, n = len(counts) - 1, sum(counts)
     if not 1 <= m <= 8 or n < 1 or min(counts) < 0 or not 1 <= k <= 1000 or not 0 <= alpha < 1:
         raise ValueError("invalid_request")
@@ -156,17 +186,20 @@ def horizon(counts, k, alpha):
         low, high = zip(*(_exact_interval(x, n, alpha / (2 * (m + 1))) for x in counts))
     else:  # the moments are taken as exact: shows what m trials can never tell
         low = high = [x / n for x in counts]
-    lower, upper = _lowest(low, high, k, 1), -_lowest(low, high, k, -1)
+    goal = _majority(votes) if votes else _streak(k)
+    lower, upper = _lowest(low, high, goal, 1), -_lowest(low, high, goal, -1)
     mean = sum(j * x for j, x in enumerate(counts)) / (n * m)
     return {
         "lower": max(0.0, lower),
         "upper": min(1.0, upper),
-        "independent_guess": mean**k,
+        "independent_guess": goal[0](mean),
     }
 
 
 def run(payload):
-    return horizon(payload["counts"], payload["k"], payload["alpha"]) | {
+    return horizon(
+        payload["counts"], payload.get("k", 1), payload["alpha"], payload.get("votes")
+    ) | {
         "assumptions": [
             "tasks_are_independent_draws",
             "trials_of_one_task_are_independent_with_a_fixed_rate",

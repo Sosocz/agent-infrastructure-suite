@@ -1,7 +1,16 @@
 # Prochaine évolution d'AIS : recherche technique et prototypes
 
-23 décembre 2026. Rien n'est intégré : `backend/`, `apps/` et `sdk/` sont inchangés. Tout est ici, isolé, au statut expérimental.
-Le laboratoire du site est décrit dans [LABO-SITE.md](LABO-SITE.md).
+23 décembre 2026. Rien n'est intégré : `backend/`, `apps/` et `sdk/` sont inchangés sur cette branche. Tout est ici, isolé, au statut expérimental.
+
+- **Résultats à jour** : [s2/RESULTATS.md](s2/RESULTATS.md). Protocole figé avant mesure : [s2/PROTOCOLE.md](s2/PROTOCOLE.md).
+- **Laboratoire du site** : [LABO-SITE.md](LABO-SITE.md), branche `research/laboratoire-site`.
+- **Ce document** est la première étude. Ses sections 1 à 4, 6 et 7 restent valables. Les chiffres de la section 5 décrivent les moteurs 0.1 et ne sont plus ceux des fichiers `results/`.
+
+### Ajouter un moteur
+
+1. Un dossier `bricks/<nom>` : `engine.py` (JSON en entrée, JSON en sortie), `manifest.json` (contrat 1), `lab.json` (page, contrat `lab: 1`).
+2. `python -m pytest test_next.py test_lab.py` : contrat, isolation, exemples exécutés, chiffres retrouvés dans les fichiers de résultats.
+3. `python serve.py` : le moteur apparaît dans le laboratoire, sans reconstruire le site. Une page fautive est écartée et signalée, les autres restent.
 
 ## 1. Conclusion
 
@@ -92,7 +101,9 @@ Restate ne doit jamais être copié : sa licence limite l'offre d'une plateforme
 | A2A | Découverte (`a2a_discovery.py`) | Reçus AIS comme extension d'artefact |
 | Exécution d'agents | Volontairement absente | Ne pas refaire un orchestrateur |
 
-## 5. Mesures
+## 5. Mesures de la première version (historique)
+
+Versions suivantes : bornes conjointes pour Calibrate, budget de risque récupéré pour Gate, essais de crash réels pour Effects, méthode sans taux déclarés pour Blame.
 
 Reproduction complète en moins de dix secondes, graines fixes. Deux exécutions donnent des fichiers identiques.
 

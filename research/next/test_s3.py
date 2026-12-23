@@ -1,0 +1,111 @@
+"""S3 engines: exact checks by enumeration where possible."""
+
+import random
+from fractions import Fraction
+from itertools import permutations
+from math import isclose, isinf
+
+import pytest
+from common import engine
+
+r = engine("referee")
+
+
+def test_wealth_is_a_supermartingale_over_every_order():
+    """Mean of the wealth over all orders of a small suite, at every time, for suites at or under the hypothesis."""
+    for suite in ([1, -1, 0, 0, -1], [1, 1, -1, -1, 0], [0.5, -0.5, -1, 1, -0.25]):
+        mean = float(sum(map(Fraction, suite)) / len(suite))
+        for hypothesis in (mean, mean + 0.2):
+            totals = [0.0] * len(suite)
+            orders = list(permutations(suite))
+            for order in orders:
+                w = r.Wealth(len(suite), hypothesis)
+                for t, x in enumerate(order):
+                    w.see(x)
+                    totals[t] += w.value()
+            for total in totals:
+                assert total / len(orders) <= 1 + 1e-9
+
+
+def test_certain_exactly_when_arithmetic_says_so():
+    rng = random.Random(3)
+    for _ in range(300):
+        n = rng.randint(2, 12)
+        old, new = ([rng.randint(0, 1) for _ in range(n)] for _ in range(2))
+        got = r.compare(new, n, 1e-12, old=old)  # no statistical verdict is reachable at this level
+        want = next(
+            (
+                t
+                for t in range(1, n + 1)
+                if sum(new[:t]) > sum(old) or sum(new[:t]) + n - t < sum(old)
+            ),
+            n,
+        )
+        assert got["used"] == want and got["certain"]
+        truth = (sum(new) > sum(old)) - (sum(new) < sum(old))
+        assert got["verdict"] == {1: "above", -1: "below", 0: "at_the_target"}[truth]
+
+
+def test_error_at_the_boundary_and_optional_stopping():
+    rng, wrong = random.Random(7), {"above": 0, "below": 0}
+    old = [1] * 40 + [0] * 40
+    new = [1] * 20 + [0] * 20 + [1] * 20 + [0] * 20  # same mean, many differences
+    for _ in range(1500):
+        order = rng.sample(range(80), 80)
+        got = r.compare([new[i] for i in order], 80, 0.05, old=[old[i] for i in order])
+        if got["verdict"] in wrong:
+            wrong[got["verdict"]] += 1
+    assert sum(wrong.values()) / 1500 <= 0.05
+
+
+def test_selection_keeps_ties_and_finds_a_clear_winner():
+    rng = random.Random(1)
+    base = [int(rng.random() < 0.5) for _ in range(200)]
+    tied = r.select({"a": base, "b": base, "c": base}, 200, 0.05)
+    assert tied["in_the_race"] == ["a", "b", "c"]
+    won = r.select({"good": [1] * 200, "bad": [0] * 200, "mid": base}, 200, 0.05)
+    assert won["in_the_race"] == ["good"] and won["runs"] < 200
+
+
+@pytest.mark.parametrize("bad", [{"bar": 0.5, "old": [1]}, {}, {"bar": 2}])
+def test_bad_requests(bad):
+    with pytest.raises(ValueError):
+        r.compare([1], 1, 0.05, **bad)
+
+
+def test_impossible_hypothesis_is_infinite():
+    w = r.Wealth(2, -0.9)
+    w.see(1)
+    assert isinf(w.value()) or not isclose(w.value(), 0)
+
+
+h = engine("horizon")
+
+
+def test_majority_bounds_contain_the_truth_of_known_laws():
+    rng = random.Random(5)
+    for n in (3, 5, 9, 21):
+        value, bend = h._majority(n)
+        for _ in range(8):
+            law = [(rng.random(), rng.random()) for _ in range(3)]
+            total = sum(w for _, w in law)
+            law = [(p, w / total) for p, w in law]
+            counts = [
+                1000 * sum(w * h.comb(3, j) * p**j * (1 - p) ** (3 - j) for p, w in law)
+                for j in range(4)
+            ]
+            got = h.horizon(counts, 1, 0, votes=n)
+            assert got["lower"] - 1e-6 <= sum(w * value(p) for p, w in law) <= got["upper"] + 1e-6
+        for a in [
+            i / 20 for i in range(20)
+        ]:  # numerical second derivative stays under the declared bound
+            for p in (a + 0.011, a + 0.04):
+                second = (value(p + 1e-3) - 2 * value(p) + value(p - 1e-3)) / 1e-6
+                assert abs(second) <= bend(a, a + 0.05) + 1e-4 * (1 + abs(second))
+
+
+def test_three_votes_from_three_answers_is_what_was_seen():
+    got = h.horizon([10, 20, 30, 40], 1, 0, votes=3)
+    assert got["lower"] == pytest.approx(0.7, abs=2e-3) and got["upper"] == pytest.approx(
+        0.7, abs=2e-3
+    )

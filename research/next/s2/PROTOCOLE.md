@@ -66,3 +66,12 @@ Critère : taux de promesse rompue au plus 5 % sur textes d'un dossier réservé
 
 Reprise du plan de Codex 3, avec le modèle le plus capable qui tienne sur la machine. Bras : sans mémoire, épisodes bruts, leçons induites par les consignes officielles, leçons sous Skill Lifecycle. Règle inversée au milieu du flux.
 Critère : le bras contrôlé fait au moins aussi bien que ReasoningBank avant inversion (marge 3 points) et mieux après. Un seul modèle : aucune généralisation.
+
+## 9. Arrêt d'une évaluation (`settle`), ajouté le 23 décembre avant toute mesure
+
+Question : faut-il encore payer des essais, ou le verdict est-il déjà acquis, ou hors d'atteinte avec le budget restant ?
+Antériorités : troncature des essais séquentiels (curtailment, années 1940) et planification de preuves sous budget (Bhargavi et Kurni, arXiv 2612.31172, 18 décembre 2026), dont le théorème 3 est l'idée directe. Aucun code repris : seul l'énoncé est utilisé, sur une forme plus simple (somme d'éléments à valeur bornée et à coût entier).
+Méthode : somme des bornes basses et hautes. Gain optimiste maximal sous budget par sac à dos exact. Arrêt si le verdict est certain, ou si aucun des deux verdicts n'est atteignable.
+Données : issues réelles tau2 déjà enregistrées. a) un agent face à une barre de 50, 70, 80 % ; b) un candidat face au total connu d'un sortant, même domaine et même montage. Budgets 25, 50, 100 % des essais. 200 ordres tirés, graine 910023.
+Références : tout exécuter jusqu'au budget ; arrêt certain sans tenir compte du budget ; ordre aléatoire ou échecs du sortant d'abord.
+Critères : verdict identique à l'exécution complète du même budget dans 100 % des cas ; économie moyenne d'au moins 15 % des essais, séparément pour a) et b), budget 100 %. Sac à dos égal à l'énumération exhaustive sur de petits cas.

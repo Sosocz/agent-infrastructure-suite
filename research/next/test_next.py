@@ -289,8 +289,10 @@ def test_horizon_matches_the_known_cases_and_contains_every_compatible_law():
             for j in range(m + 1)
         ]
         truth = sum(w * p**k for p, w in zip(rates, weights))
-        low = e._lowest([x - 1e-9 for x in moments], [x + 1e-9 for x in moments], k, 1)
-        high = -e._lowest([x - 1e-9 for x in moments], [x + 1e-9 for x in moments], k, -1)
+        low = e._lowest([x - 1e-9 for x in moments], [x + 1e-9 for x in moments], e._streak(k), 1)
+        high = -e._lowest(
+            [x - 1e-9 for x in moments], [x + 1e-9 for x in moments], e._streak(k), -1
+        )
         assert low - 1e-9 <= truth <= high + 1e-9
         assert low > -0.05 and high < 1.05
 
