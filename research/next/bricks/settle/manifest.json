@@ -1,0 +1,14 @@
+{
+ "id": "settle",
+ "version": "0.1.0",
+ "title": "Stop when no affordable answer can change the verdict",
+ "status": "experimental",
+ "contract": 1,
+ "input": ["items", "threshold", "budget"],
+ "output": ["verdict", "stop", "reason"],
+ "guarantee": "deterministic, conditional on the bounds of each item",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}
