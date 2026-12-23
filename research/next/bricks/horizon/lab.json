@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 40,
+ "access": "outcomes",
  "question": "It worked three times. Will it work a hundred times in a row?",
  "summary": "Bounds the chance of k successes in a row from a few trials per task, for every possible law of difficulty.",
  "equation": "E[p^k] ≥ (E[p])^k,   L = min over laws F of E[p^k]",

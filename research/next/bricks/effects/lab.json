@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 10,
+ "access": "agent",
  "question": "An agent crashed while paying, booking or writing. Can it retry safely?",
  "summary": "Compares recovery strategies for one external effect by exploring every history of a small model.",
  "equation": "for every reachable history h:  effects(h) ≤ 1",

@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 155,
+ "access": "text",
  "question": "Which memory made the agent succeed?",
  "summary": "Shows each remembered item with a known probability during ordinary work, and learns from the outcomes which ones help and which ones harm.",
  "equation": "z = (y − b)·(a/q − (1−a)/(1−q)),   E[z | past] = effect of showing the item",

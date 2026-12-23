@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 30,
+ "access": "outcomes",
  "question": "An optimiser tries many versions on the same tests. Is the winner better, or lucky?",
  "summary": "Promotes a candidate only when its gain holds, however many candidates were tried.",
  "equation": "P(some promoted candidate is not better) ≤ α,   with weights w(g) = 1 / (g (g + 1))",

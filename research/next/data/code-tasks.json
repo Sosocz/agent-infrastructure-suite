@@ -1,0 +1,978 @@
+[
+{
+"id": "engines._argmax_f.5",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=1, defects=1, lo=2, hi=12)",
+"answer": "12",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._fused_p.6",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 3), second=(5, 3, 3), a=6, b=3, level=0.24999999975)",
+"answer": "0.1",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.7",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 2), second=(5, 3, 2), level=0.24999999975)",
+"answer": "6",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.4",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=3, losses=0)",
+"answer": "0.125",
+"call_from_a_test": true
+},
+{
+"id": "evidence.clusters.1",
+"function": "clusters",
+"code": "def clusters(tasks):\n    left, out = (set(range(len(tasks))), [])\n    while left:\n        todo, found = ([left.pop()], [])\n        while todo:\n            i = todo.pop()\n            found.append(i)\n            near = {j for j in left if tasks[i] & tasks[j]}\n            left -= near\n            todo.extend(near)\n        out.append(sorted(found))\n    return sorted(out)",
+"call": "clusters(tasks=[{'2', '0', '1'}, {'4', '3'}, {'2', '3', '5'}])",
+"answer": "[[0, 1, 2]]",
+"call_from_a_test": true
+},
+{
+"id": "engines._argmax_f.6",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=2, defects=2, lo=4, hi=12)",
+"answer": "12",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.0",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[10, 10, 32], budget=17)",
+"answer": "[3, 3, 11]",
+"call_from_a_test": true
+},
+{
+"id": "engines.order.1",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'claim0.3': set()})",
+"answer": "['claim0.3']",
+"call_from_a_test": true
+},
+{
+"id": "evidence.groups.2",
+"function": "groups",
+"code": "MOST = 5000\ndef groups(members, tasks):\n    free = {i: {j for j in members if j != i and (not tasks[i] & tasks[j])} for i in members}\n    out = []\n\n    def grow(chosen, possible, seen):\n        if len(out) > MOST:\n            return\n        if not possible and (not seen):\n            out.append(sorted(chosen))\n            return\n        pivot = max(possible | seen, key=lambda v: (len(free[v] & possible), -v))\n        for v in sorted(possible - free[pivot]):\n            grow([*chosen, v], possible & free[v], seen & free[v])\n            possible = possible - {v}\n            seen = seen | {v}\n    grow([], set(members), set())\n    return None if len(out) > MOST else out",
+"call": "groups(members=[2, 2], tasks=[{'2', '1'}, {'2', '1'}])",
+"answer": "[[2]]",
+"call_from_a_test": false
+},
+{
+"id": "engines._argmax_f.1",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=11, defects=1, lo=2, hi=2)",
+"answer": "2",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.6",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (3, 0), (3, 1)])",
+"answer": "[(True, 2, 3, None), (False, 2, None, 3)]",
+"call_from_a_test": true
+},
+{
+"id": "engines._argmax_f.3",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=4, defects=0, lo=1, hi=8)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.3",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=4, checked=1, defects=0, m=0)",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "evidence.groups.1",
+"function": "groups",
+"code": "MOST = 5000\ndef groups(members, tasks):\n    free = {i: {j for j in members if j != i and (not tasks[i] & tasks[j])} for i in members}\n    out = []\n\n    def grow(chosen, possible, seen):\n        if len(out) > MOST:\n            return\n        if not possible and (not seen):\n            out.append(sorted(chosen))\n            return\n        pivot = max(possible | seen, key=lambda v: (len(free[v] & possible), -v))\n        for v in sorted(possible - free[pivot]):\n            grow([*chosen, v], possible & free[v], seen & free[v])\n            possible = possible - {v}\n            seen = seen | {v}\n    grow([], set(members), set())\n    return None if len(out) > MOST else out",
+"call": "groups(members=[0, 1, 2], tasks=[{'2', '0', '1'}, {'4', '3'}, {'2', '3', '5'}])",
+"answer": "[[0, 1], [2]]",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.4",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (3, 0), (2, 1)])",
+"answer": "[(True, 2, 2, None), (False, 1, 3, 2)]",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.4",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=4, checked=0, defects=0, m=0)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "engines.ppr_certifies.2",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=400, tolerance=4, alpha='0.05', checked=348, defects=1, prior=(1, 1))",
+"answer": "'continue'",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.6",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 0), second=(5, 3, 1), level=0.24999999975)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.3",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 3), second=(5, 3, 1), level=0.024999999975000003)",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.4",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[0.7272727272708186, 0.18181818181845424, 0.04545454545536356, 0.04545454545536356])",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "evidence.groups.5",
+"function": "groups",
+"code": "MOST = 5000\ndef groups(members, tasks):\n    free = {i: {j for j in members if j != i and (not tasks[i] & tasks[j])} for i in members}\n    out = []\n\n    def grow(chosen, possible, seen):\n        if len(out) > MOST:\n            return\n        if not possible and (not seen):\n            out.append(sorted(chosen))\n            return\n        pivot = max(possible | seen, key=lambda v: (len(free[v] & possible), -v))\n        for v in sorted(possible - free[pivot]):\n            grow([*chosen, v], possible & free[v], seen & free[v])\n            possible = possible - {v}\n            seen = seen | {v}\n    grow([], set(members), set())\n    return None if len(out) > MOST else out",
+"call": "groups(members=[1, 0], tasks=[{'2', '1'}, {'2', '1'}])",
+"answer": "[[0], [1]]",
+"call_from_a_test": false
+},
+{
+"id": "forget.answer.1",
+"function": "answer",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out\ndef answer(episodes, dates, x):\n    if not episodes:\n        return 'unknown'\n    found = spans(episodes)\n    since = lambda start: dates[start - 1] if start else -1\n    best, said = (min((since(s) for _, s, _, _ in found)), set())\n    for up, start, under, over in found:\n        if since(start) > best:\n            continue\n        if under is None or x < under:\n            said.add(0 if up else 1)\n        if over is None or x > over:\n            said.add(1 if up else 0)\n    return said.pop() if len(said) == 1 else 'unknown'",
+"call": "answer(episodes=[(1, 0), (3, 0)], dates=[0, 1], x=1.5)",
+"answer": "0",
+"call_from_a_test": true
+},
+{
+"id": "engines._argmax_f.4",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=2, defects=0, lo=4, hi=10)",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "engines.ppr_certifies.0",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=400, tolerance=4, alpha='0.05', checked=330, defects=0, prior=(1, 1))",
+"answer": "'certified'",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._fused_p.2",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 3), second=(5, 3, 3), a=3, b=4, level=0.09999999990000001)",
+"answer": "0.0",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._fused_p.5",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 3), second=(5, 3, 2), a=4, b=2, level=0.09999999990000001)",
+"answer": "0.06",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.5",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[1, 26, 35], budget=62)",
+"answer": "[1, 26, 35]",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.1",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '8', 'outcome': 'success', 'expires_at_us': 10}, revoked={}, now=9)",
+"answer": "'success'",
+"call_from_a_test": true
+},
+{
+"id": "forget.live.3",
+"function": "live",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef live(episodes):\n    keep = set()\n    for up in (True, False):\n        under, over = (None, None)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i]\n            if limits(x, side, up) == 'under':\n                if over is not None and x <= over:\n                    keep.add(i)\n                    break\n                if under is None or x < under:\n                    under = x\n                    keep.add(i)\n            else:\n                if under is not None and x >= under:\n                    keep.add(i)\n                    break\n                if over is None or x > over:\n                    over = x\n                    keep.add(i)\n    return sorted(keep)",
+"call": "live(episodes=[(2, 1), (1, 1)])",
+"answer": "[0, 1]",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.5",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (2, 0), (1, 0)])",
+"answer": "[(True, 0, None, 2), (False, 0, 1, None)]",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.7",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[34, 39, 39], budget=45)",
+"answer": "[13, 16, 16]",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.6",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=2, checked=1, defects=0, m=0)",
+"answer": "2",
+"call_from_a_test": true
+},
+{
+"id": "engines._argmax_f.0",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=1, defects=0, lo=2, hi=11)",
+"answer": "2",
+"call_from_a_test": true
+},
+{
+"id": "evidence.groups.3",
+"function": "groups",
+"code": "MOST = 5000\ndef groups(members, tasks):\n    free = {i: {j for j in members if j != i and (not tasks[i] & tasks[j])} for i in members}\n    out = []\n\n    def grow(chosen, possible, seen):\n        if len(out) > MOST:\n            return\n        if not possible and (not seen):\n            out.append(sorted(chosen))\n            return\n        pivot = max(possible | seen, key=lambda v: (len(free[v] & possible), -v))\n        for v in sorted(possible - free[pivot]):\n            grow([*chosen, v], possible & free[v], seen & free[v])\n            possible = possible - {v}\n            seen = seen | {v}\n    grow([], set(members), set())\n    return None if len(out) > MOST else out",
+"call": "groups(members=[0, 1, 0], tasks=[{'2', '0', '1'}, {'4', '3'}, {'2', '3', '5'}])",
+"answer": "[[0, 1]]",
+"call_from_a_test": false
+},
+{
+"id": "calibrate.allocate.4",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[28, 32, 6], budget=23)",
+"answer": "[10, 11, 2]",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.2",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '6', 'outcome': 'success', 'expires_at_us': 10}, revoked={}, now=10)",
+"answer": "'expired'",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.5",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '4', 'outcome': 'failure', 'expires_at_us': 10}, revoked={}, now=0)",
+"answer": "'failure'",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.7",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '0', 'outcome': 'unknown', 'expires_at_us': 10}, revoked={}, now=0)",
+"answer": "'unknown'",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.1",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (2, 1), (1, 0)])",
+"answer": "[(True, 0, 2, 1), (False, 2, 1, None)]",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.5",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=0, losses=6)",
+"answer": "1.0",
+"call_from_a_test": true
+},
+{
+"id": "forget.live.5",
+"function": "live",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef live(episodes):\n    keep = set()\n    for up in (True, False):\n        under, over = (None, None)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i]\n            if limits(x, side, up) == 'under':\n                if over is not None and x <= over:\n                    keep.add(i)\n                    break\n                if under is None or x < under:\n                    under = x\n                    keep.add(i)\n            else:\n                if under is not None and x >= under:\n                    keep.add(i)\n                    break\n                if over is None or x > over:\n                    over = x\n                    keep.add(i)\n    return sorted(keep)",
+"call": "live(episodes=[(3, 0)])",
+"answer": "[0]",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._fused_p.4",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 0), second=(5, 3, 0), a=0, b=0, level=0.024999999975000003)",
+"answer": "1.0",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.4",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 2), second=(5, 3, 2), level=0.09999999990000001)",
+"answer": "5",
+"call_from_a_test": true
+},
+{
+"id": "backend.utf8_v1.0",
+"function": "utf8_v1",
+"code": "import json\ndef utf8_v1(value):\n    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()",
+"call": "utf8_v1(value={'a': '\u00e9'})",
+"answer": "b'{\"a\":\"\\xc3\\xa9\"}'",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.2",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=4, horizon=5)",
+"answer": "0.2",
+"call_from_a_test": false
+},
+{
+"id": "adaptive_gate.weight.3",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=7, horizon=4)",
+"answer": "0.0",
+"call_from_a_test": false
+},
+{
+"id": "engines.ppr_certifies.7",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=398, tolerance=6, alpha='0.05', checked=395, defects=2, prior=(1, 1))",
+"answer": "'proved'",
+"call_from_a_test": false
+},
+{
+"id": "calibrate._fused_p.3",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 3), second=(5, 3, 3), a=3, b=5, level=0.024999999975000003)",
+"answer": "0.05",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.2",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=3, checked=1, defects=0, m=0)",
+"answer": "3",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.5",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=3, checked=2, defects=2, m=3)",
+"answer": "3",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.0",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=4, losses=3)",
+"answer": "0.5",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.5",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=3, horizon=8)",
+"answer": "0.125",
+"call_from_a_test": false
+},
+{
+"id": "forget.live.2",
+"function": "live",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef live(episodes):\n    keep = set()\n    for up in (True, False):\n        under, over = (None, None)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i]\n            if limits(x, side, up) == 'under':\n                if over is not None and x <= over:\n                    keep.add(i)\n                    break\n                if under is None or x < under:\n                    under = x\n                    keep.add(i)\n            else:\n                if under is not None and x >= under:\n                    keep.add(i)\n                    break\n                if over is None or x > over:\n                    over = x\n                    keep.add(i)\n    return sorted(keep)",
+"call": "live(episodes=[(2, 0), (1, 0)])",
+"answer": "[0, 1]",
+"call_from_a_test": true
+},
+{
+"id": "engines.ppr_certifies.6",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=401, tolerance=5, alpha='0.05', checked=398, defects=2, prior=(1, 1))",
+"answer": "'proved'",
+"call_from_a_test": false
+},
+{
+"id": "engines.order.6",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={})",
+"answer": "[]",
+"call_from_a_test": true
+},
+{
+"id": "backend.utf8_v1.1",
+"function": "utf8_v1",
+"code": "import json\ndef utf8_v1(value):\n    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()",
+"call": "utf8_v1(value={})",
+"answer": "b'{}'",
+"call_from_a_test": true
+},
+{
+"id": "engines._argmax_f.7",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=3, defects=1, lo=2, hi=10)",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.7",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[0.20000000000060025, 0.7999999999993999])",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.1",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 0), second=(5, 3, 1), level=0.024999999975000003)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.1",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[31, 35, 14], budget=47)",
+"answer": "[18, 21, 8]",
+"call_from_a_test": true
+},
+{
+"id": "engines.order.3",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'buy': {'ship'}, 'ship': set(), 'other': set()})",
+"answer": "['ship', 'other', 'buy']",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._fused_p.7",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 0), second=(5, 3, 1), a=0, b=1, level=0.09999999990000001)",
+"answer": "0.6",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.2",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (3, 1)])",
+"answer": "[(True, 0, 3, 1), (False, 1, None, 3)]",
+"call_from_a_test": true
+},
+{
+"id": "forget.live.4",
+"function": "live",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef live(episodes):\n    keep = set()\n    for up in (True, False):\n        under, over = (None, None)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i]\n            if limits(x, side, up) == 'under':\n                if over is not None and x <= over:\n                    keep.add(i)\n                    break\n                if under is None or x < under:\n                    under = x\n                    keep.add(i)\n            else:\n                if under is not None and x >= under:\n                    keep.add(i)\n                    break\n                if over is None or x > over:\n                    over = x\n                    keep.add(i)\n    return sorted(keep)",
+"call": "live(episodes=[(2, 0), (2, 0)])",
+"answer": "[1]",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.4",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=7, horizon=5)",
+"answer": "0.0",
+"call_from_a_test": false
+},
+{
+"id": "engines.order.0",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'c': set()})",
+"answer": "['c']",
+"call_from_a_test": true
+},
+{
+"id": "engines.order.2",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'cart': ['price'], 'catalog': [], 'other': [], 'price': ['catalog']})",
+"answer": "['catalog', 'other', 'price', 'cart']",
+"call_from_a_test": true
+},
+{
+"id": "engines.ppr_certifies.4",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=398, tolerance=3, alpha='0.05', checked=298, defects=4, prior=(1, 1))",
+"answer": "'refuted'",
+"call_from_a_test": false
+},
+{
+"id": "engines.state_of.3",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '4', 'outcome': 'unknown', 'expires_at_us': 10}, revoked={}, now=0)",
+"answer": "'unknown'",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.2",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[2.484526754663687e-09, 2.484526754663687e-09, 3.9737428073724985e-08, 0.1666666592160869, 0.6666666368613458, 0.16666665921608587])",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.0",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=3, checked=1, defects=1, m=2)",
+"answer": "2",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._fused_p.1",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 3), second=(5, 3, 3), a=3, b=5, level=0.09999999990000001)",
+"answer": "0.05",
+"call_from_a_test": true
+},
+{
+"id": "forget.answer.5",
+"function": "answer",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out\ndef answer(episodes, dates, x):\n    if not episodes:\n        return 'unknown'\n    found = spans(episodes)\n    since = lambda start: dates[start - 1] if start else -1\n    best, said = (min((since(s) for _, s, _, _ in found)), set())\n    for up, start, under, over in found:\n        if since(start) > best:\n            continue\n        if under is None or x < under:\n            said.add(0 if up else 1)\n        if over is None or x > over:\n            said.add(1 if up else 0)\n    return said.pop() if len(said) == 1 else 'unknown'",
+"call": "answer(episodes=[(1, 0), (2, 1)], dates=[0, 1], x=2)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.3",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (3, 1), (1, 1)])",
+"answer": "[(True, 1, 1, None), (False, 1, None, 3)]",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.1",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=4, checked=1, defects=0, m=3)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.1",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=0, losses=4)",
+"answer": "1.0",
+"call_from_a_test": true
+},
+{
+"id": "forget.live.1",
+"function": "live",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef live(episodes):\n    keep = set()\n    for up in (True, False):\n        under, over = (None, None)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i]\n            if limits(x, side, up) == 'under':\n                if over is not None and x <= over:\n                    keep.add(i)\n                    break\n                if under is None or x < under:\n                    under = x\n                    keep.add(i)\n            else:\n                if under is not None and x >= under:\n                    keep.add(i)\n                    break\n                if over is None or x > over:\n                    over = x\n                    keep.add(i)\n    return sorted(keep)",
+"call": "live(episodes=[(2, 1)])",
+"answer": "[0]",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.3",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[1, 24, 27], budget=41)",
+"answer": "[1, 19, 21]",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.6",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=1, losses=1)",
+"answer": "0.75",
+"call_from_a_test": true
+},
+{
+"id": "evidence.groups.4",
+"function": "groups",
+"code": "MOST = 5000\ndef groups(members, tasks):\n    free = {i: {j for j in members if j != i and (not tasks[i] & tasks[j])} for i in members}\n    out = []\n\n    def grow(chosen, possible, seen):\n        if len(out) > MOST:\n            return\n        if not possible and (not seen):\n            out.append(sorted(chosen))\n            return\n        pivot = max(possible | seen, key=lambda v: (len(free[v] & possible), -v))\n        for v in sorted(possible - free[pivot]):\n            grow([*chosen, v], possible & free[v], seen & free[v])\n            possible = possible - {v}\n            seen = seen | {v}\n    grow([], set(members), set())\n    return None if len(out) > MOST else out",
+"call": "groups(members=[0, 0, 1], tasks=[{'2', '0', '1'}, {'4', '3'}, {'2', '3', '5'}])",
+"answer": "[[0, 1]]",
+"call_from_a_test": false
+},
+{
+"id": "engines.ppr_certifies.1",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=400, tolerance=4, alpha='0.05', checked=300, defects=3, prior=(1, 1))",
+"answer": "'continue'",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.4",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '1', 'outcome': 'success', 'expires_at_us': 10}, revoked={}, now=10)",
+"answer": "'expired'",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.5",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[0.04000000000072003, 0.04000000000072003, 0.04000000000072003, 0.04000000000072003, 0.04000000000072003, 0.15999999999988013, 0.6399999999965198])",
+"answer": "6",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.1",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=4, horizon=None)",
+"answer": "0.05",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.0",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 3), second=(5, 3, 2), level=0.09999999990000001)",
+"answer": "7",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.3",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[4.968053287282806e-09, 4.968053287282806e-09, 7.947385259473677e-08, 0.33333330353001456, 0.33333330353001367, 0.3333333035300126])",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "engines.ppr_certifies.5",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=400, tolerance=2, alpha='0.05', checked=368, defects=4, prior=(1, 1))",
+"answer": "'refuted'",
+"call_from_a_test": false
+},
+{
+"id": "engines.order.5",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'ship': set(), 'other': set(), 'buy': {'ship'}})",
+"answer": "['ship', 'other', 'buy']",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.2",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 2), second=(5, 3, 2), level=0.024999999975000003)",
+"answer": "4",
+"call_from_a_test": true
+},
+{
+"id": "forget.answer.4",
+"function": "answer",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out\ndef answer(episodes, dates, x):\n    if not episodes:\n        return 'unknown'\n    found = spans(episodes)\n    since = lambda start: dates[start - 1] if start else -1\n    best, said = (min((since(s) for _, s, _, _ in found)), set())\n    for up, start, under, over in found:\n        if since(start) > best:\n            continue\n        if under is None or x < under:\n            said.add(0 if up else 1)\n        if over is None or x > over:\n            said.add(1 if up else 0)\n    return said.pop() if len(said) == 1 else 'unknown'",
+"call": "answer(episodes=[(1, 0), (1, 1)], dates=[0, 1], x=1)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "calibrate._lowest.5",
+"function": "_lowest",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p\ndef _lowest(first, second, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    a_max, b_max = (n1 - m1 + h1, n2 - m2 + h2)\n    for total in range(h1 + h2, a_max + b_max + 1):\n        for a in range(max(h1, total - b_max), min(a_max, total - h2) + 1):\n            if _fused_p(first, second, a, total - a, level) > level:\n                return total\n    raise AssertionError('the largest pair is never rejected')",
+"call": "_lowest(first=(6, 3, 1), second=(5, 3, 1), level=0.09999999990000001)",
+"answer": "2",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.7",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=1, losses=2)",
+"answer": "0.875",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.3",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=2, losses=0)",
+"answer": "0.25",
+"call_from_a_test": true
+},
+{
+"id": "engines.order.7",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'ship': set(), 'buy': {'ship'}})",
+"answer": "['ship', 'buy']",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.7",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=3, horizon=4)",
+"answer": "0.25",
+"call_from_a_test": false
+},
+{
+"id": "engines.trading_cycles.3",
+"function": "trading_cycles",
+"code": "def trading_cycles(offers):\n    owner = {offer['resource']: actor for actor, offer in offers.items()}\n    if len(owner) != len(offers):\n        raise ValueError('duplicate_endowment')\n    remaining = set(offers)\n    order = sorted(offers)\n    cycles = []\n    while remaining:\n        target = {actor: next((owner[name] for name in offers[actor]['wants'] if owner.get(name) in remaining), actor) for actor in remaining}\n        seen = set()\n        for start in order:\n            if start not in remaining or start in seen:\n                continue\n            path = []\n            at = {}\n            node = start\n            while node not in seen:\n                at[node] = len(path)\n                path.append(node)\n                seen.add(node)\n                node = target[node]\n            if node in at:\n                ring = path[at[node]:]\n                remaining.difference_update(ring)\n                if len(ring) > 1:\n                    k = ring.index(min(ring))\n                    cycles.append(ring[k:] + ring[:k])\n    return cycles",
+"call": "trading_cycles(offers={'c': {'resource': 'c', 'wants': ('b',)}, 'b': {'resource': 'b', 'wants': ('a', 'c')}, 'a': {'resource': 'a', 'wants': ()}})",
+"answer": "[['b', 'c']]",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.0",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[1.6566845278999547e-09, 1.6566845278999547e-09, 2.649195244401516e-08, 0.11111110780007581, 0.44444443119730204, 0.44444443119730065])",
+"answer": "5",
+"call_from_a_test": true
+},
+{
+"id": "engines.trading_cycles.1",
+"function": "trading_cycles",
+"code": "def trading_cycles(offers):\n    owner = {offer['resource']: actor for actor, offer in offers.items()}\n    if len(owner) != len(offers):\n        raise ValueError('duplicate_endowment')\n    remaining = set(offers)\n    order = sorted(offers)\n    cycles = []\n    while remaining:\n        target = {actor: next((owner[name] for name in offers[actor]['wants'] if owner.get(name) in remaining), actor) for actor in remaining}\n        seen = set()\n        for start in order:\n            if start not in remaining or start in seen:\n                continue\n            path = []\n            at = {}\n            node = start\n            while node not in seen:\n                at[node] = len(path)\n                path.append(node)\n                seen.add(node)\n                node = target[node]\n            if node in at:\n                ring = path[at[node]:]\n                remaining.difference_update(ring)\n                if len(ring) > 1:\n                    k = ring.index(min(ring))\n                    cycles.append(ring[k:] + ring[:k])\n    return cycles",
+"call": "trading_cycles(offers={'a': {'resource': 'a', 'wants': ()}, 'b': {'resource': 'b', 'wants': ('a',)}, 'c': {'resource': 'c', 'wants': ()}})",
+"answer": "[]",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.1",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[0.0007680491561413233, 0.0007680491561413233, 0.0030721966215652933, 0.012288786483261174, 0.19662058371717878, 0.7864823348657122])",
+"answer": "5",
+"call_from_a_test": true
+},
+{
+"id": "forget.answer.0",
+"function": "answer",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out\ndef answer(episodes, dates, x):\n    if not episodes:\n        return 'unknown'\n    found = spans(episodes)\n    since = lambda start: dates[start - 1] if start else -1\n    best, said = (min((since(s) for _, s, _, _ in found)), set())\n    for up, start, under, over in found:\n        if since(start) > best:\n            continue\n        if under is None or x < under:\n            said.add(0 if up else 1)\n        if over is None or x > over:\n            said.add(1 if up else 0)\n    return said.pop() if len(said) == 1 else 'unknown'",
+"call": "answer(episodes=[(1, 0), (2, 1)], dates=[0, 1], x=1.5)",
+"answer": "'unknown'",
+"call_from_a_test": true
+},
+{
+"id": "engines.trading_cycles.2",
+"function": "trading_cycles",
+"code": "def trading_cycles(offers):\n    owner = {offer['resource']: actor for actor, offer in offers.items()}\n    if len(owner) != len(offers):\n        raise ValueError('duplicate_endowment')\n    remaining = set(offers)\n    order = sorted(offers)\n    cycles = []\n    while remaining:\n        target = {actor: next((owner[name] for name in offers[actor]['wants'] if owner.get(name) in remaining), actor) for actor in remaining}\n        seen = set()\n        for start in order:\n            if start not in remaining or start in seen:\n                continue\n            path = []\n            at = {}\n            node = start\n            while node not in seen:\n                at[node] = len(path)\n                path.append(node)\n                seen.add(node)\n                node = target[node]\n            if node in at:\n                ring = path[at[node]:]\n                remaining.difference_update(ring)\n                if len(ring) > 1:\n                    k = ring.index(min(ring))\n                    cycles.append(ring[k:] + ring[:k])\n    return cycles",
+"call": "trading_cycles(offers={'c': {'resource': 'c', 'wants': ('a', 'b')}, 'b': {'resource': 'b', 'wants': ('c', 'a')}, 'a': {'resource': 'a', 'wants': ()}})",
+"answer": "[['b', 'c']]",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.2",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[7, 31, 28], budget=63)",
+"answer": "[7, 29, 27]",
+"call_from_a_test": true
+},
+{
+"id": "calibrate.allocate.6",
+"function": "allocate",
+"code": "def allocate(sizes, budget):\n    total = sum(sizes)\n    if budget < sum((s > 0 for s in sizes)) or budget > total:\n        raise ValueError('invalid_budget')\n    out = [min(s, max(1, budget * s // total)) if s else 0 for s in sizes]\n    while sum(out) != budget:\n        step = 1 if sum(out) < budget else -1\n        i = max((i for i, s in enumerate(sizes) if (out[i] < s if step > 0 else out[i] > 1)), key=lambda i: step * (budget * sizes[i] / total - out[i]))\n        out[i] += step\n    return out",
+"call": "allocate(sizes=[24, 13, 6], budget=34)",
+"answer": "[19, 10, 5]",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.sign_p.2",
+"function": "sign_p",
+"code": "from math import comb\ndef sign_p(wins, losses):\n    n = wins + losses\n    return sum((comb(n, k) for k in range(wins, n + 1))) / 2 ** n",
+"call": "sign_p(wins=1, losses=0)",
+"answer": "0.5",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.7",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (3, 0), (2, 0)])",
+"answer": "[(True, 0, None, 3), (False, 0, 1, None)]",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.6",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=0, horizon=4)",
+"answer": "0.25",
+"call_from_a_test": false
+},
+{
+"id": "calibrate._fused_p.0",
+"function": "_fused_p",
+"code": "from functools import cache\nfrom math import comb, log\nSLACK = 1e-09\n@cache\ndef _row(size, drawn, k):\n    total = comb(size, drawn)\n    counts = [comb(k, x) * comb(size - k, drawn - x) for x in range(drawn + 1)]\n    acc, upper = (0, [0.0] * (drawn + 2))\n    for x in range(drawn, -1, -1):\n        acc += counts[x]\n        upper[x] = acc / total\n    return ([c / total for c in counts], upper)\ndef _fused_p(first, second, a, b, level):\n    (n1, m1, h1), (n2, m2, h2) = (first, second)\n    pmf, up1 = _row(n1, m1, a)\n    _, up2 = _row(n2, m2, b)\n    seen = up1[h1] * up2[h2]\n    if seen <= 0 or seen * (1 - log(seen)) <= level:\n        return 0.0\n    seen *= 1 + SLACK\n    x2, p = (m2 + 1, 0.0)\n    for x1 in range(m1 + 1):\n        while x2 and up1[x1] * up2[x2 - 1] <= seen:\n            x2 -= 1\n        p += pmf[x1] * up2[x2]\n    return p",
+"call": "_fused_p(first=(6, 3, 3), second=(5, 3, 3), a=3, b=5, level=0.24999999975)",
+"answer": "0.0",
+"call_from_a_test": true
+},
+{
+"id": "forget.live.0",
+"function": "live",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef live(episodes):\n    keep = set()\n    for up in (True, False):\n        under, over = (None, None)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i]\n            if limits(x, side, up) == 'under':\n                if over is not None and x <= over:\n                    keep.add(i)\n                    break\n                if under is None or x < under:\n                    under = x\n                    keep.add(i)\n            else:\n                if under is not None and x >= under:\n                    keep.add(i)\n                    break\n                if over is None or x > over:\n                    over = x\n                    keep.add(i)\n    return sorted(keep)",
+"call": "live(episodes=[(1, 0), (1, 0)])",
+"answer": "[1]",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.6",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '0', 'outcome': 'failure', 'expires_at_us': 10}, revoked={}, now=9)",
+"answer": "'failure'",
+"call_from_a_test": true
+},
+{
+"id": "forget.spans.0",
+"function": "spans",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out",
+"call": "spans(episodes=[(1, 0), (2, 0), (3, 0)])",
+"answer": "[(True, 0, None, 3), (False, 0, 1, None)]",
+"call_from_a_test": true
+},
+{
+"id": "engines.trading_cycles.0",
+"function": "trading_cycles",
+"code": "def trading_cycles(offers):\n    owner = {offer['resource']: actor for actor, offer in offers.items()}\n    if len(owner) != len(offers):\n        raise ValueError('duplicate_endowment')\n    remaining = set(offers)\n    order = sorted(offers)\n    cycles = []\n    while remaining:\n        target = {actor: next((owner[name] for name in offers[actor]['wants'] if owner.get(name) in remaining), actor) for actor in remaining}\n        seen = set()\n        for start in order:\n            if start not in remaining or start in seen:\n                continue\n            path = []\n            at = {}\n            node = start\n            while node not in seen:\n                at[node] = len(path)\n                path.append(node)\n                seen.add(node)\n                node = target[node]\n            if node in at:\n                ring = path[at[node]:]\n                remaining.difference_update(ring)\n                if len(ring) > 1:\n                    k = ring.index(min(ring))\n                    cycles.append(ring[k:] + ring[:k])\n    return cycles",
+"call": "trading_cycles(offers={'c': {'resource': 'c', 'wants': ()}, 'b': {'resource': 'b', 'wants': ('a', 'c')}, 'a': {'resource': 'a', 'wants': ()}})",
+"answer": "[]",
+"call_from_a_test": true
+},
+{
+"id": "engines.ppr_certifies.3",
+"function": "ppr_certifies",
+"code": "from fractions import Fraction\nfrom math import comb\ndef _beta(x, y):\n    return Fraction(1, (x + y - 1) * comb(x + y - 2, x - 1))\ndef _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)\ndef _check(population, tolerance, checked=0, defects=0):\n    if type(population) is not int or type(tolerance) is not int or type(checked) is not int or (type(defects) is not int) or (not 0 <= tolerance < population) or (not 0 <= defects <= checked <= population):\n        raise ValueError('invalid_audit_input')\ndef _alpha(alpha):\n    value = alpha if isinstance(alpha, Fraction) else Fraction(str(alpha))\n    if not 0 < value < 1:\n        raise ValueError('invalid_alpha')\n    return value\ndef ppr_certifies(population, tolerance, alpha, checked, defects, prior=(1, 1)) -> str:\n    _check(population, tolerance, checked, defects)\n    alpha = _alpha(alpha)\n    a, b = prior\n    if type(a) is not int or type(b) is not int or a < 1 or (b < 1):\n        raise ValueError('invalid_prior')\n    n, t, k, m1 = (population, checked, defects, tolerance + 1)\n    if k >= m1:\n        return 'refuted'\n    lo, hi = (max(m1, k), n - (t - k))\n    if lo > hi:\n        return 'proved'\n    worst = _f(n, t, k, _argmax_f(n, t, k, lo, hi))\n    if a == b == 1:\n        passed = worst * (t + 1) * alpha.denominator <= comb(n, t) * alpha.numerator\n        return 'certified' if passed else 'continue'\n    if a + b > t:\n        mass = Fraction(comb(a + k - 1, k) * comb(b + t - k - 1, t - k), comb(a + b + t - 1, t))\n    else:\n        mass = comb(t, k) * _beta(k + a, t - k + b) / _beta(a, b)\n    scale = comb(n, t) * mass\n    return 'certified' if worst <= alpha * scale else 'continue'",
+"call": "ppr_certifies(population=400, tolerance=4, alpha='0.05', checked=391, defects=2, prior=(1, 1))",
+"answer": "'certified'",
+"call_from_a_test": true
+},
+{
+"id": "evidence.clusters.0",
+"function": "clusters",
+"code": "def clusters(tasks):\n    left, out = (set(range(len(tasks))), [])\n    while left:\n        todo, found = ([left.pop()], [])\n        while todo:\n            i = todo.pop()\n            found.append(i)\n            near = {j for j in left if tasks[i] & tasks[j]}\n            left -= near\n            todo.extend(near)\n        out.append(sorted(found))\n    return sorted(out)",
+"call": "clusters(tasks=[{'2', '1'}, {'2', '1'}])",
+"answer": "[[0, 1]]",
+"call_from_a_test": true
+},
+{
+"id": "engines.order.4",
+"function": "order",
+"code": "def order(graph):\n    from graphlib import CycleError, TopologicalSorter\n    try:\n        return list(TopologicalSorter(graph).static_order())\n    except CycleError as exc:\n        raise ValueError('cycle') from exc",
+"call": "order(graph={'claim1.2': set()})",
+"answer": "['claim1.2']",
+"call_from_a_test": true
+},
+{
+"id": "engines._argmax_f.2",
+"function": "_argmax_f",
+"code": "def _argmax_f(population, checked, defects, lo, hi):\n    if not checked:\n        return lo\n    first = (defects * (population + 1) - 1) // checked\n    return min(hi, max(lo, first))",
+"call": "_argmax_f(population=12, checked=7, defects=0, lo=1, hi=5)",
+"answer": "1",
+"call_from_a_test": true
+},
+{
+"id": "blame.next_point.6",
+"function": "next_point",
+"code": "def next_point(mass):\n    acc, best = (0.0, (2.0, 1))\n    for t in range(1, len(mass)):\n        acc += mass[t - 1]\n        best = min(best, (abs(acc - 0.5), t))\n    return best[1]",
+"call": "next_point(mass=[0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625, 0.0625])",
+"answer": "8",
+"call_from_a_test": true
+},
+{
+"id": "engines.state_of.0",
+"function": "state_of",
+"code": "def state_of(event, revoked, now):\n    if event['expires_at_us'] <= now:\n        return 'expired'\n    if event.get('verify_job') in revoked:\n        return 'revoked'\n    return event['outcome']",
+"call": "state_of(event={'item': '9', 'outcome': 'success', 'expires_at_us': 10}, revoked={}, now=9)",
+"answer": "'success'",
+"call_from_a_test": true
+},
+{
+"id": "adaptive_gate.weight.0",
+"function": "weight",
+"code": "def weight(gap, horizon=None):\n    if horizon:\n        return 1 / horizon if gap <= horizon else 0.0\n    return 1 / (gap * (gap + 1))",
+"call": "weight(gap=1, horizon=None)",
+"answer": "0.5",
+"call_from_a_test": true
+},
+{
+"id": "forget.answer.2",
+"function": "answer",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out\ndef answer(episodes, dates, x):\n    if not episodes:\n        return 'unknown'\n    found = spans(episodes)\n    since = lambda start: dates[start - 1] if start else -1\n    best, said = (min((since(s) for _, s, _, _ in found)), set())\n    for up, start, under, over in found:\n        if since(start) > best:\n            continue\n        if under is None or x < under:\n            said.add(0 if up else 1)\n        if over is None or x > over:\n            said.add(1 if up else 0)\n    return said.pop() if len(said) == 1 else 'unknown'",
+"call": "answer(episodes=[(1, 0), (1, 1)], dates=[0, 1], x=3)",
+"answer": "'unknown'",
+"call_from_a_test": true
+},
+{
+"id": "evidence.groups.0",
+"function": "groups",
+"code": "MOST = 5000\ndef groups(members, tasks):\n    free = {i: {j for j in members if j != i and (not tasks[i] & tasks[j])} for i in members}\n    out = []\n\n    def grow(chosen, possible, seen):\n        if len(out) > MOST:\n            return\n        if not possible and (not seen):\n            out.append(sorted(chosen))\n            return\n        pivot = max(possible | seen, key=lambda v: (len(free[v] & possible), -v))\n        for v in sorted(possible - free[pivot]):\n            grow([*chosen, v], possible & free[v], seen & free[v])\n            possible = possible - {v}\n            seen = seen | {v}\n    grow([], set(members), set())\n    return None if len(out) > MOST else out",
+"call": "groups(members=[0, 1], tasks=[{'2', '1'}, {'2', '1'}])",
+"answer": "[[0], [1]]",
+"call_from_a_test": true
+},
+{
+"id": "engines._f.7",
+"function": "_f",
+"code": "from math import comb\ndef _f(population, checked, defects, m):\n    return comb(m, defects) * comb(population - m, checked - defects)",
+"call": "_f(population=4, checked=2, defects=0, m=3)",
+"answer": "0",
+"call_from_a_test": false
+},
+{
+"id": "forget.answer.3",
+"function": "answer",
+"code": "def limits(x, side, up):\n    return 'under' if bool(side) == up else 'over'\ndef spans(episodes):\n    out = []\n    for up in (True, False):\n        under, over, start = (None, None, 0)\n        for i in range(len(episodes) - 1, -1, -1):\n            x, side = episodes[i][:2]\n            a, b = (under, over)\n            if limits(x, side, up) == 'under':\n                a = x if under is None else min(x, under)\n            else:\n                b = x if over is None else max(x, over)\n            if a is not None and b is not None and (b >= a):\n                start = i + 1\n                break\n            under, over = (a, b)\n        out.append((up, start, under, over))\n    return out\ndef answer(episodes, dates, x):\n    if not episodes:\n        return 'unknown'\n    found = spans(episodes)\n    since = lambda start: dates[start - 1] if start else -1\n    best, said = (min((since(s) for _, s, _, _ in found)), set())\n    for up, start, under, over in found:\n        if since(start) > best:\n            continue\n        if under is None or x < under:\n            said.add(0 if up else 1)\n        if over is None or x > over:\n            said.add(1 if up else 0)\n    return said.pop() if len(said) == 1 else 'unknown'",
+"call": "answer(episodes=[(1, 0), (2, 1)], dates=[0, 1], x=1)",
+"answer": "0",
+"call_from_a_test": true
+}
+]

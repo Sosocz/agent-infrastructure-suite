@@ -1,0 +1,14 @@
+{
+  "id": "locate",
+  "version": "0.2.0",
+  "title": "Which memory went stale",
+  "status": "experimental",
+  "contract": 1,
+  "input": ["items", "history", "most", "detect", "noise"],
+  "output": ["stale", "fresh", "undecided", "next_group", "done", "fresh_confirmed"],
+  "guarantee": "statistical, all memories together, at every time, given the two failure rates",
+  "dependencies": [],
+  "timeout_seconds": 20,
+  "data_access": "none",
+  "can_execute": false
+}

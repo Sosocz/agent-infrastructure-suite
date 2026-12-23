@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 80,
+ "access": "text",
  "question": "What must a message keep so that no decision changes?",
  "summary": "Finds the cheapest set of fields that preserves every decision of a declared list, and bounds the silent errors on new cases.",
  "equation": "min Σ cost(f)  subject to: every pair of cases with different decisions differs on a kept field",

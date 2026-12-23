@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 20,
+ "access": "outcomes",
  "question": "A cheap judge scored every run. How far can its number be trusted?",
  "summary": "A guaranteed success rate for a finished batch, from a judge that makes mistakes and a few exact labels.",
  "equation": "C = { K : max over ν of p(K, ν) > α },   P(K ∈ C) ≥ 1 − α",

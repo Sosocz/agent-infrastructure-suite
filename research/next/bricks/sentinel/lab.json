@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 157,
+ "access": "outcomes",
  "question": "Does yesterday's certificate still hold today?",
  "summary": "Watches the losses of a system that was certified, and sounds an alarm when the promise no longer fits what is seen.",
  "equation": "M_t = (M_{t−1} + 1)(1 + s (loss_t − r)),   alarm when M_t ≥ A,   E[time to a false alarm] ≥ A",
@@ -56,6 +57,52 @@
      "as": "num"
     }
    ]
+  },
+  {
+   "kind": "result",
+   "text": "Against three detectors of the open library River, on outcomes of {0} public agents, it finds {1} of the drops of 10 to 20 points, half of them in {2} tasks. The others find {3} to {4}. It needed no tuning, they did.",
+   "values": [
+    {
+     "result": "s4_river",
+     "at": "/agents_judged",
+     "as": "int"
+    },
+    {
+     "result": "s4_river",
+     "at": "/detectors/sentinel/loses 10% to 20%/found",
+     "as": "pct"
+    },
+    {
+     "result": "s4_river",
+     "at": "/detectors/sentinel/loses 10% to 20%/median_delay",
+     "as": "int"
+    },
+    {
+     "result": "s4_river",
+     "at": "/detectors/ADWIN/loses 10% to 20%/found",
+     "as": "pct"
+    },
+    {
+     "result": "s4_river",
+     "at": "/detectors/DDM/loses 10% to 20%/found",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "DDM is faster: half of these drops are found in {0} tasks. It pays with twice as many false alarms.",
+   "values": [
+    {
+     "result": "s4_river",
+     "at": "/detectors/DDM/loses 10% to 20%/median_delay",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
   },
   {
    "kind": "negative",
@@ -140,6 +187,26 @@
     }
    ],
    "note": "Promise: 10% of losses. Before the change the true rate is 5%."
+  },
+  {
+   "kind": "bars",
+   "title": "Tasks needed to notice a weaker agent, against River",
+   "evidence": "real",
+   "result": "s4_river",
+   "at": "/detectors",
+   "columns": [
+    {
+     "label": "Loses 10 to 20 points",
+     "at": "/loses 10% to 20%/median_delay",
+     "as": "num"
+    },
+    {
+     "label": "Loses 20 to 35 points",
+     "at": "/loses 20% to 35%/median_delay",
+     "as": "num"
+    }
+   ],
+   "note": "Outcomes drawn from the measured success of each agent on each task of Terminal-Bench 2.0. Every detector set for at most one false alarm every 500 tasks."
   }
  ],
  "form": [
@@ -520,10 +587,15 @@
   [
    "Tracking the risk of a deployed model, Podkopaev and Ramdas 2021",
    "https://arxiv.org/abs/2110.06177"
+  ],
+  [
+   "River, online machine learning in Python, 2021",
+   "https://arxiv.org/abs/2012.04740"
   ]
  ],
  "bench": [
   "bench_sentinel.py",
-  "bench_model3.py"
+  "bench_model3.py",
+  "bench_river.py"
  ]
 }

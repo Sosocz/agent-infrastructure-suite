@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 50,
+ "access": "outcomes",
  "question": "How cheap can it get before results suffer?",
  "summary": "Picks the cheapest configuration whose loss rate is certified, on the same tests that certify it.",
  "equation": "p_i = P(Bin(n, limit) ≤ losses_i) ≤ δ,  walking from the safest to the cheapest",

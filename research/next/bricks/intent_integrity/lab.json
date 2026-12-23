@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 100,
+ "access": "outcomes",
  "question": "Does the published figure still answer the question that was asked?",
  "summary": "Recomputes a figure from an independent register and names the change of definition that explains the difference.",
  "equation": "verdict ∈ { kept, changed, undetermined }",

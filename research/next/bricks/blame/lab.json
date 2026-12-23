@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 60,
+ "access": "agent",
  "question": "A run of 128 steps failed. Where did it go wrong?",
  "summary": "Finds the decisive step by random replays, with a stated risk.",
  "equation": "p(s − 1) > c > p(s)",

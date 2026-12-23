@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 138,
+ "access": "outcomes",
  "question": "Can several teams add up their proof without sharing their data?",
  "summary": "Each team sends a number and the fingerprints of its tasks. The engine joins them, and never counts a shared task twice.",
  "equation": "disjoint tasks: e = e₁ × e₂,   shared tasks: average of the products over disjoint groups,   P(e ≥ 1/α) ≤ α",

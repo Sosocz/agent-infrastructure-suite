@@ -17,8 +17,16 @@ KINDS = {"bars", "interval", "line", "record"}
 FORMATS = {"pct", "pts", "num", "int", "yes", "text", "list", "table"}
 EVIDENCE = {"real", "fault", "model", "synthetic"}
 CONTROLS = {"slider", "choice", "toggle", "json"}
+ACCESS = {
+    "outcomes",
+    "text",
+    "agent",
+    "states",
+}  # what an engine must be able to see, from the least to the most
+STATUS, ORIGIN = {"exploratory", "confirmed"}, {"published", "reproduced", "ais"}
 NEEDED = {
     "lab",
+    "access",
     "order",
     "question",
     "summary",
@@ -44,10 +52,14 @@ def check(page, results):
     """Refuse a page that points to nothing: a broken pointer must fail here, not on the site."""
     if page.get("lab") != 1 or NEEDED - set(page) or set(page) - NEEDED - OPTIONAL:
         raise host.Refused("invalid_lab_page")
+    if page["access"] not in ACCESS:
+        raise host.Refused("unknown_access")
     used = set()
     for f in page["findings"]:
         if f["kind"] not in ("result", "negative"):
             raise host.Refused("unknown_finding")
+        if f.get("status", "confirmed") not in STATUS or f.get("origin", "ais") not in ORIGIN:
+            raise host.Refused("unknown_status_or_origin")
         if sorted(map(int, re.findall(r"\{(\d+)\}", f["text"]))) != list(range(len(f["values"]))):
             raise host.Refused("finding_values_mismatch")
         for v in f["values"]:

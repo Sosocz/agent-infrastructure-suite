@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 215,
+ "access": "text",
  "id": "reasoning_budget",
  "title": "Reasoning budget",
  "question": "How much reasoning can be cut without losing the answer?",

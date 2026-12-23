@@ -1,0 +1,91 @@
+{
+ "P1": {
+  "from": -0.0028,
+  "gap": 0.016,
+  "holds": false,
+  "p": 0.05847,
+  "to": 0.0404
+ },
+ "P2": {
+  "another_family": 0.172,
+  "from": 0.0507,
+  "gap": 0.0645,
+  "holds": true,
+  "p": 0.0005,
+  "same_agent_again": 0.1075,
+  "same_family_other_agent": 0.1167,
+  "to": 0.0769
+ },
+ "agents": 55,
+ "data": "real",
+ "families": 9,
+ "families_in_the_first_three": 1.99,
+ "runs": 29399,
+ "solved_by_attempts": {
+  "best agents in order of success": {
+   "1": 0.7385,
+   "2": 0.8411,
+   "3": 0.8555,
+   "4": 0.8622
+  },
+  "best, then best of another family": {
+   "1": 0.7326,
+   "2": 0.8383,
+   "3": 0.8598,
+   "4": 0.8743
+  },
+  "greedy on what is left, cost ignored": {
+   "1": 0.7365,
+   "2": 0.842,
+   "3": 0.854,
+   "4": 0.8683
+  },
+  "greedy on what is left, per unit of cost": {
+   "1": 0.3856,
+   "2": 0.4738,
+   "3": 0.5141,
+   "4": 0.544
+  },
+  "retry the best agent": {
+   "1": 0.7342,
+   "2": 0.8112,
+   "3": 0.838,
+   "4": 0.8546
+  },
+  "retry the best value for money": {
+   "1": 0.3851,
+   "2": 0.4714,
+   "3": 0.5172,
+   "4": 0.5491
+  }
+ },
+ "source": "Terminal-Bench 2.0, public leaderboard runs, Apache-2.0",
+ "splits": 200,
+ "tasks": 89,
+ "three_attempts": {
+  "best agents in order of success": {
+   "cost_per_solved_task_cents": 141.77,
+   "solved": 0.8555
+  },
+  "best, then best of another family": {
+   "cost_per_solved_task_cents": 150.23,
+   "solved": 0.864
+  },
+  "greedy on what is left, cost ignored": {
+   "cost_per_solved_task_cents": 160.5,
+   "solved": 0.8525
+  },
+  "greedy on what is left, per unit of cost": {
+   "cost_per_solved_task_cents": 5.42,
+   "solved": 0.5142
+  },
+  "retry the best agent": {
+   "cost_per_solved_task_cents": 155.61,
+   "solved": 0.8413
+  },
+  "retry the best value for money": {
+   "cost_per_solved_task_cents": 5.59,
+   "solved": 0.5149
+  }
+ }
+}

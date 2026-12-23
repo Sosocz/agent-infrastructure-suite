@@ -1,0 +1,262 @@
+{
+ "E1": {
+  "holds": false
+ },
+ "agent": "vote of the 8 nearest messages, no language model",
+ "classes": 20,
+ "data": "real",
+ "memory": 300,
+ "repeats": 8,
+ "sets": {
+  "banking77": {
+   "curve": {
+    "0.0": {
+     "success": 0.0146
+    },
+    "0.1": {
+     "success": 0.0927
+    },
+    "0.2": {
+     "success": 0.205
+    },
+    "0.3": {
+     "success": 0.3229
+    },
+    "0.4": {
+     "success": 0.4406
+    },
+    "0.5": {
+     "success": 0.5248
+    },
+    "0.6": {
+     "success": 0.6083
+    },
+    "0.7": {
+     "success": 0.6554
+    },
+    "0.8": {
+     "success": 0.69
+    },
+    "0.9": {
+     "success": 0.7163
+    },
+    "1.0": {
+     "success": 0.7448
+    }
+   },
+   "ends": {
+    "start 100%, verified 0%": {
+     "gap": -0.2248,
+     "highest": 0.5275,
+     "lowest": 0.335,
+     "observed": 0.3909,
+     "predicted": 0.6157
+    },
+    "start 100%, verified 10%": {
+     "gap": -0.2381,
+     "highest": 0.51,
+     "lowest": 0.275,
+     "observed": 0.4091,
+     "predicted": 0.6471
+    },
+    "start 100%, verified 2%": {
+     "gap": -0.2809,
+     "highest": 0.515,
+     "lowest": 0.275,
+     "observed": 0.3416,
+     "predicted": 0.6225
+    },
+    "start 100%, verified 20%": {
+     "gap": -0.1683,
+     "highest": 0.635,
+     "lowest": 0.41,
+     "observed": 0.4988,
+     "predicted": 0.6671
+    },
+    "start 100%, verified 40%": {
+     "gap": -0.0584,
+     "highest": 0.7475,
+     "lowest": 0.595,
+     "observed": 0.6359,
+     "predicted": 0.6944
+    },
+    "start 100%, verified 5%": {
+     "gap": -0.2534,
+     "highest": 0.56,
+     "lowest": 0.2925,
+     "observed": 0.3788,
+     "predicted": 0.6321
+    },
+    "start 20%, verified 0%": {
+     "gap": -0.4826,
+     "highest": 0.195,
+     "lowest": 0.0725,
+     "observed": 0.1331,
+     "predicted": 0.6157
+    },
+    "start 20%, verified 10%": {
+     "gap": -0.4518,
+     "highest": 0.33,
+     "lowest": 0.13,
+     "observed": 0.1953,
+     "predicted": 0.6471
+    },
+    "start 20%, verified 2%": {
+     "gap": -0.4843,
+     "highest": 0.2125,
+     "lowest": 0.08,
+     "observed": 0.1381,
+     "predicted": 0.6225
+    },
+    "start 20%, verified 20%": {
+     "gap": -0.2871,
+     "highest": 0.535,
+     "lowest": 0.295,
+     "observed": 0.38,
+     "predicted": 0.6671
+    },
+    "start 20%, verified 40%": {
+     "gap": -0.0665,
+     "highest": 0.75,
+     "lowest": 0.5425,
+     "observed": 0.6278,
+     "predicted": 0.6944
+    },
+    "start 20%, verified 5%": {
+     "gap": -0.4831,
+     "highest": 0.2225,
+     "lowest": 0.05,
+     "observed": 0.1491,
+     "predicted": 0.6321
+    }
+   },
+   "largest_gap": 0.4843
+  },
+  "clinc150": {
+   "curve": {
+    "0.0": {
+     "success": 0.0104
+    },
+    "0.1": {
+     "success": 0.1035
+    },
+    "0.2": {
+     "success": 0.2556
+    },
+    "0.3": {
+     "success": 0.4048
+    },
+    "0.4": {
+     "success": 0.5506
+    },
+    "0.5": {
+     "success": 0.6637
+    },
+    "0.6": {
+     "success": 0.7252
+    },
+    "0.7": {
+     "success": 0.7842
+    },
+    "0.8": {
+     "success": 0.8213
+    },
+    "0.9": {
+     "success": 0.8296
+    },
+    "1.0": {
+     "success": 0.8523
+    }
+   },
+   "ends": {
+    "start 100%, verified 0%": {
+     "gap": -0.2341,
+     "highest": 0.6325,
+     "lowest": 0.535,
+     "observed": 0.5891,
+     "predicted": 0.8232
+    },
+    "start 100%, verified 10%": {
+     "gap": -0.207,
+     "highest": 0.69,
+     "lowest": 0.525,
+     "observed": 0.6178,
+     "predicted": 0.8248
+    },
+    "start 100%, verified 2%": {
+     "gap": -0.2879,
+     "highest": 0.65,
+     "lowest": 0.3925,
+     "observed": 0.5356,
+     "predicted": 0.8235
+    },
+    "start 100%, verified 20%": {
+     "gap": -0.1248,
+     "highest": 0.7775,
+     "lowest": 0.6475,
+     "observed": 0.7016,
+     "predicted": 0.8263
+    },
+    "start 100%, verified 40%": {
+     "gap": -0.0834,
+     "highest": 0.8225,
+     "lowest": 0.6775,
+     "observed": 0.7459,
+     "predicted": 0.8294
+    },
+    "start 100%, verified 5%": {
+     "gap": -0.2555,
+     "highest": 0.6325,
+     "lowest": 0.48,
+     "observed": 0.5684,
+     "predicted": 0.824
+    },
+    "start 20%, verified 0%": {
+     "gap": -0.6485,
+     "highest": 0.2725,
+     "lowest": 0.0525,
+     "observed": 0.1747,
+     "predicted": 0.8232
+    },
+    "start 20%, verified 10%": {
+     "gap": -0.5629,
+     "highest": 0.4325,
+     "lowest": 0.12,
+     "observed": 0.2619,
+     "predicted": 0.8248
+    },
+    "start 20%, verified 2%": {
+     "gap": -0.5904,
+     "highest": 0.28,
+     "lowest": 0.1675,
+     "observed": 0.2331,
+     "predicted": 0.8235
+    },
+    "start 20%, verified 20%": {
+     "gap": -0.2388,
+     "highest": 0.68,
+     "lowest": 0.415,
+     "observed": 0.5875,
+     "predicted": 0.8263
+    },
+    "start 20%, verified 40%": {
+     "gap": -0.0578,
+     "highest": 0.86,
+     "lowest": 0.74,
+     "observed": 0.7716,
+     "predicted": 0.8294
+    },
+    "start 20%, verified 5%": {
+     "gap": -0.5937,
+     "highest": 0.3425,
+     "lowest": 0.155,
+     "observed": 0.2303,
+     "predicted": 0.824
+    }
+   },
+   "largest_gap": 0.6485
+  }
+ },
+ "source": "Banking77 (CC-BY-4.0) and CLINC150 (CC-BY-3.0), codes replaced",
+ "tasks": 1500
+}
