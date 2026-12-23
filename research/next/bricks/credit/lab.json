@@ -7,6 +7,32 @@
  "findings": [
   {
    "kind": "result",
+   "text": "On {0} real answers of a local model, {1} of the notes were judged as designed, with no wrong verdict, copies included. Removing one note at a time, replayed on {2} calls: {3}.",
+   "values": [
+    {
+     "result": "s3_credit_real",
+     "at": "/tasks",
+     "as": "int"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/classified_as_designed/random_showing",
+     "as": "pct"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/calls_of_one_removed",
+     "as": "int"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/classified_as_designed/one_removed",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "result",
    "text": "In a simulation with twelve memories, {0} were classified correctly after 3,200 tasks. Removing one memory at a time stops at {1}: when the same rule is written twice, removing either copy changes nothing.",
    "values": [
     {
@@ -57,9 +83,55 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "negative",
+   "text": "It is slow: after 800 answers only {0} of the notes were settled. All notes shown together give {1} of right answers, hardly more than notes drawn at random, {2}: outdated notes undo the good ones.",
+   "values": [
+    {
+     "result": "s3_credit_real",
+     "at": "/classified_as_designed/random_showing_after_800",
+     "as": "pct"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/success/all_notes_shown",
+     "as": "pct"
+    },
+    {
+     "result": "s3_credit_real",
+     "at": "/success/notes_drawn_at_random",
+     "as": "pct"
+    }
+   ]
   }
  ],
  "figures": [
+  {
+   "kind": "interval",
+   "title": "Effect of each note on right answers",
+   "evidence": "real",
+   "result": "s3_credit_real",
+   "at": "/items",
+   "columns": [
+    {
+     "label": "At least",
+     "at": "/at_least",
+     "as": "pts"
+    },
+    {
+     "label": "At most",
+     "at": "/at_most",
+     "as": "pts"
+    },
+    {
+     "label": "Replayed separately",
+     "at": "/reference_effect_other_notes_drawn",
+     "as": "pts"
+    }
+   ],
+   "note": "right: correct rule. copy: same rule written twice. old: outdated rule. note: unrelated. One local model, invented rules."
+  },
   {
    "kind": "bars",
    "title": "Memories classified correctly",
@@ -4340,10 +4412,15 @@
   [
    "Prioritized memory access, Mattar and Daw 2018",
    "https://www.nature.com/articles/s41593-018-0232-z"
+  ],
+  [
+   "MemUse: delivered, not used, 2026",
+   "https://arxiv.org/abs/2611.01718"
   ]
  ],
  "bench": [
   "bench_credit.py",
-  "bench_need.py"
+  "bench_need.py",
+  "bench_model3.py"
  ]
 }

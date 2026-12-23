@@ -19,7 +19,7 @@
  },
  {
   "id": "cause_of_success",
-  "state": "being_tested",
+  "state": "supported",
   "page": "credit",
   "claim": "Showing each memory with a known probability is enough to learn which ones help, from ordinary use.",
   "why": "A memory is recalled when the task resembles it. Success with and without it then compares different tasks.",

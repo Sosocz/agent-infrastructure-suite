@@ -1,0 +1,163 @@
+{
+ "calls_of_one_removed": 624,
+ "calls_of_the_reference": 1248,
+ "classified_as_designed": {
+  "one_removed": 0.6923,
+  "random_showing": 0.9231,
+  "random_showing_after_800": 0.6923
+ },
+ "data": "real",
+ "items": {
+  "copy0": {
+   "at_least": 0.0882,
+   "at_most": 0.728,
+   "effect": 0.4081,
+   "effect_when_all_the_rest_is_shown": 0.2917,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": 0.4167,
+   "verdict": "helps",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "copy1": {
+   "at_least": 0.0883,
+   "at_most": 0.7139,
+   "effect": 0.4011,
+   "effect_when_all_the_rest_is_shown": -0.0417,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": 0.4583,
+   "verdict": "helps",
+   "verdict_after_400": "open",
+   "verdict_after_800": "helps"
+  },
+  "note0": {
+   "at_least": -0.405,
+   "at_most": 0.2943,
+   "effect": -0.0553,
+   "effect_when_all_the_rest_is_shown": 0.0417,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": -0.0833,
+   "verdict": "open",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "note1": {
+   "at_least": -0.3727,
+   "at_most": 0.3128,
+   "effect": -0.0299,
+   "effect_when_all_the_rest_is_shown": 0,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": -0.0833,
+   "verdict": "open",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "note2": {
+   "at_least": -0.2718,
+   "at_most": 0.4016,
+   "effect": 0.0649,
+   "effect_when_all_the_rest_is_shown": -0.125,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": 0.0417,
+   "verdict": "open",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "note3": {
+   "at_least": -0.203,
+   "at_most": 0.4252,
+   "effect": 0.1111,
+   "effect_when_all_the_rest_is_shown": 0.2917,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": 0.125,
+   "verdict": "open",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "old0": {
+   "at_least": -0.8886,
+   "at_most": -0.3222,
+   "effect": -0.6054,
+   "effect_when_all_the_rest_is_shown": -0.7083,
+   "one_removed_verdict": "harms",
+   "reference_effect_other_notes_drawn": -0.5833,
+   "verdict": "harms",
+   "verdict_after_400": "open",
+   "verdict_after_800": "harms"
+  },
+  "old2": {
+   "at_least": -0.6348,
+   "at_most": 0.0052,
+   "effect": -0.3148,
+   "effect_when_all_the_rest_is_shown": -0.6667,
+   "one_removed_verdict": "harms",
+   "reference_effect_other_notes_drawn": -0.3333,
+   "verdict": "open",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "old3": {
+   "at_least": -0.7358,
+   "at_most": -0.1626,
+   "effect": -0.4492,
+   "effect_when_all_the_rest_is_shown": -0.5417,
+   "one_removed_verdict": "harms",
+   "reference_effect_other_notes_drawn": -0.4167,
+   "verdict": "harms",
+   "verdict_after_400": "open",
+   "verdict_after_800": "harms"
+  },
+  "right0": {
+   "at_least": 0.1082,
+   "at_most": 0.7417,
+   "effect": 0.425,
+   "effect_when_all_the_rest_is_shown": 0.0417,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": 0.1667,
+   "verdict": "helps",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "right1": {
+   "at_least": 0.0849,
+   "at_most": 0.7136,
+   "effect": 0.3992,
+   "effect_when_all_the_rest_is_shown": 0,
+   "one_removed_verdict": "open",
+   "reference_effect_other_notes_drawn": 0.4583,
+   "verdict": "helps",
+   "verdict_after_400": "open",
+   "verdict_after_800": "open"
+  },
+  "right2": {
+   "at_least": 0.1435,
+   "at_most": 0.7457,
+   "effect": 0.4446,
+   "effect_when_all_the_rest_is_shown": 0.75,
+   "one_removed_verdict": "helps",
+   "reference_effect_other_notes_drawn": 0.25,
+   "verdict": "helps",
+   "verdict_after_400": "open",
+   "verdict_after_800": "helps"
+  },
+  "right3": {
+   "at_least": 0.2861,
+   "at_most": 0.8198,
+   "effect": 0.553,
+   "effect_when_all_the_rest_is_shown": 0.4167,
+   "one_removed_verdict": "helps",
+   "reference_effect_other_notes_drawn": 0.4583,
+   "verdict": "helps",
+   "verdict_after_400": "helps",
+   "verdict_after_800": "helps"
+  }
+ },
+ "model": "Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off, temperature 1",
+ "reference_inside_interval": 13,
+ "setting": "invented routing rules of a help desk, notes right, copied, outdated or unrelated; answers come from the model",
+ "success": {
+  "all_notes_shown": 0.516,
+  "notes_drawn_at_random": 0.4883
+ },
+ "tasks": 1200
+}
