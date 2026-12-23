@@ -65,22 +65,32 @@
   },
   {
    "kind": "result",
-   "text": "When only a few notes fit, keeping those with the largest effect times use gives {0} of right answers from a real local model. By effect alone: {1}. By use alone: {2}.",
+   "text": "When only a few notes fit, comparing whole sets of notes gives {0} of right answers on {4} new tasks. Effect times use: {1}. Effect alone: {2}. Use alone: {3}. The order was fixed in advance after a first study.",
    "values": [
     {
      "result": "s3_need",
-     "at": "/mean_success/gain_times_need",
+     "at": "/confirmation/mean_success/sets_compared",
      "as": "pct"
     },
     {
      "result": "s3_need",
-     "at": "/mean_success/gain_only",
+     "at": "/confirmation/mean_success/gain_times_need",
      "as": "pct"
     },
     {
      "result": "s3_need",
-     "at": "/mean_success/need_only",
+     "at": "/confirmation/mean_success/gain_only",
      "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/confirmation/mean_success/need_only",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/confirmation/new_tasks",
+     "as": "int"
     }
    ]
   },
@@ -162,8 +172,13 @@
    "title": "Right answers by number of notes kept",
    "evidence": "real",
    "result": "s3_need",
-   "at": "/success_by_budget",
+   "at": "/confirmation/success_by_budget",
    "columns": [
+    {
+     "label": "Sets compared",
+     "at": "/sets_compared",
+     "as": "pct"
+    },
     {
      "label": "Effect times use",
      "at": "/gain_times_need",
@@ -180,17 +195,12 @@
      "as": "pct"
     },
     {
-     "label": "Sets compared, exploratory",
-     "at": "/sets_compared",
-     "as": "pct"
-    },
-    {
      "label": "Best, known afterwards",
      "at": "/best_in_hindsight",
      "as": "pct"
     }
    ],
-   "note": "1,200 routing tasks answered by one local model, invented rules. Effects measured on one half, choices judged on the other. The best known afterwards is optimistic."
+   "note": "Chosen on 1,200 answers of one local model, judged on 600 new ones. Invented rules. The best known afterwards is optimistic."
   }
  ],
  "form": [
@@ -201,6 +211,14 @@
    "min": 0.01,
    "max": 0.3,
    "step": 0.01
+  },
+  {
+   "at": "/budget",
+   "control": "slider",
+   "label": "Items to keep at most",
+   "min": 1,
+   "max": 6,
+   "step": 1
   },
   {
    "at": "/log",
@@ -3815,7 +3833,8 @@
      }
     ],
     "alpha": 0.05,
-    "floor": 0.5
+    "floor": 0.5,
+    "budget": 2
    }
   },
   {
@@ -4364,7 +4383,8 @@
      }
     ],
     "alpha": 0.05,
-    "floor": 0.5
+    "floor": 0.5,
+    "budget": 2
    }
   }
  ],
@@ -4388,6 +4408,16 @@
    "label": "Effects",
    "at": "/items",
    "as": "table"
+  },
+  {
+   "label": "Best set for this budget",
+   "at": "/best_set/items",
+   "as": "list"
+  },
+  {
+   "label": "Expected outcome with it",
+   "at": "/best_set/expected_on_the_log",
+   "as": "pct"
   }
  ],
  "limits": [

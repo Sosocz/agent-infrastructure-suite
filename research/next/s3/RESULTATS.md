@@ -14,7 +14,8 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 | `referee` avec historique | 3 points de plus | **Manqué** : 2 points | Leur prédicteur fait mieux |
 | Plafond des votes (`horizon`) | Couverture 95 %, mesure dans l'intervalle | Tenu, 6 groupes sur 6 | Intervalle large |
 | `credit`, effet d'un souvenir | Classement au moins égal au retrait un par un | Tenu : 92 % contre 69 %, aucun verdict faux, 13 effets sur 13 confirmés par rejeu | **À poursuivre** |
-| Gain fois besoin | 2 points au-dessus de chaque terme seul | Tenu : 78,3 %, contre 71,8 % et 40,3 % | À poursuivre |
+| Gain fois besoin | 2 points au-dessus de chaque terme seul | Tenu : 78,3 %, contre 71,8 % et 40,3 %. Confirmé sur 600 réponses neuves : 81,8 %, contre 72,1 % et 39,2 % | Dépassé par la ligne suivante |
+| Comparer des ensembles de souvenirs | 2 points au-dessus de gain fois besoin, sur réponses neuves | Tenu : 86,9 %, pour 87,7 % au mieux après coup | **À poursuivre**, intégré à `credit` |
 | `sentinel`, alarme | Délai moyen avant fausse alarme au moins A | Tenu : 918 pour 500 demandés | Lent sur les petites dérives, utile en vrai |
 | `forget`, oubli certifié | Aucune réponse changée ; épreuve réelle | Tenu : 11 400 réponses, 8 épisodes gardés sur 200. **Un critère réel manqué** | Une seule famille de règles |
 | `evidence`, preuve entre organisations | Au plus 5 % de fausses preuves | Tenu : 0,7 %, contre 12,6 % pour le test habituel | **À poursuivre** |

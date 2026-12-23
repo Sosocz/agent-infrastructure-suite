@@ -85,14 +85,59 @@ def credit(log, alpha, floor=0.2):
     }
 
 
-def run(payload):
-    return credit(payload["log"], payload["alpha"], payload.get("floor", 0.2)) | {
-        "assumptions": [
-            "each_item_was_shown_by_an_honest_draw_with_the_recorded_probability",
-            "number_of_items_known_in_advance",
-            "effect_is_an_average_over_the_tasks_where_the_item_was_proposed",
-        ]
+def choose(log, budget):
+    """At most `budget` items to keep, for the mix of tasks seen in the log. No guarantee: a choice, not a proof.
+
+    Tasks that proposed the same items are one kind. For each kind, the mean outcome is known for each set of items
+    shown. Items are added one at a time, the one that raises the expected outcome most first, so that a copy of an item
+    already kept is worth nothing. Sets never seen are not considered: this suits few items per kind.
+    """
+    kinds = {}
+    for row in log:
+        sets = kinds.setdefault(frozenset(row["shown"]), {})
+        sets.setdefault(frozenset(i for i, a in row["shown"].items() if a), []).append(row["y"])
+    uses = {k: sum(map(len, sets.values())) / len(log) for k, sets in kinds.items()}
+
+    def expected(kept):
+        total = 0.0
+        for kind, sets in kinds.items():
+            seen = sets.get(kind & kept)
+            if not seen:
+                return None
+            total += uses[kind] * sum(seen) / len(seen)
+        return total
+
+    kept, now = frozenset(), expected(frozenset())
+    left = sorted(set().union(*kinds))
+    while len(kept) < budget:
+        options = [(v, i) for i in left if (v := expected(kept | {i})) is not None]
+        if not options or (now is not None and max(options)[0] <= now):
+            break
+        now, best = max(options)
+        kept |= {best}
+        left.remove(best)
+    return {
+        "items": sorted(kept),
+        "expected_on_the_log": now,
+        "with_nothing": expected(frozenset()),
     }
+
+
+def run(payload):
+    chosen = (
+        {"best_set": choose(payload["log"], payload["budget"])} if payload.get("budget") else {}
+    )
+    return (
+        chosen
+        | credit(payload["log"], payload["alpha"], payload.get("floor", 0.2))
+        | {
+            "assumptions": [
+                "each_item_was_shown_by_an_honest_draw_with_the_recorded_probability",
+                "number_of_items_known_in_advance",
+                "effect_is_an_average_over_the_tasks_where_the_item_was_proposed",
+            ]
+        }
+    )
 
 
 if __name__ == "__main__":

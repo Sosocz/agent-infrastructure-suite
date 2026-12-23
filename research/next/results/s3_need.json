@@ -1,4 +1,66 @@
 {
+ "confirmation": {
+  "draws_dropped_for_an_unseen_cell": 0,
+  "mean_success": {
+   "best_in_hindsight": 0.8769,
+   "gain_only": 0.7205,
+   "gain_times_need": 0.8183,
+   "need_only": 0.3916,
+   "random": 0.3996,
+   "sets_compared": 0.869
+  },
+  "new_tasks": 600,
+  "success_by_budget": {
+   "1 notes": {
+    "best_in_hindsight": 0.5579,
+    "gain_only": 0.3571,
+    "gain_times_need": 0.5512,
+    "need_only": 0.3536,
+    "random": 0.2401,
+    "sets_compared": 0.5428
+   },
+   "2 notes": {
+    "best_in_hindsight": 0.8014,
+    "gain_only": 0.5311,
+    "gain_times_need": 0.7053,
+    "need_only": 0.3938,
+    "random": 0.3209,
+    "sets_compared": 0.7854
+   },
+   "3 notes": {
+    "best_in_hindsight": 0.9225,
+    "gain_only": 0.7446,
+    "gain_times_need": 0.8268,
+    "need_only": 0.3344,
+    "random": 0.3759,
+    "sets_compared": 0.9109
+   },
+   "4 notes": {
+    "best_in_hindsight": 0.9798,
+    "gain_only": 0.7446,
+    "gain_times_need": 0.8995,
+    "need_only": 0.3895,
+    "random": 0.4304,
+    "sets_compared": 0.9747
+   },
+   "5 notes": {
+    "best_in_hindsight": 1.0,
+    "gain_only": 0.9727,
+    "gain_times_need": 0.9481,
+    "need_only": 0.4492,
+    "random": 0.4956,
+    "sets_compared": 1.0
+   },
+   "6 notes": {
+    "best_in_hindsight": 1.0,
+    "gain_only": 0.9727,
+    "gain_times_need": 0.9787,
+    "need_only": 0.4288,
+    "random": 0.5345,
+    "sets_compared": 1.0
+   }
+  }
+ },
  "data": "real",
  "draws_dropped_for_an_unseen_cell": 0,
  "mean_success": {

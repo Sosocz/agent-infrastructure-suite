@@ -234,3 +234,21 @@ def test_evidence_refuses_mixed_claims_and_ignores_a_repeated_receipt():
     assert v.combine([r, r], 0.05)["e"] == pytest.approx(5)
     with pytest.raises(ValueError, match="different_claims"):
         v.combine([r, r | {"claim": "d"}], 0.05)
+
+
+def test_credit_choice_leaves_out_copies_and_follows_use():
+    """Two kinds of tasks with exact outcomes. "a" and its copy "b" are worth the same once, "z" harms."""
+    from itertools import product
+
+    c, log = engine("credit"), []
+    for a, b, z in product((True, False), repeat=3):
+        log += [
+            {"y": max(0, int(a or b) - 0.5 * z), "shown": {"a": a, "b": b, "z": z}, "q": 0.5}
+        ] * 3
+    for n in (True, False):
+        log += [{"y": float(n), "shown": {"n": n}, "q": 0.5}] * 4
+    assert c.choose(log, 1)["items"] in (["a"], ["b"])
+    two = c.choose(log, 4)
+    assert len(two["items"]) == 2
+    assert "n" in two["items"]
+    assert two["expected_on_the_log"] == pytest.approx(1)
