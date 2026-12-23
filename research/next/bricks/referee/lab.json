@@ -1,0 +1,408 @@
+{
+ "lab": 1,
+ "order": 137,
+ "title": "One rule to compare versions and stop paying",
+ "question": "Is the new version better, worse, or is one more run needed?",
+ "summary": "Watches the runs of an evaluation one by one and stops at the first moment a verdict is safe, for two versions or for many configurations.",
+ "equation": "W_t = Π (1 + b (x_i − m_i)),   stop when W_t ≥ 2/α,   P(wrong verdict) ≤ α",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On real agent runs, comparing two versions took {0} fewer runs. Waiting for certainty saves {1}. The verdict was wrong in {2} of cases.",
+   "values": [
+    {
+     "result": "s3_referee",
+     "at": "/real_pairs/referee/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s3_referee",
+     "at": "/real_pairs/certain_only/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s3_referee",
+     "at": "/real_pairs/referee/wrong_verdict",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "result",
+   "text": "When the two versions are truly equal, looking at a usual test after every run announces a difference in {0} of cases. This rule does so in {1}.",
+   "values": [
+    {
+     "result": "s3_referee",
+     "at": "/no_true_difference/z_test_looked_at_each_run/wrong_verdict",
+     "as": "pct"
+    },
+    {
+     "result": "s3_referee",
+     "at": "/no_true_difference/referee/wrong_verdict",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Equal versions remain expensive: only {0} of the runs are saved. Under five points of difference, {1}.",
+   "values": [
+    {
+     "result": "s3_referee",
+     "at": "/no_true_difference/referee/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s3_referee",
+     "at": "/by_gap/under_5_points/referee/runs_saved",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "To pick the best of eight configurations, plain successive halving with the same number of runs finds it as often: {0} against {1}. The gain here is the guarantee, not the choice.",
+   "values": [
+    {
+     "result": "s3_referee",
+     "at": "/selection/telecom_setups_gpt-4.1/halving_same_budget/best_chosen",
+     "as": "pct"
+    },
+    {
+     "result": "s3_referee",
+     "at": "/selection/telecom_setups_gpt-4.1/best_kept",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Runs saved on real pairs of versions",
+   "evidence": "real",
+   "result": "s3_referee",
+   "at": "/real_pairs",
+   "columns": [
+    {
+     "label": "Runs saved",
+     "at": "/runs_saved",
+     "as": "pct"
+    },
+    {
+     "label": "Verdict reached",
+     "at": "/decided",
+     "as": "pct"
+    }
+   ],
+   "note": "The probability ratio test saves more but often ends without a verdict."
+  },
+  {
+   "kind": "bars",
+   "title": "False alarms when both versions are equal",
+   "evidence": "real",
+   "result": "s3_referee",
+   "at": "/no_true_difference",
+   "columns": [
+    {
+     "label": "Wrong verdict",
+     "at": "/wrong_verdict",
+     "as": "pct"
+    }
+   ],
+   "note": "Real runs, changed at random places until both versions have the same total. Allowed: 5%."
+  }
+ ],
+ "form": [
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Risk",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  },
+  {
+   "at": "/new",
+   "control": "json",
+   "label": "New version, results so far"
+  },
+  {
+   "at": "/old",
+   "control": "json",
+   "label": "Old version, all results in the same order"
+  }
+ ],
+ "examples": [
+  {
+   "name": "32 of 60 runs, clear progress",
+   "payload": {
+    "size": 60,
+    "alpha": 0.05,
+    "new": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1
+    ],
+    "old": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "name": "32 of 60 runs, nothing clear",
+   "payload": {
+    "size": 60,
+    "alpha": 0.05,
+    "new": [
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     0,
+     1,
+     0
+    ],
+    "old": [
+     1,
+     1,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     1,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     1,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     1,
+     0,
+     1,
+     0,
+     1,
+     1,
+     0,
+     0,
+     1
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Stop",
+   "at": "/stop",
+   "as": "yes"
+  },
+  {
+   "label": "New version against the target",
+   "at": "/verdict",
+   "as": "text"
+  },
+  {
+   "label": "Certain",
+   "at": "/certain",
+   "as": "yes"
+  },
+  {
+   "label": "Runs used",
+   "at": "/used",
+   "as": "int"
+  },
+  {
+   "label": "Target",
+   "at": "/target",
+   "as": "pct"
+  },
+  {
+   "label": "Evidence that it is above",
+   "at": "/evidence_above",
+   "as": "num"
+  },
+  {
+   "label": "Evidence that it is below",
+   "at": "/evidence_below",
+   "as": "num"
+  }
+ ],
+ "trace": {
+  "at": "/path",
+  "label": "Share of the evidence needed, run after run",
+  "threshold": 1
+ },
+ "limits": [
+  "The order of the tasks must be random and fixed before the first result.",
+  "The verdict is about this suite, run once. It says nothing about other tasks.",
+  "The old version must have been run on the whole suite."
+ ],
+ "prior": [
+  [
+   "Confidence sequences for sampling without replacement, Waudby-Smith and Ramdas 2020",
+   "https://arxiv.org/abs/2006.04347"
+  ],
+  [
+   "CELEUS, e-processes for model evaluation, 2026",
+   "https://arxiv.org/abs/2606.20820"
+  ],
+  [
+   "AgentAssay, regression testing for agents, 2026",
+   "https://arxiv.org/abs/2603.02601"
+  ]
+ ],
+ "bench": [
+  "bench_referee.py"
+ ]
+}

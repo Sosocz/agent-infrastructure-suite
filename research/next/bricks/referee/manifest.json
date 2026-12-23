@@ -1,0 +1,14 @@
+{
+ "id": "referee",
+ "version": "0.1.0",
+ "title": "One stopping rule for comparing versions of an agent",
+ "status": "experimental",
+ "contract": 1,
+ "input": ["size", "alpha"],
+ "output": ["stop"],
+ "guarantee": "statistical, valid whenever one stops, without replacement",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

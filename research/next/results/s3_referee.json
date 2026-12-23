@@ -1,0 +1,162 @@
+{
+ "alpha": 0.05,
+ "by_gap": {
+  "5_to_15_points": {
+   "certain_only": {
+    "decided": 1,
+    "runs_saved": 0.1506,
+    "wrong_verdict": 0
+   },
+   "referee": {
+    "decided": 1,
+    "runs_saved": 0.5227,
+    "wrong_verdict": 0
+   },
+   "wald_gap_10": {
+    "decided": 0.7699,
+    "runs_saved": 0.485,
+    "wrong_verdict": 0
+   },
+   "z_test_looked_at_each_run": {
+    "decided": 0.9179,
+    "runs_saved": 0.6578,
+    "wrong_verdict": 0.0359
+   }
+  },
+  "over_15_points": {
+   "certain_only": {
+    "decided": 1,
+    "runs_saved": 0.4377,
+    "wrong_verdict": 0
+   },
+   "referee": {
+    "decided": 1,
+    "runs_saved": 0.9078,
+    "wrong_verdict": 0
+   },
+   "wald_gap_10": {
+    "decided": 1,
+    "runs_saved": 0.9132,
+    "wrong_verdict": 0
+   },
+   "z_test_looked_at_each_run": {
+    "decided": 1,
+    "runs_saved": 0.9453,
+    "wrong_verdict": 0.0014
+   }
+  },
+  "under_5_points": {
+   "certain_only": {
+    "decided": 1,
+    "runs_saved": 0.0582,
+    "wrong_verdict": 0
+   },
+   "referee": {
+    "decided": 1,
+    "runs_saved": 0.1798,
+    "wrong_verdict": 0.0028
+   },
+   "wald_gap_10": {
+    "decided": 0.1056,
+    "runs_saved": 0.4097,
+    "wrong_verdict": 0.0014
+   },
+   "z_test_looked_at_each_run": {
+    "decided": 0.4778,
+    "runs_saved": 0.353,
+    "wrong_verdict": 0.0903
+   }
+  }
+ },
+ "data": "real",
+ "no_true_difference": {
+  "certain_only": {
+   "decided": 1,
+   "runs_saved": 0.0,
+   "wrong_verdict": 0
+  },
+  "referee": {
+   "decided": 1,
+   "runs_saved": 0.0189,
+   "wrong_verdict": 0.025
+  },
+  "wald_gap_10": {
+   "decided": 0.0343,
+   "runs_saved": 0.5126,
+   "wrong_verdict": 0.0343
+  },
+  "z_test_looked_at_each_run": {
+   "decided": 0.3113,
+   "runs_saved": 0.2829,
+   "wrong_verdict": 0.3113
+  }
+ },
+ "real_pairs": {
+  "certain_only": {
+   "decided": 1,
+   "runs_saved": 0.1973,
+   "wrong_verdict": 0
+  },
+  "referee": {
+   "decided": 1,
+   "runs_saved": 0.5328,
+   "wrong_verdict": 0.0007
+  },
+  "wald_gap_10": {
+   "decided": 0.6657,
+   "runs_saved": 0.5697,
+   "wrong_verdict": 0.0003
+  },
+  "z_test_looked_at_each_run": {
+   "decided": 0.832,
+   "runs_saved": 0.6536,
+   "wrong_verdict": 0.0407
+  }
+ },
+ "selection": {
+  "telecom_setups_gpt-4.1": {
+   "best_kept": 0.9833333333333333,
+   "configurations": 8,
+   "halving_same_budget": {
+    "best_chosen": 0.95,
+    "points_lost": 0.001,
+    "runs_saved": 0.5578
+   },
+   "left_at_the_end": 1,
+   "rates": {
+    "telecom-workflow_default": 0.518,
+    "telecom-workflow_no-user": 0.684,
+    "telecom-workflow_no-user-op": 0.748,
+    "telecom-workflow_op": 0.566,
+    "telecom_default": 0.342,
+    "telecom_no-user": 0.515,
+    "telecom_no-user-op": 0.721,
+    "telecom_op": 0.728
+   },
+   "runs_saved": 0.5262,
+   "suite": 456
+  },
+  "telecom_setups_o4-mini": {
+   "best_kept": 1,
+   "configurations": 8,
+   "halving_same_budget": {
+    "best_chosen": 1,
+    "points_lost": 0.0,
+    "runs_saved": 0.7505
+   },
+   "left_at_the_end": 1,
+   "rates": {
+    "telecom-workflow_default": 0.594,
+    "telecom-workflow_no-user": 0.721,
+    "telecom-workflow_no-user-op": 0.904,
+    "telecom-workflow_op": 0.879,
+    "telecom_default": 0.421,
+    "telecom_no-user": 0.673,
+    "telecom_no-user-op": 0.989,
+    "telecom_op": 0.963
+   },
+   "runs_saved": 0.7487,
+   "suite": 456
+  }
+ }
+}

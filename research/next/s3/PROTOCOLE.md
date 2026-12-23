@@ -22,6 +22,8 @@ Données : essais réels tau2, toutes les paires de même domaine et même monta
 Références : tout exécuter, `settle`, test de Wald, test z regardé à chaque pas (naïf), partage égal du budget.
 Critères : verdict faux dans au plus 5 % des tirages, y compris sur des lots construits exactement à la frontière ; au moins 10 points d'essais économisés de plus que `settle` ; sélection : la vraie meilleure éliminée dans au plus 5 % des tirages.
 
+**Correction avant validation, 23 décembre.** Le tour de développement (graine 51001) a montré 7,75 % de verdicts faux à la frontière : α était dépensé une fois par sens. Il est désormais partagé en deux. Critère inchangé.
+
 ## C. Plafond des votes (`horizon`, option `votes`)
 
 Question : interroger plus de fois le même modèle peut-il encore aider, ou faut-il un meilleur modèle ?
