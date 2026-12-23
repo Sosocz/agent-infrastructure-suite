@@ -1,0 +1,389 @@
+{
+ "lab": 1,
+ "order": 159,
+ "access": "text",
+ "question": "One of these memories is out of date. Which one?",
+ "summary": "Finds the wrong memories from the success or failure of whole tasks, each using several memories at once.",
+ "equation": "L(S) = Π_t P(outcome_t | S ∩ G_t),   keep S while L(S) ≥ α Σ_T w(T) L(T)",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "In simulation, with 2 stale memories out of 24, it needs {0} tasks where checking them one by one with the same care needs {1}. It names a wrong memory in {2} of the runs, for 5% allowed.",
+   "values": [
+    {
+     "result": "s4_locate",
+     "at": "/cases/two stale/tasks",
+     "as": "num"
+    },
+    {
+     "result": "s4_locate",
+     "at": "/cases/two stale/one_by_one",
+     "as": "num"
+    },
+    {
+     "result": "s4_locate",
+     "at": "/cases/two stale/a_false_statement",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Told that at most 3 memories are stale when 4 are, the search alone is wrong {0} of the time.",
+   "values": [
+    {
+     "result": "s4_locate",
+     "at": "/cases/four stale, three assumed/a_false_statement",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "A final check that does not use that number, {0} more tasks, stops every one of these errors: {1} pass it. It is proved for any number of stale memories.",
+   "values": [
+    {
+     "result": "s4_locate",
+     "at": "/cases/four stale, three assumed/check",
+     "as": "num"
+    },
+    {
+     "result": "s4_locate",
+     "at": "/cases/four stale, three assumed/false_and_confirmed",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "With failure rates declared too favourable, {0} of the runs end on a confirmed error, above the 5% allowed. The rates must be measured first.",
+   "values": [
+    {
+     "result": "s4_locate",
+     "at": "/cases/two stale, noise declared too low/false_and_confirmed",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Tasks needed to name the stale memories among 24",
+   "evidence": "synthetic",
+   "result": "s4_locate",
+   "at": "/cases",
+   "columns": [
+    {
+     "label": "Groups chosen by Locate",
+     "at": "/tasks",
+     "as": "num"
+    },
+    {
+     "label": "One by one, same care",
+     "at": "/one_by_one",
+     "as": "num"
+    }
+   ],
+   "note": "240 runs per case. A task with a stale memory fails 95% of the time, another one 5%. Noisy tasks: 80% and 15%."
+  }
+ ],
+ "form": [
+  {
+   "at": "/most",
+   "control": "slider",
+   "label": "Stale memories, at most",
+   "min": 1,
+   "max": 4,
+   "step": 1
+  },
+  {
+   "at": "/detect",
+   "control": "slider",
+   "label": "Failure with a stale memory",
+   "min": 0.5,
+   "max": 0.99,
+   "step": 0.01
+  },
+  {
+   "at": "/noise",
+   "control": "slider",
+   "label": "Failure without",
+   "min": 0.01,
+   "max": 0.4,
+   "step": 0.01
+  },
+  {
+   "at": "/history",
+   "control": "json",
+   "label": "Tasks seen"
+  }
+ ],
+ "examples": [
+  {
+   "name": "In the middle of the search",
+   "payload": {
+    "items": [
+     "note 1",
+     "note 2",
+     "note 3",
+     "note 4",
+     "note 5",
+     "note 6",
+     "note 7",
+     "note 8",
+     "note 9",
+     "note 10",
+     "note 11",
+     "note 12"
+    ],
+    "most": 3,
+    "detect": 0.95,
+    "noise": 0.05,
+    "history": [
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 3",
+       "note 4",
+       "note 5"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 6"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 3",
+       "note 7",
+       "note 8"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 4",
+       "note 9"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 5",
+       "note 9",
+       "note 10"
+      ],
+      "failed": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "Search finished, final check to do",
+   "payload": {
+    "items": [
+     "note 1",
+     "note 2",
+     "note 3",
+     "note 4",
+     "note 5",
+     "note 6",
+     "note 7",
+     "note 8",
+     "note 9",
+     "note 10",
+     "note 11",
+     "note 12"
+    ],
+    "most": 3,
+    "detect": 0.95,
+    "noise": 0.05,
+    "history": [
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 3",
+       "note 4",
+       "note 5"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 6"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 3",
+       "note 7",
+       "note 8"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 4",
+       "note 9"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 5",
+       "note 9",
+       "note 10"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 1",
+       "note 5"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 9"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 4"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 3",
+       "note 5",
+       "note 10",
+       "note 11",
+       "note 12"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 9"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 4"
+      ],
+      "failed": true
+     },
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 3",
+       "note 5",
+       "note 6",
+       "note 7",
+       "note 8",
+       "note 10",
+       "note 11",
+       "note 12"
+      ],
+      "failed": false
+     },
+     {
+      "group": [
+       "note 1",
+       "note 2",
+       "note 3",
+       "note 5",
+       "note 6",
+       "note 7",
+       "note 8",
+       "note 10",
+       "note 11",
+       "note 12"
+      ],
+      "failed": false
+     }
+    ],
+    "checks": [
+     false
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Stale",
+   "at": "/stale",
+   "as": "list"
+  },
+  {
+   "label": "Fresh",
+   "at": "/fresh",
+   "as": "list"
+  },
+  {
+   "label": "Undecided",
+   "at": "/undecided",
+   "as": "list"
+  },
+  {
+   "label": "Next task should use",
+   "at": "/next_group",
+   "as": "list"
+  },
+  {
+   "label": "Fresh ones confirmed",
+   "at": "/fresh_confirmed",
+   "as": "text"
+  }
+ ],
+ "limits": [
+  "You must be able to choose, or at least know, which memories each task used.",
+  "The two failure rates are declared by you. Measure them before.",
+  "At most a few thousand possible sets: 40 memories with 3 stale, not 1,000."
+ ],
+ "prior": [
+  [
+   "Group testing, Dorfman 1943",
+   "https://doi.org/10.1214/aoms/1177731363"
+  ],
+  [
+   "Noisy adaptive group testing, Cuturi, Teboul and Vert 2020",
+   "https://arxiv.org/abs/2004.12508"
+  ],
+  [
+   "Delta debugging, Zeller and Hildebrandt 2002",
+   "https://doi.org/10.1109/32.988498"
+  ]
+ ],
+ "bench": [
+  "bench_locate.py",
+  "s4/collect.py",
+  "bench_s4_models.py"
+ ]
+}

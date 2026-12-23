@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 220,
+ "access": "text",
  "id": "self_doubt",
  "title": "What a model says of its own doubt",
  "question": "Does a model know when it is wrong, and does a second look help?",

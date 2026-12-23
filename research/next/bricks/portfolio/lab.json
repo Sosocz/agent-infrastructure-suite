@@ -1,0 +1,780 @@
+{
+ "lab": 1,
+ "order": 160,
+ "access": "outcomes",
+ "question": "The agent failed. Who should try next?",
+ "summary": "Puts agents in order for repeated attempts at the same task, from how each one does where the others fail.",
+ "equation": "next = argmax_a (1/c_a) Σ_t U_t p_{a,t},   U_t ← U_t (1 − p_{a,t})",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "After a failure, giving the task to an agent from another model family solves {0} of the time, against {1} for the same agent again: {2} more, between {3} and {4}.",
+   "values": [
+    {
+     "result": "s4_portfolio",
+     "at": "/P2/another_family",
+     "as": "pct"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/P2/same_agent_again",
+     "as": "pct"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/P2/gap",
+     "as": "pts"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/P2/from",
+     "as": "pts"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/P2/to",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Another agent of the same family helps little: {0}. Changing the family matters, not changing the version.",
+   "values": [
+    {
+     "result": "s4_portfolio",
+     "at": "/P2/same_family_other_agent",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "We had announced at least 3 points more tasks solved in three attempts than by retrying the best agent. We measured {0}, between {1} and {2}: missed.",
+   "values": [
+    {
+     "result": "s4_portfolio",
+     "at": "/P1/gap",
+     "as": "pts"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/P1/from",
+     "as": "pts"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/P1/to",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Our order does no better than simple habits: {0} solved in three attempts, against {1} for the best agent followed by the best one of another family.",
+   "values": [
+    {
+     "result": "s4_portfolio",
+     "at": "/three_attempts/greedy on what is left, cost ignored/solved",
+     "as": "pct"
+    },
+    {
+     "result": "s4_portfolio",
+     "at": "/three_attempts/best, then best of another family/solved",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Tasks solved after one, two and three attempts",
+   "evidence": "real",
+   "result": "s4_portfolio",
+   "at": "/solved_by_attempts",
+   "columns": [
+    {
+     "label": "One attempt",
+     "at": "/1",
+     "as": "pct"
+    },
+    {
+     "label": "Two",
+     "at": "/2",
+     "as": "pct"
+    },
+    {
+     "label": "Three",
+     "at": "/3",
+     "as": "pct"
+    }
+   ],
+   "note": "29,399 public runs of 55 agents on the 89 tasks of Terminal-Bench 2.0. Orders learned on half of the tasks, judged on the other half, 200 times."
+  },
+  {
+   "kind": "bars",
+   "title": "Cost of a solved task, in cents",
+   "evidence": "real",
+   "result": "s4_portfolio",
+   "at": "/three_attempts",
+   "columns": [
+    {
+     "label": "Cents per solved task",
+     "at": "/cost_per_solved_task_cents",
+     "as": "num"
+    }
+   ],
+   "note": "Three attempts at most. Costs reported by the benchmark. The cheap orders solve far fewer tasks."
+  }
+ ],
+ "form": [
+  {
+   "at": "/attempts",
+   "control": "slider",
+   "label": "Attempts allowed",
+   "min": 1,
+   "max": 6,
+   "step": 1
+  },
+  {
+   "at": "/log",
+   "control": "json",
+   "label": "Past attempts"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Two large agents, one small",
+   "payload": {
+    "attempts": 3,
+    "log": [
+     {
+      "agent": "large",
+      "task": "t1",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t1",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t1",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t1",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t2",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t2",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t2",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t2",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t3",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t3",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t3",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t3",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t4",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t4",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t4",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t4",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t5",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t5",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t5",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t5",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t6",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t6",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t6",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t6",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t7",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t7",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t7",
+      "y": 1,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t7",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t8",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t8",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t8",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large",
+      "task": "t8",
+      "y": 0,
+      "cost": 10
+     },
+     {
+      "agent": "large, other version",
+      "task": "t1",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t1",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t1",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t1",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t2",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t2",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t2",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t2",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t3",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t3",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t3",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t3",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t4",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t4",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t4",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t4",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t5",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t5",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t5",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t5",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t6",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t6",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t6",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t6",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t7",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t7",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t7",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t7",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t8",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t8",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t8",
+      "y": 1,
+      "cost": 9
+     },
+     {
+      "agent": "large, other version",
+      "task": "t8",
+      "y": 0,
+      "cost": 9
+     },
+     {
+      "agent": "small",
+      "task": "t1",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t1",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t1",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t1",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t2",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t2",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t2",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t2",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t3",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t3",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t3",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t3",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t4",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t4",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t4",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t4",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t5",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t5",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t5",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t5",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t6",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t6",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t6",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t6",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t7",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t7",
+      "y": 0,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t7",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t7",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t8",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t8",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t8",
+      "y": 1,
+      "cost": 1
+     },
+     {
+      "agent": "small",
+      "task": "t8",
+      "y": 1,
+      "cost": 1
+     }
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Order",
+   "at": "/order",
+   "as": "list"
+  },
+  {
+   "label": "Fair estimate, tasks never seen",
+   "at": "/fair_estimate",
+   "as": "text"
+  },
+  {
+   "label": "Step by step",
+   "at": "/steps",
+   "as": "table"
+  }
+ ],
+ "limits": [
+  "It needs a check that says whether an attempt succeeded.",
+  "Rates come from few trials: the promised factor of 4 holds for known rates only.",
+  "Public agents on one benchmark. Your tasks may differ."
+ ],
+ "prior": [
+  [
+   "Pipelined set cover, Munagala and others 2005",
+   "https://doi.org/10.1007/978-3-540-30570-5_6"
+  ],
+  [
+   "Online greedy schedules, Streeter and Golovin 2008",
+   "https://papers.nips.cc/paper/2008/hash/5751ec3e9a4feab575962e78e006250d-Abstract.html"
+  ],
+  [
+   "Correlated errors in language models, 2025",
+   "https://arxiv.org/abs/2506.07962"
+  ]
+ ],
+ "bench": [
+  "s4/fetch.py",
+  "bench_portfolio.py"
+ ]
+}

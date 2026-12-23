@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 135,
+ "access": "outcomes",
  "title": "Stop when no affordable answer can change the verdict",
  "question": "Is it still worth paying for more test runs?",
  "summary": "Stops an evaluation as soon as its verdict is certain, or out of reach with the budget that is left.",

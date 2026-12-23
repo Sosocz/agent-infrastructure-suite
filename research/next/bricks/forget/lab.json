@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 158,
+ "access": "text",
  "question": "Which episodes can be deleted without changing any future answer?",
  "summary": "Keeps only the episodes that can still matter for a declared kind of rule and question, even if the rule changes later.",
  "equation": "delete e  ⟺  for every future F and declared question q:  A(E ∪ F, q) = A(E \\ e ∪ F, q)",

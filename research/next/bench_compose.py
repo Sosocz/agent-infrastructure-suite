@@ -23,7 +23,11 @@ def agents():
 
 def referee(new, old, level):
     """Promotion at `level`; giving up at 10 %, which can only miss a good agent. Returns promoted, runs used."""
-    up = R.compare(new, len(old), min(2 * level, 0.999), old=old) if level > 1e-300 else {"verdict": "open", "used": len(new)}
+    up = (
+        R.compare(new, len(old), min(2 * level, 0.999), old=old)
+        if level > 1e-300
+        else {"verdict": "open", "used": len(new)}
+    )
     down = R.compare(new, len(old), 0.1, old=old)
     if up["verdict"] == "above" and (down["verdict"] != "below" or up["used"] <= down["used"]):
         return True, up["used"]
@@ -34,7 +38,9 @@ def stream(seed):
     table, tasks = agents()
     rng = random.Random(f"{SEED}{seed}")
     order = rng.sample(sorted(table), len(table))
-    cells = rng.sample([(t, k) for t in tasks for k in range(TRIALS)], len(tasks) * TRIALS)  # one draw order for all
+    cells = rng.sample(
+        [(t, k) for t in tasks for k in range(TRIALS)], len(tasks) * TRIALS
+    )  # one draw order for all
     single = {t: rng.randrange(TRIALS) for t in tasks}
     truth = {a: mean(table[a][t][k] for t, k in cells) for a in table}
     full = lambda a: [table[a][t][k] for t, k in cells]

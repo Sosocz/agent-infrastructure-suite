@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 130,
+ "access": "agent",
  "question": "Can fixing errors create more work than it removes?",
  "summary": "Worst total work when agents trigger each other and conditions change, over a fixed number of rounds.",
  "equation": "v ← 1 + B(r)ᵀ v,   worst order of regimes r₁ … r_H",

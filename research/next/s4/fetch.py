@@ -20,21 +20,43 @@ def write(name, value):
     print(name, len(text))
 
 
-files = [f"{HUB}yoonholee/terminalbench-trajectories/resolve/main/data/train-0000{i}-of-00002.parquet" for i in (0, 1)]
+files = [
+    f"{HUB}yoonholee/terminalbench-trajectories/resolve/main/data/train-0000{i}-of-00002.parquet"
+    for i in (0, 1)
+]
 runs = {}
 query = "select agent, model, task_name, reward, cost_cents from read_parquet($1) order by agent, model, task_name, started_at, trial_id"
 for agent, model, task, reward, cost in db.execute(query, [files]).fetchall():
     cell = runs.setdefault(f"{agent} | {model}", {}).setdefault(task, [])
     cell.append([int(reward), round(cost, 3) if cost and cost > 0 else None])
-write("terminal-bench", {"source": HUB + "yoonholee/terminalbench-trajectories", "license": "Apache-2.0", "runs": runs})
+write(
+    "terminal-bench",
+    {"source": HUB + "yoonholee/terminalbench-trajectories", "license": "Apache-2.0", "runs": runs},
+)
 
 for name, url, label, licence in (
-    ("banking77", "PolyAI/banking77/resolve/main/data/train-00000-of-00001.parquet", "label", "CC-BY-4.0"),
-    ("clinc150", "clinc/clinc_oos/resolve/main/plus/train-00000-of-00001.parquet", "intent", "CC-BY-3.0"),
+    (
+        "banking77",
+        "PolyAI/banking77/resolve/main/data/train-00000-of-00001.parquet",
+        "label",
+        "CC-BY-4.0",
+    ),
+    (
+        "clinc150",
+        "clinc/clinc_oos/resolve/main/plus/train-00000-of-00001.parquet",
+        "intent",
+        "CC-BY-3.0",
+    ),
 ):
-    rows = db.execute(f"select text, {label} from read_parquet($1) order by all", [HUB + url]).fetchall()
+    rows = db.execute(
+        f"select text, {label} from read_parquet($1) order by all", [HUB + url]
+    ).fetchall()
     by = {}
     for text, y in rows:
         by.setdefault(y, []).append(text.strip())
-    kept = {y: random.Random(f"4042026{name}{y}").sample(t, min(90, len(t))) for y, t in by.items() if len(t) >= 90}
+    kept = {
+        y: random.Random(f"4042026{name}{y}").sample(t, min(90, len(t)))
+        for y, t in by.items()
+        if len(t) >= 90
+    }
     write(name, {"source": HUB + url.split("/resolve")[0], "license": licence, "texts": kept})

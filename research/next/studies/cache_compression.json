@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 210,
+ "access": "states",
  "id": "cache_compression",
  "title": "Cache compression",
  "question": "How small can a model’s working memory get before its answers change?",

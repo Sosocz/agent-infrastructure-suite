@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 137,
+ "access": "outcomes",
  "title": "One rule to compare versions and stop paying",
  "question": "Is the new version better, worse, or is one more run needed?",
  "summary": "Watches the runs of an evaluation one by one and stops at the first moment a verdict is safe, for two versions or for many configurations.",

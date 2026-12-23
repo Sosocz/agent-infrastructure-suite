@@ -38,6 +38,8 @@ def plan(rate, cost, attempts):
         gain = {a: sum(left[t] * r[t] for t in tasks) / len(tasks) for a, r in rate.items()}
         best = max(sorted(rate), key=lambda a: gain[a] / cost[a])
         failing = sum(left.values()) / len(tasks)
+        if gain[best] < 1e-12:  # everything is solved, or nobody solves the rest
+            break
         paid += failing * cost[best]
         left = {t: left[t] * (1 - rate[best][t]) for t in tasks}
         order.append(best)

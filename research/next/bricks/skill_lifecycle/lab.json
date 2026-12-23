@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 90,
+ "access": "text",
  "question": "An agent wrote itself a lesson. Does it really help, and until when?",
  "summary": "Tries each lesson against its absence, promotes it on proof, retires it when it starts to hurt.",
  "equation": "W = 2ⁿ⁺¹ ∫ from ½ to 1 of p^wins (1 − p)^losses dp,   promote when W ≥ 1/α",

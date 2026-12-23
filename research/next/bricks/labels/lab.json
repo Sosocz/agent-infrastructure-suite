@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 70,
+ "access": "agent",
  "question": "An untrusted document entered the chain. Who may still act on the result?",
  "summary": "Carries trust and secrecy labels from one agent to the next, signed.",
  "equation": "label(y) = ⋃ label(x)  over everything read to produce y",

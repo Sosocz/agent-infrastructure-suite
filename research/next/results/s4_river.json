@@ -1,0 +1,57 @@
+{
+ "agents_judged": 69,
+ "data": "real",
+ "detectors": {
+  "ADWIN": {
+   "loses 10% to 20%": {
+    "found": 0.8867,
+    "median_delay": 113.0
+   },
+   "loses 20% to 35%": {
+    "found": 0.9967,
+    "median_delay": 45.0
+   },
+   "setting": 0,
+   "tasks_between_false_alarms": 6900
+  },
+  "DDM": {
+   "loses 10% to 20%": {
+    "found": 0.9567,
+    "median_delay": 52.0
+   },
+   "loses 20% to 35%": {
+    "found": 0.9867,
+    "median_delay": 25.0
+   },
+   "setting": 0,
+   "tasks_between_false_alarms": 968
+  },
+  "Page-Hinkley": {
+   "loses 10% to 20%": {
+    "found": 0.9333,
+    "median_delay": 68.0
+   },
+   "loses 20% to 35%": {
+    "found": 0.9767,
+    "median_delay": 32.0
+   },
+   "setting": 2,
+   "tasks_between_false_alarms": 914
+  },
+  "sentinel": {
+   "loses 10% to 20%": {
+    "found": 0.9867,
+    "median_delay": 65.5
+   },
+   "loses 20% to 35%": {
+    "found": 1,
+    "median_delay": 27.0
+   },
+   "setting": 0,
+   "tasks_between_false_alarms": 2123
+  }
+ },
+ "note": "outcomes drawn from the measured success of each agent on each task",
+ "source": "Terminal-Bench 2.0 outcomes, detectors of River 0.27",
+ "wanted_between_false_alarms": 500
+}

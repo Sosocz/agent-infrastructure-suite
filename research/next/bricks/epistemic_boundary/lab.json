@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 120,
+ "access": "outcomes",
  "question": "Some results are missing. What can still be claimed?",
  "summary": "Bounds a success rate whatever hides behind missing outcomes and untried kinds of task, and says what to measure next.",
  "equation": "low = Σ w·CP₋(S, n),   high = Σ w·CP₊(S + U, n),   untried kind: [0, 1]",

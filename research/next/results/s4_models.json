@@ -1,0 +1,37 @@
+{
+ "C1": {},
+ "E2": {},
+ "L1": {},
+ "R1": {},
+ "T1": {
+  "granite reads, chosen with qwen": {
+   "effects_of_the_other": 0.8615,
+   "interval": [
+    -0.0146,
+    0.0607
+   ],
+   "lost": 0.0165,
+   "own_effects": 0.878,
+   "p_lost_more_than_3_points": 0.2259
+  },
+  "qwen reads, chosen with granite": {
+   "effects_of_the_other": 0.7678,
+   "interval": [
+    -0.0459,
+    0.1441
+   ],
+   "lost": 0.0197,
+   "own_effects": 0.7875,
+   "p_lost_more_than_3_points": 0.3389
+  }
+ },
+ "T1_success_by_model": {
+  "granite": {
+   "success": 0.6525
+  },
+  "qwen": {
+   "success": 0.4883
+  }
+ },
+ "data": "real"
+}

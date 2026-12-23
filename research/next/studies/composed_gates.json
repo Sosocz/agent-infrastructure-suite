@@ -1,0 +1,127 @@
+{
+ "lab": 1,
+ "order": 205,
+ "access": "outcomes",
+ "id": "composed_gates",
+ "title": "Two engines in a row",
+ "question": "Do two evaluation engines work better together?",
+ "summary": "Agents arrive one after the other. Each must replace the current one or not. Adaptive Gate limits errors over the whole series, Referee stops each comparison early.",
+ "equation": "α_k = share left by the gate,   referee stops when e_t ≥ 1/α_k",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "We had announced 25% fewer runs than the gate alone. We measured {0}: missed.",
+   "values": [
+    {
+     "result": "s4_compose",
+     "at": "/C2/runs_saved",
+     "as": "pct"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Together they keep the better agent far more often: the last one kept solves {0} of the tasks, against {1} for the gate alone. The best possible is {2}.",
+   "values": [
+    {
+     "result": "s4_compose",
+     "at": "/arms/gate and referee/success_of_the_final_agent",
+     "as": "pct"
+    },
+    {
+     "result": "s4_compose",
+     "at": "/arms/gate alone/success_of_the_final_agent",
+     "as": "pct"
+    },
+    {
+     "result": "s4_compose",
+     "at": "/best_agent",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "And they keep the promise: {0} of the series contain a false promotion, against {1} for the referee alone and {2} when the higher mean simply wins.",
+   "values": [
+    {
+     "result": "s4_compose",
+     "at": "/arms/gate and referee/streams_with_a_false_promotion",
+     "as": "pct"
+    },
+    {
+     "result": "s4_compose",
+     "at": "/arms/referee alone/streams_with_a_false_promotion",
+     "as": "pct"
+    },
+    {
+     "result": "s4_compose",
+     "at": "/arms/fixed runs, higher mean wins/streams_with_a_false_promotion",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "What the final agent solves, and series with a false promotion",
+   "evidence": "real",
+   "result": "s4_compose",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Tasks solved by the final agent",
+     "at": "/success_of_the_final_agent",
+     "as": "pct"
+    },
+    {
+     "label": "Series with a false promotion",
+     "at": "/streams_with_a_false_promotion",
+     "as": "pct"
+    }
+   ],
+   "note": "63 public agents with five trials on each of the 89 tasks of Terminal-Bench 2.0, 1,000 orders of arrival."
+  },
+  {
+   "kind": "bars",
+   "title": "Task runs paid per agent examined",
+   "evidence": "real",
+   "result": "s4_compose",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Task means used",
+     "at": "/runs_per_agent",
+     "as": "num"
+    }
+   ],
+   "note": "89 tasks at most for each agent."
+  }
+ ],
+ "limits": [
+  "The orders of arrival reuse the same 63 agents: they are not 1,000 independent studies.",
+  "Better means better on these 89 tasks. The gate alone aims further, at tasks never seen, which explains part of its caution.",
+  "Only the missed saving was announced before. The rest was seen afterwards."
+ ],
+ "prior": [
+  [
+   "Online testing with alpha-investing, Foster and Stine 2008",
+   "https://doi.org/10.1111/j.1467-9868.2007.00643.x"
+  ],
+  [
+   "Online control with e-values, Xu and Ramdas 2024",
+   "https://proceedings.mlr.press/v238/xu24a.html"
+  ]
+ ],
+ "bench": [
+  "s4/fetch.py",
+  "bench_compose.py"
+ ]
+}

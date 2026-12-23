@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 200,
+ "access": "outcomes",
  "id": "shared_failures",
  "title": "Shared failures",
  "question": "Three models check each other. Is that three opinions?",

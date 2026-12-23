@@ -1,0 +1,62 @@
+{
+ "cases": {
+  "four stale, three assumed": {
+   "a_false_statement": 0.9833,
+   "check": 2.2,
+   "confirmed": 0.0167,
+   "false_and_confirmed": 0,
+   "finished": 0.9833,
+   "one_by_one": 80.1,
+   "tasks": 31.0
+  },
+  "one stale": {
+   "a_false_statement": 0,
+   "check": 2.2,
+   "confirmed": 0.9958,
+   "false_and_confirmed": 0,
+   "finished": 1,
+   "one_by_one": 79.9,
+   "tasks": 11.9
+  },
+  "three stale": {
+   "a_false_statement": 0.0042,
+   "check": 2.2,
+   "confirmed": 0.9958,
+   "false_and_confirmed": 0.0042,
+   "finished": 1,
+   "one_by_one": 79.6,
+   "tasks": 27.7
+  },
+  "two stale": {
+   "a_false_statement": 0.0042,
+   "check": 2.2,
+   "confirmed": 0.9958,
+   "false_and_confirmed": 0,
+   "finished": 1,
+   "one_by_one": 80.5,
+   "tasks": 21.7
+  },
+  "two stale, noise declared too low": {
+   "a_false_statement": 0.1167,
+   "check": 2.7,
+   "confirmed": 0.9375,
+   "false_and_confirmed": 0.0667,
+   "finished": 1,
+   "one_by_one": 172.6,
+   "tasks": 35.6
+  },
+  "two stale, noisy tasks": {
+   "a_false_statement": 0.0042,
+   "check": 4.0,
+   "confirmed": 0.9792,
+   "false_and_confirmed": 0.0042,
+   "finished": 1,
+   "one_by_one": 169.3,
+   "tasks": 51.7
+  }
+ },
+ "data": "synthetic",
+ "memories": 24,
+ "risk": 0.05,
+ "runs": 240
+}

@@ -23,7 +23,9 @@ def family(name):
 def table():
     """Agents whose cost is known for more than 90 % of the runs, missing costs replaced by the median of the agent."""
     out = {}
-    for agent, by in json.loads((HERE / "data/terminal-bench.json").read_text("utf-8"))["runs"].items():
+    for agent, by in json.loads((HERE / "data/terminal-bench.json").read_text("utf-8"))[
+        "runs"
+    ].items():
         known = [c for v in by.values() for _, c in v if c]
         if len(known) > 0.9 * sum(len(v) for v in by.values()):
             m = median(known)
@@ -55,21 +57,33 @@ def interval(per_task, rng, draws=2000):
 def main():
     cells, tasks = table()
     rng = random.Random(SEED)
-    solved = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))  # policy -> attempts -> task -> outcomes
+    solved = defaultdict(
+        lambda: defaultdict(lambda: defaultdict(list))
+    )  # policy -> attempts -> task -> outcomes
     paid = defaultdict(lambda: defaultdict(list))
     mixed = []
     for _ in range(SPLITS):
         learn = set(rng.sample(tasks, len(tasks) // 2))
-        rows = [{"agent": a, "task": t, "y": y, "cost": c} for a, by in cells.items() for t in learn for y, c in by[t]]
+        rows = [
+            {"agent": a, "task": t, "y": y, "cost": c}
+            for a, by in cells.items()
+            for t in learn
+            for y, c in by[t]
+        ]
         rate, cost = P.rates(rows)
         one = dict.fromkeys(cost, 1.0)
         best = max(sorted(rate), key=lambda a: mean(rate[a].values()))
         cheap = max(sorted(rate), key=lambda a: mean(rate[a].values()) / cost[a])
-        second = max((a for a in sorted(rate) if family(a) != family(best)), key=lambda a: mean(rate[a].values()))
+        second = max(
+            (a for a in sorted(rate) if family(a) != family(best)),
+            key=lambda a: mean(rate[a].values()),
+        )
         free = P.plan(rate, one, LAST)[0]
         orders = {
             "retry the best agent": [best] * LAST,
-            "best agents in order of success": sorted(rate, key=lambda a: -mean(rate[a].values()))[:LAST],
+            "best agents in order of success": sorted(rate, key=lambda a: -mean(rate[a].values()))[
+                :LAST
+            ],
             "best, then best of another family": [best, second] * 2,
             "greedy on what is left, cost ignored": free,
             "retry the best value for money": [cheap] * LAST,
@@ -85,8 +99,14 @@ def main():
                     solved[name][k][t].append(int(y and n <= k))
                 y3, _, c3 = replay(cells, order[:3], t, rng)
                 paid[name][t].append((y3, c3))
-    curve = {n: {str(k): round(mean(mean(v) for v in by.values()), 4) for k, by in d.items()} for n, d in solved.items()}
-    gap = {t: mean(v) - mean(solved["retry the best agent"][3][t]) for t, v in solved["greedy on what is left, cost ignored"][3].items()}
+    curve = {
+        n: {str(k): round(mean(mean(v) for v in by.values()), 4) for k, by in d.items()}
+        for n, d in solved.items()
+    }
+    gap = {
+        t: mean(v) - mean(solved["retry the best agent"][3][t])
+        for t, v in solved["greedy on what is left, cost ignored"][3].items()
+    }
     p1 = interval(gap, rng)
 
     # P2: after one real failure, same agent again or an agent of another family with the same mean success
@@ -99,9 +119,13 @@ def main():
             lost = y.count(0)
             if not lost or len(y) < 2:
                 continue
-            again[t].append((lost, sum(y) / (len(y) - 1)))  # P(second trial succeeds | first failed), without replacement
+            again[t].append(
+                (lost, sum(y) / (len(y) - 1))
+            )  # P(second trial succeeds | first failed), without replacement
             for b in near:
-                (other if family(b) != family(a) else sibling)[t].append((lost, mean(v for v, _ in cells[b][t])))
+                (other if family(b) != family(a) else sibling)[t].append(
+                    (lost, mean(v for v, _ in cells[b][t]))
+                )
     w = lambda rows: sum(n * p for n, p in rows) / sum(n for n, _ in rows)
     shared = sorted(set(again) & set(other))
     load = {t: sum(n for n, _ in again[t]) for t in shared}

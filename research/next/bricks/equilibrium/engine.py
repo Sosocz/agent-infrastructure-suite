@@ -16,10 +16,11 @@ the errors met in use differ from those used to measure f: errors an agent makes
 
 import json
 import sys
+from itertools import pairwise
 
 
 def line(curve, q):
-    for (a, fa), (b, fb) in zip(curve, curve[1:]):
+    for (a, fa), (b, fb) in pairwise(curve):
         if q <= b:
             return fa + (fb - fa) * (q - a) / (b - a)
     return curve[-1][1]
@@ -27,9 +28,11 @@ def line(curve, q):
 
 def resting(curve, verified):
     """[(q, stable)] in increasing order. Exact on each segment."""
-    g = [(q, verified + (1 - verified) * f - q) for q, f in curve]  # G(q) - q, linear between the points
+    g = [
+        (q, verified + (1 - verified) * f - q) for q, f in curve
+    ]  # G(q) - q, linear between the points
     out = []
-    for i, ((a, ga), (b, gb)) in enumerate(zip(g, g[1:])):
+    for i, ((a, ga), (b, gb)) in enumerate(pairwise(g)):
         if ga == 0 and (not out or out[-1][0] != a):
             before = g[i - 1][1] if i else 1.0
             out.append((a, before > 0 > gb or (i == 0 and gb < 0)))
@@ -47,7 +50,11 @@ def settle_at(curve, verified, start):
     if push == 0:
         return start
     ahead = [q for q in points if (q > start) == (push > 0) and q != start]
-    return (min(ahead) if push > 0 else max(ahead)) if ahead else (curve[-1][0] if push > 0 else curve[0][0])
+    return (
+        (min(ahead) if push > 0 else max(ahead))
+        if ahead
+        else (curve[-1][0] if push > 0 else curve[0][0])
+    )
 
 
 def least(curve, start, target):
@@ -67,9 +74,16 @@ def least(curve, start, target):
 def run(payload):
     curve = sorted((float(q), float(f)) for q, f in payload["curve"])
     verified, start, target = (float(payload[k]) for k in ("verified", "start", "target"))
-    if len(curve) < 2 or curve[0][0] != 0 or curve[-1][0] != 1 or len({q for q, _ in curve}) < len(curve):
+    if (
+        len(curve) < 2
+        or curve[0][0] != 0
+        or curve[-1][0] != 1
+        or len({q for q, _ in curve}) < len(curve)
+    ):
         raise ValueError("curve must go from q = 0 to q = 1, each q once")
-    if any(not 0 <= x <= 1 for p in curve for x in p) or any(not 0 <= x <= 1 for x in (verified, start, target)):
+    if any(not 0 <= x <= 1 for p in curve for x in p) or any(
+        not 0 <= x <= 1 for x in (verified, start, target)
+    ):
         raise ValueError("shares between 0 and 1")
     points = resting(curve, verified)
     end = settle_at(curve, verified, start)

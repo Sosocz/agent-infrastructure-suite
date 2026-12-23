@@ -50,14 +50,19 @@ def one(job):
         good = []
         for _ in range(3):
             pick = rng.sample(range(len(codes)), MEMORY + 200)
-            memory = {i: codes[i] if rng.random() < q else wrong(codes[i], rng) for i in pick[:MEMORY]}
+            memory = {
+                i: codes[i] if rng.random() < q else wrong(codes[i], rng) for i in pick[:MEMORY]
+            }
             good += [answer(memory, near[i], rng) == codes[i] for i in pick[MEMORY:]]
         curve.append(mean(good))
     ends = {}
     for start in STARTS:
         for v in SHARES:
             order = rng.sample(range(len(codes)), len(codes))
-            stored = {i: codes[i] if rng.random() < start else wrong(codes[i], rng) for i in order[:MEMORY]}
+            stored = {
+                i: codes[i] if rng.random() < start else wrong(codes[i], rng)
+                for i in order[:MEMORY]
+            }
             line, right = order[:], []
             for t in range(TASKS):  # texts come back in the same order once all have been seen
                 i = line[(MEMORY + t) % len(line)]

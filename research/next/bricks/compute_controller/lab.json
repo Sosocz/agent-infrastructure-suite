@@ -1,6 +1,7 @@
 {
  "lab": 1,
  "order": 110,
+ "access": "text",
  "question": "The model already said the same thing five times. Ask again?",
  "summary": "Stops repeated sampling when the vote can no longer change, or when a certified lead is reached.",
  "equation": "certain stop:  leader − second > samples left",
