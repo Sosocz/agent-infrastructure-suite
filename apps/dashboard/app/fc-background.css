@@ -1,0 +1,32 @@
+/* AIS hero background, values measured on the firecrawl.dev hero (see fc-background.tsx). */
+.fcb {
+  --fcb-bg: #f9f9f9;
+  --fcb-rule: #ededed;
+  --fcb-dot: #e4e4e4;
+  --fcb-flicker: #ececec;
+  --fcb-heat: #fa5d19;
+  --fcb-node: #ebebeb;
+  --fcb-label: rgba(0, 0, 0, .16);
+  --fcb-relief: #dcdcdc;
+  position: absolute; inset: 0 0 auto 0; height: 506px; pointer-events: none; z-index: 0; user-select: none;
+  border-bottom: 1px solid var(--fcb-rule);
+}
+.fcb-rule-y { position: absolute; inset: 0; border-top: 1px solid var(--fcb-rule); }
+.fcb-frame { position: absolute; top: 0; left: 50%; width: 1314px; height: 506px; transform: translateX(-50%); }
+.fcb-grid { position: absolute; inset: 0; overflow: visible; }
+.fcb-cell { fill: none; stroke: var(--fcb-rule); stroke-width: 1; }
+.fcb-dot { fill: var(--fcb-dot); }
+.fcb-node { fill: var(--fcb-node); }
+.fcb-flicker { fill: var(--fcb-flicker); opacity: 0; animation: fcb-flicker 7.8s ease-in-out infinite; }
+.fcb-ring { fill: var(--fcb-bg); stroke: var(--fcb-rule); stroke-width: 1; }
+.fcb-star { fill: var(--fcb-heat); }
+.fcb-label { font: 400 12px/16px var(--mono); fill: var(--fcb-label); }
+.fcb-relief { font: 400 10px/12px var(--mono); fill: var(--fcb-relief); white-space: pre; }
+@keyframes fcb-flicker { 0%, 100% { opacity: 0; } 12%, 30% { opacity: 1; } 45% { opacity: 0; } }
+.fcb-column {
+  position: absolute; top: 0; bottom: 0; left: 50%; width: min(1112px, 100%); box-sizing: border-box; transform: translateX(-50%);
+  border-left: 1px solid var(--rule); border-right: 1px solid var(--rule); pointer-events: none; z-index: 1;
+}
+@media (max-width: 1023px) { .fcb-frame { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fcb-flicker { animation: none; } }
+:root[data-theme="dark"] .fcb{--fcb-bg:#0a0a0a;--fcb-rule:#1d1d1c;--fcb-dot:#2a2a29;--fcb-flicker:#242423;--fcb-node:#222221;--fcb-label:rgba(255,255,255,.2);--fcb-relief:#2b2b2a}

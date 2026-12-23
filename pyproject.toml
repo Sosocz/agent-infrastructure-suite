@@ -1,0 +1,48 @@
+[project]
+name = "agent-infrastructure-suite"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.121,<1",
+  "uvicorn>=0.35,<1",
+  "sqlalchemy>=2.0,<2.1",
+  "packaging>=26.4,<27",
+  "psycopg[binary]>=3.2,<4",
+  "alembic>=1.16,<2",
+  "pydantic>=2.11,<3",
+  "opentelemetry-sdk>=1.35,<2",
+  "typing-extensions>=4.12,<5",
+  "securesystemslib[crypto]>=1.3,<2",
+  "cryptography>=45",
+]
+
+[project.optional-dependencies]
+topology = ["ortools==9.15.6755", "protobuf>=6.33.5,<6.34"]
+observer = ["jsonschema>=4.23,<5", "httpx>=0.28,<1"]
+remote = ["pyjwt[crypto]>=2.10,<3", "mcp>=1.26,<2", "httpx>=0.28,<1"]
+
+[dependency-groups]
+client = [
+  "pyjwt[crypto]>=2.10,<3",
+  "httpx>=0.28,<1", "jsonschema>=4.23,<5", "mcp>=1.26,<2",
+  "pydantic>=2.11,<3", "securesystemslib[crypto]>=1.3,<2", "cryptography>=45",
+  "uvicorn>=0.35,<1", "starlette>=0.47", "anyio>=4",
+]
+dev = [
+    "httpx>=0.28,<1",
+    "httpx2>=2.18.1",
+    "pytest>=8,<10",
+    "ruff>=0.12,<1",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "sdk/python"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+# Third-party research references are kept byte-identical to the received archives.
+extend-exclude = ["research/*/reference"]
+[tool.ruff.lint]
+extend-select = ["I"]

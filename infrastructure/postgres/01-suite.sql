@@ -1,0 +1,4 @@
+\getenv suite_password AIS_DB_PASSWORD
+CREATE ROLE suite LOGIN PASSWORD :'suite_password' NOSUPERUSER NOBYPASSRLS;
+GRANT CONNECT ON DATABASE suite TO suite;
+GRANT USAGE, CREATE ON SCHEMA public TO suite;

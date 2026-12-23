@@ -1,0 +1,82 @@
+# Every alert names its section of docs/runbook.md.
+groups:
+  - name: availability
+    rules:
+      - alert: ServiceDown
+        expr: probe_success == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $labels.instance }} does not answer", runbook: "service-down"}
+      - alert: DatabaseDown
+        expr: pg_up == 0 or absent(pg_up)
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "PostgreSQL does not answer", runbook: "database-down"}
+      - alert: MonitoringBlind
+        expr: up == 0
+        for: 3m
+        labels: {severity: warning}
+        annotations: {summary: "No metrics from {{ $labels.job }}", runbook: "monitoring-blind"}
+      - alert: CertificateExpiresSoon
+        # Private certificates live 12 hours and renew 4 hours before the end, public ones 30 days before.
+        expr: probe_ssl_earliest_cert_expiry{authority="internal"} - time() < 2 * 3600 or probe_ssl_earliest_cert_expiry{authority="public"} - time() < 10 * 86400
+        for: 10m
+        labels: {severity: critical}
+        annotations: {summary: "The certificate of {{ $labels.instance }} was not renewed", runbook: "certificate"}
+  - name: traffic
+    rules:
+      - alert: ServerErrors
+        expr: sum(rate(caddy_http_request_duration_seconds_count{code=~"5.."}[5m])) / sum(rate(caddy_http_request_duration_seconds_count[5m])) > 0.01 and sum(increase(caddy_http_request_duration_seconds_count{code=~"5.."}[5m])) > 5
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $value | humanizePercentage }} of answers are server errors", runbook: "server-errors"}
+      - alert: SlowAnswers
+        expr: histogram_quantile(0.95, sum by (le) (rate(caddy_http_request_duration_seconds_bucket[5m]))) > 2 and sum(rate(caddy_http_request_duration_seconds_count[5m])) > 1
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "95th percentile {{ $value | humanizeDuration }}", runbook: "slow"}
+      - alert: ManyRefusedKeys
+        expr: sum(increase(caddy_http_request_duration_seconds_count{code="401"}[5m])) > 300
+        labels: {severity: warning}
+        annotations: {summary: "{{ $value | humanize }} refused credentials in 5 minutes", runbook: "abuse"}
+      - alert: ManyLimitedRequests
+        expr: sum(increase(caddy_http_request_duration_seconds_count{code="429"}[5m])) > 1000
+        labels: {severity: warning}
+        annotations: {summary: "{{ $value | humanize }} requests over the limits in 5 minutes", runbook: "abuse"}
+  - name: backup
+    rules:
+      - alert: BackupFailed
+        expr: ais_backup_last_result == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations: {summary: "The last backup failed", runbook: "backup"}
+      - alert: BackupTooOld
+        # Three missed hourly backups. Raise it with AIS_BACKUP_EVERY_SECONDS.
+        expr: time() - ais_backup_last_success_timestamp_seconds > 3 * 3600 or absent(ais_backup_last_success_timestamp_seconds)
+        for: 15m
+        labels: {severity: critical}
+        annotations: {summary: "No good backup for more than three hours", runbook: "backup"}
+  - name: capacity
+    rules:
+      - alert: DiskAlmostFull
+        expr: node_filesystem_avail_bytes{mountpoint="/",fstype!="tmpfs"} / node_filesystem_size_bytes{mountpoint="/",fstype!="tmpfs"} < 0.15
+        for: 5m
+        labels: {severity: critical}
+        annotations: {summary: "{{ $value | humanizePercentage }} of the disk left", runbook: "disk"}
+      - alert: MemoryAlmostFull
+        expr: node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes < 0.1
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $value | humanizePercentage }} of the memory left", runbook: "slow"}
+      - alert: DatabaseConnections
+        expr: sum(pg_stat_activity_count) / scalar(pg_settings_max_connections) > 0.8
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "{{ $value | humanizePercentage }} of the connections in use", runbook: "slow"}
+  - name: watchdog
+    rules:
+      # Always firing. If your alert service stops receiving it, the monitoring itself is dead.
+      - alert: Watchdog
+        expr: vector(1)
+        labels: {severity: none}
+        annotations: {summary: "Alerts are delivered", runbook: "monitoring-blind"}

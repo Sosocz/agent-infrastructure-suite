@@ -1,0 +1,75 @@
+# docker run --rm -v ./infrastructure/pilot/monitoring:/m:ro --entrypoint promtool prom/prometheus:v3.17.0 test rules /m/alerts.test.yml
+rule_files: [alerts.yml]
+evaluation_interval: 30s
+tests:
+  - name: a service that stops, then comes back
+    interval: 30s
+    input_series:
+      - {series: 'probe_success{instance="api"}', values: "1x4 0x6 1x10"}
+    alert_rule_test:
+      - {eval_time: 2m, alertname: ServiceDown}
+      - eval_time: 4m
+        alertname: ServiceDown
+        exp_alerts:
+          - exp_labels: {severity: critical, instance: api}
+            exp_annotations: {summary: "api does not answer", runbook: service-down}
+      - {eval_time: 7m, alertname: ServiceDown}
+  - name: certificates have a limit for each authority
+    interval: 1m
+    input_series:
+      - {series: 'probe_ssl_earliest_cert_expiry{authority="internal",instance="a"}', values: "9000x30"}
+      - {series: 'probe_ssl_earliest_cert_expiry{authority="public",instance="b"}', values: "865000x30"}
+    alert_rule_test:
+      - {eval_time: 10m, alertname: CertificateExpiresSoon, exp_alerts: []}
+      - eval_time: 30m
+        alertname: CertificateExpiresSoon
+        exp_alerts:
+          - exp_labels: {severity: critical, authority: public, instance: b}
+            exp_annotations: {summary: "The certificate of b was not renewed", runbook: certificate}
+  - name: backups that fail or stop
+    interval: 1m
+    input_series:
+      - {series: ais_backup_last_result, values: "1x9 0x400"}
+      - {series: ais_backup_last_success_timestamp_seconds, values: "0x400"}
+    alert_rule_test:
+      - {eval_time: 5m, alertname: BackupFailed}
+      - eval_time: 12m
+        alertname: BackupFailed
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "The last backup failed", runbook: backup}
+      - {eval_time: 180m, alertname: BackupTooOld}
+      - eval_time: 200m
+        alertname: BackupTooOld
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "No good backup for more than three hours", runbook: backup}
+  - name: a few errors are not an incident, one in ten is
+    interval: 30s
+    input_series:
+      - {series: 'caddy_http_request_duration_seconds_count{code="200"}', values: "0+90x40"}
+      - {series: 'caddy_http_request_duration_seconds_count{code="503"}', values: "0x10 0+10x30"}
+      - {series: 'caddy_http_request_duration_seconds_count{code="401"}', values: "0+40x40"}
+    alert_rule_test:
+      - {eval_time: 5m, alertname: ServerErrors}
+      - eval_time: 15m
+        alertname: ServerErrors
+        exp_alerts:
+          - exp_labels: {severity: critical}
+            exp_annotations: {summary: "7.143% of answers are server errors", runbook: server-errors}
+      - eval_time: 15m
+        alertname: ManyRefusedKeys
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations: {summary: "400 refused credentials in 5 minutes", runbook: abuse}
+  - name: a full disk
+    interval: 1m
+    input_series:
+      - {series: 'node_filesystem_avail_bytes{mountpoint="/",fstype="ext4"}', values: "10x20"}
+      - {series: 'node_filesystem_size_bytes{mountpoint="/",fstype="ext4"}', values: "100x20"}
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: DiskAlmostFull
+        exp_alerts:
+          - exp_labels: {severity: critical, mountpoint: /, fstype: ext4}
+            exp_annotations: {summary: "10% of the disk left", runbook: disk}

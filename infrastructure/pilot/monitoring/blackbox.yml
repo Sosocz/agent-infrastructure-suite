@@ -1,0 +1,10 @@
+modules:
+  public:
+    prober: http
+    timeout: 8s
+    http: {preferred_ip_protocol: ip4, fail_if_not_ssl: true, follow_redirects: false}
+  # Private authority: the certificate is checked for its date, not for its issuer.
+  internal:
+    prober: http
+    timeout: 8s
+    http: {preferred_ip_protocol: ip4, fail_if_not_ssl: true, follow_redirects: false, tls_config: {insecure_skip_verify: true}}

@@ -1,0 +1,105 @@
+{
+	admin off
+	skip_install_trust
+	metrics {
+		per_host
+	}
+	servers {
+		# HTTP/3 needs a published UDP port: do not announce it.
+		protocols h1 h2
+		max_header_size 32KB
+		# A client that never finishes its request must not keep its place.
+		timeouts {
+			read_header 10s
+			read_body 5m
+			idle 2m
+		}
+	}
+}
+
+(edge) {
+	# "internal" signs with a private authority; an e-mail address asks Let's Encrypt for a public certificate.
+	tls {$AIS_TLS}
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+		-Server
+		-Via
+	}
+	log {
+		output stdout
+		# Caddy already hides Authorization and cookies; keys travel in X-API-Key. Queries can carry names.
+		format filter {
+			request>headers delete
+			resp_headers delete
+			request>uri query {
+				delete *
+			}
+			wrap json
+		}
+	}
+	@outside not remote_ip {$AIS_ALLOWED_NETWORKS} {$AIS_EDGE_SUBNET} 127.0.0.0/8
+	abort @outside
+}
+
+{$AIS_API_HOST} {
+	import edge
+	rate_limit {
+		zone address {
+			key {http.request.remote.host}
+			ipv6_prefix 64
+			window 10s
+			events {$AIS_EDGE_PER_10S}
+		}
+		zone anonymous {
+			match {
+				not header X-API-Key *
+				not header Authorization *
+			}
+			key {http.request.remote.host}
+			ipv6_prefix 64
+			window 10s
+			events {$AIS_EDGE_ANONYMOUS_PER_10S}
+		}
+	}
+	@stream path /v1/datasets/fingerprint-stream
+	request_body @stream {
+		max_size 257MB
+	}
+	@body not path /v1/datasets/fingerprint-stream
+	request_body @body {
+		max_size 17MB
+	}
+	reverse_proxy api:8000 {
+		# Wait for a restarting API instead of failing. A request that was sent is never sent twice.
+		lb_try_duration 20s
+		lb_try_interval 250ms
+	}
+}
+
+{$AIS_PORTAL_HOST} {
+	import edge
+	header X-Frame-Options DENY
+	rate_limit {
+		zone portal {
+			key {http.request.remote.host}
+			ipv6_prefix 64
+			window 10s
+			events {$AIS_EDGE_PER_10S}
+		}
+	}
+	request_body {
+		max_size 17MB
+	}
+	reverse_proxy dashboard:3000 {
+		lb_try_duration 20s
+		lb_try_interval 250ms
+	}
+}
+
+# Reached only by Prometheus, on the monitoring network: the port is not published.
+:2020 {
+	metrics
+}

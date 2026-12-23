@@ -1,0 +1,10 @@
+{
+  "name": "agent-infrastructure-suite",
+  "private": true,
+  "workspaces": ["sdk/typescript", "apps/dashboard"],
+  "scripts": {
+    "build": "npm run build -w sdk/typescript && npm run build -w apps/dashboard",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  }
+}

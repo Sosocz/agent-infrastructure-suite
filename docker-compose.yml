@@ -1,0 +1,62 @@
+services:
+  db:
+    # Patched Alpine image, run without root. Its files are not compatible with those of the
+    # Debian image used before: see "Upgrading the bundled database" in docs/self-hosting.md.
+    image: ais-pilot-db:local
+    build:
+      context: .
+      dockerfile: Dockerfile.pilot-db
+    environment:
+      POSTGRES_DB: suite
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+      POSTGRES_PASSWORD: ${AIS_POSTGRES_PASSWORD:?Set a local postgres password}
+      AIS_DB_PASSWORD: ${AIS_DB_PASSWORD:?Set a distinct local suite password}
+    volumes:
+      - suite-data-alpine:/var/lib/postgresql/data
+      - ./infrastructure/postgres/01-suite.sql:/docker-entrypoint-initdb.d/01-suite.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "suite"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  api:
+    build:
+      context: .
+      args:
+        AIS_PROFILE: ${AIS_PROFILE:-base}
+    environment:
+      AIS_DB_PASSWORD: ${AIS_DB_PASSWORD:?Set a distinct local suite password}
+      # Local only: returns one-time tokens in API responses. Never set in preprod/production.
+      AIS_DEV_MODE: ${AIS_DEV_MODE:-0}
+      AIS_PLANS_FILE: ${AIS_PLANS_FILE:-}
+      # Certificates need one key: docker compose exec api python -m backend.admin signing-key init
+      AIS_SIGNING_KEY_DIR: /srv/keys
+    volumes:
+      - signing-keys:/srv/keys
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/ready',timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  dashboard:
+    profiles: ["dashboard"]
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    environment:
+      AIS_API_URL: http://api:8000
+      # Plain-HTTP loopback only; the preprod override serves the portal over TLS with Secure cookies.
+      AIS_PORTAL_INSECURE_COOKIES: "1"
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:3000:3000"
+volumes:
+  suite-data-alpine: {}
+  signing-keys: {}

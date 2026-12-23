@@ -1,0 +1,5 @@
+# Fonts
+
+The fonts embedded in `fonts.css` are Geist and Geist Mono by Vercel, distributed under the
+SIL Open Font License 1.1 (https://github.com/vercel/geist-font/blob/main/LICENSE.TXT). The files are the
+Latin subsets shipped with the `next` package already in this repository's dependencies.
