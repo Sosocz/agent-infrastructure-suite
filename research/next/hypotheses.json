@@ -114,7 +114,7 @@
  },
  {
   "id": "doubt_beyond_votes",
-  "state": "being_tested",
+  "state": "supported",
   "claim": "What a model says about its own doubt adds nothing once its repeated answers are known.",
   "why": "Both signals predict errors. Whether the second brings new information decides if a metacognitive module is worth its tokens.",
   "test": "Error prediction from votes alone, then from votes and declared doubt, on new questions.",
@@ -131,6 +131,7 @@
     "Language models (mostly) know what they know, 2022",
     "https://arxiv.org/abs/2207.05221"
    ]
-  ]
+  ],
+  "page": "self_doubt"
  }
 ]

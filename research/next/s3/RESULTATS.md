@@ -19,6 +19,8 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 | `sentinel`, alarme | Délai moyen avant fausse alarme au moins A | Tenu : 918 pour 500 demandés | Lent sur les petites dérives, utile en vrai |
 | `forget`, oubli certifié | Aucune réponse changée ; épreuve réelle | Tenu : 11 400 réponses, 8 épisodes gardés sur 200. **Un critère réel manqué** | Une seule famille de règles |
 | `evidence`, preuve entre organisations | Au plus 5 % de fausses preuves | Tenu : 0,7 %, contre 12,6 % pour le test habituel | **À poursuivre** |
+| Doute déclaré contre votes | Gain d'au moins 0,01 pour réfuter | Gain 0,0002, de −0,006 à 0,007 : le doute déclaré n'ajoute rien ici | Ne pas payer ce module |
+| Seconde réflexion | Gain net au-dessus de 3 points | **Non concluant** : 21 corrigées, 19 gâchées sur 160 | Préférer des réponses indépendantes |
 | Adaptive Gate contre REUSE | Exploratoire | 2,9 vraies promotions contre 1,9, l'inverse quand les bons candidats sont rares | À confirmer par un autre agent |
 
 ## Mémoire sous changement de règle, modèle local (E2b et I)
