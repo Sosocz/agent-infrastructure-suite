@@ -1,0 +1,391 @@
+{
+  "$defs": {
+    "Group": {
+      "additionalProperties": false,
+      "properties": {
+        "checked": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Checked",
+          "type": "string"
+        },
+        "defects": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Defects",
+          "type": "string"
+        },
+        "name": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "population": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Population",
+          "type": "string"
+        },
+        "risk_limit": {
+          "pattern": "^0\\.[0-9]{1,9}$",
+          "title": "Risk Limit",
+          "type": "string"
+        },
+        "tolerance": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Tolerance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "population",
+        "tolerance",
+        "checked",
+        "defects",
+        "risk_limit"
+      ],
+      "title": "Group",
+      "type": "object"
+    },
+    "ObservedScope": {
+      "additionalProperties": false,
+      "properties": {
+        "data_version": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Data Version",
+          "type": "string"
+        },
+        "observer": {
+          "pattern": "^[a-f0-9]{32}$",
+          "title": "Observer",
+          "type": "string"
+        },
+        "revision": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Revision",
+          "type": "string"
+        },
+        "rule_version": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Rule Version",
+          "type": "string"
+        },
+        "separation": {
+          "enum": [
+            "same_member_explicit",
+            "distinct_member",
+            "operator_issued",
+            "mixed_issuer_explicit"
+          ],
+          "title": "Separation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "revision",
+        "data_version",
+        "rule_version",
+        "observer",
+        "separation"
+      ],
+      "title": "ObservedScope",
+      "type": "object"
+    },
+    "Ratio": {
+      "additionalProperties": false,
+      "properties": {
+        "den": {
+          "pattern": "^[1-9][0-9]{0,99}$",
+          "title": "Den",
+          "type": "string"
+        },
+        "num": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Num",
+          "type": "string"
+        }
+      },
+      "required": [
+        "num",
+        "den"
+      ],
+      "title": "Ratio",
+      "type": "object"
+    },
+    "Stratified": {
+      "additionalProperties": false,
+      "properties": {
+        "checked": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Checked",
+          "type": "string"
+        },
+        "defects": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Defects",
+          "type": "string"
+        },
+        "kind": {
+          "const": "statistical",
+          "title": "Kind",
+          "type": "string"
+        },
+        "method": {
+          "const": "stratified_ppr_v1",
+          "title": "Method",
+          "type": "string"
+        },
+        "population": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Population",
+          "type": "string"
+        },
+        "prior_a": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Prior A",
+          "type": "string"
+        },
+        "prior_b": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Prior B",
+          "type": "string"
+        },
+        "risk_limit": {
+          "pattern": "^0\\.[0-9]{1,9}$",
+          "title": "Risk Limit",
+          "type": "string"
+        },
+        "seed_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Seed Digest"
+        },
+        "state": {
+          "enum": [
+            "certified",
+            "proved",
+            "refuted",
+            "continue",
+            "not_started"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "strata": {
+          "items": {
+            "$ref": "#/$defs/Group"
+          },
+          "maxItems": 128,
+          "minItems": 1,
+          "title": "Strata",
+          "type": "array"
+        },
+        "tolerance": {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "title": "Tolerance",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "method",
+        "risk_limit",
+        "prior_a",
+        "prior_b",
+        "population",
+        "tolerance",
+        "checked",
+        "defects",
+        "state",
+        "seed_digest",
+        "strata"
+      ],
+      "title": "Stratified",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "checks": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Checks",
+      "type": "object"
+    },
+    "closed_at": {
+      "title": "Closed At",
+      "type": "string"
+    },
+    "contract_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Contract Digest",
+      "type": "string"
+    },
+    "cost_lower_micros": {
+      "pattern": "^(0|[1-9][0-9]{0,99})$",
+      "title": "Cost Lower Micros",
+      "type": "string"
+    },
+    "cost_upper_micros": {
+      "anyOf": [
+        {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Cost Upper Micros"
+    },
+    "coverage_lower": {
+      "$ref": "#/$defs/Ratio"
+    },
+    "coverage_upper": {
+      "$ref": "#/$defs/Ratio"
+    },
+    "decision": {
+      "enum": [
+        "accept",
+        "reject",
+        "pending"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "event_count": {
+      "pattern": "^(0|[1-9][0-9]{0,99})$",
+      "title": "Event Count",
+      "type": "string"
+    },
+    "evidence_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Evidence Digest",
+      "type": "string"
+    },
+    "guarantee": {
+      "$ref": "#/$defs/Stratified"
+    },
+    "issued_at": {
+      "title": "Issued At",
+      "type": "string"
+    },
+    "job_id": {
+      "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "journal_offset": {
+      "anyOf": [
+        {
+          "pattern": "^(0|[1-9][0-9]{0,99})$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Journal Offset"
+    },
+    "key_id": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Key Id",
+      "type": "string"
+    },
+    "ledger_complete": {
+      "title": "Ledger Complete",
+      "type": "boolean"
+    },
+    "manifest_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Manifest Digest",
+      "type": "string"
+    },
+    "organization": {
+      "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+      "title": "Organization",
+      "type": "string"
+    },
+    "policy": {
+      "const": "3",
+      "title": "Policy",
+      "type": "string"
+    },
+    "rules": {
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "title": "Rules",
+      "type": "object"
+    },
+    "rules_version": {
+      "pattern": "^missions/3\\+[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "title": "Rules Version",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "ais.mission-certificate/5",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "$ref": "#/$defs/ObservedScope"
+    },
+    "snapshot_digest": {
+      "pattern": "^[a-f0-9]{64}$",
+      "title": "Snapshot Digest",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "key_id",
+    "organization",
+    "job_id",
+    "scope",
+    "policy",
+    "rules_version",
+    "issued_at",
+    "closed_at",
+    "contract_digest",
+    "manifest_digest",
+    "snapshot_digest",
+    "evidence_digest",
+    "event_count",
+    "journal_offset",
+    "decision",
+    "checks",
+    "rules",
+    "coverage_lower",
+    "coverage_upper",
+    "cost_lower_micros",
+    "cost_upper_micros",
+    "ledger_complete",
+    "guarantee"
+  ],
+  "title": "ClaimsV5",
+  "type": "object"
+}

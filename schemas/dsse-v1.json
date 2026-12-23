@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "Signature": {
+      "additionalProperties": false,
+      "properties": {
+        "keyid": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Keyid",
+          "type": "string"
+        },
+        "sig": {
+          "maxLength": 88,
+          "minLength": 88,
+          "title": "Sig",
+          "type": "string"
+        }
+      },
+      "required": [
+        "keyid",
+        "sig"
+      ],
+      "title": "Signature",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "payload": {
+      "maxLength": 2000000,
+      "minLength": 1,
+      "title": "Payload",
+      "type": "string"
+    },
+    "payloadType": {
+      "enum": [
+        "application/vnd.ais.mission-certificate.v1+json",
+        "application/vnd.ais.mission-certificate.v2+json",
+        "application/vnd.ais.mission-certificate.v3+json",
+        "application/vnd.ais.mission-certificate.v4+json",
+        "application/vnd.ais.mission-certificate.v5+json"
+      ],
+      "title": "Payloadtype",
+      "type": "string"
+    },
+    "signatures": {
+      "items": {
+        "$ref": "#/$defs/Signature"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "title": "Signatures",
+      "type": "array"
+    }
+  },
+  "required": [
+    "payloadType",
+    "payload",
+    "signatures"
+  ],
+  "title": "SignedCertificate",
+  "type": "object"
+}

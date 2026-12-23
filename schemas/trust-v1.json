@@ -1,0 +1,52 @@
+{
+  "$defs": {
+    "Authority": {
+      "additionalProperties": false,
+      "properties": {
+        "organization": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Organization",
+          "type": "string"
+        },
+        "public_key": {
+          "pattern": "^[a-f0-9]{64}$",
+          "title": "Public Key",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "active",
+            "retired",
+            "revoked"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "organization",
+        "public_key",
+        "state"
+      ],
+      "title": "Authority",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "keys": {
+      "items": {
+        "$ref": "#/$defs/Authority"
+      },
+      "maxItems": 4096,
+      "minItems": 1,
+      "title": "Keys",
+      "type": "array"
+    }
+  },
+  "required": [
+    "keys"
+  ],
+  "title": "Registry",
+  "type": "object"
+}

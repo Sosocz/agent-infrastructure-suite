@@ -1,0 +1,11 @@
+# T79 local acceptance
+
+The T79 client and server ZIPs in `.local/releases/t79` were each built twice with identical digests. The preserved T78 archives were verified against their original manifest. The T79 pilot ran from extracted ZIPs outside the checkout with PostgreSQL 17 and a restricted runtime login. All 37 checks passed across fresh install and upgrade from the preserved T78 pair.
+
+- Real REST, MCP stdio, Python and compiled TypeScript work together for Preview grants, Flow effects, exchange settlement, Attention delivery and Pulse reads. The test rejects a non-hexadecimal Flow commit digest with HTTP 422 and accepts the valid digest with HTTP 200.
+- Flow conversion preserves the tree ID, legacy flow fields, budgets and prior effect receipts. It locks and compacts the T78 row with UPDATE after writing the v2 rows atomically. No DELETE privilege was added to the runtime role. The read shape may include new per-node fields and sequence numbers.
+- Codex3 independently approved the Attention SQL batch, provenance, ACL and replay controls. The batch drains eight items in a median 13.32 ms versus 26.76 ms and requires 18 versus 63 SQL statements in the paired local run. Enqueue showed no gain in that run. See [measurements](../research/program/results/t78-perf.json).
+- Codex2 bounded concurrent Flow checks and migration races with an independent trace checker, and checked lease exchange core stability under static preferences. The [Flow and exchange evidence](../research/validation/c2-flow-v2.md) describes the checked histories and assumptions. Claude and Codex2 reviewed Pulse sequential monitoring. [The workflow guide](T79-C1.md) contains the public interfaces.
+- A parallel checkout run collected 906 passes and four failures while follow-on files were changing. Two histories exhausted the old checker search budget, and the archive manifest and generated OpenAPI were behind the evolving checkout. These checks are tracked in T85 consolidation. The ZIP pilot used the frozen T79 artifacts.
+
+The distributions are local and T78 remains the retained rollback artifact. Flow v2 changes the database representation on first use; a production rollback would require a compatible database backup or an explicit reverse migration.

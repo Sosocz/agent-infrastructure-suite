@@ -1,0 +1,39 @@
+# T72 execution and billing contracts
+
+The local cooperative Verify connector in integrations/verify/cooperative.py accepts an operator-provisioned provider registry and a distinct provider credential. Each record pins the identity, Ed25519 public key, policy digest, version, action, target and loopback endpoint. Actors submit intents matching that registry. Manager approval and agent execution use separate authenticated transactions. The registry belongs to the trusted operator configuration.
+
+The existing reserve_send transaction commits an unknown attempt before network I/O. It now includes the approved expiry for a cooperative provider to check. The provider must revalidate its own permission, actor, organization, policy, version and deadline before applying the effect. A revocation after reservation can race with the in-flight action. A timeout or crash preserves unknown and the adapter performs no retry. Reconciliation requires a signed provider outcome, verified against the key committed in the attempt. Compensation requires a separate approved action. A non-cooperative provider supports observation only. The connector is an internal Python integration and grants no model-facing approval or arbitrary URL endpoint.
+
+The tenant MCP bridge checks the API-authenticated organization, key ID, role and single product on every discovery and invocation. Membership resolution remains an operator-provisioned callback, consulted for every authenticated HTTP request. The private Host/Origin checks continue to require Origin. Native clients that omit Origin are refused by this profile. A public IdP integration and native-client policy await separate validation.
+
+Usage metering reads PostgreSQL clock_timestamp once and records both the UTC month counter and journal entry using that instant. Precheck and default usage periods also use the database clock. Plan reads use FOR SHARE to serialize concurrent plan updates through the metered transaction. A successful replay returns before metering. Admission rate windows remain separate from successful monthly usage.
+
+Plans may optionally configure product_prices as a mapping from product ID to unit_requests (positive integer) and price_micros (nonnegative integer or null). Prices remain unspecified by default. Billing preview exposes product_lines with usage quantities and optional units and amounts. These product estimates are additional fields. Existing subscription/overage lines and total_micros keep their historical calculation. No product amount is automatically added to that total. The operator must select a billing policy before issuing an invoice. No payment provider is connected.
+
+T72-C1 tests and current limitations are recorded under research/validation/t72-c1. The separate HTTP provider process and its durable ledger are test fixtures supplied by Codex3. Field efficacy, redistribution clearance and public identity integration remain separate acceptance gates.
+
+## T73 recovery and economic journal extension
+
+The operator HTTP connector requires the existing Python `observer` extra, which supplies `httpx`. The base API image can import the connector and recovery modules without this optional transport. A dispatch without the installed transport fails before opening a database transaction or admitting a recovery ticket.
+
+The cooperative connector now requires `recovery_guard=authority` for dispatch. Its default closes the send path before starting a transaction. Provision the local operator recovery authority separately from the PostgreSQL restore set, with the current organization, epoch, policy, provider key and distinct active actor and approver identities. Empty principal lists refuse admission. The authority starts closed. Its operation tombstones and current incarnation must survive a PostgreSQL-only restore.
+
+After the PostgreSQL reservation commits unknown, the guard durably issues one ticket. The connector sends it as `X-AIS-Recovery-Ticket` to the cooperative destination. The destination consumes it against current authority and both principals before its effect. Invalid, withdrawn or already consumed tickets fail closed. Final provider evidence can still be reconciled after a principal is withdrawn. Revocation after admission can race with an in-flight effect, as in the original protocol.
+
+Freeze the independent authority before a controlled restore. Compare the restored state with the independently retained records and current permissions. Keep unknown exposure until trustworthy final receipts resolve it. A coherent restored prefix or a successful balance reconstruction cannot prove a missing tail absent. Reopening requires an operator decision backed by current evidence. Joint rollback of both stores, same-user tampering and an unannounced restore outside this procedure remain outside this local adapter's guarantee.
+
+Economics adds internal reservation helpers in `backend.modules.agent_economics`, in the test unit `DEMO-credit-v1`. Signed provider bounds reserve capacity. Possible effects retain their reservation. A signed terminal usage proof accounts for the complete charge, including an overrun, which freezes the pool. Read-only reconstruction detects projection or journal inconsistency. The identity `free + held + spent = cap + uncovered` is checked on transitions. These internal helpers supply no permission to dispatch and are separate from commercial billing.
+
+Migration 0009 protects `economic_entry` rows against UPDATE, DELETE and reclassification through ordinary SQL. A table owner can disable its triggers. A hardened deployment therefore requires a distinct nonowner service login, a separate migrator and appropriate narrow grants. The tests exercise that login directly and verify refusal of DDL, TRUNCATE and SET ROLE to the migrator. The default development Compose user still runs migrations. No deployed role or production credential was changed by these fixtures.
+
+The local qualification contract is described in qualification.md. Its reports require trusted external precommitment and observation provenance and carry no action authorization. The stable public certificate profiles retain their existing formats.
+
+### Optional DEMO funding bound to Verify
+
+An operator may set Provider.economic_pool to the provisioned DEMO pool. The actor then needs current Verify and Economics permissions and a signed reservation for the same operation, actor, provider/key, pool, unit and exact approval binding. The runtime's before_send_commit hook performs the economic unknown transition after reserve_send inside that same transaction. Any precommit exception rolls both transitions back. The independent recovery guard and HTTP call occur after commit.
+
+The destination receives X-AIS-Economic-Pool and X-AIS-Economic-Quote-Id, which identify its own signed quote. It must independently recheck that quote, its bound, scope and deadline before its effect. The headers carry references and grant no permission by themselves. A local reservation demonstrates bookkeeping within DEMO-credit-v1. An opposable charge bound requires the actual provider's verified contract and behavior.
+
+A lost response retains both unknown states. Cancellation cannot release an unknown reservation. A confirmed effect leaves the cost held until the separate final economic receipt settles it. A usage receipt leaves Verify unknown until a valid effect proof arrives. These two signatures have distinct domains. No automatic effect retry or compensation is introduced.
+
+For the nonowner SQL fixture, set TEST_ADMIN_DATABASE_URL to an administrator of the same disposable local _test database as TEST_DATABASE_URL. The fixture checks matching database, host and port before creating a test LOGIN. Keep the administrator credential in private local environment configuration. The application runtime uses its separate least-privilege connection.

@@ -1,0 +1,302 @@
+{
+  "$defs": {
+    "Charge": {
+      "additionalProperties": false,
+      "properties": {
+        "amount_micros": {
+          "maximum": 1000000000000,
+          "minimum": 0,
+          "title": "Amount Micros",
+          "type": "integer"
+        },
+        "attempt": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Attempt",
+          "type": "string"
+        },
+        "basis": {
+          "enum": [
+            "estimated",
+            "billed"
+          ],
+          "title": "Basis",
+          "type": "string"
+        },
+        "category": {
+          "enum": [
+            "model",
+            "tool",
+            "infra",
+            "storage",
+            "human",
+            "other"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "charge_id": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Charge Id",
+          "type": "string"
+        },
+        "currency": {
+          "const": "EUR",
+          "default": "EUR",
+          "description": "Integer micro-euros only. No conversion.",
+          "title": "Currency",
+          "type": "string"
+        },
+        "model": {
+          "default": "shared",
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Model",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "success",
+            "failed"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        }
+      },
+      "required": [
+        "charge_id",
+        "category",
+        "attempt",
+        "amount_micros",
+        "outcome",
+        "basis"
+      ],
+      "title": "Charge",
+      "type": "object"
+    },
+    "Item": {
+      "additionalProperties": false,
+      "properties": {
+        "attempt": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Attempt"
+        },
+        "format": {
+          "anyOf": [
+            {
+              "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Format"
+        },
+        "item": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Item",
+          "type": "string"
+        },
+        "sha256": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "status": {
+          "enum": [
+            "success",
+            "failed",
+            "skipped",
+            "impossible_for_epoch"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "item",
+        "status"
+      ],
+      "title": "Item",
+      "type": "object"
+    },
+    "Payload": {
+      "additionalProperties": false,
+      "properties": {
+        "charges": {
+          "items": {
+            "$ref": "#/$defs/Charge"
+          },
+          "maxItems": 1000,
+          "title": "Charges",
+          "type": "array"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/$defs/Item"
+          },
+          "maxItems": 10000,
+          "title": "Items",
+          "type": "array"
+        },
+        "reconciliation": {
+          "anyOf": [
+            {
+              "const": "final",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reconciliation"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review"
+        },
+        "review_digest": {
+          "anyOf": [
+            {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Review Digest"
+        }
+      },
+      "title": "Payload",
+      "type": "object"
+    },
+    "Scope": {
+      "additionalProperties": false,
+      "properties": {
+        "data_version": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Data Version",
+          "type": "string"
+        },
+        "revision": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Revision",
+          "type": "string"
+        },
+        "rule_version": {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "title": "Rule Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "revision",
+        "data_version",
+        "rule_version"
+      ],
+      "title": "Scope",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "agent_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Agent Id"
+    },
+    "data": {
+      "$ref": "#/$defs/Payload"
+    },
+    "event_id": {
+      "description": "Stable retry ID scoped to organization, source key and job.",
+      "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+      "title": "Event Id",
+      "type": "string"
+    },
+    "event_type": {
+      "const": "mission.observation",
+      "default": "mission.observation",
+      "title": "Event Type",
+      "type": "string"
+    },
+    "job_id": {
+      "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
+      "title": "Job Id",
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Scope"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "timestamp": {
+      "anyOf": [
+        {
+          "format": "date-time",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Timestamp"
+    }
+  },
+  "required": [
+    "event_id",
+    "job_id",
+    "data"
+  ],
+  "title": "Event",
+  "type": "object"
+}
