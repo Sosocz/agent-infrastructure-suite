@@ -12,6 +12,7 @@ export function proxy(request: NextRequest) {
     `style-src 'self' ${dev ? "'unsafe-inline'" : `'nonce-${nonce}'`}`,
     "style-src-attr 'unsafe-inline'",
     "img-src 'self' data:",
+    "font-src 'self' data:", // the two fonts are embedded in the style sheet
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

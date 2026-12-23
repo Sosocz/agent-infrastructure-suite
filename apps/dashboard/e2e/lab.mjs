@@ -26,7 +26,7 @@ socket.onmessage = m => {
   if (d.id) { waiting.get(d.id)(d.result ?? {}); waiting.delete(d.id); }
   else if (d.method === "Runtime.exceptionThrown") errors.push(d.params.exceptionDetails.exception?.description?.slice(0, 200) ?? d.params.exceptionDetails.text);
   else if (d.method === "Runtime.consoleAPICalled" && d.params.type === "error") errors.push("console " + d.params.args.map(a => a.value ?? a.description).join(" ").slice(0, 200));
-  else if (d.method === "Log.entryAdded" && d.params.entry.level === "error") errors.push(`${d.params.entry.source} ${d.params.entry.text}`.slice(0, 200));
+  else if (d.method === "Log.entryAdded" && d.params.entry.level === "error") errors.push(`${d.params.entry.source} ${d.params.entry.text}`.replace(/data:[^']{40,}/, "data:…").slice(0, 300));
 };
 const cdp = (method, params = {}) => new Promise(r => { waiting.set(++last, r); socket.send(JSON.stringify({ id: last, method, params })); });
 const js = async expression => (await cdp("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result?.value;
@@ -49,6 +49,7 @@ const CHECK = `(() => { const out = [];
   for (const e of document.querySelectorAll("main input,main select,main textarea,main button,main a")) if (e.type !== "hidden" && !(e.textContent.trim() || e.labels?.[0]?.textContent.trim() || e.getAttribute("aria-label"))) out.push("unnamed " + e.outerHTML.slice(0, 90));
   const ids = [...document.querySelectorAll("[id]")].map(e => e.id); if (new Set(ids).size < ids.length) out.push("duplicate id");
   if (document.querySelectorAll("h1").length !== 1) out.push("h1 count");
+  for (const e of document.querySelectorAll('i[class^=s],u[class^=s]')) if (/^s\\d/.test(e.className) && rgb(getComputedStyle(e).backgroundColor)[3] === 0) { out.push("series without colour " + e.className); break }
   const wrong = document.querySelector(".outputs [role=alert]"); if (wrong) out.push("run error " + wrong.textContent);
   return out })()`;
 
