@@ -48,3 +48,7 @@ Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questi
   Références : taux de réussite avec et sans le souvenir, sans hasard ; retrait d'un souvenir à la fois, rejoué.
   Critères : au plus 5 % d'expériences avec un verdict faux ; aucun souvenir périmé jugé utile ; à nombre d'appels égal, au moins autant de souvenirs correctement classés que le retrait un par un, et les paires redondantes conservées.
 - **E2, consolidation.** Écrit après lecture des résultats S2 section 8, avant toute mesure nouvelle.
+
+## F. Adaptive Gate contre REUSE (ajouté le 23 décembre, après lecture, avant mesure)
+
+Même garantie, même retour d'un bit. Seule la répartition du risque change. Flux simulés à effet connu, 400 tâches, 20 et 100 candidats, trois proportions de bons candidats, puis agents réels tau2. Critère : au plus 5 % de parcours avec une fausse promotion pour toute règle ; la règle qui fait le plus de vraies promotions est annoncée, même si ce n'est pas la nôtre.

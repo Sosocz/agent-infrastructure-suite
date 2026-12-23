@@ -148,3 +148,24 @@ def test_credit_bounds_hold_at_all_times_under_a_changing_effect():
 def test_credit_refuses_a_probability_near_zero():
     with pytest.raises(ValueError):
         k.credit([{"y": 1, "shown": {"a": True}, "q": 0.95}], 0.05)
+
+
+g = engine("adaptive_gate")
+
+
+@pytest.mark.parametrize("allocation", ["gap", "rounds", "both"])
+def test_levels_of_topmost_bad_nodes_never_add_up_to_more_than_alpha(allocation):
+    """Every history of six rounds, worst choice of bad nodes: a bad node costs its level and ends its branch."""
+
+    def worst(path):
+        if len(path) == 6:
+            return 0.0
+        gate = g.Gate([0] * 80, 0.05, allocation=allocation)
+        for bit in path:
+            gate.incumbent = [0] * 80
+            gate.submit([1] * 80 if bit else [0] * 80)
+        assert gate.promotions == sum(path)
+        level = gate.level()
+        return max(level, worst((*path, 1))) + worst((*path, 0))
+
+    assert worst(()) <= 0.05 + 1e-12

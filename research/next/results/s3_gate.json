@@ -1,0 +1,141 @@
+{
+ "alpha": 0.05,
+ "crossover": {
+  "one promotion every 1": {
+   "promotions_before_reuse_has_the_larger_level": 16
+  },
+  "one promotion every 10": {
+   "promotions_before_reuse_has_the_larger_level": 8
+  },
+  "one promotion every 2": {
+   "promotions_before_reuse_has_the_larger_level": 31
+  },
+  "one promotion every 20": {
+   "promotions_before_reuse_has_the_larger_level": 6
+  },
+  "one promotion every 5": {
+   "promotions_before_reuse_has_the_larger_level": 12
+  },
+  "one promotion every 50": {
+   "promotions_before_reuse_has_the_larger_level": 4
+  }
+ },
+ "real": {
+  "both": {
+   "harmful_promotions": 0.0033,
+   "held_out_rate_at_the_end": 0.9367
+  },
+  "gap": {
+   "harmful_promotions": 0.0033,
+   "held_out_rate_at_the_end": 0.9397
+  },
+  "rounds": {
+   "harmful_promotions": 0.0,
+   "held_out_rate_at_the_end": 0.9359
+  }
+ },
+ "synthetic": {
+  "one_good_in_five, 100 candidates": {
+   "both": {
+    "runs_with_a_false_promotion": 0.02,
+    "true_promotions": 2.63,
+    "true_rate_at_the_end": 0.5945
+   },
+   "gap": {
+    "runs_with_a_false_promotion": 0.025,
+    "true_promotions": 2.895,
+    "true_rate_at_the_end": 0.6342
+   },
+   "rounds": {
+    "runs_with_a_false_promotion": 0.005,
+    "true_promotions": 1.87,
+    "true_rate_at_the_end": 0.4805
+   }
+  },
+  "one_good_in_five, 20 candidates": {
+   "both": {
+    "runs_with_a_false_promotion": 0.02,
+    "true_promotions": 2.23,
+    "true_rate_at_the_end": 0.5345
+   },
+   "gap": {
+    "runs_with_a_false_promotion": 0.02,
+    "true_promotions": 2.435,
+    "true_rate_at_the_end": 0.5653
+   },
+   "rounds": {
+    "runs_with_a_false_promotion": 0.015,
+    "true_promotions": 1.77,
+    "true_rate_at_the_end": 0.4655
+   }
+  },
+  "one_good_in_twenty, 100 candidates": {
+   "both": {
+    "runs_with_a_false_promotion": 0.02,
+    "true_promotions": 1.345,
+    "true_rate_at_the_end": 0.4017
+   },
+   "gap": {
+    "runs_with_a_false_promotion": 0.02,
+    "true_promotions": 1.4,
+    "true_rate_at_the_end": 0.41
+   },
+   "rounds": {
+    "runs_with_a_false_promotion": 0.015,
+    "true_promotions": 1.15,
+    "true_rate_at_the_end": 0.3725
+   }
+  },
+  "one_good_in_twenty, 20 candidates": {
+   "both": {
+    "runs_with_a_false_promotion": 0.025,
+    "true_promotions": 0.805,
+    "true_rate_at_the_end": 0.3207
+   },
+   "gap": {
+    "runs_with_a_false_promotion": 0.03,
+    "true_promotions": 0.835,
+    "true_rate_at_the_end": 0.3252
+   },
+   "rounds": {
+    "runs_with_a_false_promotion": 0.015,
+    "true_promotions": 0.72,
+    "true_rate_at_the_end": 0.308
+   }
+  },
+  "one_good_in_two, 100 candidates": {
+   "both": {
+    "runs_with_a_false_promotion": 0.005,
+    "true_promotions": 4.315,
+    "true_rate_at_the_end": 0.8472
+   },
+   "gap": {
+    "runs_with_a_false_promotion": 0.01,
+    "true_promotions": 4.515,
+    "true_rate_at_the_end": 0.8772
+   },
+   "rounds": {
+    "runs_with_a_false_promotion": 0,
+    "true_promotions": 3.095,
+    "true_rate_at_the_end": 0.6643
+   }
+  },
+  "one_good_in_two, 20 candidates": {
+   "both": {
+    "runs_with_a_false_promotion": 0.015,
+    "true_promotions": 4,
+    "true_rate_at_the_end": 0.8
+   },
+   "gap": {
+    "runs_with_a_false_promotion": 0.025,
+    "true_promotions": 4.225,
+    "true_rate_at_the_end": 0.8337
+   },
+   "rounds": {
+    "runs_with_a_false_promotion": 0.005,
+    "true_promotions": 2.87,
+    "true_rate_at_the_end": 0.6305
+   }
+  }
+ }
+}
