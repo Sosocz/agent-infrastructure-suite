@@ -41,7 +41,7 @@ export function Runner({ page, live }: { page: Page; live: boolean }) {
         {page.show?.filter(c => c.as === "table").map(c => <Table key={c.at} column={c} value={at(out.result, c.at)} />)}
         {sweep && out.sweep.length ? <Chart title={`By ${sweep.label.toLowerCase()}`} kind="line" columns={sweep.lines} x={sweep.label}
           rows={out.sweep.map((r, i) => ({ name: String(sweep.values[i]), cells: sweep.lines.map(l => at(r, l.at) as number) }))} /> : null}
-        {trace ? <Chart title={trace.label} kind="line" columns={[{ label: "Evidence", at: "", as: "num" }]} x="Pair" threshold={trace.threshold}
+        {trace ? <Chart title={trace.label} kind="line" columns={[{ label: "Evidence", at: "", as: "num" }]} x="Step" threshold={trace.threshold}
           rows={(at(out.result, trace.at) as number[]).map((v, i) => ({ name: String(i + 1), cells: [v] }))} /> : null}
         <p className="note">Computed on your input by the Python engine. Not a measurement.</p>
         <details><summary>Full answer and receipt</summary><pre className="json" tabIndex={0}>{JSON.stringify({ result: out.result, receipt: out.receipt }, null, 1)}</pre></details>
