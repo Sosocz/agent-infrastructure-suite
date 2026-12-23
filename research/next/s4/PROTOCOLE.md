@@ -75,3 +75,5 @@ E1 est réfutée avec l'agent « vote des plus proches » : écart jusqu'à 48 p
 **23 décembre, 23 h 31. Hypothèse ajoutée après une étude sans modèle de langue (`bench_memory_policy.py`), avant toute mesure avec modèle.**
 - **M1 (dixième hypothèse principale).** Un agent qui marque ses souvenirs « vérifié » ou « copie », ne se sert des copies que faute de souvenir vérifié parmi les 8 plus proches et les oublie en premier réussit au moins 10 points de plus que celui qui stocke tout sans marque. Parts vérifiées de 5 et 15 %, trois modèles, 40 souvenirs vérifiés au départ, 150 places, 500 tâches, justesse sur les 250 dernières. Test par blocs de 25 tâches : écart supérieur à 10 points.
 - La correction de Holm porte donc sur dix hypothèses.
+
+**23 décembre, 23 h 33. Correction.** L’écart maximal de E1 sans modèle est de 65 points (CLINC150) ; le chiffre de 48 points cité plus haut ne vaut que pour Banking77.

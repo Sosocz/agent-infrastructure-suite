@@ -1,0 +1,263 @@
+{
+ "lab": 1,
+ "order": 156,
+ "access": "text",
+ "question": "An agent stores its own answers. Does its memory improve or rot?",
+ "summary": "Follows the share of right memories when an agent writes its own, and says how many answers must be checked to keep it healthy.",
+ "equation": "q ← v + (1 − v) f(q),   lineage: q = v / (1 − (1 − v) h)",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "With {0} of the answers checked, an agent that stores everything it says ends at {1} success. The same agent that marks its own answers as copies, and trusts them only when it has nothing checked, ends at {2}.",
+   "values": [
+    {
+     "result": "s4_memory_policy",
+     "at": "/sets/banking77/checked_share_shown",
+     "as": "pct"
+    },
+    {
+     "result": "s4_memory_policy",
+     "at": "/sets/banking77/success/store every answer/5%",
+     "as": "pct"
+    },
+    {
+     "result": "s4_memory_policy",
+     "at": "/sets/banking77/success/copies serve only without a checked one/5%",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Two causes add up. Copies push checked memories out: forgetting copies first gives {0}. Copies also vote: never storing them gives {1}.",
+   "values": [
+    {
+     "result": "s4_memory_policy",
+     "at": "/sets/banking77/success/store every answer, evict copies first/5%",
+     "as": "pct"
+    },
+    {
+     "result": "s4_memory_policy",
+     "at": "/sets/banking77/success/store checked answers only/5%",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Our first law is refuted. It took errors as random; errors an agent makes itself look alike and vote together. It was wrong by up to {0}, for 5 announced.",
+   "values": [
+    {
+     "result": "s4_equilibrium",
+     "at": "/sets/clinc150/largest_gap",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Success after 1,000 tasks, by what the agent stores",
+   "evidence": "real",
+   "result": "s4_memory_policy",
+   "at": "/sets/banking77/success",
+   "columns": [
+    {
+     "label": "5% checked",
+     "at": "/5%",
+     "as": "pct"
+    },
+    {
+     "label": "20% checked",
+     "at": "/20%",
+     "as": "pct"
+    },
+    {
+     "label": "40% checked",
+     "at": "/40%",
+     "as": "pct"
+    }
+   ],
+   "note": "Real customer messages (Banking77), 20 meanings, codes drawn at random, memory of 300. The agent is a vote of the 8 nearest messages, without a language model. 12 repeats."
+  },
+  {
+   "kind": "bars",
+   "title": "The refuted law: predicted and observed success",
+   "evidence": "real",
+   "result": "s4_equilibrium",
+   "at": "/sets/banking77/ends",
+   "columns": [
+    {
+     "label": "Predicted",
+     "at": "/predicted",
+     "as": "pct"
+    },
+    {
+     "label": "Observed",
+     "at": "/observed",
+     "as": "pct"
+    }
+   ],
+   "note": "1,500 tasks, 8 repeats. Start: share of right memories at the beginning."
+  }
+ ],
+ "form": [
+  {
+   "at": "/verified",
+   "control": "slider",
+   "label": "Share of answers checked",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "at": "/start",
+   "control": "slider",
+   "label": "Right memories at the start",
+   "min": 0,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "at": "/target",
+   "control": "slider",
+   "label": "Right memories wanted",
+   "min": 0.1,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "at": "/curve",
+   "control": "json",
+   "label": "Success of the agent, by share of right memories"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Two possible ends, damaged start",
+   "payload": {
+    "curve": [
+     [
+      0,
+      0.05
+     ],
+     [
+      0.2,
+      0.08
+     ],
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      0.8,
+      0.93
+     ],
+     [
+      1,
+      0.96
+     ]
+    ],
+    "verified": 0.05,
+    "start": 0.3,
+    "target": 0.9
+   }
+  },
+  {
+   "name": "Same agent, healthy start",
+   "payload": {
+    "curve": [
+     [
+      0,
+      0.05
+     ],
+     [
+      0.2,
+      0.08
+     ],
+     [
+      0.4,
+      0.2
+     ],
+     [
+      0.6,
+      0.8
+     ],
+     [
+      0.8,
+      0.93
+     ],
+     [
+      1,
+      0.96
+     ]
+    ],
+    "verified": 0.05,
+    "start": 1,
+    "target": 0.9
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Memory ends at",
+   "at": "/memory_ends_at",
+   "as": "pct"
+  },
+  {
+   "label": "Success ends at",
+   "at": "/success_ends_at",
+   "as": "pct"
+  },
+  {
+   "label": "Two stable states",
+   "at": "/two_stable_states",
+   "as": "yes"
+  },
+  {
+   "label": "Checks needed to stay healthy",
+   "at": "/least_verification_to_keep_a_healthy_memory",
+   "as": "pct"
+  },
+  {
+   "label": "Checks needed to repair",
+   "at": "/least_verification_to_repair_this_memory",
+   "as": "pct"
+  }
+ ],
+ "limits": [
+  "The prediction is optimistic: use it as an upper limit, real errors resemble each other.",
+  "The storage rule was found on these data: it is exploratory until confirmed with language models.",
+  "Someone must check a share of the answers. Without any check, a self-written memory ends up lost."
+ ],
+ "prior": [
+  [
+   "Voter model with a zealot, Mobilia 2003",
+   "https://arxiv.org/abs/cond-mat/0304670"
+  ],
+  [
+   "Majority vote model, de Oliveira 1992",
+   "https://doi.org/10.1007/BF01060069"
+  ],
+  [
+   "Models collapse when trained on their own output, Nature 2024",
+   "https://doi.org/10.1038/s41586-024-07566-y"
+  ]
+ ],
+ "bench": [
+  "s4/fetch.py",
+  "bench_equilibrium.py",
+  "bench_memory_policy.py"
+ ]
+}
