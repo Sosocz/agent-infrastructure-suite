@@ -1,0 +1,57 @@
+# Cycle S4 : protocole
+
+Écrit le 23 décembre 2026, avant toute mesure S4. Vu avant rédaction : taille des jeux publics, réussite moyenne et coût médian par agent de Terminal-Bench. Graine 4042026.
+
+## Règles communes (corrections de S3)
+
+| Défaut S3 | Règle S4 |
+|---|---|
+| Réponses tronquées | Chaque réponse porte `cut`. Plus de 2 % de réponses coupées ou illisibles dans un bras : mesure nulle, recommencée avec une limite plus haute |
+| Budgets différents | Comparaison à jetons égaux, entrée et sortie comptées. Sinon, coût par tâche juste |
+| Bruit du serveur | Un bras témoin relancé à l'identique. Un écart plus petit que ce bruit n'est pas interprété |
+| Un seul modèle | Trois familles : Qwen4 35B (3 bits, modifiée par un tiers), Granite 4.2 8B (IBM), Gemma 4 E4B (Google). Plus 49 modèles via résultats publics |
+| Tâches inventées | Textes et essais réels et publics, code réel du dépôt. L'inventé est signalé |
+| Multiplicité | Huit hypothèses principales ci-dessous, correction de Holm à 5 %. Tout le reste est exploratoire |
+| Contamination | Codes de réponse opaques tirés au hasard, ou code privé jamais publié. Choix faits sur une moitié, jugés sur l'autre |
+
+Trois états : **exploratoire** (vu avant d'être énoncé), **confirmé** (critère écrit avant, données neuves, Holm), **hypothèse** (non testé).
+Trois origines : **publié par d'autres**, **reproduit**, **mesuré par AIS**.
+
+## Hypothèses principales
+
+### P1 et P2. Portefeuille d'agents (`portfolio`)
+Données : Terminal-Bench 2.0, essais réels publics, 89 tâches, couples agent-modèle dont le coût est connu pour plus de 90 % des essais. Aucun calcul neuf.
+Plan : suite d'au plus quatre essais, arrêt à la première réussite, supposée vérifiable. Glouton : à chaque rang, l'essai qui ajoute le plus de tâches résolues par unité de coût, sachant les échecs précédents (Streeter et Golovin 2008 ; Feige, Lovász et Tetali 2004). Appris sur la moitié des tâches, jugé sur l'autre, 200 partages.
+- **P1.** À trois essais, coût ignoré, le plan conditionnel résout au moins 3 points de tâches de plus que trois essais du meilleur agent.
+- **P2.** Après un échec, un agent d'une autre famille réussit plus souvent qu'un second essai du même agent, à réussite moyenne comparable (écart de moins de 5 points). Écart d'au moins 5 points.
+Intervalles : bootstrap sur les tâches.
+
+### L1. Localiser un souvenir périmé (`locate`)
+Faits inventés, lecture et calcul par de vrais modèles. 24 faits en contexte, 2 périmés, chaque question en utilise plusieurs. Réponse vérifiée juste ou fausse, rien d'autre.
+- **L1.** À erreur égale (au plus 5 % d'ensembles faux annoncés), `locate` utilise au moins 40 % de questions en moins que la vérification fait par fait, sur chacun des trois modèles.
+
+### E1. Mémoire qui s'écrit elle-même (`equilibrium`)
+Banking77, vrais messages de clients, codes opaques. L'agent range ses propres réponses en mémoire ; une part v seulement est vérifiée.
+Courbe f(q) : justesse quand une part q de la mémoire est juste. Prévision : points fixes de q = v + (1 − v) f(q).
+- **E1.** L'état final observé est à moins de 5 points de la prévision, pour chaque v testé, départ sain et départ corrompu.
+Réfutation prévue comme plausible : les erreurs faites par l'agent se ressemblent, alors que f est mesurée avec des erreurs au hasard.
+
+### C1. Chaîne complète
+Banking77 et CLINC150, codes opaques, la moitié des codes change à mi-parcours. Quatre pièces : M (souvenirs les plus proches au lieu des derniers), V (seconde lecture), C (règle apprise, sans modèle, dans les cas où elle est certifiée), K (alarme de `sentinel` puis effacement). Seize combinaisons.
+- **C1.** La chaîne complète coûte moins de jetons par tâche juste que la meilleure pièce seule, avec une justesse au moins égale. Test « meilleur que chacun » (Laska et Meisner 1989) : chaque comparaison doit réussir.
+Interactions : effets factoriels du plan 2^4. Exploratoires.
+
+### C2. Composition des moteurs d'évaluation
+Les 109 couples agent-modèle réels arrivent un à un ; il faut garder le meilleur. Bras : essais fixes et seuil naïf, `referee` seul, `adaptive_gate` seul, les deux.
+- **C2.** Les deux ensemble utilisent au moins 25 % d'essais en moins que `adaptive_gate` seul, sans plus de fausses promotions que 5 %.
+
+### R1. Seconde lecture à budget égal
+Tâches : prédire la valeur rendue par de vraies fonctions de ce dépôt, privé. Vérité obtenue par exécution.
+- **R1.** Sur au moins deux modèles sur trois, la seconde lecture dépasse la majorité de réponses indépendantes au même nombre total de jetons. Des travaux publiés prédisent le contraire à petite échelle ([2607.28576](https://arxiv.org/abs/2607.28576)).
+
+### T1. La valeur d'un souvenir dépend-elle du lecteur ?
+Journal E1 de S3 rejoué sur Granite et Gemma.
+- **T1.** Choisir les souvenirs avec les effets mesurés sur un autre modèle fait perdre au plus 3 points par rapport aux effets mesurés sur le modèle lui-même.
+
+## Reproduction de résultats publiés
+- `sentinel` contre les détecteurs de [River](https://github.com/online-ml/river) (BSD-3) : ADWIN, DDM, Page-Hinkley. Mêmes flux réels. Exploratoire.
