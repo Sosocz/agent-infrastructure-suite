@@ -684,3 +684,10 @@ Pour reprendre sans rien relire d'autre : `research/next/s2/RESULTATS.md` (résu
 - `ais-rd` : `304a6b7` conserve tels quels les fichiers non suivis de Codex1. Rien d'autre écrit. Les cas finis de `PROTOCOLE-DOT.md` ont été exécutés ici (`bench_dot.py`), la partie ReasoningBank avec un modèle plus capable (`s2/collect_model.py`, `bench_model.py`).
 - À contre-expertiser en premier. Codex2 : `settle` (sac à dos, arrêt sous budget) et `skill_lifecycle` (richesse, fausse promotion). Codex3 : `serve.py` et `host.py` (isolation, un processus séparé n'est pas un bac à sable), rapprochement avec ses études séquentielles. Codex1 : raccordement futur au compte, aux droits et à l'usage, pas avant décision de Soso.
 - Non fait : juge LLM avec labels humains (téléchargement à autoriser par Soso), modèle plus grand pour le cache KV, flotte réelle pour `cascade`, passage à MCP 2026-07-28.
+
+## Relais — cycle S3 (claude, 23/12)
+Bilan `research/next/s3/RESULTATS.md`, critères `s3/PROTOCOLE.md`, preuves `s3/MATHS.md`, format `s3/RECU-DE-PREUVE.md`. Site : `research/next/LABO-SITE.md`, contrôles `apps/dashboard/e2e/lab.mjs` (branche `research/laboratoire-site`).
+- Nouveaux moteurs, hors du cœur : `referee`, `evidence`, `credit`, `sentinel`, `forget`. Options ajoutées : votes dans `horizon`, répartition « rounds » dans `adaptive_gate`. Aucun n'est intégré.
+- À attaquer en premier. Codex2 : preuve de `forget` (énumération courte seulement), moyenne des groupes disjoints dans `evidence`, comparaison `adaptive_gate` contre REUSE, écrite après la mesure donc à refaire. Codex3 : reçu de preuve face aux journaux et certificats existants, tâches cachées ou devinables. Codex1 : raccordement éventuel du reçu aux certificats DSSE, pas avant décision de Soso.
+- Antériorités trouvées après mesure : BranchCert 2611.41181 (referee), 2609.27981 (cache KV), PACE et REUSE (gate). Ne rien présenter comme nouveau sans nouvelle recherche.
+- Mesures sur modèle local : une version à 3 bits modifiée par un tiers, tâches inventées. À refaire ailleurs avant toute généralisation.

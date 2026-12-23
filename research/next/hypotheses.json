@@ -1,8 +1,8 @@
 [
  {
   "id": "one_guarantee_many_compressors",
-  "state": "being_tested",
-  "page": "frontier",
+  "state": "refuted",
+  "page": "cache_compression",
   "claim": "One promise of quality can cover the choice between quantised, evicted and mixed key-value caches at almost no extra cost.",
   "why": "Published certificates choose the setting of one compressor. Choosing between compressors spends the same calibration files again.",
   "test": "Same bytes, same files, several families: broken promises on new files, bytes lost against the best family known afterwards.",
@@ -87,7 +87,7 @@
  },
  {
   "id": "ceiling_of_repetition",
-  "state": "being_tested",
+  "state": "supported",
   "page": "horizon",
   "claim": "Three answers per question are enough to know whether asking the same model more often can still help.",
   "why": "Majority voting only helps on questions that the model solves more than half of the time. The share of such questions is not visible in the average score.",

@@ -182,6 +182,31 @@ def reason(count=24):
             f.flush()
 
 
+def direct(count=24, votes=5):
+    """The questions of `reason`, answered without reasoning. Long enough answers: nothing is cut."""
+    jobs = []
+    for family in ("arithmetic", "letters", "dates", "ranking", "story"):
+        rng = random.Random(f"{SEED}reason{family}")
+        jobs += [(f"{family}-{i}", family, *question(family, rng)) for i in range(count)]
+
+    def one(job):
+        name, family, text, truth = job
+        got = [
+            ask(
+                [{"role": "user", "content": text + " Finish with the number only."}],
+                400,
+                1.0,
+                SEED + s,
+            )
+            for s in range(votes)
+        ]
+        return {"id": name, "family": family, "truth": str(truth), "said": [number(t) for t, _ in got],
+                "tokens": [u["completion_tokens"] for _, u in got]}  # fmt: skip
+
+    with ThreadPoolExecutor(4) as pool:
+        write("direct-local", list(pool.map(one, jobs)))
+
+
 def number(text, first=False):
     found = re.findall(r"-?\d+", text.replace(",", ""))
     return "none" if not found else found[0 if first else -1]
