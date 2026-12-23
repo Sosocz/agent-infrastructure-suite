@@ -1,6 +1,6 @@
 {
  "data": "real",
- "narrower_than_labels_only": 15,
+ "narrower_than_labels_only": 24,
  "pass_k": {
   "claude-3-7-sonnet-20250219_airline_default": {
    "independent_guess_pass_4": 0.0625,
@@ -136,9 +136,13 @@
  "pass_k_mean_gap": 0.221,
  "runs": {
   "claude-3-7-sonnet-20250219_airline_default": {
-   "calibrate_exact": {
-    "coverage": 1.0,
-    "width": 0.3236
+   "calibrate_joint": {
+    "coverage": 0.9725,
+    "width": 0.2207
+   },
+   "calibrate_split": {
+    "coverage": 0.9975,
+    "width": 0.3239
    },
    "judge_errors": 0.33,
    "judge_only": {
@@ -147,19 +151,31 @@
    },
    "judge_rate": 0.56,
    "labels_only_exact": {
-    "coverage": 0.9575,
-    "width": 0.2171
+    "coverage": 0.95,
+    "width": 0.2173
+   },
+   "noisy_ht": {
+    "coverage": 0.9925,
+    "width": 0.8079
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.9325,
+    "width": 0.6586
    },
    "prediction_powered_clt": {
-    "coverage": 0.9225,
-    "width": 0.2421
+    "coverage": 0.945,
+    "width": 0.2424
    },
    "true_rate": 0.5
   },
   "claude-3-7-sonnet-20250219_retail_default": {
-   "calibrate_exact": {
-    "coverage": 1.0,
-    "width": 0.2725
+   "calibrate_joint": {
+    "coverage": 0.98,
+    "width": 0.1893
+   },
+   "calibrate_split": {
+    "coverage": 0.9975,
+    "width": 0.2737
    },
    "judge_errors": 0.2281,
    "judge_only": {
@@ -168,19 +184,31 @@
    },
    "judge_rate": 0.625,
    "labels_only_exact": {
-    "coverage": 0.97,
+    "coverage": 0.985,
     "width": 0.2025
    },
+   "noisy_ht": {
+    "coverage": 0.9775,
+    "width": 0.4012
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.955,
+    "width": 0.353
+   },
    "prediction_powered_clt": {
-    "coverage": 0.945,
-    "width": 0.2086
+    "coverage": 0.95,
+    "width": 0.2108
    },
    "true_rate": 0.7873
   },
   "claude-3-7-sonnet-20250219_telecom_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1317
+    "width": 0.1193
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1314
    },
    "judge_errors": 0.0044,
    "judge_only": {
@@ -189,19 +217,31 @@
    },
    "judge_rate": 0.4934,
    "labels_only_exact": {
-    "coverage": 0.9575,
-    "width": 0.2428
+    "coverage": 0.9625,
+    "width": 0.243
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0991
+   },
+   "noisy_ht_batch": {
+    "coverage": 1.0,
+    "width": 0.017
    },
    "prediction_powered_clt": {
     "coverage": 1.0,
-    "width": 0.0157
+    "width": 0.0161
    },
    "true_rate": 0.4934
   },
   "gpt-4.1-2025-04-14_airline_default": {
-   "calibrate_exact": {
-    "coverage": 0.9975,
-    "width": 0.3172
+   "calibrate_joint": {
+    "coverage": 0.98,
+    "width": 0.2151
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.3167
    },
    "judge_errors": 0.305,
    "judge_only": {
@@ -210,19 +250,31 @@
    },
    "judge_rate": 0.505,
    "labels_only_exact": {
-    "coverage": 0.9725,
-    "width": 0.2161
+    "coverage": 0.9775,
+    "width": 0.2163
+   },
+   "noisy_ht": {
+    "coverage": 0.9875,
+    "width": 0.7328
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.94,
+    "width": 0.5804
    },
    "prediction_powered_clt": {
-    "coverage": 0.9425,
-    "width": 0.2326
+    "coverage": 0.94,
+    "width": 0.2333
    },
    "true_rate": 0.56
   },
   "gpt-4.1-2025-04-14_retail_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 0.9675,
+    "width": 0.1978
+   },
+   "calibrate_split": {
     "coverage": 0.9975,
-    "width": 0.2818
+    "width": 0.2806
    },
    "judge_errors": 0.2412,
    "judge_only": {
@@ -231,19 +283,31 @@
    },
    "judge_rate": 0.5526,
    "labels_only_exact": {
-    "coverage": 0.9625,
-    "width": 0.2161
+    "coverage": 0.945,
+    "width": 0.2141
+   },
+   "noisy_ht": {
+    "coverage": 0.9875,
+    "width": 0.3918
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.96,
+    "width": 0.3413
    },
    "prediction_powered_clt": {
-    "coverage": 0.935,
-    "width": 0.2114
+    "coverage": 0.955,
+    "width": 0.2144
    },
    "true_rate": 0.7412
   },
   "gpt-4.1-2025-04-14_telecom-workflow_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1265
+    "width": 0.1163
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1267
    },
    "judge_errors": 0.0022,
    "judge_only": {
@@ -252,19 +316,31 @@
    },
    "judge_rate": 0.5154,
    "labels_only_exact": {
-    "coverage": 0.9575,
-    "width": 0.2428
+    "coverage": 0.9625,
+    "width": 0.2426
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0954
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.13,
+    "width": 0.0082
    },
    "prediction_powered_clt": {
-    "coverage": 0.1575,
-    "width": 0.0096
+    "coverage": 0.13,
+    "width": 0.0079
    },
    "true_rate": 0.5175
   },
   "gpt-4.1-2025-04-14_telecom-workflow_no-user": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1369
+    "width": 0.1217
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1379
    },
    "judge_errors": 0.0088,
    "judge_only": {
@@ -273,17 +349,29 @@
    },
    "judge_rate": 0.6798,
    "labels_only_exact": {
-    "coverage": 0.9625,
-    "width": 0.2275
+    "coverage": 0.9675,
+    "width": 0.2274
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0991
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.4275,
+    "width": 0.0304
    },
    "prediction_powered_clt": {
-    "coverage": 0.45,
-    "width": 0.0299
+    "coverage": 0.4275,
+    "width": 0.0284
    },
    "true_rate": 0.6842
   },
   "gpt-4.1-2025-04-14_telecom-workflow_no-user-op": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 1.0,
+    "width": 0.114
+   },
+   "calibrate_split": {
     "coverage": 1.0,
     "width": 0.1228
    },
@@ -294,8 +382,16 @@
    },
    "judge_rate": 0.7478,
    "labels_only_exact": {
-    "coverage": 0.96,
-    "width": 0.2133
+    "coverage": 0.9825,
+    "width": 0.2138
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0789
+   },
+   "noisy_ht_batch": {
+    "coverage": 1.0,
+    "width": 0.0
    },
    "prediction_powered_clt": {
     "coverage": 1.0,
@@ -304,9 +400,13 @@
    "true_rate": 0.7478
   },
   "gpt-4.1-2025-04-14_telecom-workflow_op": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1321
+    "width": 0.1198
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.132
    },
    "judge_errors": 0.0044,
    "judge_only": {
@@ -315,17 +415,29 @@
    },
    "judge_rate": 0.5702,
    "labels_only_exact": {
-    "coverage": 0.9675,
-    "width": 0.241
+    "coverage": 0.97,
+    "width": 0.2406
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0982
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.2825,
+    "width": 0.0193
    },
    "prediction_powered_clt": {
-    "coverage": 0.25,
-    "width": 0.0155
+    "coverage": 0.2825,
+    "width": 0.0178
    },
    "true_rate": 0.5658
   },
   "gpt-4.1-2025-04-14_telecom_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 1.0,
+    "width": 0.114
+   },
+   "calibrate_split": {
     "coverage": 1.0,
     "width": 0.1228
    },
@@ -336,8 +448,16 @@
    },
    "judge_rate": 0.3421,
    "labels_only_exact": {
-    "coverage": 0.9575,
-    "width": 0.2315
+    "coverage": 0.935,
+    "width": 0.2312
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0855
+   },
+   "noisy_ht_batch": {
+    "coverage": 1.0,
+    "width": 0.0
    },
    "prediction_powered_clt": {
     "coverage": 1.0,
@@ -346,9 +466,13 @@
    "true_rate": 0.3421
   },
   "gpt-4.1-2025-04-14_telecom_no-user": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1649
+    "width": 0.1371
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.164
    },
    "judge_errors": 0.0285,
    "judge_only": {
@@ -357,19 +481,31 @@
    },
    "judge_rate": 0.5307,
    "labels_only_exact": {
-    "coverage": 0.9675,
-    "width": 0.2429
+    "coverage": 0.96,
+    "width": 0.2428
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.1318
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.725,
+    "width": 0.0749
    },
    "prediction_powered_clt": {
-    "coverage": 0.7025,
-    "width": 0.0689
+    "coverage": 0.7075,
+    "width": 0.0681
    },
    "true_rate": 0.5154
   },
   "gpt-4.1-2025-04-14_telecom_no-user-op": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1581
+    "width": 0.1331
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1573
    },
    "judge_errors": 0.0241,
    "judge_only": {
@@ -378,19 +514,31 @@
    },
    "judge_rate": 0.7456,
    "labels_only_exact": {
-    "coverage": 0.935,
-    "width": 0.2196
+    "coverage": 0.94,
+    "width": 0.2212
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.1266
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.7775,
+    "width": 0.0748
    },
    "prediction_powered_clt": {
-    "coverage": 0.8075,
-    "width": 0.0649
+    "coverage": 0.7825,
+    "width": 0.0635
    },
    "true_rate": 0.7215
   },
   "gpt-4.1-2025-04-14_telecom_op": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1269
+    "width": 0.1159
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1265
    },
    "judge_errors": 0.0022,
    "judge_only": {
@@ -399,19 +547,31 @@
    },
    "judge_rate": 0.7303,
    "labels_only_exact": {
-    "coverage": 0.98,
-    "width": 0.2197
+    "coverage": 0.975,
+    "width": 0.2179
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0848
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.11,
+    "width": 0.0074
    },
    "prediction_powered_clt": {
-    "coverage": 0.15,
-    "width": 0.0091
+    "coverage": 0.11,
+    "width": 0.0067
    },
    "true_rate": 0.7281
   },
   "gpt-4.1-mini-2025-04-14_airline_base": {
-   "calibrate_exact": {
-    "coverage": 0.9975,
-    "width": 0.3252
+   "calibrate_joint": {
+    "coverage": 0.9775,
+    "width": 0.221
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.3263
    },
    "judge_errors": 0.33,
    "judge_only": {
@@ -420,19 +580,31 @@
    },
    "judge_rate": 0.525,
    "labels_only_exact": {
-    "coverage": 0.9775,
-    "width": 0.217
+    "coverage": 0.965,
+    "width": 0.2172
+   },
+   "noisy_ht": {
+    "coverage": 0.99,
+    "width": 0.8151
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.96,
+    "width": 0.6611
    },
    "prediction_powered_clt": {
-    "coverage": 0.9525,
-    "width": 0.242
+    "coverage": 0.945,
+    "width": 0.2423
    },
    "true_rate": 0.505
   },
   "gpt-4.1-mini-2025-04-14_retail_base": {
-   "calibrate_exact": {
-    "coverage": 0.9975,
-    "width": 0.2987
+   "calibrate_joint": {
+    "coverage": 0.975,
+    "width": 0.2126
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.2978
    },
    "judge_errors": 0.2346,
    "judge_only": {
@@ -441,17 +613,29 @@
    },
    "judge_rate": 0.4956,
    "labels_only_exact": {
-    "coverage": 0.955,
-    "width": 0.2318
+    "coverage": 0.9425,
+    "width": 0.2306
+   },
+   "noisy_ht": {
+    "coverage": 0.975,
+    "width": 0.4077
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.9425,
+    "width": 0.3535
    },
    "prediction_powered_clt": {
-    "coverage": 0.93,
-    "width": 0.2125
+    "coverage": 0.9425,
+    "width": 0.213
    },
    "true_rate": 0.6601
   },
   "gpt-4.1-mini-2025-04-14_telecom_base": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 1.0,
+    "width": 0.114
+   },
+   "calibrate_split": {
     "coverage": 1.0,
     "width": 0.125
    },
@@ -462,8 +646,16 @@
    },
    "judge_rate": 0.4386,
    "labels_only_exact": {
-    "coverage": 0.9625,
-    "width": 0.2409
+    "coverage": 0.9675,
+    "width": 0.2413
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0899
+   },
+   "noisy_ht_batch": {
+    "coverage": 1.0,
+    "width": 0.0
    },
    "prediction_powered_clt": {
     "coverage": 1.0,
@@ -472,9 +664,13 @@
    "true_rate": 0.4386
   },
   "o4-mini-2025-04-16_airline_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 0.975,
+    "width": 0.2058
+   },
+   "calibrate_split": {
     "coverage": 1.0,
-    "width": 0.2884
+    "width": 0.2894
    },
    "judge_errors": 0.285,
    "judge_only": {
@@ -483,19 +679,31 @@
    },
    "judge_rate": 0.395,
    "labels_only_exact": {
-    "coverage": 0.975,
-    "width": 0.215
+    "coverage": 0.9775,
+    "width": 0.2148
+   },
+   "noisy_ht": {
+    "coverage": 0.9875,
+    "width": 0.5675
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.9575,
+    "width": 0.4193
    },
    "prediction_powered_clt": {
-    "coverage": 0.945,
-    "width": 0.2096
+    "coverage": 0.9425,
+    "width": 0.2108
    },
    "true_rate": 0.59
   },
   "o4-mini-2025-04-16_retail_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 0.9725,
+    "width": 0.2112
+   },
+   "calibrate_split": {
     "coverage": 0.9975,
-    "width": 0.2924
+    "width": 0.2937
    },
    "judge_errors": 0.2982,
    "judge_only": {
@@ -505,18 +713,30 @@
    "judge_rate": 0.4605,
    "labels_only_exact": {
     "coverage": 0.975,
-    "width": 0.2213
+    "width": 0.2222
+   },
+   "noisy_ht": {
+    "coverage": 0.97,
+    "width": 0.4328
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.9525,
+    "width": 0.3833
    },
    "prediction_powered_clt": {
-    "coverage": 0.955,
+    "coverage": 0.945,
     "width": 0.2272
    },
    "true_rate": 0.7149
   },
   "o4-mini-2025-04-16_telecom-workflow_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1289
+    "width": 0.1155
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.128
    },
    "judge_errors": 0.0022,
    "judge_only": {
@@ -525,19 +745,31 @@
    },
    "judge_rate": 0.5965,
    "labels_only_exact": {
-    "coverage": 0.9775,
-    "width": 0.2389
+    "coverage": 0.975,
+    "width": 0.2388
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.0946
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.1725,
+    "width": 0.0112
    },
    "prediction_powered_clt": {
-    "coverage": 0.1375,
-    "width": 0.0084
+    "coverage": 0.1725,
+    "width": 0.0105
    },
    "true_rate": 0.5943
   },
   "o4-mini-2025-04-16_telecom-workflow_no-user": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1607
+    "width": 0.1339
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1627
    },
    "judge_errors": 0.0285,
    "judge_only": {
@@ -546,19 +778,31 @@
    },
    "judge_rate": 0.7061,
    "labels_only_exact": {
-    "coverage": 0.9625,
-    "width": 0.2207
+    "coverage": 0.9575,
+    "width": 0.2192
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.1276
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.8025,
+    "width": 0.0799
    },
    "prediction_powered_clt": {
-    "coverage": 0.7475,
-    "width": 0.074
+    "coverage": 0.7825,
+    "width": 0.0724
    },
    "true_rate": 0.7215
   },
   "o4-mini-2025-04-16_telecom-workflow_no-user-op": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1129
+    "width": 0.1016
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1135
    },
    "judge_errors": 0.0022,
    "judge_only": {
@@ -567,19 +811,31 @@
    },
    "judge_rate": 0.9057,
    "labels_only_exact": {
-    "coverage": 0.975,
-    "width": 0.1491
+    "coverage": 0.9625,
+    "width": 0.1504
+   },
+   "noisy_ht": {
+    "coverage": 0.9975,
+    "width": 0.0774
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.1525,
+    "width": 0.0247
    },
    "prediction_powered_clt": {
-    "coverage": 0.1275,
-    "width": 0.0078
+    "coverage": 0.15,
+    "width": 0.0091
    },
    "true_rate": 0.9035
   },
   "o4-mini-2025-04-16_telecom-workflow_op": {
-   "calibrate_exact": {
-    "coverage": 1.0,
-    "width": 0.1866
+   "calibrate_joint": {
+    "coverage": 0.9675,
+    "width": 0.1562
+   },
+   "calibrate_split": {
+    "coverage": 0.995,
+    "width": 0.1874
    },
    "judge_errors": 0.068,
    "judge_only": {
@@ -588,19 +844,31 @@
    },
    "judge_rate": 0.943,
    "labels_only_exact": {
-    "coverage": 0.9625,
-    "width": 0.1622
+    "coverage": 0.975,
+    "width": 0.164
+   },
+   "noisy_ht": {
+    "coverage": 0.9325,
+    "width": 0.5711
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.88,
+    "width": 0.5098
    },
    "prediction_powered_clt": {
-    "coverage": 0.9025,
-    "width": 0.114
+    "coverage": 0.92,
+    "width": 0.1169
    },
    "true_rate": 0.8794
   },
   "o4-mini-2025-04-16_telecom_default": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1441
+    "width": 0.1261
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1458
    },
    "judge_errors": 0.0132,
    "judge_only": {
@@ -609,19 +877,31 @@
    },
    "judge_rate": 0.4342,
    "labels_only_exact": {
-    "coverage": 0.9675,
-    "width": 0.2397
+    "coverage": 0.9825,
+    "width": 0.2396
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.1096
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.5975,
+    "width": 0.0434
    },
    "prediction_powered_clt": {
-    "coverage": 0.6025,
-    "width": 0.0416
+    "coverage": 0.5975,
+    "width": 0.0417
    },
    "true_rate": 0.4211
   },
   "o4-mini-2025-04-16_telecom_no-user": {
-   "calibrate_exact": {
+   "calibrate_joint": {
     "coverage": 1.0,
-    "width": 0.1617
+    "width": 0.1339
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1611
    },
    "judge_errors": 0.0285,
    "judge_only": {
@@ -630,17 +910,29 @@
    },
    "judge_rate": 0.6491,
    "labels_only_exact": {
-    "coverage": 0.9575,
-    "width": 0.229
+    "coverage": 0.9525,
+    "width": 0.2292
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.1291
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.85,
+    "width": 0.0791
    },
    "prediction_powered_clt": {
-    "coverage": 0.8025,
-    "width": 0.0678
+    "coverage": 0.85,
+    "width": 0.0734
    },
    "true_rate": 0.6732
   },
   "o4-mini-2025-04-16_telecom_no-user-op": {
-   "calibrate_exact": {
+   "calibrate_joint": {
+    "coverage": 1.0,
+    "width": 0.0636
+   },
+   "calibrate_split": {
     "coverage": 1.0,
     "width": 0.0746
    },
@@ -651,8 +943,16 @@
    },
    "judge_rate": 0.989,
    "labels_only_exact": {
-    "coverage": 0.975,
-    "width": 0.0722
+    "coverage": 0.98,
+    "width": 0.0712
+   },
+   "noisy_ht": {
+    "coverage": 1.0,
+    "width": 0.489
+   },
+   "noisy_ht_batch": {
+    "coverage": 1.0,
+    "width": 0.4775
    },
    "prediction_powered_clt": {
     "coverage": 1.0,
@@ -661,9 +961,13 @@
    "true_rate": 0.989
   },
   "o4-mini-2025-04-16_telecom_op": {
-   "calibrate_exact": {
-    "coverage": 0.9975,
-    "width": 0.1121
+   "calibrate_joint": {
+    "coverage": 0.9925,
+    "width": 0.1019
+   },
+   "calibrate_split": {
+    "coverage": 1.0,
+    "width": 0.1132
    },
    "judge_errors": 0.0241,
    "judge_only": {
@@ -672,23 +976,38 @@
    },
    "judge_rate": 0.9868,
    "labels_only_exact": {
-    "coverage": 0.985,
-    "width": 0.1053
+    "coverage": 0.965,
+    "width": 0.1041
+   },
+   "noisy_ht": {
+    "coverage": 0.6,
+    "width": 0.5311
+   },
+   "noisy_ht_batch": {
+    "coverage": 0.6,
+    "width": 0.4922
    },
    "prediction_powered_clt": {
-    "coverage": 0.83,
-    "width": 0.0655
+    "coverage": 0.7875,
+    "width": 0.0633
    },
    "true_rate": 0.9627
   }
  },
  "summary": {
-  "calibrate_exact": {
-   "mean_coverage": 0.9994,
-   "mean_width": 0.1857,
+  "calibrate_joint": {
+   "mean_coverage": 0.9908,
+   "mean_width": 0.1466,
    "runs_below_90": 0,
    "runs_below_95": 0,
-   "worst_coverage": 0.9975
+   "worst_coverage": 0.9675
+  },
+  "calibrate_split": {
+   "mean_coverage": 0.9994,
+   "mean_width": 0.186,
+   "runs_below_90": 0,
+   "runs_below_95": 0,
+   "worst_coverage": 0.995
   },
   "judge_only": {
    "mean_coverage": 0.7308,
@@ -698,31 +1017,36 @@
    "worst_coverage": 0.0
   },
   "labels_only_exact": {
-   "mean_coverage": 0.966,
-   "mean_width": 0.2106,
+   "mean_coverage": 0.965,
+   "mean_width": 0.2105,
    "runs_below_90": 0,
-   "runs_below_95": 1,
+   "runs_below_95": 4,
    "worst_coverage": 0.935
   },
+  "noisy_ht": {
+   "mean_coverage": 0.9768,
+   "mean_width": 0.2952,
+   "runs_below_90": 1,
+   "runs_below_95": 2,
+   "worst_coverage": 0.6
+  },
+  "noisy_ht_batch": {
+   "mean_coverage": 0.7349,
+   "mean_width": 0.2192,
+   "runs_below_90": 13,
+   "runs_below_95": 16,
+   "worst_coverage": 0.11
+  },
   "prediction_powered_clt": {
-   "mean_coverage": 0.7383,
-   "mean_width": 0.0915,
+   "mean_coverage": 0.741,
+   "mean_width": 0.0919,
    "runs_below_90": 12,
    "runs_below_95": 19,
-   "worst_coverage": 0.1275
+   "worst_coverage": 0.11
   }
  },
  "wider_than_labels_only": [
   "claude-3-7-sonnet-20250219_airline_default",
-  "claude-3-7-sonnet-20250219_retail_default",
-  "gpt-4.1-2025-04-14_airline_default",
-  "gpt-4.1-2025-04-14_retail_default",
-  "gpt-4.1-mini-2025-04-14_airline_base",
-  "gpt-4.1-mini-2025-04-14_retail_base",
-  "o4-mini-2025-04-16_airline_default",
-  "o4-mini-2025-04-16_retail_default",
-  "o4-mini-2025-04-16_telecom-workflow_op",
-  "o4-mini-2025-04-16_telecom_no-user-op",
-  "o4-mini-2025-04-16_telecom_op"
+  "gpt-4.1-mini-2025-04-14_airline_base"
  ]
 }

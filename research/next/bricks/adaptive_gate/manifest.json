@@ -1,13 +1,12 @@
 {
  "id": "adaptive_gate",
- "version": "0.1.0",
+ "version": "0.3.0",
  "title": "Promotion gate for an adaptive stream of candidates",
  "status": "experimental",
  "contract": 1,
  "input": [
   "incumbent",
   "candidates",
-  "max_promotions",
   "alpha"
  ],
  "output": [

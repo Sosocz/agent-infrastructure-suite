@@ -1,13 +1,27 @@
 """Promotion gate for an unbounded, adaptive stream of candidates tested on one private task set.
 
-Candidate i is compared with the current incumbent on the same tasks (exact one-sided sign test on the tasks where
-they differ). The optimiser learns one bit: promoted or not. Before test i with at most B promotions there are
-T_i = sum_{j < B} C(i-1, j) possible histories. Test i runs at alpha / (i (i+1) T_i).
+Candidate i is compared with the current incumbent on the same tasks: exact one-sided sign test on the tasks where the
+two binary outcomes differ. The optimiser learns one bit: promoted or not. After promotions reached at gaps
+g_1..g_j, the g-th test since the last promotion runs at
+
+    alpha * w(g_1) ... w(g_j) * w(g),    sum of w over 1, 2, 3, ... <= 1.
 
 Guarantee: P(some promoted candidate is not better than the incumbent it replaced) <= alpha, for any optimiser that
-sees only the bits. Proof: given the optimiser's own randomness, each history names one fixed pair (candidate,
-incumbent), chosen without the task set. Its test is wrong with probability at most its level. Sum over histories,
-then over i, using sum 1/(i(i+1)) = 1. The tasks must be independent draws and must never leak to the optimiser.
+sees only the bits, any number of candidates and any number of promotions.
+
+Proof. Fix the optimiser's own randomness. Histories form a tree and each node names one pair (candidate, incumbent),
+chosen without the task set. Call a node bad when its candidate is not better. The first false promotion happens at a
+bad node with no bad promoted ancestor. Let S(v) be the sum of the levels of the topmost bad nodes in the family of v,
+where the family of v is v and all nodes reached after promoting v. If v is bad, S(v) = level(v). Otherwise S(v) is a
+sum over the nodes that follow its promotion, whose levels add up to at most level(v). By induction on the depth
+S(v) <= level(v), and the first chain adds up to at most alpha. A union bound over topmost bad nodes ends the proof.
+A deserved promotion therefore hands its level on, as in fixed-sequence and graphical testing (Maurer 1995, Bretz et
+al. 2009). Only the wait before it is paid for.
+
+Outcomes are 0 or 1. With graded scores a sign test says nothing about the mean. Units must be independent draws: when
+tasks come in families, declare `units` and one task per family, the first one listed, is used.
+
+`horizon` (optional) promises at most that many candidates between two promotions: w = 1 / horizon.
 """
 
 import json
@@ -15,9 +29,10 @@ import sys
 from math import comb
 
 
-def level(index, max_promotions, alpha):
-    histories = sum(comb(index - 1, j) for j in range(max_promotions))
-    return alpha / (index * (index + 1) * histories)
+def weight(gap, horizon=None):
+    if horizon:
+        return 1 / horizon if gap <= horizon else 0.0
+    return 1 / (gap * (gap + 1))
 
 
 def sign_p(wins, losses):
@@ -26,34 +41,56 @@ def sign_p(wins, losses):
 
 
 class Gate:
-    def __init__(self, incumbent, max_promotions=3, alpha=0.05):
-        if not 0 < alpha < 1 or max_promotions < 1:
+    def __init__(self, incumbent, alpha=0.05, horizon=None, units=None):
+        if not 0 < alpha < 1 or (horizon is not None and horizon < 1):
             raise ValueError("invalid_gate")
-        self.incumbent, self.left = list(incumbent), max_promotions
-        self.max, self.alpha, self.tests = max_promotions, alpha, 0
+        self.size = len(incumbent)
+        units = range(self.size) if units is None else units
+        if len(units) != self.size:
+            raise ValueError("one_unit_per_task")
+        first = {}
+        for i, unit in enumerate(units):
+            first.setdefault(unit, i)
+        self.kept = sorted(first.values())
+        self.incumbent, self.horizon = self._bits(incumbent), horizon
+        self.share, self.gap, self.promotions = alpha, 0, 0
+
+    def _bits(self, outcomes):
+        if len(outcomes) != self.size:
+            raise ValueError("paired_outcomes_required")
+        if any(x not in (0, 1) for x in outcomes):
+            raise ValueError("binary_outcomes_required")
+        return [int(outcomes[i]) for i in self.kept]
+
+    def level(self):
+        """Level of the next test."""
+        return self.share * weight(self.gap + 1, self.horizon)
 
     def submit(self, candidate):
-        if len(candidate) != len(self.incumbent):
-            raise ValueError("paired_outcomes_required")
-        if not self.left:
-            return False
-        self.tests += 1
+        candidate, level = self._bits(candidate), self.level()
+        self.gap += 1
         wins = sum(c > i for c, i in zip(candidate, self.incumbent))
         losses = sum(c < i for c, i in zip(candidate, self.incumbent))
-        if sign_p(wins, losses) > level(self.tests, self.max, self.alpha):
+        if sign_p(wins, losses) > level:
             return False
-        self.incumbent, self.left = list(candidate), self.left - 1
+        self.incumbent = candidate
+        self.share, self.gap, self.promotions = level, 0, self.promotions + 1
         return True
 
 
 def run(payload):
-    gate = Gate(payload["incumbent"], payload["max_promotions"], payload["alpha"])
+    gate = Gate(
+        payload["incumbent"], payload["alpha"], payload.get("horizon"), payload.get("units")
+    )
     return {
         "promoted": [gate.submit(c) for c in payload["candidates"]],
+        "next_level": gate.level(),
+        "independent_units": len(gate.kept),
         "assumptions": [
-            "tasks_are_independent_draws",
+            "units_are_independent_draws",
             "optimiser_sees_only_promotion_bits",
-            "outcomes_paired_by_task",
+            "outcomes_binary_and_paired_by_task",
+            "tasks_listed_and_units_declared_before_outcomes",
         ],
     }
 

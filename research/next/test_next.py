@@ -35,20 +35,24 @@ def test_calibrate_covers_by_enumeration_of_every_sample():
             assert sum(hi < good for _, hi in spans) <= risk * len(draws)
 
 
+CHOICES = [(m, a) for m in ("joint", "split") for a in (0.05, 0.2, 0.5)]
+
+
 def test_calibrate_two_strata_cover_by_enumeration():
     e = engine("calibrate")
     for a, b in product(range(7), range(6)):
-        miss = total = 0
+        miss, total = [0] * len(CHOICES), 0
         for x in combinations(range(6), 3):
             for y in combinations(range(5), 3):
                 s = [
                     {"size": 6, "labelled": 3, "successes": sum(i < a for i in x)},
                     {"size": 5, "labelled": 3, "successes": sum(i < b for i in y)},
                 ]
-                lo, hi = e.certify(s, 0.2)
                 total += 1
-                miss += not lo - 1e-12 <= (a + b) / 11 <= hi + 1e-12
-        assert miss <= 0.2 * total
+                for k, (method, alpha) in enumerate(CHOICES):
+                    lo, hi = e.certify(s, alpha, method)
+                    miss[k] += not lo - 1e-12 <= (a + b) / 11 <= hi + 1e-12
+        assert all(m <= alpha * total for m, (_, alpha) in zip(miss, CHOICES))
 
 
 def test_allocation_spends_the_budget():
@@ -64,15 +68,52 @@ def test_allocation_spends_the_budget():
         assert sum(out) == budget and all(0 <= o <= s and (o or not s) for o, s in zip(out, sizes))
 
 
-def test_gate_levels_never_exceed_the_risk():
-    e = engine("adaptive_gate")
-    from math import comb
+def test_gate_topmost_bad_nodes_never_exceed_the_risk():
+    """The proof's sum, computed on whole trees of histories with every node marked good or bad at random."""
+    e, rng = engine("adaptive_gate"), random.Random(3)
 
-    for b in (1, 2, 5):
-        spent = sum(
-            sum(comb(i - 1, j) for j in range(b)) * e.level(i, b, 0.05) for i in range(1, 2000)
-        )
-        assert spent < 0.05
+    def spent(share, depth, horizon):
+        total = 0.0
+        for gap in range(1, 7):
+            level = share * e.weight(gap, horizon)
+            bad = rng.random() < 0.3 or depth == 0
+            total += level if bad else spent(level, depth - 1, horizon)
+        return total
+
+    for horizon in (None, 6):
+        for _ in range(200):
+            assert spent(0.05, 4, horizon) <= 0.05 + 1e-12
+    gate = e.Gate([0] * 40)
+    assert (
+        gate.submit([1] * 40) and gate.level() == 0.05 / 4
+    )  # a promotion at the first gap keeps its level
+
+
+def test_gate_family_wise_error_by_enumeration_of_every_task_set():
+    """Six tasks, three fixed candidates per history, every joint outcome: exact probability of a false promotion."""
+    e = engine("adaptive_gate")
+    n, wrong = 6, 0
+    base = list(product((0, 1), repeat=n))
+    for incumbent in base[::7]:
+        for a in base:
+            gate = e.Gate(incumbent, 0.4)
+            first = gate.submit(a)
+            for b in base:
+                again = e.Gate(incumbent, 0.4)
+                assert again.submit(a) == first
+                wrong += first or again.submit(b)
+    assert wrong / (len(base[::7]) * len(base) ** 2) <= 0.4
+
+
+def test_gate_refuses_graded_scores_and_counts_a_family_once():
+    e = engine("adaptive_gate")
+    with pytest.raises(ValueError, match="binary_outcomes_required"):
+        e.Gate([0.75] * 10)
+    with pytest.raises(ValueError, match="binary_outcomes_required"):
+        e.Gate([0] * 10).submit([0.5] * 10)
+    copies = e.Gate([0] * 12, units=[0] * 6 + [1] * 6)
+    assert len(copies.kept) == 2 and not copies.submit([1] * 12)
+    assert e.Gate([0] * 12).submit([1] * 12)
 
 
 def test_gate_sign_test_is_exact():
@@ -142,7 +183,6 @@ REQUESTS = {
     "adaptive_gate": {
         "incumbent": [0] * 9,
         "candidates": [[1] * 9],
-        "max_promotions": 1,
         "alpha": 0.05,
     },
     "effects": {"strategy": "expiring"},

@@ -1,6 +1,6 @@
 {
  "id": "calibrate",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "Certified rate from a cheap judge and few exact labels",
  "status": "experimental",
  "contract": 1,

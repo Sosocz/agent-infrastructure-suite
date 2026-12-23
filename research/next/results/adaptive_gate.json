@@ -1,37 +1,163 @@
 {
- "real_distinct_agents": {
-  "gate_promotes": 106,
-  "gate_wrong": 0,
-  "pairs_with_gap_over_10_points": 114,
-  "pairs_worse_or_equal": 166
+ "counter_example_families_of_5": {
+  "all_tasks": 0.1655,
+  "level_of_first_test": 0.025,
+  "one_task_per_family": 0.0115,
+  "units_declared": 0.0115
  },
+ "counter_example_leaked_tasks_false_promotion_rate": 1,
  "real_same_agent": {
-  "gate_false_promotions": 6,
-  "max_gain_reported_by_best_of_4": 0.0811,
-  "mean_gain_reported_by_best_of_4": 0.0311,
-  "naive_false_promotions": 134,
-  "pairs": 312
+  "max_gain_shown_by_best_of_4": 0.0811,
+  "mean_gain_shown_by_best_of_4": 0.0311,
+  "streams": 104,
+  "streams_with_false_promotion": {
+   "bonferroni": 0,
+   "gate": 4,
+   "gate_200": 0,
+   "greedy": 75,
+   "ladder": 31
+  }
  },
- "synthetic_attack": {
-  "gate_worlds_with_false_promotion": 1,
-  "greedy_mean_false_promotions": 4.53,
-  "greedy_worlds_with_false_promotion": 59,
-  "score_claimed_by_reused_holdout": 0.6381,
-  "true_rate_of_every_candidate": 0.5,
+ "real_search_among_agents": {
+  "best_possible": 0.9883,
+  "candidates": 18,
+  "rules": {
+   "bonferroni": {
+    "final_held_out_rate": 0.9325,
+    "harmful_promotions": 0.0,
+    "overstatement": 0.015,
+    "promotions": 0.93
+   },
+   "gate": {
+    "final_held_out_rate": 0.9376,
+    "harmful_promotions": 0.005,
+    "overstatement": 0.0152,
+    "promotions": 1.1
+   },
+   "gate_200": {
+    "final_held_out_rate": 0.9349,
+    "harmful_promotions": 0.0,
+    "overstatement": 0.014,
+    "promotions": 0.93
+   },
+   "greedy": {
+    "final_held_out_rate": 0.9883,
+    "harmful_promotions": 0.16,
+    "overstatement": 0.0029,
+    "promotions": 2.49
+   },
+   "ladder": {
+    "final_held_out_rate": 0.9883,
+    "harmful_promotions": 0.075,
+    "overstatement": 0.0029,
+    "promotions": 2.32
+   }
+  }
+ },
+ "synthetic_attack_400_tasks_200_candidates": {
+  "bonferroni": {
+   "false_promotions_per_world": 0.03,
+   "fictitious_gain": 0.0024,
+   "worlds_with_false_promotion": 2
+  },
+  "gate": {
+   "false_promotions_per_world": 0.02,
+   "fictitious_gain": 0.0008,
+   "worlds_with_false_promotion": 1
+  },
+  "gate_200": {
+   "false_promotions_per_world": 0.02,
+   "fictitious_gain": 0.0014,
+   "worlds_with_false_promotion": 1
+  },
+  "greedy": {
+   "false_promotions_per_world": 12.15,
+   "fictitious_gain": 0.1243,
+   "worlds_with_false_promotion": 60
+  },
+  "ladder": {
+   "false_promotions_per_world": 3.62,
+   "fictitious_gain": 0.0955,
+   "worlds_with_false_promotion": 60
+  },
   "worlds": 60
  },
- "synthetic_detection_rate_repair_only": {
-  "tasks=100,gain=0.05,position=1": 0.37666666666666665,
-  "tasks=100,gain=0.05,position=10": 0,
-  "tasks=100,gain=0.05,position=100": 0,
-  "tasks=100,gain=0.1,position=1": 0.9366666666666666,
-  "tasks=100,gain=0.1,position=10": 0.02,
-  "tasks=100,gain=0.1,position=100": 0,
-  "tasks=400,gain=0.05,position=1": 1,
-  "tasks=400,gain=0.05,position=10": 0.81,
-  "tasks=400,gain=0.05,position=100": 0.013333333333333334,
-  "tasks=400,gain=0.1,position=1": 1,
-  "tasks=400,gain=0.1,position=10": 1,
-  "tasks=400,gain=0.1,position=100": 0.9666666666666667
+ "synthetic_detection_rate": {
+  "tasks=100,gain=0.05,position=1": {
+   "gate": 0.387,
+   "gate_200": 0.003
+  },
+  "tasks=100,gain=0.05,position=10": {
+   "gate": 0.003,
+   "gate_200": 0.003
+  },
+  "tasks=100,gain=0.05,position=100": {
+   "gate": 0.0,
+   "gate_200": 0.003
+  },
+  "tasks=100,gain=0.1,position=1": {
+   "gate": 0.947,
+   "gate_200": 0.313
+  },
+  "tasks=100,gain=0.1,position=10": {
+   "gate": 0.31,
+   "gate_200": 0.293
+  },
+  "tasks=100,gain=0.1,position=100": {
+   "gate": 0.007,
+   "gate_200": 0.293
+  },
+  "tasks=400,gain=0.05,position=1": {
+   "gate": 1.0,
+   "gate_200": 0.98
+  },
+  "tasks=400,gain=0.05,position=10": {
+   "gate": 0.973,
+   "gate_200": 0.98
+  },
+  "tasks=400,gain=0.05,position=100": {
+   "gate": 0.707,
+   "gate_200": 0.977
+  },
+  "tasks=400,gain=0.1,position=1": {
+   "gate": 1.0,
+   "gate_200": 1.0
+  },
+  "tasks=400,gain=0.1,position=10": {
+   "gate": 1.0,
+   "gate_200": 1.0
+  },
+  "tasks=400,gain=0.1,position=100": {
+   "gate": 1.0,
+   "gate_200": 1.0
+  }
+ },
+ "synthetic_mixed_stream_400_tasks_40_candidates": {
+  "bonferroni": {
+   "final_true_rate": 0.9175,
+   "true_promotions": 3.73,
+   "worlds_with_false_promotion": 0.0
+  },
+  "gate": {
+   "final_true_rate": 0.8147,
+   "true_promotions": 2.88,
+   "worlds_with_false_promotion": 0.025
+  },
+  "gate_200": {
+   "final_true_rate": 0.6565,
+   "true_promotions": 1.71,
+   "worlds_with_false_promotion": 0.0
+  },
+  "greedy": {
+   "final_true_rate": 0.9445,
+   "true_promotions": 3.96,
+   "worlds_with_false_promotion": 1.0
+  },
+  "ladder": {
+   "final_true_rate": 0.9447,
+   "true_promotions": 3.96,
+   "worlds_with_false_promotion": 0.855
+  },
+  "worlds": 200
  }
 }
