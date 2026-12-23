@@ -10,6 +10,7 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 |---|---|---|---|
 | Familles de compression du cache KV, à octets égaux | Coût au plus 10 % au-dessus de la meilleure famille | **Manqué** dans 3 cas sur 4 | Fixer une famille d'avance |
 | Repli sur le cache complet | 15 % d'octets lus en moins | Tenu pour une promesse de 5 % (38,5 % contre 52,7 %), pas pour 10 % ni 20 % | Utile aux promesses strictes |
+| Types de cache, grand modèle | Même ordre que le petit | **Non concluant** : bruit du serveur trop fort | Refaire avec plus de fichiers |
 | `referee`, comparaison sur un lot | 10 points de mieux que `settle` | Tenu : 53,3 % d'essais économisés contre 19,7 %, verdict faux 0,07 % | **Pas nouveau** : BranchCert |
 | `referee` avec historique | 3 points de plus | **Manqué** : 2 points | Leur prédicteur fait mieux |
 | Plafond des votes (`horizon`) | Couverture 95 %, mesure dans l'intervalle | Tenu, 6 groupes sur 6 | Intervalle large |
@@ -46,7 +47,20 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 - **Critère manqué** : 4 % de jetons économisés à perte certifiée de 10 %, pour 20 % visés. À 5 %, 1,5 %. Ce modèle s'arrête déjà de lui-même.
 - Les sondes coûtent plus qu'elles n'économisent : trois réponses concordantes, 9 % de jetons en plus.
 
-<!-- SUITE -->
+## Types de cache sur grand modèle (A3)
+
+60 fichiers réels de 2 049 jetons, une question à réponse vérifiable (`s3_cache_large.json`).
+
+| Cache | Réponses justes | Réponses changées face à f16 |
+|---|---|---|
+| f16 | 71,7 % | |
+| f16, relancé | 70 % | 11,7 % |
+| q8_0 | 75 % | 8,3 % |
+| q5_0 | 71,7 % | 13,3 % |
+| q4_0 | 68,3 % | 18,3 % |
+
+**Non concluant** : le bruit du serveur, 11,7 %, couvre presque tous les écarts. Aucun gain de temps. L'ordre du petit modèle n'est ni confirmé ni infirmé. Leçon de méthode : sans témoin répété, on aurait attribué 12 % de changements à la compression.
+
 ## Ce qui a changé d'avis en route
 
 - **Priorité perdue.** Trois méthodes que nous pensions peu couvertes ont une antériorité directe, trouvée après mesure : certification du cache ([2609.27981](https://arxiv.org/abs/2609.27981)), contrôle des promotions ([PACE](https://arxiv.org/abs/2606.08106), [REUSE](https://arxiv.org/abs/2609.33180)), arbitre sur lot fini ([BranchCert](https://arxiv.org/abs/2611.41181), publié le 18 décembre). Chercher plus longtemps avant de coder.

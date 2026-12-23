@@ -99,6 +99,32 @@
   },
   {
    "kind": "negative",
+   "text": "On a model of 35 billion parameters, nothing can be concluded: at 4 bits, {0} of the answers change, but {1} already change when the same uncompressed setting is run twice. Good answers: {2} at 4 bits, {3} without compression.",
+   "values": [
+    {
+     "result": "s3_cache_large",
+     "at": "/types/q4_0/answer_changed",
+     "as": "pct"
+    },
+    {
+     "result": "s3_cache_large",
+     "at": "/types/f16b/answer_changed",
+     "as": "pct"
+    },
+    {
+     "result": "s3_cache_large",
+     "at": "/types/q4_0/right",
+     "as": "pct"
+    },
+    {
+     "result": "s3_cache_large",
+     "at": "/types/f16/right",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
    "text": "One small model. Certifying a compressed cache with a fallback was already published for eviction in September 2026: only the comparison between families is ours.",
    "values": []
   }
@@ -181,12 +207,33 @@
     }
    ],
    "note": "pilot_then_one_walk was added after the first reading of these results: exploratory."
+  },
+  {
+   "kind": "bars",
+   "title": "Large model: right answers by cache type",
+   "evidence": "real",
+   "result": "s3_cache_large",
+   "at": "/types",
+   "columns": [
+    {
+     "label": "Right",
+     "at": "/right",
+     "as": "pct"
+    },
+    {
+     "label": "Answer changed from the first 16-bit run",
+     "at": "/answer_changed",
+     "as": "pct"
+    }
+   ],
+   "note": "60 real files of 2,049 tokens, one question each. f16b repeats f16: it measures the noise of the server. No gain of time was seen."
   }
  ],
  "limits": [
   "Eight tokens ahead at most. Longer answers are not measured.",
   "Reserved folders are few: 28 files. The promise does not cover them.",
-  "The scales of the quantiser and the list of kept tokens are not counted."
+  "The scales of the quantiser and the list of kept tokens are not counted.",
+  "Large model: 60 files only, too few to see a loss below about ten points."
  ],
  "prior": [
   [
@@ -208,6 +255,7 @@
  ],
  "bench": [
   "bench_kv.py",
-  "bench_kv2.py"
+  "bench_kv2.py",
+  "bench_model3.py"
  ]
 }
