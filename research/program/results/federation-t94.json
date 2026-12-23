@@ -1,0 +1,64 @@
+{
+ "lot": "T94",
+ "kind": "three_local_processes_not_independent_operators",
+ "python": "3.13.14",
+ "facts": 1000,
+ "verdicts": {
+  "H1_convergence": true,
+  "H2_bounded_staleness": true,
+  "H3_equivocation": true,
+  "H4_idle_cost": true
+ },
+ "measures": {
+  "sign": {
+   "p50_ms": 0.049,
+   "p95_ms": 0.064,
+   "samples": 1000
+  },
+  "verify_offline": {
+   "p50_ms": 0.109,
+   "p95_ms": 0.167,
+   "samples": 200
+  },
+  "store_entries_per_s": 3578,
+  "replicate_two_hops_s": 0.809,
+  "resolve": {
+   "p50_ms": 8.258,
+   "p95_ms": 9.936,
+   "samples": 200
+  },
+  "dictionary_lower_bound": {
+   "p50_ms": 0.0,
+   "p95_ms": 0.0,
+   "samples": 200
+  },
+  "idle_round": {
+   "requests": 2,
+   "bytes": 1372
+  },
+  "partition": {
+   "max_silence_s": 4,
+   "stopped_using_after_s": 4.052408,
+   "naive_ttl_would_keep_it_for_s": 3600,
+   "source_after_retraction": "unresolved",
+   "after_healing": "retracted"
+  },
+  "equivocation": {
+   "before_exchange": [
+    "agreed",
+    "agreed"
+   ],
+   "liar": {
+    "a": "equivocated",
+    "b": "equivocated",
+    "c": "equivocated"
+   },
+   "honest": {
+    "a": "active",
+    "b": "active",
+    "c": "active"
+   }
+  },
+  "concurrent_replay_accepted": 100
+ }
+}

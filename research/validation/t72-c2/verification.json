@@ -1,0 +1,26 @@
+{
+  "T68": "reviewed by Codex1",
+  "consolidated_17_december": true,
+  "historical_run_16_december": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "DESKTOP-3SMVE3K",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "499",
+    "time": "118.666",
+    "timestamp": "2026-12-16T19:16:32.707118+01:00"
+  },
+  "public_release_approved": false,
+  "source_sha256_at_consolidation": {
+    "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+    "backend/engines/audit.py": "423877c08c0d7c7465d10dc82c47b034b70b59e2932eaa068be1fa9488b14851",
+    "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+    "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+    "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf",
+    "sdk/python/ais_client/verify.py": "889694d772bd0d986d4ba08e79fb538d7dc7cf201ba73382b2b7501178c52a92",
+    "sdk/typescript/src/verify.ts": "03b02292e83b1aeb6216c191daadc8a4e78a47b9e9d5a90c142a108e97044c81",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac"
+  },
+  "xml_sha256": "864634f07373dcdee9b334a80db2543b4c6102603a3a44b9cd6dd4854d264bea"
+}

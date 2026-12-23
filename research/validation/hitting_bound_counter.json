@@ -1,0 +1,32 @@
+{
+  "hub": {
+    "cases": 400,
+    "wrong": 0,
+    "improved": 400,
+    "old_gap": 2761,
+    "new_gap": 0,
+    "closed": 400
+  },
+  "near_disjoint": {
+    "cases": 400,
+    "wrong": 0,
+    "improved": 361,
+    "old_gap": 858,
+    "new_gap": 31,
+    "closed": 362
+  },
+  "chain": {
+    "cases": 400,
+    "wrong": 0,
+    "improved": 392,
+    "old_gap": 1578,
+    "new_gap": 58,
+    "closed": 339
+  },
+  "api_limit_cpu": {
+    "proofs": 512,
+    "incidences": 16384,
+    "hitting_set": 18,
+    "seconds": 0.0075
+  }
+}

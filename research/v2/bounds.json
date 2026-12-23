@@ -1,0 +1,295 @@
+{
+  "ortools": "9.14.6206",
+  "results": [
+    {
+      "n": 8,
+      "agents": 2,
+      "deadline": 70,
+      "budget": 192,
+      "minimum_cost_sum": 56,
+      "lower": {
+        "cost": 56,
+        "duration": 14,
+        "price_sixteenths": 0,
+        "objective": 3990
+      },
+      "solver": [
+        {
+          "status": "optimal",
+          "solver_status": "optimal",
+          "solution_source": "cp_sat",
+          "total_cost": 56,
+          "makespan": 22,
+          "objective_bound": 3998,
+          "relative_gap": 0.0,
+          "wall_ms": 336.6611,
+          "cpu_ms": 328.125
+        },
+        {
+          "status": "optimal",
+          "solver_status": "optimal",
+          "solution_source": "cp_sat",
+          "total_cost": 56,
+          "makespan": 22,
+          "objective_bound": 3998,
+          "relative_gap": 0.0,
+          "wall_ms": 3.1823,
+          "cpu_ms": 0.0
+        },
+        {
+          "status": "optimal",
+          "solver_status": "optimal",
+          "solution_source": "cp_sat",
+          "total_cost": 56,
+          "makespan": 22,
+          "objective_bound": 3998,
+          "relative_gap": 0.0,
+          "wall_ms": 3.1342,
+          "cpu_ms": 15.625
+        }
+      ],
+      "earliest": {
+        "cost": 101,
+        "end": 21,
+        "ms": 0.0514
+      },
+      "portfolio": {
+        "cost": 56,
+        "end": 26,
+        "ms": 0.1538
+      }
+    },
+    {
+      "n": 20,
+      "agents": 4,
+      "deadline": 50,
+      "budget": 480,
+      "minimum_cost_sum": 137,
+      "lower": {
+        "cost": 137,
+        "duration": 16,
+        "price_sixteenths": 0,
+        "objective": 7003
+      },
+      "solver": [
+        {
+          "status": "optimal",
+          "solver_status": "optimal",
+          "solution_source": "cp_sat",
+          "total_cost": 137,
+          "makespan": 46,
+          "objective_bound": 7033,
+          "relative_gap": 0.0,
+          "wall_ms": 13.6693,
+          "cpu_ms": 0.0
+        },
+        {
+          "status": "optimal",
+          "solver_status": "optimal",
+          "solution_source": "cp_sat",
+          "total_cost": 137,
+          "makespan": 46,
+          "objective_bound": 7033,
+          "relative_gap": 0.0,
+          "wall_ms": 12.4541,
+          "cpu_ms": 15.625
+        },
+        {
+          "status": "optimal",
+          "solver_status": "optimal",
+          "solution_source": "cp_sat",
+          "total_cost": 137,
+          "makespan": 46,
+          "objective_bound": 7033,
+          "relative_gap": 0.0,
+          "wall_ms": 12.1898,
+          "cpu_ms": 15.625
+        }
+      ],
+      "earliest": {
+        "cost": 342,
+        "end": 22,
+        "ms": 0.0915
+      },
+      "portfolio": {
+        "cost": 137,
+        "end": 48,
+        "ms": 0.3836
+      }
+    },
+    {
+      "n": 48,
+      "agents": 6,
+      "deadline": 38,
+      "budget": 1152,
+      "minimum_cost_sum": 254,
+      "lower": {
+        "cost": 289,
+        "duration": 16,
+        "price_sixteenths": 11,
+        "objective": 11287
+      },
+      "solver": [
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 467,
+          "makespan": 37,
+          "objective_bound": 11288,
+          "relative_gap": 0.3814794520547945,
+          "wall_ms": 1014.7097,
+          "cpu_ms": 984.375
+        },
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 467,
+          "makespan": 38,
+          "objective_bound": 11288,
+          "relative_gap": 0.3815133417346995,
+          "wall_ms": 1014.4203,
+          "cpu_ms": 1015.625
+        },
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 467,
+          "makespan": 37,
+          "objective_bound": 11288,
+          "relative_gap": 0.3814794520547945,
+          "wall_ms": 1014.2368,
+          "cpu_ms": 1015.625
+        }
+      ],
+      "earliest": {
+        "cost": 752,
+        "end": 28,
+        "ms": 0.2001
+      },
+      "portfolio": {
+        "cost": 507,
+        "end": 27,
+        "ms": 0.7959
+      }
+    },
+    {
+      "n": 96,
+      "agents": 8,
+      "deadline": 36,
+      "budget": 2304,
+      "minimum_cost_sum": 393,
+      "lower": {
+        "cost": 760,
+        "duration": 23,
+        "price_sixteenths": 43,
+        "objective": 28143
+      },
+      "solver": [
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 1322,
+          "makespan": 36,
+          "objective_bound": 28143,
+          "relative_gap": 0.4250663942798774,
+          "wall_ms": 1035.8036,
+          "cpu_ms": 1046.875
+        },
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 1322,
+          "makespan": 36,
+          "objective_bound": 28143,
+          "relative_gap": 0.4250663942798774,
+          "wall_ms": 1033.6562,
+          "cpu_ms": 1031.25
+        },
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 1322,
+          "makespan": 36,
+          "objective_bound": 28143,
+          "relative_gap": 0.4250663942798774,
+          "wall_ms": 1035.865,
+          "cpu_ms": 1031.25
+        }
+      ],
+      "earliest": {
+        "cost": 1502,
+        "end": 31,
+        "ms": 0.4337
+      },
+      "portfolio": {
+        "cost": 1334,
+        "end": 31,
+        "ms": 1.6813
+      }
+    },
+    {
+      "n": 128,
+      "agents": 8,
+      "deadline": 50,
+      "budget": 3072,
+      "minimum_cost_sum": 495,
+      "lower": {
+        "cost": 911,
+        "duration": 33,
+        "price_sixteenths": 42,
+        "objective": 46494
+      },
+      "solver": [
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 1672,
+          "makespan": 45,
+          "objective_bound": 46494,
+          "relative_gap": 0.45504412954041984,
+          "wall_ms": 1045.8624,
+          "cpu_ms": 1031.25
+        },
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 1672,
+          "makespan": 45,
+          "objective_bound": 46494,
+          "relative_gap": 0.45504412954041984,
+          "wall_ms": 1044.9665,
+          "cpu_ms": 1046.875
+        },
+        {
+          "status": "feasible",
+          "solver_status": "feasible",
+          "solution_source": "cp_sat",
+          "total_cost": 1672,
+          "makespan": 45,
+          "objective_bound": 46494,
+          "relative_gap": 0.45504412954041984,
+          "wall_ms": 1044.9066,
+          "cpu_ms": 1046.875
+        }
+      ],
+      "earliest": {
+        "cost": 1982,
+        "end": 48,
+        "ms": 0.5557
+      },
+      "portfolio": {
+        "cost": 1690,
+        "end": 43,
+        "ms": 2.2217
+      }
+    }
+  ]
+}

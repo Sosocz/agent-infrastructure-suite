@@ -1,0 +1,387 @@
+[
+  {
+    "id": 1,
+    "capability": "Coverage",
+    "state": "implémenté",
+    "existing_source": "backend/engines/coverage.py::coverage; backend/modules/agent_coverage.py::coverage_report",
+    "existing_validation": "tests/test_math.py::test_ten_thousand_obligations; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+    "limitation": "Mesure les preuves acceptées selon le manifeste. La compréhension et la vérité externe restent hors de cette mesure.",
+    "source_hashes": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "backend/modules/agent_coverage.py": "e4e1c5fac9724a4c38f99bbec75d205ec8649535e987aa004fa510d0bf2eea65"
+    }
+  },
+  {
+    "id": 2,
+    "capability": "Contract",
+    "state": "implémenté",
+    "existing_source": "backend/engines/contract.py::verdict; backend/modules/agent_contract.py::create_contract",
+    "existing_validation": "tests/test_math.py::test_contract_does_not_round_to_pass_or_accept_unsettled_budget; tests/api/test_policy.py",
+    "limitation": "Le verdict porte sur les événements déclarés. Le système exécutant l’effet doit faire respecter ses permissions.",
+    "source_hashes": {
+      "backend/engines/contract.py": "f20c6c38d6445756b87859f15a5ce536d4819f1ea8214e0f1f1ca9a13ca4ea7f",
+      "backend/modules/agent_contract.py": "cc212f57988181bfae7200d49492777b2a691799b02cc49e34e1a3da9d8b54a4"
+    }
+  },
+  {
+    "id": 3,
+    "capability": "Economics",
+    "state": "implémenté",
+    "existing_source": "backend/engines/economics.py::ledger; backend/engines/economics.py::unit_cost; backend/modules/agent_economics.py::cost_report; backend/modules/agent_economics.py::reserve_credits; backend/modules/agent_economics.py::rebuild_reservations; backend/modules/agent_economics.py::mark_bound_attempt",
+    "existing_validation": "tests/test_math.py::test_billed_supersedes_estimate_in_either_order; tests/api/test_sdk_products.py",
+    "limitation": "Exhaustivité conditionnée aux charges saisies et aux sources de facturation.",
+    "source_hashes": {
+      "backend/engines/economics.py": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59",
+      "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf"
+    }
+  },
+  {
+    "id": 4,
+    "capability": "FailureBank",
+    "state": "implémenté",
+    "existing_source": "backend/modules/failure_bank.py::compatible; backend/modules/failure_bank.py::search; backend/engines/failures.py::rank; backend/engines/failures.py::risk",
+    "existing_validation": "tests/api/test_modules.py::test_failure_bank; tests/test_secondary_properties.py::test_p20_to_p22_wilson_contraction",
+    "limitation": "Le registre seul ne révèle pas le taux d’échec. La comparaison dépend du choix de cohorte et des observations.",
+    "source_hashes": {
+      "backend/engines/failures.py": "25bf612dcfc9e31e87c2452b032210c37f2efe1b3cf5034ce770f252e8bce32e",
+      "backend/modules/failure_bank.py": "fa07ee1344a8564470bada0c20e15109fa92a1be50f8ffffa381e1207f419a81"
+    }
+  },
+  {
+    "id": 5,
+    "capability": "Transfer",
+    "state": "implémenté",
+    "existing_source": "integrations/transfer/capture.py::capture; backend/modules/transfer.py::recheck; backend/engines/transfers.py::revalidate; integrations/transfer/evidence.py::consume; integrations/transfer/resume.py::run_index; integrations/transfer/resume.py::resume; integrations/transfer/resume.py::resume_index",
+    "existing_validation": "tests/api/test_capture.py; tests/api/test_transfer_evidence.py; research/commercial/t70/README.md; tests/api/test_transfer_resume.py; research/finalization/c3/test_runner.py",
+    "limitation": "Reprise automatique validée pour le seul indexeur texte fermé sur snapshot immuable. Sans source de couverture fiable, abstention. Un tiers peut mentir sur une trace.",
+    "source_hashes": {
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/transfer.py": "fc5371cb3c4daf7cb0da2f9fbb83ec7af09dd5ec912fb81a282e35a62a8d11fe",
+      "integrations/transfer/capture.py": "0dac5b3d6c53ab25309b4edacddb3f9e2c4056aad89be61344523cc5c8758167",
+      "integrations/transfer/evidence.py": "9e964acd99d3a3eb80f63398e7cafbbfd52bcce750d1d254f22940638b157fed",
+      "integrations/transfer/resume.py": "e27d2ab470a694450b5d1764ad868d4c53dbbb366f589af4a0166068d564b39b"
+    }
+  },
+  {
+    "id": 6,
+    "capability": "Dataset Passport",
+    "state": "implémenté",
+    "existing_source": "backend/modules/passports.py::passport; backend/modules/passports.py::verify_block; backend/engines/datasets.py::Stream",
+    "existing_validation": "tests/api/test_modules.py::test_dataset_passport; tests/test_secondary_properties.py::test_p26_to_p30_merkle_boundaries",
+    "limitation": "L’empreinte établit l’intégrité des octets. Les droits et la provenance déclarée nécessitent leurs propres preuves.",
+    "source_hashes": {
+      "backend/engines/datasets.py": "7df98f858289c2d12f522cf614b55fd4f14ed7e90999cd19b7da4bb8ba6300b6",
+      "backend/modules/passports.py": "acfe96ce463d2adb314eb6bbd88df2abd6094e1f532d03e937badd8d93db03ff"
+    }
+  },
+  {
+    "id": 7,
+    "capability": "Experiment Vault",
+    "state": "partiel",
+    "existing_source": "backend/modules/vault.py::manifest; backend/modules/vault.py::comparison; backend/engines/experiments.py::compare",
+    "existing_validation": "tests/api/test_modules.py::test_vault; tests/test_secondary_properties.py::test_p38_to_p40_symmetry",
+    "limitation": "Le code compare des résultats fournis. Le rejeu autonome de l’environnement complet et l’inférence sur répétitions restent ouverts.",
+    "source_hashes": {
+      "backend/engines/experiments.py": "650ee65c296e55a943e9b8a19a31aa42c06394b629df31cfb83e35b1aff47b67",
+      "backend/modules/vault.py": "b2ffa7aaf5ffb7cc47379932f74d6862536907abe02737b3a1b2e0a0898b74d7"
+    }
+  },
+  {
+    "id": 8,
+    "capability": "Knowledge Expiration",
+    "state": "implémenté",
+    "existing_source": "backend/modules/expiration.py::historical; backend/modules/expiration.py::evaluate; backend/engines/knowledge.py::as_of",
+    "existing_validation": "tests/api/test_expiration_history.py; tests/test_secondary_properties.py::test_p43_to_p47_timezones_and_decay",
+    "limitation": "La fraîcheur dépend des versions et dates enregistrées. Une source fraîche peut rester fausse.",
+    "source_hashes": {
+      "backend/engines/knowledge.py": "68a8ea846d6f46e366a0fd62f61a49aeb686be34d7a5fe7c094f25f45186f823",
+      "backend/modules/expiration.py": "c167ddffb7ce50df4ab01843be89e9577e806c66c9aeeaf12e8ce981febb46a6"
+    }
+  },
+  {
+    "id": 9,
+    "capability": "Execution Passport",
+    "state": "partiel",
+    "existing_source": "backend/modules/runtime.py::observe; backend/modules/certification.py::export_certificate; backend/attestations.py::sign; backend/modules/runtime.py::dispatch_once; integrations/verify/cooperative.py::Connector; backend/modules/runtime.py::reconcile",
+    "existing_validation": "tests/api/test_verify_runtime.py; tests/api/test_signed.py; tests/api/test_t72_provider.py; tests/independent/test_t72_c2_verify.py",
+    "limitation": "Preuve signée par fournisseur factice. La réalité de l’effet reste conditionnée à la fidélité de la source.",
+    "source_hashes": {
+      "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+      "backend/modules/certification.py": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+      "integrations/verify/cooperative.py": "3fb1a5fbf1058a6f3ed73c4c6236d51988b825aa43a8e5d231053fcd15640e9f"
+    }
+  },
+  {
+    "id": 10,
+    "capability": "Topology",
+    "state": "implémenté",
+    "existing_source": "backend/modules/analysis.py::schedule; backend/engines/topology.py::solve; backend/modules/analysis.py::fixed_risk; backend/engines/topology.py::pareto",
+    "existing_validation": "tests/independent/test_topology.py; research/validation/t66.md; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+    "limitation": "Performances déclarées, capacité unitaire et solveur borné. Aucun gain monétaire réel validé sur T70.",
+    "source_hashes": {
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+      "backend/modules/analysis.py": "e689ab46cfdac3c1c0424253257e81346fba687c86dc89649eab60f86490ac9b"
+    }
+  },
+  {
+    "id": 11,
+    "capability": "Independence",
+    "state": "implémenté",
+    "existing_source": "backend/modules/analysis.py::analyze; backend/engines/independence.py::disjoint",
+    "existing_validation": "tests/independent/test_cover.py; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+    "limitation": "Disjonction des origines déclarées seulement. Les dépendances non observées et la corrélation des erreurs restent indéterminées.",
+    "source_hashes": {
+      "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+      "backend/modules/analysis.py": "e689ab46cfdac3c1c0424253257e81346fba687c86dc89649eab60f86490ac9b"
+    }
+  },
+  {
+    "id": 12,
+    "capability": "Error Propagation",
+    "state": "fusionné",
+    "existing_source": "backend/engines/transfers.py::descendants; backend/engines/independence.py::analyze",
+    "existing_validation": "tests/api/test_capture.py::test_transitive_invalidation_preserves_independent_branch; tests/api/test_analysis.py::test_analysis_independence",
+    "limitation": "Propagation structurelle déclarée. Les corrélations et l’amplification des erreurs demandent des hypothèses supplémentaires.",
+    "source_hashes": {
+      "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8"
+    }
+  },
+  {
+    "id": 13,
+    "capability": "Context Loss",
+    "state": "partiel",
+    "existing_source": "integrations/transfer/evidence.py::prepare; integrations/transfer/evidence.py::Packet.check; backend/engines/coverage.py::coverage; integrations/transfer/resume.py::resume",
+    "existing_validation": "tests/api/test_transfer_evidence.py; research/validation/c3-continuity.md; tests/api/test_transfer_resume.py",
+    "limitation": "La suffisance porte sur le catalogue déclaré. Les petites évaluations locales ne couvrent pas la perte sémantique générale.",
+    "source_hashes": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "integrations/transfer/evidence.py": "9e964acd99d3a3eb80f63398e7cafbbfd52bcce750d1d254f22940638b157fed",
+      "integrations/transfer/resume.py": "e27d2ab470a694450b5d1764ad868d4c53dbbb366f589af4a0166068d564b39b"
+    }
+  },
+  {
+    "id": 14,
+    "capability": "Deduplication",
+    "state": "fusionné",
+    "existing_source": "backend/modules/sync.py::mutate; backend/engines/coverage.py::coverage; backend/engines/transfers.py::revalidate",
+    "existing_validation": "tests/independent/test_release_v6.py; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+    "limitation": "Identités et périmètre définis. Les effets externes exigent leur propre idempotence.",
+    "source_hashes": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    }
+  },
+  {
+    "id": 15,
+    "capability": "Temporal Verification",
+    "state": "partiel",
+    "existing_source": "backend/modules/runtime.py::advance; backend/modules/runtime.py::observe; backend/modules/runtime.py::reserve_send",
+    "existing_validation": "tests/api/test_verify_runtime.py; tests/independent/test_runtime_v6.py; tests/api/test_t72_provider.py",
+    "limitation": "Préfixe passif et réservation préventive interne, sans garantie sur les opérations émises hors connecteur.",
+    "source_hashes": {
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a"
+    }
+  },
+  {
+    "id": 16,
+    "capability": "Memory Contradiction",
+    "state": "partiel",
+    "existing_source": "backend/engines/knowledge.py::as_of; backend/engines/coverage.py::coverage; backend/modules/runtime.py::advance",
+    "existing_validation": "tests/api/test_expiration_history.py; tests/api/test_verify_runtime.py",
+    "limitation": "Les contrôles couvrent l’historique d’une source et des contradictions spécialisées. La réconciliation générique d’une mémoire multisource reste ouverte.",
+    "source_hashes": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "backend/engines/knowledge.py": "68a8ea846d6f46e366a0fd62f61a49aeb686be34d7a5fe7c094f25f45186f823",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a"
+    }
+  },
+  {
+    "id": 17,
+    "capability": "Uncertainty",
+    "state": "fusionné",
+    "existing_source": "backend/sampling.py::state; backend/engines/audit.py::ppr_certifies; backend/engines/trust.py::assess",
+    "existing_validation": "tests/test_r15_audit.py; tests/independent/test_sampling_oracle.py; tests/test_trust.py; tests/independent/test_t72_c2_sampling.py; tests/independent/test_t72_c2_campaign.py",
+    "limitation": "Les garanties dépendent du protocole et de la population. Aucun score universel de confiance.",
+    "source_hashes": {
+      "backend/engines/audit.py": "423877c08c0d7c7465d10dc82c47b034b70b59e2932eaa068be1fa9488b14851",
+      "backend/engines/trust.py": "ffa4578abeaeafc41d1fc9194681b316b27e3fceedc24fc9fd20efb34b027768",
+      "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf"
+    }
+  },
+  {
+    "id": 18,
+    "capability": "Conflict",
+    "state": "fusionné",
+    "existing_source": "backend/modules/sync.py::reserve; backend/modules/sync.py::release; backend/modules/sync.py::assert_live; backend/engines/transfers.py::revalidate",
+    "existing_validation": "tests/api/test_sync_team.py; tests/independent/test_sync_fencing.py; tests/api/test_agent_team_continuity.py",
+    "limitation": "Protection pour les clients et ressources qui respectent la réservation. Les conflits sémantiques entre sorties restent à traiter.",
+    "source_hashes": {
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    }
+  },
+  {
+    "id": 19,
+    "capability": "Forecast",
+    "state": "fusionné",
+    "existing_source": "backend/modules/agent_economics.py::forecast",
+    "existing_validation": "tests/api/test_sdk_products.py; route contrôlée dans le code, aucune validation prédictive hors échantillon identifiée",
+    "limitation": "Pas d’intervalle prédictif ni correction du mélange de tâches ou de la dérive.",
+    "source_hashes": {
+      "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf"
+    }
+  },
+  {
+    "id": 20,
+    "capability": "Reversibility",
+    "state": "partiel",
+    "existing_source": "backend/modules/runtime.py::advance; backend/engines/transfers.py::revalidate; backend/modules/runtime.py::approve",
+    "existing_validation": "tests/api/test_verify_runtime.py; tests/api/test_c3_effect_boundary.py",
+    "limitation": "Une compensation exige une opération distincte. La possibilité matérielle d’annuler dépend du fournisseur.",
+    "source_hashes": {
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a"
+    }
+  },
+  {
+    "id": 21,
+    "capability": "Dependency",
+    "state": "fusionné",
+    "existing_source": "backend/engines/transfers.py::plan; backend/modules/sync.py::transition; backend/engines/topology.py::solve",
+    "existing_validation": "tests/api/test_capture.py; tests/api/test_sync.py; tests/independent/test_topology.py; tests/api/test_transfer_resume.py",
+    "limitation": "Le graphe est fourni. Une dépendance implicite reste invisible.",
+    "source_hashes": {
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    }
+  },
+  {
+    "id": 22,
+    "capability": "Consensus",
+    "state": "fusionné",
+    "existing_source": "backend/modules/sync.py::mutate; backend/modules/sync.py::transition",
+    "existing_validation": "tests/api/test_sync_team.py; tests/independent/test_tenant_transactions.py",
+    "limitation": "Coordination centralisée. Un consensus distribué tolérant des nœuds byzantins reste hors périmètre.",
+    "source_hashes": {
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    }
+  },
+  {
+    "id": 23,
+    "capability": "Counterfactual",
+    "state": "absent",
+    "existing_source": "Aucun moteur causal trouvé dans le périmètre. backend/modules/vault.py::compare compare des observations fournies.",
+    "existing_validation": "Aucune validation causale identifiée. Revue fondatrice dans R5 §7.",
+    "limitation": "Sans intervention, hypothèses d’identification et données appropriées, un résultat alternatif reste indéterminé.",
+    "source_hashes": {}
+  },
+  {
+    "id": 24,
+    "capability": "Resource Allocation",
+    "state": "fusionné",
+    "existing_source": "backend/engines/topology.py::solve; backend/modules/sync.py::reserve",
+    "existing_validation": "tests/independent/test_topology.py; tests/api/test_sync_team.py",
+    "limitation": "Allocation déclarative et réservations coopératives. La contention et les durées réelles restent à mesurer.",
+    "source_hashes": {
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    }
+  },
+  {
+    "id": 25,
+    "capability": "Budget Optimization",
+    "state": "fusionné",
+    "existing_source": "backend/engines/economics.py::minimum_inspection; backend/engines/topology.py::solve; backend/engines/adaptive.py::adaptive_policy",
+    "existing_validation": "tests/independent/test_schedule_bounds.py; tests/test_r11_r12_experimental.py; research/commercial/t70/README.md",
+    "limitation": "Les coûts et probabilités d’inspection sont déclarés ou estimés. Les garanties restent propres aux hypothèses et profils de chaque solveur.",
+    "source_hashes": {
+      "backend/engines/adaptive.py": "bf2f475114832f37a04eb56e5130b443bf3bb8b9a3b32c64e80e62cf62df7a3a",
+      "backend/engines/economics.py": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59",
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6"
+    }
+  },
+  {
+    "id": 26,
+    "capability": "Permission Proof",
+    "state": "partiel",
+    "existing_source": "backend/core.py::authorize; backend/modules/runtime.py::observe; backend/attestations.py::verify; backend/modules/runtime.py::reconcile; integrations/remote.py::tenant_gateway; integrations/verify/recovery.py::RecoveryAuthority",
+    "existing_validation": "tests/api/test_security.py; tests/independent/test_tenant_transactions.py; tests/api/test_verify_runtime.py; tests/independent/test_t72_c2_oauth.py",
+    "limitation": "L’autorité locale contrôle la réservation. Le tiers peut déjà avoir reçu une requête.",
+    "source_hashes": {
+      "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+      "backend/core.py": "abe8d312b2dfd6e61d0872e3c7180ed2e30d71555e4fb94448e5ef3561e21770",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+      "integrations/remote.py": "13fc073d1f213e6bd8efa26ddd12b94953f86920b12eb5100fc3acd33d1a8e2b",
+      "integrations/verify/recovery.py": "f999fb81344a9a017419412f642cc4c70d588cb7c90f7b0010a351f0950f071a"
+    }
+  },
+  {
+    "id": 27,
+    "capability": "Drift",
+    "state": "partiel",
+    "existing_source": "backend/modules/expiration.py::evaluate; backend/engines/failures.py::anytime_hoeffding; backend/sampling.py::state; backend/qualification.py::evaluate; backend/qualification.py::verify_report",
+    "existing_validation": "tests/api/test_expiration_history.py; tests/independent/test_r14.py; tests/api/test_statistical.py",
+    "limitation": "La dérive de distribution n’est pas détectée par un changement de version seul. Aucun détecteur multivarié général identifié.",
+    "source_hashes": {
+      "backend/engines/failures.py": "25bf612dcfc9e31e87c2452b032210c37f2efe1b3cf5034ce770f252e8bce32e",
+      "backend/modules/expiration.py": "c167ddffb7ce50df4ab01843be89e9577e806c66c9aeeaf12e8ce981febb46a6",
+      "backend/qualification.py": "756c294d7a7ab7947299e26f1b9c9b65307c1c7f56154d4ef6191a51250c1f6a",
+      "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf"
+    }
+  },
+  {
+    "id": 28,
+    "capability": "Swarm Verification",
+    "state": "partiel",
+    "existing_source": "backend/modules/assurance.py::audit_prepare; backend/engines/independence.py::analyze; research/collective/dependence.py",
+    "existing_validation": "tests/independent/test_campaign.py; tests/independent/test_dependence.py; research/validation/t66.md",
+    "limitation": "Le contrat collectif et les mécanismes de preuve existent. L’attestation de quorum intégrée avec dépendances réelles reste ouverte.",
+    "source_hashes": {
+      "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+      "backend/modules/assurance.py": "f710a7f520488ba613f77b9f69bce36206aff97d054e92c3ef9abf9cbc92715c",
+      "research/collective/dependence.py": "e6b719d80c0f1693d4ffdaf1e5ffcf170cd8cbaf6abc91e8a1dc8e5220a75c9a"
+    }
+  },
+  {
+    "id": 29,
+    "capability": "Trust",
+    "state": "implémenté",
+    "existing_source": "backend/engines/trust.py::assess; backend/modules/certification.py::export_certificate; backend/attestations.py::verify; backend/attestations.py::ClaimsV5",
+    "existing_validation": "tests/test_trust.py; tests/api/test_signed.py; tests/independent/test_certificate_policy.py; tests/api/test_assurance.py; tests/independent/test_t72_c2_certificates.py",
+    "limitation": "Le certificat lie des faits observés à une politique et un émetteur. Il ne prouve pas la vérité générale du résultat.",
+    "source_hashes": {
+      "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+      "backend/engines/trust.py": "ffa4578abeaeafc41d1fc9194681b316b27e3fceedc24fc9fd20efb34b027768",
+      "backend/modules/certification.py": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79"
+    }
+  },
+  {
+    "id": 30,
+    "capability": "Sync",
+    "state": "implémenté",
+    "existing_source": "backend/modules/sync.py::mutate; backend/modules/sync.py::reserve; backend/modules/sync.py::inbox; integrations/agent_team/rotate.py; backend/modules/sync.py::lock_reservations; integrations/agent_team/team.py::_checkpoint; integrations/agent_team/team.py::reserve",
+    "existing_validation": "research/validation/team_live.md; research/validation/t67.md; research/validation/t71.md; tests/api/test_release_fence.py; tests/independent/test_sync_extensions.py; tests/api/test_agent_team_continuity.py; tests/independent/test_rotation_order.py",
+    "limitation": "Baux coopératifs. Le gain contre un registre de fichiers pour des agents réels reste à mesurer.",
+    "source_hashes": {
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1",
+      "integrations/agent_team/rotate.py": "eca9bbb0658dca5d39d2b24f4920f6339a9cf352689617879017f0dae670fc74",
+      "integrations/agent_team/team.py": "cc3f6ad6160d4a350485c59614a3a71c57bca0bfe32935d361e56dc250b4eb13"
+    }
+  },
+  {
+    "id": 31,
+    "capability": "Supervisor",
+    "state": "implémenté",
+    "existing_source": "integrations/agent_supervisor/__main__.py::Supervisor.tick; integrations/agent_supervisor/providers.py::run",
+    "existing_validation": "tests/test_agent_supervisor.py::test_four_processes_quota_and_recovery; tests/api/test_supervisor_sync.py; docs/agent-supervisor.md",
+    "limitation": "Exécution réelle en pause selon T71. Validation à quatre sur processus simulés et workspace jetable, sans pilote multi-agents réel.",
+    "source_hashes": {
+      "integrations/agent_supervisor/__main__.py": "54f2f588db9ae67302622dd5b3b694b69c39dc68c49d50ed84fa9caa15193bde",
+      "integrations/agent_supervisor/providers.py": "733ca7985ea81a30d157be99713ade4579fd6d3902b961ca5fa80bd5560f4bef"
+    }
+  }
+]

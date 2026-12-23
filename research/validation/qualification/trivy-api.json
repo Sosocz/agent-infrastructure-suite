@@ -1,0 +1,22 @@
+{
+ "image": "api",
+ "os": {
+  "Family": "wolfi",
+  "Name": "20230201"
+ },
+ "image_id": "sha256:e720e760b164b61b2db37cc6564552407ac443064337f0f204665d0e5d2888d8",
+ "results": [
+  {
+   "target": "image (wolfi 20230201)",
+   "type": "wolfi",
+   "vulnerabilities": 0,
+   "secrets": 0
+  },
+  {
+   "target": "Python",
+   "type": "python-pkg",
+   "vulnerabilities": 0,
+   "secrets": 0
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+# T45 · Monitoring a single computer action in Verify
+
+## Question and references
+
+Can a separate observer flag a reported dispatch after a cancellation, a changed target, an expired approval or an earlier dispatch, while distinguishing a timeout from a confirmed outcome? This is a finite trace monitor, not an execution gateway.
+
+[Microsoft AGT ADR 0030](https://microsoft.github.io/agent-governance-toolkit/adr/0030-action-bound-approval-protocol/) describes binding authorization to an exact action. [TeSSLa](https://www.tessla.io/intro/) supports timestamped event streams and [Leucker et al., SAC 2018](https://doi.org/10.1145/3167132.3167338) treat non-synchronized streams. [Model-based runtime analysis of distributed reactive systems, §3.2](https://christian.schallhart.net/publications/2006--aswec--model-based-runtime-analysis-of-distributed-reactive-systems.pdf#page=5) motivates keeping incomplete observations inconclusive. The [AWS Builders' Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) discusses retry identity and parameter conflicts. We use these established ideas with an ordered client stream and existing AIS storage. No external monitoring library or protocol implementation was copied.
+
+## Model
+
+Use a new Verify mission, one item per logical action. The manager commits a SHA-256 digest of the canonical action binding as the item's artifact. The client must include organization, principal, agent, intent epoch, operation, target, resource version, arguments, logical operation ID and policy version in that binding. The service compares digests only. An authenticated designated observer reports what it saw. A separate authority must authenticate approvals and observe provider outcomes. An observer statement is not proof of either event.
+
+The observer submits `ais_verify_runtime_observe` or POST `/v1/verify/runtime/{job}/observe` with the full returned scope, item, seq starting at 1, nondecreasing at_ms, kind and binding_sha256. Only approval_observed takes expires_ms. Use a single reliable clock and a contiguous stream per item. Timestamp ties use sequence order. A gap or time regression is rejected. Retransmitting the identical event at its original sequence recovers its historical receipt. A manager can read the latest prefix using `ais_verify_runtime_status` or GET `/v1/verify/runtime/{job}/status?item=a`. Network data, coordinates, screenshots, command text and model traces are unnecessary.
+
+For each dispatch d require a unique earlier approval a, a matching binding, t(d) < expiry(a), no prior dispatch and no earlier cancel_requested or intent_changed. One approval per trace. A changed intent requires a fresh logical action. A provider observation requires an earlier dispatch. A refusal and an application in the same trace conflict. The first violation persists and the reported effect then remains UNKNOWN.
+
+**Argument.** Initially neither approval nor dispatch exists. Only the first live, correctly bound approval observation can populate the expiry register on a valid prefix. The invalidation flag never resets. The dispatched flag records the first dispatch and cannot reset. Inductively the checks at the next dispatch implement the predicate above. The state transition retains the first violation under every suffix. On a valid prefix a dispatch starts UNKNOWN. Only applied or refused changes that effect. Timeout and cancellation after dispatch cannot reverse an observed effect. The absence of a violation is only a prefix property. No finite prefix establishes compliance of arbitrary future behavior.
+
+**Counterexample.** Two traces end with approval, dispatch and timeout. In one world a provider applied the change and lost its reply. In the other it received nothing. No function of that prefix distinguishes these worlds. The safe output is UNKNOWN in both. An observer can later supply an authoritative result. The monitor never authorizes, dispatches, retries, or changes the signed mission verdict. Observations may continue for reconciliation after mission closure.
+
+## Validation and limits
+
+Run `python -m pytest tests/api/test_verify_runtime.py` against a dedicated test database. A separate declarative language predicate checks all 19,607 nonempty words of lengths 1 through 5 over seven events, using expiry three ticks after approval. The database test checks alternate observers and organizations, gaps, reordering, stale sequence conflicts, binding mismatch, timeout, late outcome, replay and contradictions. The finite enumeration does not prove correctness under arbitrary clocks or network loss.
+
+The transition needs constant state for a bounded event alphabet. PostgreSQL retains at most 4,096 observations per obligation and serializes writes on the mission row. The database path also reads the manifest. No hard real-time latency, reliable third-party clock, independent organization, complete event capture, or exactly-once effect is guaranteed. If events can arrive out of order, order and authenticate them upstream. A stream processor with explicit synchronization semantics is preferable for multiple clocks.

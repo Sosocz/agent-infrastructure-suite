@@ -1,0 +1,1707 @@
+[
+  {
+    "categorie": "moteur",
+    "element": "Coverage",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Coverage → Verify / Audit",
+    "fonction_initiale": "Compter les obligations attestées uniques, les omissions et les critiques, avec couverture brute et pondérée.",
+    "code": "backend/engines/coverage.py::coverage; backend/modules/agent_coverage.py::coverage_report",
+    "algorithme": "Intersection et déduplication d’identifiants, sommes pondérées et bornes par état.",
+    "validation": "tests/test_math.py::test_ten_thousand_obligations; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+    "limitation": "Mesure les preuves acceptées selon le manifeste. La compréhension et la vérité externe restent hors de cette mesure.",
+    "id": 1,
+    "hypotheses": "Obligations identifiables, poids entiers, observateur fiable",
+    "reste": "Tester la concordance des journaux terrain",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/coverage/events",
+      "/v1/coverage/jobs",
+      "/v1/coverage/jobs/{id}",
+      "/v1/coverage/jobs/{id}/close",
+      "/v1/coverage/jobs/{id}/discrepancies",
+      "/v1/coverage/jobs/{id}/missing"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/coverage.py::coverage": true,
+      "backend/modules/agent_coverage.py::coverage_report": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_math.py": 4
+    },
+    "performance": {
+      "p50_ns": 952900,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/engines/coverage.py::coverage": 9,
+      "backend/modules/agent_coverage.py::coverage_report": 14
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "backend/modules/agent_coverage.py": "e4e1c5fac9724a4c38f99bbec75d205ec8649535e987aa004fa510d0bf2eea65"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/operations.json"
+  },
+  {
+    "categorie": "moteur",
+    "element": "Contract",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Contract → Verify / Audit",
+    "fonction_initiale": "Figer seuil, format, délai, budget et revue technique avant exécution puis expliquer les violations.",
+    "code": "backend/engines/contract.py::verdict; backend/modules/agent_contract.py::create_contract",
+    "algorithme": "Prédicats de conformité, comparaison exacte de ratios et conditions critiques.",
+    "validation": "tests/test_math.py::test_contract_does_not_round_to_pass_or_accept_unsettled_budget; tests/api/test_policy.py",
+    "limitation": "Le verdict porte sur les événements déclarés. Le système exécutant l’effet doit faire respecter ses permissions.",
+    "id": 2,
+    "hypotheses": "Clauses figées avant mission et valeurs définitives à clôture",
+    "reste": "Vérifier les clauses du premier client pilote",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/contracts",
+      "/v1/contracts/missions",
+      "/v1/contracts/{id}/audit",
+      "/v1/contracts/{id}/audit/start",
+      "/v1/contracts/{id}/report",
+      "/v1/contracts/{id}/validate",
+      "/v1/contracts/{id}/violations"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/contract.py::verdict": true,
+      "backend/modules/agent_contract.py::create_contract": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_math.py": 4,
+      "tests/api/test_policy.py": 8
+    },
+    "performance": {
+      "p50_ns": 4200300,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/engines/contract.py::verdict": 16,
+      "backend/modules/agent_contract.py::create_contract": 85
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/contract.py": "f20c6c38d6445756b87859f15a5ce536d4819f1ea8214e0f1f1ca9a13ca4ea7f",
+      "backend/modules/agent_contract.py": "cc212f57988181bfae7200d49492777b2a691799b02cc49e34e1a3da9d8b54a4"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "moteur",
+    "element": "Economics",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Economics → Topology pour la planification",
+    "fonction_initiale": "Imputer les coûts par mission et tentative, distinguer estimation et facture, comparer le coût par résultat validé.",
+    "code": "backend/engines/economics.py::ledger; backend/engines/economics.py::unit_cost; backend/modules/agent_economics.py::cost_report; backend/modules/agent_economics.py::reserve_credits; backend/modules/agent_economics.py::rebuild_reservations; backend/modules/agent_economics.py::mark_bound_attempt",
+    "algorithme": "Réconciliation déterministe par clés de charge, montants entiers en micros et ratio exact.",
+    "validation": "tests/test_math.py::test_billed_supersedes_estimate_in_either_order; tests/api/test_sdk_products.py",
+    "limitation": "Exhaustivité conditionnée aux charges saisies et aux sources de facturation.",
+    "id": 3,
+    "hypotheses": "Sources comptables déclarées et événements complets",
+    "reste": "Rapprocher avec une facture réelle sous autorisation",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/economics/budgets",
+      "/v1/economics/compare",
+      "/v1/economics/events",
+      "/v1/economics/forecast",
+      "/v1/economics/jobs/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/economics.py::ledger": true,
+      "backend/engines/economics.py::unit_cost": true,
+      "backend/modules/agent_economics.py::cost_report": true,
+      "backend/modules/agent_economics.py::reserve_credits": true,
+      "backend/modules/agent_economics.py::rebuild_reservations": true,
+      "backend/modules/agent_economics.py::mark_bound_attempt": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_math.py": 4,
+      "tests/api/test_sdk_products.py": 3
+    },
+    "performance": {
+      "p50_ns": 1708200,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/engines/economics.py::ledger": 17,
+      "backend/engines/economics.py::unit_cost": 7,
+      "backend/modules/agent_economics.py::cost_report": 33,
+      "backend/modules/agent_economics.py::reserve_credits": 229,
+      "backend/modules/agent_economics.py::rebuild_reservations": 455,
+      "backend/modules/agent_economics.py::mark_bound_attempt": 319
+    },
+    "preuves_c3": {
+      "tests/api/test_sdk_products.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/scope.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/economics.py": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59",
+      "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "extension_t73": "Local read-only qualification or operator-controlled test infrastructure. Existing maturity retained. See research/integration/astra-c1 and docs/qualification.md."
+  },
+  {
+    "categorie": "moteur",
+    "element": "FailureBank",
+    "etat": "implémenté",
+    "produit_commercial": "FailureBank",
+    "fonction_initiale": "Index des échecs et résolutions vérifiées avec compatibilité d’environnement et risque par cohorte.",
+    "code": "backend/modules/failure_bank.py::compatible; backend/modules/failure_bank.py::search; backend/engines/failures.py::rank; backend/engines/failures.py::risk",
+    "algorithme": "Filtre de compatibilité, recouvrement lexical, intervalle de Wilson si dénominateur disponible.",
+    "validation": "tests/api/test_modules.py::test_failure_bank; tests/test_secondary_properties.py::test_p20_to_p22_wilson_contraction",
+    "limitation": "Le registre seul ne révèle pas le taux d’échec. La comparaison dépend du choix de cohorte et des observations.",
+    "id": 4,
+    "hypotheses": "Dénominateur exhaustif et cohorte stable pour les taux",
+    "reste": "Mesurer sélection et dérive sur traces indépendantes",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/failures",
+      "/v1/failures/attempts",
+      "/v1/failures/cohorts/{id}",
+      "/v1/failures/compatibility",
+      "/v1/failures/search",
+      "/v1/failures/statistics",
+      "/v1/failures/{id}/resolution"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/failure_bank.py::compatible": true,
+      "backend/modules/failure_bank.py::search": true,
+      "backend/engines/failures.py::rank": true,
+      "backend/engines/failures.py::risk": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_secondary_properties.py": 6,
+      "tests/api/test_modules.py": 10
+    },
+    "performance": {
+      "p50_ns": 1353700,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/modules/failure_bank.py::compatible": 42,
+      "backend/modules/failure_bank.py::search": 88,
+      "backend/engines/failures.py::rank": 19,
+      "backend/engines/failures.py::risk": 49
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/failures.py": "25bf612dcfc9e31e87c2452b032210c37f2efe1b3cf5034ce770f252e8bce32e",
+      "backend/modules/failure_bank.py": "fa07ee1344a8564470bada0c20e15109fa92a1be50f8ffffa381e1207f419a81"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "moteur",
+    "element": "Transfer",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Transfer",
+    "fonction_initiale": "Exporter une reprise portable avec objectifs, artefacts, permissions séparées et fermeture des prérequis réutilisables.",
+    "code": "integrations/transfer/capture.py::capture; backend/modules/transfer.py::recheck; backend/engines/transfers.py::revalidate; integrations/transfer/evidence.py::consume; integrations/transfer/resume.py::run_index; integrations/transfer/resume.py::resume; integrations/transfer/resume.py::resume_index",
+    "algorithme": "SHA-256, tri topologique, invalidation des descendants, sélection d’indices sous budget par CP-SAT pour les paquets de preuves.",
+    "validation": "tests/api/test_capture.py; tests/api/test_transfer_evidence.py; research/commercial/t70/README.md; tests/api/test_transfer_resume.py; research/finalization/c3/test_runner.py",
+    "limitation": "Reprise automatique validée pour le seul indexeur texte fermé sur snapshot immuable. Sans source de couverture fiable, abstention. Un tiers peut mentir sur une trace.",
+    "id": 5,
+    "hypotheses": "Provenance complète, snapshot et autorisations fraîches",
+    "reste": "Étendre seulement aux exécutants dont les lectures peuvent être attestées. Mesurer des missions indépendantes.",
+    "maturite": "intégration locale fermée, revue technique C1",
+    "interfaces": [
+      "/v1/transfers",
+      "/v1/transfers/export",
+      "/v1/transfers/import",
+      "/v1/transfers/validate",
+      "/v1/transfers/{id}",
+      "/v1/transfers/{id}/revalidate"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "integrations/transfer/capture.py::capture": true,
+      "backend/modules/transfer.py::recheck": true,
+      "backend/engines/transfers.py::revalidate": true,
+      "integrations/transfer/evidence.py::consume": true,
+      "integrations/transfer/resume.py::run_index": true,
+      "integrations/transfer/resume.py::resume": true,
+      "integrations/transfer/resume.py::resume_index": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_capture.py": 7,
+      "tests/api/test_transfer_evidence.py": 2
+    },
+    "performance": {
+      "p50_ms": 12.4337,
+      "preuve": "after.json",
+      "cas": "transfer1000"
+    },
+    "lignes_sources": {
+      "integrations/transfer/capture.py::capture": 97,
+      "backend/modules/transfer.py::recheck": 133,
+      "backend/engines/transfers.py::revalidate": 80,
+      "integrations/transfer/evidence.py::consume": 136,
+      "integrations/transfer/resume.py::run_index": 42,
+      "integrations/transfer/resume.py::resume": 103,
+      "integrations/transfer/resume.py::resume_index": 157
+    },
+    "preuves_c3": {
+      "research/finalization/c3/test_runner.py": {
+        "cas_distincts_du_fichier": 1,
+        "rapports": [
+          "c3/git.xml"
+        ]
+      },
+      "tests/api/test_capture.py": {
+        "cas_distincts_du_fichier": 6,
+        "rapports": [
+          "c3/git.xml"
+        ]
+      },
+      "tests/api/test_transfer_evidence.py": {
+        "cas_distincts_du_fichier": 2,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/api/test_transfer_resume.py": {
+        "cas_distincts_du_fichier": 13,
+        "rapports": [
+          "c3/regression.xml",
+          "c3/scope.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/transfer.py": "fc5371cb3c4daf7cb0da2f9fbb83ec7af09dd5ec912fb81a282e35a62a8d11fe",
+      "integrations/transfer/capture.py": "0dac5b3d6c53ab25309b4edacddb3f9e2c4056aad89be61344523cc5c8758167",
+      "integrations/transfer/evidence.py": "9e964acd99d3a3eb80f63398e7cafbbfd52bcce750d1d254f22940638b157fed",
+      "integrations/transfer/resume.py": "e27d2ab470a694450b5d1764ad868d4c53dbbb366f589af4a0166068d564b39b"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/paired.jsonl"
+  },
+  {
+    "categorie": "moteur",
+    "element": "Dataset Passport",
+    "etat": "implémenté",
+    "produit_commercial": "Dataset Passport → Independence pour la provenance",
+    "fonction_initiale": "Conserver sources, licences déclarées, données sensibles signalées, versions, transformations et preuves d’intégrité.",
+    "code": "backend/modules/passports.py::passport; backend/modules/passports.py::verify_block; backend/engines/datasets.py::Stream",
+    "algorithme": "SHA-256 par bloc, arbre de Merkle et preuve de branche.",
+    "validation": "tests/api/test_modules.py::test_dataset_passport; tests/test_secondary_properties.py::test_p26_to_p30_merkle_boundaries",
+    "limitation": "L’empreinte établit l’intégrité des octets. Les droits et la provenance déclarée nécessitent leurs propres preuves.",
+    "id": 6,
+    "hypotheses": "Racine de confiance et découpage compatible",
+    "reste": "Vérifier les droits sur les jeux distribués",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/datasets",
+      "/v1/datasets/fingerprint-stream",
+      "/v1/datasets/register",
+      "/v1/datasets/{id}/lineage",
+      "/v1/datasets/{id}/passport",
+      "/v1/datasets/{id}/verify",
+      "/v1/datasets/{id}/verify-block",
+      "/v1/datasets/{id}/versions"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/passports.py::passport": true,
+      "backend/modules/passports.py::verify_block": true,
+      "backend/engines/datasets.py::Stream": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_secondary_properties.py": 6,
+      "tests/api/test_modules.py": 10
+    },
+    "performance": {
+      "p50_ns": 1531200,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/modules/passports.py::passport": 124,
+      "backend/modules/passports.py::verify_block": 150,
+      "backend/engines/datasets.py::Stream": 48
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/datasets.py": "7df98f858289c2d12f522cf614b55fd4f14ed7e90999cd19b7da4bb8ba6300b6",
+      "backend/modules/passports.py": "acfe96ce463d2adb314eb6bbd88df2abd6094e1f532d03e937badd8d93db03ff"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "moteur",
+    "element": "Experiment Vault",
+    "etat": "partiel",
+    "produit_commercial": "Experiment Vault",
+    "fonction_initiale": "Archiver un manifeste scientifique complet et rejouer les expériences pour comparer les résultats.",
+    "code": "backend/modules/vault.py::manifest; backend/modules/vault.py::comparison; backend/engines/experiments.py::compare",
+    "algorithme": "Égalité des résultats déterministes et seuils numériques absolus ou relatifs.",
+    "validation": "tests/api/test_modules.py::test_vault; tests/test_secondary_properties.py::test_p38_to_p40_symmetry",
+    "limitation": "Le code compare des résultats fournis. Le rejeu autonome de l’environnement complet et l’inférence sur répétitions restent ouverts.",
+    "id": 7,
+    "hypotheses": "Entrées comparables et tolérances préétablies",
+    "reste": "Reproduire l’environnement et traiter l’équivalence stochastique",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/experiments",
+      "/v1/experiments/{id}/artifacts",
+      "/v1/experiments/{id}/compare",
+      "/v1/experiments/{id}/manifest",
+      "/v1/experiments/{id}/metrics"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/vault.py::manifest": true,
+      "backend/modules/vault.py::comparison": true,
+      "backend/engines/experiments.py::compare": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_secondary_properties.py": 6,
+      "tests/api/test_modules.py": 10
+    },
+    "performance": {
+      "p50_ns": 759500,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/modules/vault.py::manifest": 131,
+      "backend/modules/vault.py::comparison": 86,
+      "backend/engines/experiments.py::compare": 17
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/experiments.py": "650ee65c296e55a943e9b8a19a31aa42c06394b629df31cfb83e35b1aff47b67",
+      "backend/modules/vault.py": "b2ffa7aaf5ffb7cc47379932f74d6862536907abe02737b3a1b2e0a0898b74d7"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "moteur",
+    "element": "Knowledge Expiration",
+    "etat": "implémenté",
+    "produit_commercial": "Knowledge Expiration → Transfer pour la revalidation",
+    "fonction_initiale": "Versionner les sources, expirer au TTL et consulter ou invalider l’historique temporel.",
+    "code": "backend/modules/expiration.py::historical; backend/modules/expiration.py::evaluate; backend/engines/knowledge.py::as_of",
+    "algorithme": "Intervalles temporels, TTL et décroissance exponentielle facultative.",
+    "validation": "tests/api/test_expiration_history.py; tests/test_secondary_properties.py::test_p43_to_p47_timezones_and_decay",
+    "limitation": "La fraîcheur dépend des versions et dates enregistrées. Une source fraîche peut rester fausse.",
+    "id": 8,
+    "hypotheses": "Temps de validité et d’enregistrement fiables",
+    "reste": "Mesurer la fraîcheur sur sources externes",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/knowledge",
+      "/v1/knowledge/expired",
+      "/v1/knowledge/{id}/as-of",
+      "/v1/knowledge/{id}/history",
+      "/v1/knowledge/{id}/invalidate",
+      "/v1/knowledge/{id}/refresh",
+      "/v1/knowledge/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/expiration.py::historical": true,
+      "backend/modules/expiration.py::evaluate": true,
+      "backend/engines/knowledge.py::as_of": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_expiration_history.py": 1,
+      "tests/test_secondary_properties.py": 6
+    },
+    "performance": {
+      "p50_ns": 1933000,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/modules/expiration.py::historical": 168,
+      "backend/modules/expiration.py::evaluate": 53,
+      "backend/engines/knowledge.py::as_of": 54
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/knowledge.py": "68a8ea846d6f46e366a0fd62f61a49aeb686be34d7a5fe7c094f25f45186f823",
+      "backend/modules/expiration.py": "c167ddffb7ce50df4ab01843be89e9577e806c66c9aeeaf12e8ce981febb46a6"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Execution Passport",
+    "etat": "partiel",
+    "produit_commercial": "Verify / Contract",
+    "fonction_initiale": "Relier intention, approbation, dispatch, issue et provenance au reçu d’exécution versionné.",
+    "code": "backend/modules/runtime.py::observe; backend/modules/certification.py::export_certificate; backend/attestations.py::sign; backend/modules/runtime.py::dispatch_once; integrations/verify/cooperative.py::Connector; backend/modules/runtime.py::reconcile",
+    "algorithme": "Journal d’événements ordonnés et enveloppe DSSE avec Ed25519 pour les certificats.",
+    "validation": "tests/api/test_verify_runtime.py; tests/api/test_signed.py; tests/api/test_t72_provider.py; tests/independent/test_t72_c2_verify.py",
+    "limitation": "Preuve signée par fournisseur factice. La réalité de l’effet reste conditionnée à la fidélité de la source.",
+    "id": 9,
+    "hypotheses": "Horloge serveur et fournisseur authentifié",
+    "reste": "Valider les registres et la réconciliation chez un fournisseur autorisé.",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/verify/observe",
+      "/v1/verify/prepare",
+      "/v1/verify/runtime/{job}/observe",
+      "/v1/verify/runtime/{job}/status",
+      "/v1/verify/{id}/certificate",
+      "/v1/verify/{id}/check",
+      "/v1/verify/{id}/finalize",
+      "/v1/verify/{id}/revoke",
+      "/v1/verify/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/runtime.py::observe": true,
+      "backend/modules/certification.py::export_certificate": true,
+      "backend/attestations.py::sign": true,
+      "backend/modules/runtime.py::dispatch_once": true,
+      "integrations/verify/cooperative.py::Connector": true,
+      "backend/modules/runtime.py::reconcile": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_signed.py": 7,
+      "tests/api/test_verify_runtime.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/runtime.py::observe": 98,
+      "backend/modules/certification.py::export_certificate": 332,
+      "backend/attestations.py::sign": 281,
+      "backend/modules/runtime.py::dispatch_once": 344,
+      "integrations/verify/cooperative.py::Connector": 20,
+      "backend/modules/runtime.py::reconcile": 323
+    },
+    "preuves_c3": {
+      "tests/api/test_t72_provider.py": {
+        "cas_distincts_du_fichier": 9,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/api/test_verify_runtime.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/independent/test_t72_c2_verify.py": {
+        "cas_distincts_du_fichier": 9,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+      "backend/modules/certification.py": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+      "integrations/verify/cooperative.py": "3fb1a5fbf1058a6f3ed73c4c6236d51988b825aa43a8e5d231053fcd15640e9f"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Topology",
+    "etat": "implémenté",
+    "produit_commercial": "Topology, extension Sync / Economics",
+    "fonction_initiale": "Optimiser l’affectation des tâches sous précédences, budget, échéance et capacité.",
+    "code": "backend/modules/analysis.py::schedule; backend/engines/topology.py::solve; backend/modules/analysis.py::fixed_risk; backend/engines/topology.py::pareto",
+    "algorithme": "CP-SAT avec intervalles optionnels, précédence et non-chevauchement. Coupe pondérée par flot maximal pour le risque d’une architecture fixe. Balayage à échéance décroissante avec preuve de complétude conditionnelle.",
+    "validation": "tests/independent/test_topology.py; research/validation/t66.md; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+    "limitation": "Performances déclarées, capacité unitaire et solveur borné. Aucun gain monétaire réel validé sur T70.",
+    "id": 10,
+    "hypotheses": "Coûts et durées entiers déclarés, capacité unitaire",
+    "reste": "Recalibrer les durées sous contention. Tous les délais ultra-courts du pilote sont dépassés.",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/topology/fixed-risk",
+      "/v1/topology/solve",
+      "/v1/topology/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/analysis.py::schedule": true,
+      "backend/engines/topology.py::solve": true,
+      "backend/modules/analysis.py::fixed_risk": true,
+      "backend/engines/topology.py::pareto": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_topology.py": 4
+    },
+    "performance": {
+      "p50_ms": 5.5034,
+      "preuve": "after.json",
+      "cas": "topology"
+    },
+    "lignes_sources": {
+      "backend/modules/analysis.py::schedule": 126,
+      "backend/engines/topology.py::solve": 228,
+      "backend/modules/analysis.py::fixed_risk": 57,
+      "backend/engines/topology.py::pareto": 344
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+      "backend/modules/analysis.py": "e689ab46cfdac3c1c0424253257e81346fba687c86dc89649eab60f86490ac9b"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/operations.json"
+  },
+  {
+    "categorie": "concept",
+    "element": "Independence",
+    "etat": "implémenté",
+    "produit_commercial": "Independence, extension Dataset Passport / Verify / Audit",
+    "fonction_initiale": "Tracer les origines communes et compter des preuves disjointes sur les sources connues.",
+    "code": "backend/modules/analysis.py::analyze; backend/engines/independence.py::disjoint",
+    "algorithme": "Fermeture de provenance, set packing, programmation par masques bornée et témoin de transversal.",
+    "validation": "tests/independent/test_cover.py; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+    "limitation": "Disjonction des origines déclarées seulement. Les dépendances non observées et la corrélation des erreurs restent indéterminées.",
+    "id": 11,
+    "hypotheses": "Graphe de provenance complet et sans cycle",
+    "reste": "Faire annoter les causes communes sur dossiers externes indépendants.",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/independence/analyze",
+      "/v1/independence/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/analysis.py::analyze": true,
+      "backend/engines/independence.py::disjoint": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_cover.py": 3
+    },
+    "performance": {
+      "p50_ms": 4.3225,
+      "preuve": "after.json",
+      "cas": "independence1000"
+    },
+    "lignes_sources": {
+      "backend/modules/analysis.py::analyze": 115,
+      "backend/engines/independence.py::disjoint": 105
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+      "backend/modules/analysis.py": "e689ab46cfdac3c1c0424253257e81346fba687c86dc89649eab60f86490ac9b"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/operations.json"
+  },
+  {
+    "categorie": "concept",
+    "element": "Error Propagation",
+    "etat": "fusionné",
+    "produit_commercial": "Transfer / Independence",
+    "fonction_initiale": "Tracer les effets en aval d’une entrée changée ou d’une source défaillante.",
+    "code": "backend/engines/transfers.py::descendants; backend/engines/independence.py::analyze",
+    "algorithme": "Accessibilité dans un DAG et fermeture transitive sur les descendants.",
+    "validation": "tests/api/test_capture.py::test_transitive_invalidation_preserves_independent_branch; tests/api/test_analysis.py::test_analysis_independence",
+    "limitation": "Propagation structurelle déclarée. Les corrélations et l’amplification des erreurs demandent des hypothèses supplémentaires.",
+    "id": 12,
+    "hypotheses": "Toutes les dépendances influentes connues",
+    "reste": "Tester la propagation sur des graphes versionnés réels",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/transfers",
+      "/v1/transfers/export",
+      "/v1/transfers/import",
+      "/v1/transfers/validate",
+      "/v1/transfers/{id}",
+      "/v1/transfers/{id}/revalidate"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/transfers.py::descendants": true,
+      "backend/engines/independence.py::analyze": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_capture.py": 7,
+      "tests/api/test_analysis.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/engines/transfers.py::descendants": 57,
+      "backend/engines/independence.py::analyze": 155
+    },
+    "preuves_c3": {
+      "tests/api/test_capture.py": {
+        "cas_distincts_du_fichier": 6,
+        "rapports": [
+          "c3/git.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Context Loss",
+    "etat": "partiel",
+    "produit_commercial": "Transfer / Verify",
+    "fonction_initiale": "Mesurer les obligations de contexte couvertes et préserver les preuves nécessaires à la reprise.",
+    "code": "integrations/transfer/evidence.py::prepare; integrations/transfer/evidence.py::Packet.check; backend/engines/coverage.py::coverage; integrations/transfer/resume.py::resume",
+    "algorithme": "Clôtures ancestrales et sélection pondérée sous budget. Couverture par objectif déclaré.",
+    "validation": "tests/api/test_transfer_evidence.py; research/validation/c3-continuity.md; tests/api/test_transfer_resume.py",
+    "limitation": "La suffisance porte sur le catalogue déclaré. Les petites évaluations locales ne couvrent pas la perte sémantique générale.",
+    "id": 13,
+    "hypotheses": "Objectifs et alternatives préengagés",
+    "reste": "Tester un budget fixe sur des missions terrain. Égalité des tokens locaux sur 12 paires.",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/transfers",
+      "/v1/transfers/export",
+      "/v1/transfers/import",
+      "/v1/transfers/validate",
+      "/v1/transfers/{id}",
+      "/v1/transfers/{id}/revalidate"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "integrations/transfer/evidence.py::prepare": true,
+      "integrations/transfer/evidence.py::Packet": true,
+      "backend/engines/coverage.py::coverage": true,
+      "integrations/transfer/resume.py::resume": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_transfer_evidence.py": 2
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "integrations/transfer/evidence.py::prepare": 208,
+      "integrations/transfer/evidence.py::Packet": 125,
+      "backend/engines/coverage.py::coverage": 9,
+      "integrations/transfer/resume.py::resume": 103
+    },
+    "preuves_c3": {
+      "tests/api/test_transfer_evidence.py": {
+        "cas_distincts_du_fichier": 2,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/api/test_transfer_resume.py": {
+        "cas_distincts_du_fichier": 13,
+        "rapports": [
+          "c3/regression.xml",
+          "c3/scope.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "integrations/transfer/evidence.py": "9e964acd99d3a3eb80f63398e7cafbbfd52bcce750d1d254f22940638b157fed",
+      "integrations/transfer/resume.py": "e27d2ab470a694450b5d1764ad868d4c53dbbb366f589af4a0166068d564b39b"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/paired.jsonl"
+  },
+  {
+    "categorie": "concept",
+    "element": "Deduplication",
+    "etat": "fusionné",
+    "produit_commercial": "Sync / Transfer / Coverage",
+    "fonction_initiale": "Éviter le double comptage, le doublon de reprise et le rejeu de la même commande.",
+    "code": "backend/modules/sync.py::mutate; backend/engines/coverage.py::coverage; backend/engines/transfers.py::revalidate",
+    "algorithme": "Clé de requête et comparaison d’empreinte, ensembles d’identifiants, contrôle des reçus.",
+    "validation": "tests/independent/test_release_v6.py; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+    "limitation": "Identités et périmètre définis. Les effets externes exigent leur propre idempotence.",
+    "id": 14,
+    "hypotheses": "Identifiant stable et charge identique",
+    "reste": "Rapprocher les appels à effets externes des reçus",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/sync",
+      "/v1/sync/{workspace}/inbox",
+      "/v1/sync/{workspace}/members",
+      "/v1/sync/{workspace}/messages",
+      "/v1/sync/{workspace}/reservations",
+      "/v1/sync/{workspace}/tasks",
+      "/v1/sync/{workspace}/tasks/{task}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/sync.py::mutate": true,
+      "backend/engines/coverage.py::coverage": true,
+      "backend/engines/transfers.py::revalidate": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_math.py": 4,
+      "tests/independent/test_release_v6.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/sync.py::mutate": 492,
+      "backend/engines/coverage.py::coverage": 9,
+      "backend/engines/transfers.py::revalidate": 80
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Temporal Verification",
+    "etat": "partiel",
+    "produit_commercial": "Verify",
+    "fonction_initiale": "Surveiller si l’approbation précède le dispatch, respecter l’échéance et réconcilier l’issue.",
+    "code": "backend/modules/runtime.py::advance; backend/modules/runtime.py::observe; backend/modules/runtime.py::reserve_send",
+    "algorithme": "Automate à état borné, séquence contiguë, fenêtre semi-ouverte et violation persistante.",
+    "validation": "tests/api/test_verify_runtime.py; tests/independent/test_runtime_v6.py; tests/api/test_t72_provider.py",
+    "limitation": "Préfixe passif et réservation préventive interne, sans garantie sur les opérations émises hors connecteur.",
+    "id": 15,
+    "hypotheses": "Préfixe ordonné et échéance de l’autorisation",
+    "reste": "Déterminer les bornes d’horloge et de rétention avec le fournisseur.",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/verify/observe",
+      "/v1/verify/prepare",
+      "/v1/verify/runtime/{job}/observe",
+      "/v1/verify/runtime/{job}/status",
+      "/v1/verify/{id}/certificate",
+      "/v1/verify/{id}/check",
+      "/v1/verify/{id}/finalize",
+      "/v1/verify/{id}/revoke",
+      "/v1/verify/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/runtime.py::advance": true,
+      "backend/modules/runtime.py::observe": true,
+      "backend/modules/runtime.py::reserve_send": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_verify_runtime.py": 3,
+      "tests/independent/test_runtime_v6.py": 1
+    },
+    "performance": {
+      "p50_ms": 0.0017,
+      "preuve": "after.json",
+      "cas": "verify"
+    },
+    "lignes_sources": {
+      "backend/modules/runtime.py::advance": 58,
+      "backend/modules/runtime.py::observe": 98,
+      "backend/modules/runtime.py::reserve_send": 285
+    },
+    "preuves_c3": {
+      "tests/api/test_t72_provider.py": {
+        "cas_distincts_du_fichier": 9,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/api/test_verify_runtime.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Memory Contradiction",
+    "etat": "partiel",
+    "produit_commercial": "Knowledge Expiration / Verify",
+    "fonction_initiale": "Détecter des faits structurés incompatibles et raisonner sur leurs périodes de validité.",
+    "code": "backend/engines/knowledge.py::as_of; backend/engines/coverage.py::coverage; backend/modules/runtime.py::advance",
+    "algorithme": "Filtrage bitemporel et règles locales de contradiction ou d’ambiguïté.",
+    "validation": "tests/api/test_expiration_history.py; tests/api/test_verify_runtime.py",
+    "limitation": "Les contrôles couvrent l’historique d’une source et des contradictions spécialisées. La réconciliation générique d’une mémoire multisource reste ouverte.",
+    "id": 16,
+    "hypotheses": "Versions et assertions horodatées",
+    "reste": "Établir une politique de résolution intersources",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/knowledge",
+      "/v1/knowledge/expired",
+      "/v1/knowledge/{id}/as-of",
+      "/v1/knowledge/{id}/history",
+      "/v1/knowledge/{id}/invalidate",
+      "/v1/knowledge/{id}/refresh",
+      "/v1/knowledge/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/knowledge.py::as_of": true,
+      "backend/engines/coverage.py::coverage": true,
+      "backend/modules/runtime.py::advance": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_expiration_history.py": 1,
+      "tests/api/test_verify_runtime.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/engines/knowledge.py::as_of": 54,
+      "backend/engines/coverage.py::coverage": 9,
+      "backend/modules/runtime.py::advance": 58
+    },
+    "preuves_c3": {
+      "tests/api/test_verify_runtime.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+      "backend/engines/knowledge.py": "68a8ea846d6f46e366a0fd62f61a49aeb686be34d7a5fe7c094f25f45186f823",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Uncertainty",
+    "etat": "fusionné",
+    "produit_commercial": "Audit / Trust",
+    "fonction_initiale": "Distinguer preuve, risque statistique, estimation et état inconnu.",
+    "code": "backend/sampling.py::state; backend/engines/audit.py::ppr_certifies; backend/engines/trust.py::assess",
+    "algorithme": "Audit séquentiel sur population finie, rapports prédictifs a priori/a posteriori et logique trivalente.",
+    "validation": "tests/test_r15_audit.py; tests/independent/test_sampling_oracle.py; tests/test_trust.py; tests/independent/test_t72_c2_sampling.py; tests/independent/test_t72_c2_campaign.py",
+    "limitation": "Les garanties dépendent du protocole et de la population. Aucun score universel de confiance.",
+    "id": 17,
+    "hypotheses": "Population gelée et verdicts fiables",
+    "reste": "Calibrer les verdicts et garantir une identité stable de lot.",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/audit/observe",
+      "/v1/audit/prepare",
+      "/v1/audit/{id}/certificate",
+      "/v1/audit/{id}/check",
+      "/v1/audit/{id}/finalize",
+      "/v1/audit/{id}/revoke",
+      "/v1/audit/{id}/start",
+      "/v1/audit/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/sampling.py::state": true,
+      "backend/engines/audit.py::ppr_certifies": true,
+      "backend/engines/trust.py::assess": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_sampling_oracle.py": 12,
+      "tests/test_trust.py": 9,
+      "tests/test_r15_audit.py": 6
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/sampling.py::state": 80,
+      "backend/engines/audit.py::ppr_certifies": 76,
+      "backend/engines/trust.py::assess": 20
+    },
+    "preuves_c3": {
+      "tests/independent/test_t72_c2_campaign.py": {
+        "cas_distincts_du_fichier": 4,
+        "rapports": [
+          "c3/cross.xml"
+        ]
+      },
+      "tests/independent/test_t72_c2_sampling.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/cross.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/audit.py": "423877c08c0d7c7465d10dc82c47b034b70b59e2932eaa068be1fa9488b14851",
+      "backend/engines/trust.py": "ffa4578abeaeafc41d1fc9194681b316b27e3fceedc24fc9fd20efb34b027768",
+      "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/operations.json"
+  },
+  {
+    "categorie": "concept",
+    "element": "Conflict",
+    "etat": "fusionné",
+    "produit_commercial": "Sync / Transfer",
+    "fonction_initiale": "Prévenir les collisions de révisions et de ressources et signaler les reprises incompatibles.",
+    "code": "backend/modules/sync.py::reserve; backend/modules/sync.py::release; backend/modules/sync.py::assert_live; backend/engines/transfers.py::revalidate",
+    "algorithme": "Verrous PostgreSQL, baux, versions et jetons d’époque.",
+    "validation": "tests/api/test_sync_team.py; tests/independent/test_sync_fencing.py; tests/api/test_agent_team_continuity.py",
+    "limitation": "Protection pour les clients et ressources qui respectent la réservation. Les conflits sémantiques entre sorties restent à traiter.",
+    "id": 18,
+    "hypotheses": "Tous les écrivains respectent les epochs",
+    "reste": "Mesurer le coût humain des collisions sur missions réelles.",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/sync",
+      "/v1/sync/{workspace}/inbox",
+      "/v1/sync/{workspace}/members",
+      "/v1/sync/{workspace}/messages",
+      "/v1/sync/{workspace}/reservations",
+      "/v1/sync/{workspace}/tasks",
+      "/v1/sync/{workspace}/tasks/{task}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/sync.py::reserve": true,
+      "backend/modules/sync.py::release": true,
+      "backend/modules/sync.py::assert_live": true,
+      "backend/engines/transfers.py::revalidate": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_sync_fencing.py": 1,
+      "tests/api/test_sync_team.py": 5
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/sync.py::reserve": 229,
+      "backend/modules/sync.py::release": 276,
+      "backend/modules/sync.py::assert_live": 338,
+      "backend/engines/transfers.py::revalidate": 80
+    },
+    "preuves_c3": {
+      "tests/api/test_agent_team_continuity.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/cross.xml",
+          "c3/regression.xml"
+        ]
+      },
+      "tests/api/test_sync_team.py": {
+        "cas_distincts_du_fichier": 5,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/independent/test_sync_fencing.py": {
+        "cas_distincts_du_fichier": 1,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/races.jsonl"
+  },
+  {
+    "categorie": "concept",
+    "element": "Forecast",
+    "etat": "fusionné",
+    "produit_commercial": "Agent Economics",
+    "fonction_initiale": "Projeter la dépense d’un volume futur de missions à partir des coûts observés.",
+    "code": "backend/modules/agent_economics.py::forecast",
+    "algorithme": "Moyenne des 100 dernières missions réglées au maximum, multipliée par le volume, arrondie en micros.",
+    "validation": "tests/api/test_sdk_products.py; route contrôlée dans le code, aucune validation prédictive hors échantillon identifiée",
+    "limitation": "Pas d’intervalle prédictif ni correction du mélange de tâches ou de la dérive.",
+    "id": 19,
+    "hypotheses": "Historique de missions soldées représentatif",
+    "reste": "Mesurer l’erreur hors échantillon",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/economics/budgets",
+      "/v1/economics/compare",
+      "/v1/economics/events",
+      "/v1/economics/forecast",
+      "/v1/economics/jobs/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/agent_economics.py::forecast": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_sdk_products.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/agent_economics.py::forecast": 89
+    },
+    "preuves_c3": {
+      "tests/api/test_sdk_products.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/scope.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Reversibility",
+    "etat": "partiel",
+    "produit_commercial": "Verify / Sync / Transfer",
+    "fonction_initiale": "Distinguer annulation avant envoi, effet inconnu et compensation effectivement constatée.",
+    "code": "backend/modules/runtime.py::advance; backend/engines/transfers.py::revalidate; backend/modules/runtime.py::approve",
+    "algorithme": "Transitions cancel, timeout, outcome et exclusion des effets externes de la réutilisation.",
+    "validation": "tests/api/test_verify_runtime.py; tests/api/test_c3_effect_boundary.py",
+    "limitation": "Une compensation exige une opération distincte. La possibilité matérielle d’annuler dépend du fournisseur.",
+    "id": 20,
+    "hypotheses": "Nouvelle autorisation pour chaque compensation",
+    "reste": "Documenter les compensations possibles par fournisseur",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/verify/observe",
+      "/v1/verify/prepare",
+      "/v1/verify/runtime/{job}/observe",
+      "/v1/verify/runtime/{job}/status",
+      "/v1/verify/{id}/certificate",
+      "/v1/verify/{id}/check",
+      "/v1/verify/{id}/finalize",
+      "/v1/verify/{id}/revoke",
+      "/v1/verify/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/runtime.py::advance": true,
+      "backend/engines/transfers.py::revalidate": true,
+      "backend/modules/runtime.py::approve": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_c3_effect_boundary.py": 1,
+      "tests/api/test_verify_runtime.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/runtime.py::advance": 58,
+      "backend/engines/transfers.py::revalidate": 80,
+      "backend/modules/runtime.py::approve": 187
+    },
+    "preuves_c3": {
+      "tests/api/test_verify_runtime.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Dependency",
+    "etat": "fusionné",
+    "produit_commercial": "Transfer / Sync / Topology",
+    "fonction_initiale": "Rendre explicites les prérequis et empêcher une reprise ou un plan incohérent.",
+    "code": "backend/engines/transfers.py::plan; backend/modules/sync.py::transition; backend/engines/topology.py::solve",
+    "algorithme": "Tri topologique, rejet de cycles et précédences du solveur.",
+    "validation": "tests/api/test_capture.py; tests/api/test_sync.py; tests/independent/test_topology.py; tests/api/test_transfer_resume.py",
+    "limitation": "Le graphe est fourni. Une dépendance implicite reste invisible.",
+    "id": 21,
+    "hypotheses": "DAG complet et états cohérents",
+    "reste": "Étendre la provenance à des lecteurs contrôlés indépendamment.",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/transfers",
+      "/v1/transfers/export",
+      "/v1/transfers/import",
+      "/v1/transfers/validate",
+      "/v1/transfers/{id}",
+      "/v1/transfers/{id}/revalidate"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/transfers.py::plan": true,
+      "backend/modules/sync.py::transition": true,
+      "backend/engines/topology.py::solve": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_capture.py": 7,
+      "tests/api/test_sync.py": 9,
+      "tests/independent/test_topology.py": 4
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/engines/transfers.py::plan": 6,
+      "backend/modules/sync.py::transition": 371,
+      "backend/engines/topology.py::solve": 228
+    },
+    "preuves_c3": {
+      "tests/api/test_capture.py": {
+        "cas_distincts_du_fichier": 6,
+        "rapports": [
+          "c3/git.xml"
+        ]
+      },
+      "tests/api/test_transfer_resume.py": {
+        "cas_distincts_du_fichier": 13,
+        "rapports": [
+          "c3/regression.xml",
+          "c3/scope.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+      "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Consensus",
+    "etat": "fusionné",
+    "produit_commercial": "Sync",
+    "fonction_initiale": "Coordonner les décisions concurrentes au moyen du stockage transactionnel partagé.",
+    "code": "backend/modules/sync.py::mutate; backend/modules/sync.py::transition",
+    "algorithme": "Arbitrage sérialisé par PostgreSQL, verrous et fencing.",
+    "validation": "tests/api/test_sync_team.py; tests/independent/test_tenant_transactions.py",
+    "limitation": "Coordination centralisée. Un consensus distribué tolérant des nœuds byzantins reste hors périmètre.",
+    "id": 22,
+    "hypotheses": "PostgreSQL central, identités et réviseur distincts",
+    "reste": "Délimiter les garanties de décision collective par contexte",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/sync",
+      "/v1/sync/{workspace}/inbox",
+      "/v1/sync/{workspace}/members",
+      "/v1/sync/{workspace}/messages",
+      "/v1/sync/{workspace}/reservations",
+      "/v1/sync/{workspace}/tasks",
+      "/v1/sync/{workspace}/tasks/{task}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/sync.py::mutate": true,
+      "backend/modules/sync.py::transition": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_tenant_transactions.py": 7,
+      "tests/api/test_sync_team.py": 5
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/sync.py::mutate": 492,
+      "backend/modules/sync.py::transition": 371
+    },
+    "preuves_c3": {
+      "tests/api/test_sync_team.py": {
+        "cas_distincts_du_fichier": 5,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Counterfactual",
+    "etat": "absent",
+    "produit_commercial": "Différé dans R5, aucun produit dédié",
+    "fonction_initiale": "Estimer ce qui se serait passé dans un scénario alternatif à partir d’hypothèses causales identifiables.",
+    "code": "Aucun moteur causal trouvé dans le périmètre. backend/modules/vault.py::compare compare des observations fournies.",
+    "algorithme": "Aucun algorithme causal commercial. Comparaison numérique observée dans Experiment Vault.",
+    "validation": "Aucune validation causale identifiée. Revue fondatrice dans R5 §7.",
+    "limitation": "Sans intervention, hypothèses d’identification et données appropriées, un résultat alternatif reste indéterminé.",
+    "id": 23,
+    "hypotheses": "Intervention définie, cohérence, positivité et échangeabilité ou randomisation",
+    "reste": "Obtenir données interventionnelles, mesure des confondeurs, horizon et estimand",
+    "maturite": "bloqué",
+    "interfaces": [],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/vault.py::compare": true
+    },
+    "tests_executés_par_fichier": {},
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/vault.py::compare": 136
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/modules/vault.py": "b2ffa7aaf5ffb7cc47379932f74d6862536907abe02737b3a1b2e0a0898b74d7"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Resource Allocation",
+    "etat": "fusionné",
+    "produit_commercial": "Topology / Sync",
+    "fonction_initiale": "Affecter tâches et ressources sous compatibilité, capacité et exclusivité.",
+    "code": "backend/engines/topology.py::solve; backend/modules/sync.py::reserve",
+    "algorithme": "Variables binaires, intervalles optionnels, non-chevauchement et baux transactionnels.",
+    "validation": "tests/independent/test_topology.py; tests/api/test_sync_team.py",
+    "limitation": "Allocation déclarative et réservations coopératives. La contention et les durées réelles restent à mesurer.",
+    "id": 24,
+    "hypotheses": "Une tâche active par agent",
+    "reste": "Comparer à capacité partagée mesurée",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/topology/fixed-risk",
+      "/v1/topology/solve",
+      "/v1/topology/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/topology.py::solve": true,
+      "backend/modules/sync.py::reserve": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_topology.py": 4,
+      "tests/api/test_sync_team.py": 5
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/engines/topology.py::solve": 228,
+      "backend/modules/sync.py::reserve": 229
+    },
+    "preuves_c3": {
+      "tests/api/test_sync_team.py": {
+        "cas_distincts_du_fichier": 5,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/operations.json"
+  },
+  {
+    "categorie": "concept",
+    "element": "Budget Optimization",
+    "etat": "fusionné",
+    "produit_commercial": "Economics / Topology / Audit",
+    "fonction_initiale": "Minimiser le coût de planification ou d’inspection sous contrainte de couverture, délai ou budget.",
+    "code": "backend/engines/economics.py::minimum_inspection; backend/engines/topology.py::solve; backend/engines/adaptive.py::adaptive_policy",
+    "algorithme": "Programmation dynamique bornée, CP-SAT et politiques d’inspection spécialisées.",
+    "validation": "tests/independent/test_schedule_bounds.py; tests/test_r11_r12_experimental.py; research/commercial/t70/README.md",
+    "limitation": "Les coûts et probabilités d’inspection sont déclarés ou estimés. Les garanties restent propres aux hypothèses et profils de chaque solveur.",
+    "id": 25,
+    "hypotheses": "Prix et contraintes renseignés",
+    "reste": "Inclure coûts complets et charge des vérifications",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/topology/fixed-risk",
+      "/v1/topology/solve",
+      "/v1/topology/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/economics.py::minimum_inspection": true,
+      "backend/engines/topology.py::solve": true,
+      "backend/engines/adaptive.py::adaptive_policy": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_schedule_bounds.py": 2,
+      "tests/test_r11_r12_experimental.py": 6
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/engines/economics.py::minimum_inspection": 76,
+      "backend/engines/topology.py::solve": 228,
+      "backend/engines/adaptive.py::adaptive_policy": 170
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/adaptive.py": "bf2f475114832f37a04eb56e5130b443bf3bb8b9a3b32c64e80e62cf62df7a3a",
+      "backend/engines/economics.py": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59",
+      "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "concept",
+    "element": "Permission Proof",
+    "etat": "partiel",
+    "produit_commercial": "Verify / Contract / Sync",
+    "fonction_initiale": "Lier l’autorisation d’exécuter à l’acteur, à l’intention versionnée et à la frontière de dispatch.",
+    "code": "backend/core.py::authorize; backend/modules/runtime.py::observe; backend/attestations.py::verify; backend/modules/runtime.py::reconcile; integrations/remote.py::tenant_gateway; integrations/verify/recovery.py::RecoveryAuthority",
+    "algorithme": "Portées et rôles, contrôle de tenant, empreinte de liaison et signature de certificat.",
+    "validation": "tests/api/test_security.py; tests/independent/test_tenant_transactions.py; tests/api/test_verify_runtime.py; tests/independent/test_t72_c2_oauth.py",
+    "limitation": "L’autorité locale contrôle la réservation. Le tiers peut déjà avoir reçu une requête.",
+    "id": 26,
+    "hypotheses": "Liaison signée et politique valide au point de contrôle",
+    "reste": "Relier les comptes réels à un IdP administré après autorisation.",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/verify/observe",
+      "/v1/verify/prepare",
+      "/v1/verify/runtime/{job}/observe",
+      "/v1/verify/runtime/{job}/status",
+      "/v1/verify/{id}/certificate",
+      "/v1/verify/{id}/check",
+      "/v1/verify/{id}/finalize",
+      "/v1/verify/{id}/revoke",
+      "/v1/verify/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/core.py::authorize": true,
+      "backend/modules/runtime.py::observe": true,
+      "backend/attestations.py::verify": true,
+      "backend/modules/runtime.py::reconcile": true,
+      "integrations/remote.py::tenant_gateway": true,
+      "integrations/verify/recovery.py::RecoveryAuthority": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_security.py": 9,
+      "tests/independent/test_tenant_transactions.py": 7,
+      "tests/api/test_verify_runtime.py": 3
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/core.py::authorize": 241,
+      "backend/modules/runtime.py::observe": 98,
+      "backend/attestations.py::verify": 306,
+      "backend/modules/runtime.py::reconcile": 323,
+      "integrations/remote.py::tenant_gateway": 150,
+      "integrations/verify/recovery.py::RecoveryAuthority": 28
+    },
+    "preuves_c3": {
+      "tests/api/test_verify_runtime.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      },
+      "tests/independent/test_t72_c2_oauth.py": {
+        "cas_distincts_du_fichier": 1,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+      "backend/core.py": "abe8d312b2dfd6e61d0872e3c7180ed2e30d71555e4fb94448e5ef3561e21770",
+      "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+      "integrations/remote.py": "13fc073d1f213e6bd8efa26ddd12b94953f86920b12eb5100fc3acd33d1a8e2b",
+      "integrations/verify/recovery.py": "f999fb81344a9a017419412f642cc4c70d588cb7c90f7b0010a351f0950f071a"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "extension_t73": "Local read-only qualification or operator-controlled test infrastructure. Existing maturity retained. See research/integration/astra-c1 and docs/qualification.md."
+  },
+  {
+    "categorie": "concept",
+    "element": "Drift",
+    "etat": "partiel",
+    "produit_commercial": "Audit / Knowledge Expiration",
+    "fonction_initiale": "Repérer les changements de version et la dérive affectant la représentativité des observations.",
+    "code": "backend/modules/expiration.py::evaluate; backend/engines/failures.py::anytime_hoeffding; backend/sampling.py::state; backend/qualification.py::evaluate; backend/qualification.py::verify_report",
+    "algorithme": "Contrôle de version, borne séquentielle de Hoeffding et audit à population figée.",
+    "validation": "tests/api/test_expiration_history.py; tests/independent/test_r14.py; tests/api/test_statistical.py",
+    "limitation": "La dérive de distribution n’est pas détectée par un changement de version seul. Aucun détecteur multivarié général identifié.",
+    "id": 27,
+    "hypotheses": "Cohorte et loi stables dans chaque intervalle",
+    "reste": "Distinguer versions, changement de loi et biais de sélection",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/knowledge",
+      "/v1/knowledge/expired",
+      "/v1/knowledge/{id}/as-of",
+      "/v1/knowledge/{id}/history",
+      "/v1/knowledge/{id}/invalidate",
+      "/v1/knowledge/{id}/refresh",
+      "/v1/knowledge/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/expiration.py::evaluate": true,
+      "backend/engines/failures.py::anytime_hoeffding": true,
+      "backend/sampling.py::state": true,
+      "backend/qualification.py::evaluate": true,
+      "backend/qualification.py::verify_report": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/api/test_expiration_history.py": 1,
+      "tests/api/test_statistical.py": 6,
+      "tests/independent/test_r14.py": 7
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/expiration.py::evaluate": 53,
+      "backend/engines/failures.py::anytime_hoeffding": 69,
+      "backend/sampling.py::state": 80,
+      "backend/qualification.py::evaluate": 110,
+      "backend/qualification.py::verify_report": 212
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/failures.py": "25bf612dcfc9e31e87c2452b032210c37f2efe1b3cf5034ce770f252e8bce32e",
+      "backend/modules/expiration.py": "c167ddffb7ce50df4ab01843be89e9577e806c66c9aeeaf12e8ce981febb46a6",
+      "backend/qualification.py": "756c294d7a7ab7947299e26f1b9c9b65307c1c7f56154d4ef6191a51250c1f6a",
+      "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "extension_t73": "Local read-only qualification or operator-controlled test infrastructure. Existing maturity retained. See research/integration/astra-c1 and docs/qualification.md."
+  },
+  {
+    "categorie": "concept",
+    "element": "Swarm Verification",
+    "etat": "partiel",
+    "produit_commercial": "Verify / Audit / Independence / Trust",
+    "fonction_initiale": "Vérifier collectivement les obligations avec preuves indépendantes, couverture et risque explicites.",
+    "code": "backend/modules/assurance.py::audit_prepare; backend/engines/independence.py::analyze; research/collective/dependence.py",
+    "algorithme": "Contrat et audit déployables. Bornes de dépendance de quorums dans la recherche.",
+    "validation": "tests/independent/test_campaign.py; tests/independent/test_dependence.py; research/validation/t66.md",
+    "limitation": "Le contrat collectif et les mécanismes de preuve existent. L’attestation de quorum intégrée avec dépendances réelles reste ouverte.",
+    "id": 28,
+    "hypotheses": "Indicateurs de dépendance observables",
+    "reste": "Valider un oracle collectif avec causes cachées",
+    "maturite": "partiel",
+    "interfaces": [
+      "/v1/independence/analyze",
+      "/v1/independence/{id}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/assurance.py::audit_prepare": true,
+      "backend/engines/independence.py::analyze": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_dependence.py": 2,
+      "tests/independent/test_campaign.py": 5
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "backend/modules/assurance.py::audit_prepare": 163,
+      "backend/engines/independence.py::analyze": 155
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+      "backend/modules/assurance.py": "f710a7f520488ba613f77b9f69bce36206aff97d054e92c3ef9abf9cbc92715c"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "transversal",
+    "element": "Trust",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Trust, socle Verify / Audit",
+    "fonction_initiale": "Combiner exigences et preuves, émettre et vérifier des certificats avec un registre d’émetteurs.",
+    "code": "backend/engines/trust.py::assess; backend/modules/certification.py::export_certificate; backend/attestations.py::verify; backend/attestations.py::ClaimsV5",
+    "algorithme": "Logique trivalente, empreintes et DSSE/Ed25519.",
+    "validation": "tests/test_trust.py; tests/api/test_signed.py; tests/independent/test_certificate_policy.py; tests/api/test_assurance.py; tests/independent/test_t72_c2_certificates.py",
+    "limitation": "Le certificat lie des faits observés à une politique et un émetteur. Il ne prouve pas la vérité générale du résultat.",
+    "id": 29,
+    "hypotheses": "Registre de confiance hors bande et portée attendue",
+    "reste": "Compléter la revue de provenance des autorités et de la validité courante.",
+    "maturite": "local, revue ouverte",
+    "interfaces": [
+      "/v1/verify/observe",
+      "/v1/verify/prepare",
+      "/v1/verify/runtime/{job}/observe",
+      "/v1/verify/runtime/{job}/status",
+      "/v1/verify/{id}/certificate",
+      "/v1/verify/{id}/check",
+      "/v1/verify/{id}/finalize",
+      "/v1/verify/{id}/revoke",
+      "/v1/verify/{id}/status"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/engines/trust.py::assess": true,
+      "backend/modules/certification.py::export_certificate": true,
+      "backend/attestations.py::verify": true,
+      "backend/attestations.py::ClaimsV5": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_certificate_policy.py": 5,
+      "tests/api/test_signed.py": 7,
+      "tests/test_trust.py": 9,
+      "tests/api/test_assurance.py": 4
+    },
+    "performance": {
+      "p50_ns": 161600,
+      "preuve": "research/benchmarks/integration-v1.json",
+      "cas": "historique, taille 1000"
+    },
+    "lignes_sources": {
+      "backend/engines/trust.py::assess": 20,
+      "backend/modules/certification.py::export_certificate": 332,
+      "backend/attestations.py::verify": 306,
+      "backend/attestations.py::ClaimsV5": 164
+    },
+    "preuves_c3": {
+      "tests/independent/test_t72_c2_certificates.py": {
+        "cas_distincts_du_fichier": 1,
+        "rapports": [
+          "c3/certificates.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+      "backend/engines/trust.py": "ffa4578abeaeafc41d1fc9194681b316b27e3fceedc24fc9fd20efb34b027768",
+      "backend/modules/certification.py": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  },
+  {
+    "categorie": "transversal",
+    "element": "Sync",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Sync",
+    "fonction_initiale": "Coordonner missions, messagerie, réservations, avis, rotation et reprise de baux.",
+    "code": "backend/modules/sync.py::mutate; backend/modules/sync.py::reserve; backend/modules/sync.py::inbox; integrations/agent_team/rotate.py; backend/modules/sync.py::lock_reservations; integrations/agent_team/team.py::_checkpoint; integrations/agent_team/team.py::reserve",
+    "algorithme": "Transactions verrouillées, échéances et fencing par époque, journal et curseurs.",
+    "validation": "research/validation/team_live.md; research/validation/t67.md; research/validation/t71.md; tests/api/test_release_fence.py; tests/independent/test_sync_extensions.py; tests/api/test_agent_team_continuity.py; tests/independent/test_rotation_order.py",
+    "limitation": "Baux coopératifs. Le gain contre un registre de fichiers pour des agents réels reste à mesurer.",
+    "id": 30,
+    "hypotheses": "Baux coopératifs et registre central disponible",
+    "reste": "Mesurer la saturation sur hôte stable et la compréhension réelle des messages.",
+    "maturite": "client et PostgreSQL testés sur base isolée, verrou coopératif",
+    "interfaces": [
+      "/v1/sync",
+      "/v1/sync/{workspace}/inbox",
+      "/v1/sync/{workspace}/members",
+      "/v1/sync/{workspace}/messages",
+      "/v1/sync/{workspace}/reservations",
+      "/v1/sync/{workspace}/tasks",
+      "/v1/sync/{workspace}/tasks/{task}"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "backend/modules/sync.py::mutate": true,
+      "backend/modules/sync.py::reserve": true,
+      "backend/modules/sync.py::inbox": true,
+      "backend/modules/sync.py::lock_reservations": true,
+      "integrations/agent_team/team.py::_checkpoint": true,
+      "integrations/agent_team/team.py::reserve": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/independent/test_sync_extensions.py": 3,
+      "tests/api/test_release_fence.py": 2
+    },
+    "performance": {
+      "p50_ms": 14.6259,
+      "preuve": "after.json",
+      "cas": "sync32"
+    },
+    "lignes_sources": {
+      "backend/modules/sync.py::mutate": 492,
+      "backend/modules/sync.py::reserve": 229,
+      "backend/modules/sync.py::inbox": 569,
+      "backend/modules/sync.py::lock_reservations": 190,
+      "integrations/agent_team/team.py::_checkpoint": 70,
+      "integrations/agent_team/team.py::reserve": 214
+    },
+    "preuves_c3": {
+      "tests/api/test_agent_team_continuity.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/cross.xml",
+          "c3/regression.xml"
+        ]
+      },
+      "tests/api/test_release_fence.py": {
+        "cas_distincts_du_fichier": 2,
+        "rapports": [
+          "c3/cross.xml",
+          "c3/regression.xml"
+        ]
+      },
+      "tests/independent/test_rotation_order.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/cross.xml",
+          "c3/regression.xml",
+          "c3/scope.xml"
+        ]
+      },
+      "tests/independent/test_sync_extensions.py": {
+        "cas_distincts_du_fichier": 3,
+        "rapports": [
+          "c3/regression.xml"
+        ]
+      }
+    },
+    "empreintes_sources": {
+      "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1",
+      "integrations/agent_team/team.py": "cc3f6ad6160d4a350485c59614a3a71c57bca0bfe32935d361e56dc250b4eb13"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique.",
+    "mesure_c3": "c3/races.jsonl"
+  },
+  {
+    "categorie": "transversal",
+    "element": "Supervisor",
+    "etat": "implémenté",
+    "produit_commercial": "Agent Sync, outil opérateur local",
+    "fonction_initiale": "Superviser clients locaux et réveiller un agent autorisé sur tâche ou revue, avec quotas et reprise.",
+    "code": "integrations/agent_supervisor/__main__.py::Supervisor.tick; integrations/agent_supervisor/providers.py::run",
+    "algorithme": "Éligibilité, polling, machine d’état de processus, compteurs de quota et réutilisation des baux Sync.",
+    "validation": "tests/test_agent_supervisor.py::test_four_processes_quota_and_recovery; tests/api/test_supervisor_sync.py; docs/agent-supervisor.md",
+    "limitation": "Exécution réelle en pause selon T71. Validation à quatre sur processus simulés et workspace jetable, sans pilote multi-agents réel.",
+    "id": 31,
+    "hypotheses": "Processus simulés, signaux de limite interprétables",
+    "reste": "Garder en pause, revoir le comportement des clients sous quota",
+    "maturite": "simulation locale historique, Supervisor réel en pause",
+    "interfaces": [
+      "python -m integrations.agent_supervisor (pause)"
+    ],
+    "portee_interface": "Routes de la façade porteuse. Les extensions internes sont détaillées dans MASTER-REQUIREMENTS.md.",
+    "symboles": {
+      "integrations/agent_supervisor/__main__.py::Supervisor": true,
+      "integrations/agent_supervisor/providers.py::run": true
+    },
+    "tests_executés_par_fichier": {
+      "tests/test_agent_supervisor.py": 2,
+      "tests/api/test_supervisor_sync.py": 1
+    },
+    "performance": "Aucune mesure dédiée. Ne pas extrapoler depuis la façade.",
+    "lignes_sources": {
+      "integrations/agent_supervisor/__main__.py::Supervisor": 91,
+      "integrations/agent_supervisor/providers.py::run": 135
+    },
+    "preuves_c3": {},
+    "empreintes_sources": {
+      "integrations/agent_supervisor/__main__.py": "54f2f588db9ae67302622dd5b3b694b69c39dc68c49d50ed84fa9caa15193bde",
+      "integrations/agent_supervisor/providers.py": "733ca7985ea81a30d157be99713ade4579fd6d3902b961ca5fa80bd5560f4bef"
+    },
+    "portee_preuves": "Tests par fichier, sans inférence de couverture. tests_executés_par_fichier renvoie à validated.xml historique."
+  }
+]

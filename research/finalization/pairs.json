@@ -1,0 +1,4130 @@
+[
+  {
+    "product": "verify",
+    "case": 0,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 201100,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 6800,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 0,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 44,
+      "ns": 429100,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 46,
+      "ns": 57000,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 0,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 203700,
+      "match": false
+    },
+    "baseline": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 6800,
+      "match": false
+    }
+  },
+  {
+    "product": "independence",
+    "case": 0,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 12900,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 51200,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 0,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": null,
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 348095000,
+      "match": true
+    },
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 92200,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 0,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 13448600,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 19078500,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 1,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 3000,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 171700,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 1,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 98,
+      "ns": 856600,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 60800,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 1,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "4",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 6100,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 167600,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 1,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 4300,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 32700,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 1,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      16,
+      4
+    ],
+    "baseline": {
+      "value": [
+        16,
+        4
+      ],
+      "work": "feasible",
+      "ns": 88800,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        16,
+        4
+      ],
+      "work": "optimal",
+      "ns": 2667700,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 1,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 19487200,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 13317600,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 2,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 107400,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 3900,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 2,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 100,
+      "ns": 976500,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 67800,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 2,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 8100,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 184600,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 2,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 3900,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 31200,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 2,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      16,
+      7
+    ],
+    "ais": {
+      "value": [
+        16,
+        7
+      ],
+      "work": "optimal",
+      "ns": 2806000,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        16,
+        7
+      ],
+      "work": "feasible",
+      "ns": 108800,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 2,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 18436300,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11165600,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 3,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 5700,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 86600,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 3,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 87,
+      "ns": 742000,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 56100,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 3,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 179600,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 5300,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 3,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 4,
+    "baseline": {
+      "value": 4,
+      "work": null,
+      "ns": 4900,
+      "match": true
+    },
+    "ais": {
+      "value": 4,
+      "work": null,
+      "ns": 31000,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 3,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      19,
+      6
+    ],
+    "baseline": {
+      "value": [
+        19,
+        6
+      ],
+      "work": "feasible",
+      "ns": 102800,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        19,
+        6
+      ],
+      "work": "optimal",
+      "ns": 3442100,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 3,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 20838600,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 13334000,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 4,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 119700,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 3500,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 4,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 76600,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 70,
+      "ns": 640200,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 4,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 166300,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 5700,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 4,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 4,
+    "baseline": {
+      "value": 4,
+      "work": null,
+      "ns": 3900,
+      "match": true
+    },
+    "ais": {
+      "value": 4,
+      "work": null,
+      "ns": 29200,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 4,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      21,
+      11
+    ],
+    "ais": {
+      "value": [
+        21,
+        11
+      ],
+      "work": "optimal",
+      "ns": 2648500,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        21,
+        11
+      ],
+      "work": "feasible",
+      "ns": 104000,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 4,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 9554100,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 12544400,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 5,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 106800,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 6500,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 5,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 46,
+      "ns": 64200,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 44,
+      "ns": 378000,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 5,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 171100,
+      "match": false
+    },
+    "baseline": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 5000,
+      "match": false
+    }
+  },
+  {
+    "product": "independence",
+    "case": 5,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": 5,
+    "ais": {
+      "value": 5,
+      "work": null,
+      "ns": 28400,
+      "match": true
+    },
+    "baseline": {
+      "value": 5,
+      "work": null,
+      "ns": 3500,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 5,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": null,
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 56000,
+      "match": true
+    },
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 967500,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 5,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 16338000,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 10335900,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 6,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 108000,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 3300,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 6,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 72200,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 99,
+      "ns": 905100,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 6,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 2,
+      "ns": 169000,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 2,
+      "ns": 5200,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 6,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 4000,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 29900,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 6,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      18,
+      5
+    ],
+    "baseline": {
+      "value": [
+        21,
+        3
+      ],
+      "work": "feasible",
+      "ns": 116300,
+      "match": false
+    },
+    "ais": {
+      "value": [
+        18,
+        5
+      ],
+      "work": "optimal",
+      "ns": 3301600,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 6,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11451900,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 15526900,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 7,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 120700,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 4100,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 7,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 60200,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 99,
+      "ns": 812300,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 7,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 177600,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 5000,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 7,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 4,
+    "baseline": {
+      "value": 4,
+      "work": null,
+      "ns": 4300,
+      "match": true
+    },
+    "ais": {
+      "value": 4,
+      "work": null,
+      "ns": 29300,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 7,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      22,
+      8
+    ],
+    "ais": {
+      "value": [
+        22,
+        8
+      ],
+      "work": "optimal",
+      "ns": 2165800,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        22,
+        8
+      ],
+      "work": "feasible",
+      "ns": 119500,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 7,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 18882200,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 11371100,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 8,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 6100,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 94100,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 8,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 96,
+      "ns": 800800,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 56500,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 8,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 6500,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 171600,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 8,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 2,
+    "baseline": {
+      "value": 2,
+      "work": null,
+      "ns": 4100,
+      "match": true
+    },
+    "ais": {
+      "value": 2,
+      "work": null,
+      "ns": 28800,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 8,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      17,
+      8
+    ],
+    "baseline": {
+      "value": [
+        17,
+        8
+      ],
+      "work": "feasible",
+      "ns": 88100,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        17,
+        8
+      ],
+      "work": "optimal",
+      "ns": 1746100,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 8,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11324000,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 16267900,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 9,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 90900,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 3200,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 9,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 81,
+      "ns": 816500,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 57900,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 9,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 8000,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 176900,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 9,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 6100,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 35100,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 9,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      10,
+      12
+    ],
+    "baseline": {
+      "value": [
+        10,
+        12
+      ],
+      "work": "feasible",
+      "ns": 95200,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        10,
+        12
+      ],
+      "work": "optimal",
+      "ns": 2102300,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 9,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 19758700,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 12450600,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 10,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 6700,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 114300,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 10,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 46,
+      "ns": 114500,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 44,
+      "ns": 389400,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 10,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 8800,
+      "match": false
+    },
+    "ais": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 201200,
+      "match": false
+    }
+  },
+  {
+    "product": "independence",
+    "case": 10,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": 4,
+    "ais": {
+      "value": 4,
+      "work": null,
+      "ns": 29700,
+      "match": true
+    },
+    "baseline": {
+      "value": 4,
+      "work": null,
+      "ns": 3600,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 10,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": null,
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 998500,
+      "match": true
+    },
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 60500,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 10,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11590900,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 15869200,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 11,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 81200,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 2700,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 11,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 98,
+      "ns": 839700,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 58800,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 11,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 2,
+      "ns": 6700,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 2,
+      "ns": 179800,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 11,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 3900,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 28300,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 11,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": null,
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 1150100,
+      "match": true
+    },
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 77900,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 11,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 13211700,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 19810500,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 12,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 2800,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 101400,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 12,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 100,
+      "ns": 863700,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 60200,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 12,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 7600,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 189400,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 12,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": 3,
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 33200,
+      "match": true
+    },
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 3800,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 12,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      11,
+      7
+    ],
+    "baseline": {
+      "value": [
+        11,
+        7
+      ],
+      "work": "feasible",
+      "ns": 99200,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        11,
+        7
+      ],
+      "work": "optimal",
+      "ns": 2158400,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 12,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11009700,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 16261800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 13,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 85100,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 4100,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 13,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 89,
+      "ns": 764500,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 46,
+      "ns": 58800,
+      "match": false
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 13,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 6000,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 166500,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 13,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": 4,
+    "ais": {
+      "value": 4,
+      "work": null,
+      "ns": 50400,
+      "match": true
+    },
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 4000,
+      "match": false
+    }
+  },
+  {
+    "product": "topology",
+    "case": 13,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      11,
+      10
+    ],
+    "baseline": {
+      "value": [
+        11,
+        12
+      ],
+      "work": "feasible",
+      "ns": 90800,
+      "match": false
+    },
+    "ais": {
+      "value": [
+        11,
+        10
+      ],
+      "work": "optimal",
+      "ns": 2319700,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 13,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 13316700,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 15769800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 14,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 4300,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 110600,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 14,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 115200,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 77,
+      "ns": 1172600,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 14,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 269700,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 3,
+      "ns": 8600,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 14,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 4,
+    "baseline": {
+      "value": 4,
+      "work": null,
+      "ns": 5900,
+      "match": true
+    },
+    "ais": {
+      "value": 4,
+      "work": null,
+      "ns": 40100,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 14,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      5,
+      10
+    ],
+    "ais": {
+      "value": [
+        5,
+        10
+      ],
+      "work": "optimal",
+      "ns": 3085200,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        5,
+        10
+      ],
+      "work": "feasible",
+      "ns": 116700,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 14,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11294500,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 15673700,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 15,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 5500,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 97300,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 15,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 46,
+      "ns": 61100,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 44,
+      "ns": 373300,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 15,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 7200,
+      "match": false
+    },
+    "ais": {
+      "value": [
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 171200,
+      "match": false
+    }
+  },
+  {
+    "product": "independence",
+    "case": 15,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 4200,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 29900,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 15,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": null,
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 65500,
+      "match": true
+    },
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 1104900,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 15,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 13657500,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 20286800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 16,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 103400,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 3400,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 16,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 67,
+      "ns": 636700,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 46,
+      "ns": 57500,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 16,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 176900,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 5100,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 16,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 3800,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 28200,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 16,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": null,
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 74800,
+      "match": true
+    },
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 1272600,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 16,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 11210400,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 16479300,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 17,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 81200,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 2800,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 17,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 100,
+      "ns": 898200,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 100,
+      "ns": 61300,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 17,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "baseline": {
+      "value": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 6400,
+      "match": true
+    },
+    "ais": {
+      "value": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 4,
+      "ns": 169200,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 17,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 3900,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 29300,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 17,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      13,
+      7
+    ],
+    "ais": {
+      "value": [
+        13,
+        7
+      ],
+      "work": "optimal",
+      "ns": 3559700,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        17,
+        6
+      ],
+      "work": "feasible",
+      "ns": 123500,
+      "match": false
+    }
+  },
+  {
+    "product": "sync",
+    "case": 17,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 20030500,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 12339800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 18,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 106900,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 5000,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 18,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 78200,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 92,
+      "ns": 876900,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 18,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "12",
+      "13",
+      "14",
+      "15",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 174000,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "12",
+        "13",
+        "14",
+        "15",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 1,
+      "ns": 5200,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 18,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 4300,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 28600,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 18,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": null,
+    "baseline": {
+      "value": null,
+      "work": "unknown",
+      "ns": 106600,
+      "match": true
+    },
+    "ais": {
+      "value": null,
+      "work": "infeasible",
+      "ns": 1108800,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 18,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 2,
+      "ns": 12191100,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 2,
+      "ns": 20807100,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 19,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 2300,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 72000,
+      "match": true
+    }
+  },
+  {
+    "product": "audit",
+    "case": 19,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 100,
+      "ns": 60800,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 68,
+      "ns": 593400,
+      "match": true
+    }
+  },
+  {
+    "product": "transfer",
+    "case": 19,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": [
+      "0",
+      "1",
+      "10",
+      "11",
+      "12",
+      "13",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "ais": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 2,
+      "ns": 155500,
+      "match": true
+    },
+    "baseline": {
+      "value": [
+        "0",
+        "1",
+        "10",
+        "11",
+        "12",
+        "13",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "work": 2,
+      "ns": 4800,
+      "match": true
+    }
+  },
+  {
+    "product": "independence",
+    "case": 19,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": 3,
+    "baseline": {
+      "value": 3,
+      "work": null,
+      "ns": 3900,
+      "match": true
+    },
+    "ais": {
+      "value": 3,
+      "work": null,
+      "ns": 26600,
+      "match": true
+    }
+  },
+  {
+    "product": "topology",
+    "case": 19,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": [
+      14,
+      8
+    ],
+    "baseline": {
+      "value": [
+        14,
+        9
+      ],
+      "work": "feasible",
+      "ns": 92600,
+      "match": false
+    },
+    "ais": {
+      "value": [
+        14,
+        8
+      ],
+      "work": "optimal",
+      "ns": 2088300,
+      "match": true
+    }
+  },
+  {
+    "product": "sync",
+    "case": 19,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 2,
+      "ns": 12920400,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 2,
+      "ns": 21232500,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 20,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 9000,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 102800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 21,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 51500,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 2300,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 22,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 2200,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 48400,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 23,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 4400,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 45300,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 24,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 1800,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 41200,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 25,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 3600,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 40800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 26,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 1600,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 38700,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 27,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 2100,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 41500,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 28,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 4100,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 41800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 29,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 1600,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 32000,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 30,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 31400,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 2700,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 31,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 28900,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 1300,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 32,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 31800,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 1500,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 33,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 32100,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 2800,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 34,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 30800,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 1400,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 35,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 2600,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 31300,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 36,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 1300,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 28500,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 37,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 1400,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 31900,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 38,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 32300,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 2700,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 39,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 1300,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 30900,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 40,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": true,
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 2700,
+      "match": true
+    },
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 31400,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 41,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 28500,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 1400,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 42,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 30900,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 1700,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 43,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 31200,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 2600,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 44,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 1300,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 29900,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 45,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 12,
+      "ns": 40300,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 12,
+      "ns": 2600,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 46,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 11,
+      "ns": 32800,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 11,
+      "ns": 1400,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 47,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": false,
+    "ais": {
+      "value": false,
+      "work": 13,
+      "ns": 68200,
+      "match": true
+    },
+    "baseline": {
+      "value": false,
+      "work": 13,
+      "ns": 2600,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 48,
+    "order": [
+      "ais",
+      "baseline"
+    ],
+    "oracle": true,
+    "ais": {
+      "value": true,
+      "work": 13,
+      "ns": 54800,
+      "match": true
+    },
+    "baseline": {
+      "value": true,
+      "work": 13,
+      "ns": 4200,
+      "match": true
+    }
+  },
+  {
+    "product": "verify",
+    "case": 49,
+    "order": [
+      "baseline",
+      "ais"
+    ],
+    "oracle": false,
+    "baseline": {
+      "value": false,
+      "work": 12,
+      "ns": 1800,
+      "match": true
+    },
+    "ais": {
+      "value": false,
+      "work": 12,
+      "ns": 46200,
+      "match": true
+    }
+  }
+]

@@ -1,0 +1,16 @@
+{
+ "image": "db",
+ "os": {
+  "Family": "alpine",
+  "Name": "3.25.1"
+ },
+ "image_id": "sha256:9dce571f39865294140cc3e396f60cb1b3376ddd1b5c54f80a284370ba4ccb9f",
+ "results": [
+  {
+   "target": "image (alpine 3.25.1)",
+   "type": "alpine",
+   "vulnerabilities": 0,
+   "secrets": 0
+  }
+ ]
+}

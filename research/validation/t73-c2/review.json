@@ -1,0 +1,47 @@
+{
+  "db": {
+    "alembic": "0008",
+    "bypassrls": false,
+    "name": "ais_c2_t72_test",
+    "superuser": false
+  },
+  "dependent_two_axis_paths": 1024,
+  "new_external_dependency": false,
+  "public_release_approved": false,
+  "qualification_paths": 13122,
+  "source_sha256": {
+    "backend/modules/agent_economics.py": "2e54fa651990d016e2ec90e88c25e10b414d2dc67b0b24762bc098d440c5ac05",
+    "backend/modules/runtime.py": "e49779bfb606f83964ee19e6700d305d326f62bbd65fedb9b82739b8b44232cd",
+    "backend/qualification.py": "756c294d7a7ab7947299e26f1b9c9b65307c1c7f56154d4ef6191a51250c1f6a",
+    "integrations/verify/cooperative.py": "68a1d646d913ff2aac84177771675d3b780c95f6649899db4bbe591d7e25e582",
+    "integrations/verify/recovery.py": "f999fb81344a9a017419412f642cc4c70d588cb7c90f7b0010a351f0950f071a",
+    "package-lock.json": "b7ced20a6f49d11dc37ce71318f388e8d57bc83c0552cda3b1687a7111a18f2f",
+    "research/validation/t72-c3/provider.py": "73e5725abe64249b0e45bb61589a5fe8434d8b9ef9f6fa05ecc46081cfdd21c9",
+    "scripts/distribution.py": "3aa108b8fd225f365e2036b8adf5c9a39a26287da595b8b4bb498820924a3c4a",
+    "scripts/source-files.json": "f64b90e3f8036d352b87f4837d58373f47270efd8c4c92f3a6bd22ca795e8057",
+    "tests/api/test_c3_economic_reservations.py": "03d8b999ee70c80fd1c47724c1295bdd5f3eac8f7e89b2b02f27c7ec38d438d3",
+    "tests/api/test_c3_recovery.py": "62db100e1bd6dc0b023c323e09195f8ca4e068eb918e45a2bdb8fac86e4e9f2d",
+    "tests/api/test_t72_cooperative.py": "c40a1f4f15e597e2df1b671f7abe33c93adac93222abdad00c147afa4e1113e5",
+    "tests/api/test_t72_provider.py": "7104153e91656faeefb5031cbd5d6c03cce12a17c203c704f0a7fe099d8066c3",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac"
+  },
+  "tests": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "114",
+    "time": "15.635"
+  },
+  "tests_xml_sha256": "cc4034687613e5c574e3b4729af9faea5ca428f919b716ac52cc8106a929ff6c",
+  "timestamp": "2026-12-17T17:13:54.438961+00:00",
+  "v6_compared_cases": 512,
+  "versions": {
+    "cryptography": "51.0.1",
+    "fastapi": "0.168.1",
+    "mcp": "1.30.0",
+    "ortools": "9.14.6206",
+    "psycopg": "3.3.10",
+    "pydantic": "2.14.4",
+    "sqlalchemy": "2.0.59"
+  }
+}

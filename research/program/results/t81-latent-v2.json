@@ -1,0 +1,731 @@
+{
+  "chance_retrieval": 0.0005,
+  "corpus": {
+    "per_label_test": {
+      "backend": 135,
+      "coord": 1114,
+      "docs": 659,
+      "research": 640
+    },
+    "per_label_train": {
+      "backend": 261,
+      "coord": 886,
+      "docs": 1341,
+      "research": 1360
+    },
+    "sentences": 6396,
+    "snapshot_sha256": "218e69689518504a118a454d9bf804b7d0f52fea7d7dfbb69ac67597b49820ef",
+    "test": 2548,
+    "test_files": 66,
+    "train": 3848
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "h4_exploratory": {
+    "mutual_knn_256": [
+      0.1859375,
+      0.1859375
+    ],
+    "pairs": [
+      "minilm->qwen14",
+      "qwen14->minilm"
+    ],
+    "spearman": null,
+    "transfer_ratio_all_anchors": [
+      0.8962040332147094,
+      1.1189821182943605
+    ]
+  },
+  "majority_test_rate": 0.43720565149136575,
+  "models": {
+    "gemma_used": false,
+    "minilm_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "qwen_sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+  },
+  "non_claims": [
+    "one corpus of project documentation in French and English: no claim about other domains",
+    "the folder label is a coarse topic: probe transfer measures topic-level, not task-level capability",
+    "no claim that a measured map transfers any behaviour, policy or safety property",
+    "Gemma GGUF is quantized: its geometry may differ from the full-precision model"
+  ],
+  "protocol_sha256": "deaf77debe5211eaf0b6c8cfbf822394f1b8dcb6b62ce4f6cf71d180440ee130",
+  "results": {
+    "minilm->qwen14": {
+      "methods": {
+        "1024": {
+          "anchors": 1024,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.34529351315747236,
+                0.49083040459892063
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.42111459968602827
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.29097967330457924,
+                0.3629279213541179
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.3155
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.22903181518237783,
+                0.7091963904081883
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5310047095761381
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0,
+                0.0036765128465179172
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.002
+            }
+          },
+          "ridge": {
+            "lambda": 0.1,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.4712367628341772,
+                0.6328133999339156
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5572998430141287
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.19469856128224888,
+                0.25504762381566265
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.218
+            }
+          }
+        },
+        "128": {
+          "anchors": 128,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.37212013497417695,
+                0.49921038583278327
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4434850863422292
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.08389045924220956,
+                0.12303331793884818
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0975
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.25144700241207596,
+                0.7094729920595165
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5357142857142857
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0015691048107599264,
+                0.008893500545384172
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.005
+            }
+          },
+          "ridge": {
+            "lambda": 1.0,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.3877450251471939,
+                0.5795601463948238
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4642857142857143
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.01707411674412007,
+                0.03363413894663894
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.025
+            }
+          }
+        },
+        "2048": {
+          "anchors": 2048,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.38057792312803634,
+                0.5259549824110075
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.45722135007849296
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.3467905942315675,
+                0.40627096722304934
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.3685
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.24841194499443978,
+                0.707920542216454
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5368916797488226
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0,
+                0.002910089803730432
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0015
+            }
+          },
+          "ridge": {
+            "lambda": 0.01,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.5046978730549508,
+                0.6600086460905387
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5859497645211931
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.2708037619980778,
+                0.32279243619138803
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.291
+            }
+          }
+        },
+        "256": {
+          "anchors": 256,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.37130574685246825,
+                0.49551380652335064
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4383830455259027
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.15303965965073488,
+                0.2201845661450924
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.1755
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.23872931249194831,
+                0.7000138312586445
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5278649921507065
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0018506524235399294,
+                0.007820273463571259
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.005
+            }
+          },
+          "ridge": {
+            "lambda": 1.0,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.4581123084415993,
+                0.5972524941531041
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5255102040816326
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.04117586540789155,
+                0.06736167802342434
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0525
+            }
+          }
+        },
+        "32": {
+          "anchors": 32,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.37836216720880705,
+                0.4814065759248013
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4411302982731554
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.01601482377474045,
+                0.0295331416464891
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.022
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.3507569537364986,
+                0.5310843669797112
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4230769230769231
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0004198266592749997,
+                0.007174716869171184
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0035
+            }
+          },
+          "ridge": {
+            "lambda": 0.1,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.256421862006237,
+                0.5154245479326631
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.3555729984301413
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.005516369539296951,
+                0.015062965518264635
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0095
+            }
+          }
+        },
+        "512": {
+          "anchors": 512,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.35655011245172236,
+                0.4832437837610918
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.42268445839874413
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.21649676786538855,
+                0.28734090352740504
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.243
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.22834763764180424,
+                0.7113286660853695
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5317896389324961
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0009302325581395349,
+                0.006154320987654318
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0035
+            }
+          },
+          "ridge": {
+            "lambda": 1.0,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.4976817785366812,
+                0.6263870597541582
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.564756671899529
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.08340223698507966,
+                0.11665374544419323
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.098
+            }
+          }
+        },
+        "64": {
+          "anchors": 64,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.3645400494478288,
+                0.46842513731734203
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.42346938775510207
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.030172268238910713,
+                0.05172564609927366
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0375
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.3905441454698339,
+                0.5963309084645818
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5168759811616954
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.00048823375182392996,
+                0.007194244604316547
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0035
+            }
+          },
+          "ridge": {
+            "lambda": 1.0,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.21496193477646827,
+                0.574034224491622
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.3489010989010989
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.004666543870781499,
+                0.01464770688796356
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0095
+            }
+          }
+        },
+        "all_train": {
+          "anchors": 3848,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.3837169480726346,
+                0.5219856483941931
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.45447409733124017
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.3978121952352203,
+                0.4777910108014322
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.426
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.2482200937485053,
+                0.7101778212017585
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5396389324960753
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0014591439688715954,
+                0.007132400257400255
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.004
+            }
+          },
+          "ridge": {
+            "lambda": 0.01,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.5057633576736432,
+                0.6660066681912832
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.5930141287284144
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.2869559316890605,
+                0.33982596519953734
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.311
+            }
+          }
+        }
+      },
+      "mutual_knn_256_train_anchors": 0.1859375,
+      "native_probe": {
+        "ci95_cluster_bootstrap": [
+          0.5555451907131012,
+          0.7539485488024622
+        ],
+        "files": 66,
+        "n": 2548,
+        "rate": 0.6616954474097331
+      }
+    },
+    "qwen14->minilm": {
+      "methods": {
+        "256": {
+          "anchors": 256,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.2558429160097034,
+                0.5840252457359444
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4576138147566719
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0006165228113440197,
+                0.0053089352359079215
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.003
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.048999251601640675,
+                0.1704564268512944
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.0890894819466248
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0,
+                0.0019884699817129263
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "ridge": {
+            "lambda": 100.0,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.50926102693798,
+                0.7228082706766917
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.6287284144427001
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.15117932737586812,
+                0.2492191681001529
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.1895
+            }
+          }
+        },
+        "all_train": {
+          "anchors": 3848,
+          "procrustes_standardized": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.2700564471010379,
+                0.5806387744498862
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.4682103610675039
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0013779839210153824,
+                0.007654573763845663
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0045
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.09406579969264835,
+                0.4985546969490084
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.2586342229199372
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.0,
+                0.0019884699817129263
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "ridge": {
+            "lambda": 100.0,
+            "probe_transfer": {
+              "ci95_cluster_bootstrap": [
+                0.542096685012881,
+                0.7197725787177507
+              ],
+              "files": 66,
+              "n": 2548,
+              "rate": 0.6385400313971743
+            },
+            "retrieval_top1": {
+              "ci95_cluster_bootstrap": [
+                0.5916918909843025,
+                0.7674397418536211
+              ],
+              "files": 59,
+              "n": 2000,
+              "rate": 0.6525
+            }
+          }
+        }
+      },
+      "mutual_knn_256_train_anchors": 0.1859375,
+      "native_probe": {
+        "ci95_cluster_bootstrap": [
+          0.48904662760726897,
+          0.6404991398011229
+        ],
+        "files": 66,
+        "n": 2548,
+        "rate": 0.5706436420722135
+      }
+    }
+  },
+  "seconds": {
+    "minilm": 0.02540939999744296,
+    "qwen14": 0.04256840000743978,
+    "total": 171.85753760000807
+  },
+  "verdicts": {
+    "H1_retrieval": false,
+    "H2_capability_transfer_4_classes": true,
+    "H3_smallest_tested_anchor_count_meeting_H2": 512
+  }
+}

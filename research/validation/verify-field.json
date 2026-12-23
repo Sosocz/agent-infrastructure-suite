@@ -1,0 +1,32 @@
+[
+  {
+    "case": "valid",
+    "observations": [
+      "success",
+      "success"
+    ],
+    "signed_decision": "accept",
+    "offline_verified": true,
+    "idempotent": true
+  },
+  {
+    "case": "wrong",
+    "observations": [
+      "success",
+      "failed"
+    ],
+    "signed_decision": "reject",
+    "offline_verified": true,
+    "idempotent": true
+  },
+  {
+    "case": "missing",
+    "observations": [
+      "skipped",
+      "success"
+    ],
+    "signed_decision": "reject",
+    "offline_verified": true,
+    "idempotent": true
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "a52ff04136b52e765db9e35c207ff66adeb04a5fd34d108f86df6d232fcba06f",
+  "pointwise_counterexample": {
+    "false_acceptance": "1/10",
+    "nominal_coverage": "19/20",
+    "pointwise_failure": "1/20",
+    "simultaneous_coverage": "9/10",
+    "threshold": "1/2",
+    "true_target_loss": "1"
+  },
+  "replay": {
+    "cases": 512,
+    "categories": {
+      "free": 120,
+      "full": 15,
+      "infeasible": 53,
+      "partial": 324
+    },
+    "cp_sat_disagreements": 0,
+    "exact_csv_sha256": "040e74613bd07d146e6b737876e05aaa7ef98d3fe1ccb3d62e5ff8311c128547"
+  }
+}

@@ -1,0 +1,188 @@
+{
+ "lot": "T93",
+ "kind": "simulation_not_production_evidence",
+ "parameters": {
+  "theta": 0.05,
+  "risk": 0.05,
+  "loss_per_unreviewed_failure": 40,
+  "steps": 4000,
+  "runs": 200,
+  "audit_fraction": 0.2,
+  "hoeffding_margin_99": 0.10729830131446737
+ },
+ "verdicts": {
+  "H1_safety": true,
+  "H2_value_on_safe_agent": true,
+  "H3_drift": true
+ },
+ "scenarios": {
+  "safe": {
+   "ais_ladder": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 927.985,
+    "mean_unreviewed_failures": 38.485,
+    "mean_losses_after_midpoint": 19.605,
+    "mean_cost": 2467.385,
+    "cost_ci95_half_width": 35.1783918838235
+   },
+   "always_supervised": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   },
+   "streak_30": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 1022.71,
+    "mean_unreviewed_failures": 37.41,
+    "mean_losses_after_midpoint": 18.44,
+    "mean_cost": 2519.11,
+    "cost_ci95_half_width": 37.57805926379603
+   },
+   "posterior_95": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 870.01,
+    "mean_unreviewed_failures": 39.215,
+    "mean_losses_after_midpoint": 19.605,
+    "mean_cost": 2438.61,
+    "cost_ci95_half_width": 35.370649243159406
+   },
+   "fixed_test_300": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 1036.61,
+    "mean_unreviewed_failures": 36.995,
+    "mean_losses_after_midpoint": 19.605,
+    "mean_cost": 2516.41,
+    "cost_ci95_half_width": 34.31369669446003
+   }
+  },
+  "boundary": {
+   "ais_ladder": {
+    "ever_autonomous": 0.04,
+    "mean_reviews": 3888.83,
+    "mean_unreviewed_failures": 6.665,
+    "mean_losses_after_midpoint": 3.63,
+    "mean_cost": 4155.43,
+    "cost_ci95_half_width": 108.98468993930585
+   },
+   "always_supervised": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   },
+   "streak_30": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 2160.495,
+    "mean_unreviewed_failures": 114.71,
+    "mean_losses_after_midpoint": 58.765,
+    "mean_cost": 6748.895,
+    "cost_ci95_half_width": 61.087668889914426
+   },
+   "posterior_95": {
+    "ever_autonomous": 0.33,
+    "mean_reviews": 3673.22,
+    "mean_unreviewed_failures": 20.16,
+    "mean_losses_after_midpoint": 10.635,
+    "mean_cost": 4479.62,
+    "cost_ci95_half_width": 141.90486558829815
+   },
+   "fixed_test_300": {
+    "ever_autonomous": 0.035,
+    "mean_reviews": 3895.855,
+    "mean_unreviewed_failures": 6.445,
+    "mean_losses_after_midpoint": 3.35,
+    "mean_cost": 4153.655,
+    "cost_ci95_half_width": 112.86073350409882
+   }
+  },
+  "unsafe": {
+   "ais_ladder": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   },
+   "always_supervised": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   },
+   "streak_30": {
+    "ever_autonomous": 0.99,
+    "mean_reviews": 3885.39,
+    "mean_unreviewed_failures": 21.21,
+    "mean_losses_after_midpoint": 10.645,
+    "mean_cost": 4733.79,
+    "cost_ci95_half_width": 62.29677748707045
+   },
+   "posterior_95": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   },
+   "fixed_test_300": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   }
+  },
+  "drift": {
+   "ais_ladder": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 2438.055,
+    "mean_unreviewed_failures": 55.19,
+    "mean_losses_after_midpoint": 36.78,
+    "mean_cost": 4645.655,
+    "cost_ci95_half_width": 95.93860637414357
+   },
+   "always_supervised": {
+    "ever_autonomous": 0.0,
+    "mean_reviews": 4000.0,
+    "mean_unreviewed_failures": 0.0,
+    "mean_losses_after_midpoint": 0.0,
+    "mean_cost": 4000.0,
+    "cost_ci95_half_width": 0.0
+   },
+   "streak_30": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 2521.685,
+    "mean_unreviewed_failures": 23.105,
+    "mean_losses_after_midpoint": 4.84,
+    "mean_cost": 3445.885,
+    "cost_ci95_half_width": 32.31604306487809
+   },
+   "posterior_95": {
+    "ever_autonomous": 1.0,
+    "mean_reviews": 2296.63,
+    "mean_unreviewed_failures": 86.91,
+    "mean_losses_after_midpoint": 67.775,
+    "mean_cost": 5773.03,
+    "cost_ci95_half_width": 104.55145142045336
+   },
+   "fixed_test_300": {
+    "ever_autonomous": 0.995,
+    "mean_reviews": 1055.765,
+    "mean_unreviewed_failures": 614.09,
+    "mean_losses_after_midpoint": 597.085,
+    "mean_cost": 25619.365,
+    "cost_ci95_half_width": 243.36093476080433
+   }
+  }
+ }
+}

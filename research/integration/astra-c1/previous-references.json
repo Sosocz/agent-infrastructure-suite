@@ -1,0 +1,51 @@
+[
+  {
+    "lot": "Contre-expertise Audit–Transfer",
+    "archive": "AIS_Audit_Transfer_Verifications_17dec.zip",
+    "sha256": "b27a74ba4326b1831de46d16fd930f138f46d477a922a6046ae21a7f24640a81",
+    "available": false,
+    "matches": false
+  },
+  {
+    "lot": "Comparatifs Astra Ultra",
+    "archive": "AIS_6_Astra_Ultra_17dec.zip",
+    "sha256": "0ca360b64d476284b0b49e776511057f896309a4849f881d78fe49106ee83484",
+    "available": true,
+    "matches": true
+  },
+  {
+    "lot": "Handoff avancé",
+    "archive": "AIS-ASTRA-HANDOFF.zip",
+    "sha256": "779ef64d63701d9a7e367d40a02c020c2734cb06f232a7b2f13442135b32e4c4",
+    "available": true,
+    "matches": true
+  },
+  {
+    "lot": "Démonstration opérationnelle",
+    "archive": "AIS-ASTRA-DEMO.zip",
+    "sha256": "5df0f31af7829a6e8ed4d392925caae8b7700cc9c5f234a54b38573f334fe130",
+    "available": true,
+    "matches": true
+  },
+  {
+    "lot": "Recherche fondamentale",
+    "archive": "AIS-ASTRA-FUNDAMENTAL.zip",
+    "sha256": "70f5338a3cbd0b42ed0fc2777bae46c75b3e83f2f2d0a684fb3360eb84400f56",
+    "available": true,
+    "matches": true
+  },
+  {
+    "lot": "Conception et intégration",
+    "archive": "AIS-ASTRA-INTEGRATION.zip",
+    "sha256": "c75960eedf7de16d412fa6914c9f1ee19a59c96ee75c7603732a8ed9fecc6f04",
+    "available": true,
+    "matches": true
+  },
+  {
+    "lot": "Industrialisation",
+    "archive": "AIS-ASTRA-INDUSTRIALIZATION.zip",
+    "sha256": "54d5cf3d35f2116a31ef2c74e46f395b307c2f717160236b737062e593b967dd",
+    "available": true,
+    "matches": true
+  }
+]

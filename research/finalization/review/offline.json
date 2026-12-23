@@ -1,0 +1,13 @@
+{
+  "client": {
+    "sha256": "16c95a73479e4fbba5f0871d307127b2cebb2da91c45978b702aa3e5ccd86fad",
+    "inventory": 32,
+    "typescript": "offline build OK",
+    "offline": "imports OK"
+  },
+  "server": {
+    "sha256": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+    "inventory": 44,
+    "offline": "111 OpenAPI paths"
+  }
+}

@@ -1,0 +1,286 @@
+{
+ "rows": [
+  {
+   "skew": 0,
+   "margin_shard": 0,
+   "margin_central": 0,
+   "states": 204522,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 0,
+   "margin_central": 1,
+   "states": 199908,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 0,
+   "margin_central": 2,
+   "states": 197982,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 1,
+   "margin_central": 0,
+   "states": 204522,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 1,
+   "margin_central": 1,
+   "states": 199908,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 1,
+   "margin_central": 2,
+   "states": 197982,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 2,
+   "margin_central": 0,
+   "states": 204522,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 2,
+   "margin_central": 1,
+   "states": 199908,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 0,
+   "margin_shard": 2,
+   "margin_central": 2,
+   "states": 197982,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 0,
+   "margin_central": 0,
+   "states": 182,
+   "safe": false,
+   "predicted_safe": false,
+   "counter_example": [
+    "t=0: revoke -> epoch 1",
+    "t=0: tick",
+    "t=1: tick",
+    "t=2: tick",
+    "t=3: declared by lease expiry",
+    "t=3 d=-1: shard applies under epoch 0 after revocation of it was declared"
+   ]
+  },
+  {
+   "skew": 1,
+   "margin_shard": 0,
+   "margin_central": 1,
+   "states": 599724,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 0,
+   "margin_central": 2,
+   "states": 593946,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 1,
+   "margin_central": 0,
+   "states": 613566,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 1,
+   "margin_central": 1,
+   "states": 599724,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 1,
+   "margin_central": 2,
+   "states": 593946,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 2,
+   "margin_central": 0,
+   "states": 613566,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 2,
+   "margin_central": 1,
+   "states": 599724,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 1,
+   "margin_shard": 2,
+   "margin_central": 2,
+   "states": 593946,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 2,
+   "margin_shard": 0,
+   "margin_central": 0,
+   "states": 300,
+   "safe": false,
+   "predicted_safe": false,
+   "counter_example": [
+    "t=0: revoke -> epoch 1",
+    "t=0: tick",
+    "t=1: tick",
+    "t=2: tick",
+    "t=3: declared by lease expiry",
+    "t=3 d=-2: shard applies under epoch 0 after revocation of it was declared"
+   ]
+  },
+  {
+   "skew": 2,
+   "margin_shard": 0,
+   "margin_central": 1,
+   "states": 620,
+   "safe": false,
+   "predicted_safe": false,
+   "counter_example": [
+    "t=0: revoke -> epoch 1",
+    "t=0: tick",
+    "t=1: tick",
+    "t=2: tick",
+    "t=3: tick",
+    "t=4: declared by lease expiry",
+    "t=4 d=-2: shard applies under epoch 0 after revocation of it was declared"
+   ]
+  },
+  {
+   "skew": 2,
+   "margin_shard": 0,
+   "margin_central": 2,
+   "states": 989910,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 2,
+   "margin_shard": 1,
+   "margin_central": 0,
+   "states": 300,
+   "safe": false,
+   "predicted_safe": false,
+   "counter_example": [
+    "t=0: revoke -> epoch 1",
+    "t=0: tick",
+    "t=1: tick",
+    "t=2: tick",
+    "t=3: declared by lease expiry",
+    "t=3 d=-2: shard applies under epoch 0 after revocation of it was declared"
+   ]
+  },
+  {
+   "skew": 2,
+   "margin_shard": 1,
+   "margin_central": 1,
+   "states": 999540,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 2,
+   "margin_shard": 1,
+   "margin_central": 2,
+   "states": 989910,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 2,
+   "margin_shard": 2,
+   "margin_central": 0,
+   "states": 1022610,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 2,
+   "margin_shard": 2,
+   "margin_central": 1,
+   "states": 999540,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  },
+  {
+   "skew": 2,
+   "margin_shard": 2,
+   "margin_central": 2,
+   "states": 989910,
+   "safe": true,
+   "predicted_safe": true,
+   "counter_example": null
+  }
+ ],
+ "bound_matches_everywhere": true,
+ "no_lease_declare_on_timeout": {
+  "states": 13,
+  "safe": false,
+  "counter_example": [
+   "t=0: revoke -> epoch 1",
+   "t=0: declared on timeout (no lease)",
+   "t=0 d=-1: shard applies under epoch 0 after revocation of it was declared"
+  ]
+ }
+}

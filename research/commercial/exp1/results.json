@@ -1,0 +1,262 @@
+{
+ "tasks": 40,
+ "truly_wrong": 12,
+ "truly_correct": 28,
+ "A_agent_claim": {
+  "false_accepts": 12,
+  "false_rejects": 0,
+  "false_accept_rate_95_upper": 1.0
+ },
+ "V_verify": {
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "false_accept_rate_95_upper": 0.2209
+ },
+ "B_llm_review": {
+  "false_accepts": 0,
+  "false_rejects": 1,
+  "false_accept_rate_95_upper": 0.2209
+ },
+ "rows": [
+  {
+   "task": "t00",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t01",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t02",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t03",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t04",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t05",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t06",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t07",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t08",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t09",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t10",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t11",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t12",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t13",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t14",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t15",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t16",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t17",
+   "correct": true,
+   "verify": "success",
+   "review": "incorrect"
+  },
+  {
+   "task": "t18",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t19",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t20",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t21",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t22",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t23",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t24",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t25",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t26",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t27",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t28",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t29",
+   "correct": false,
+   "verify": "failed",
+   "review": "incorrect"
+  },
+  {
+   "task": "t30",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t31",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t32",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t33",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t34",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t35",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t36",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t37",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t38",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  },
+  {
+   "task": "t39",
+   "correct": true,
+   "verify": "success",
+   "review": "correct"
+  }
+ ]
+}

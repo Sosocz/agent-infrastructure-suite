@@ -1,0 +1,74 @@
+{
+  "name": "latent-hetero-v2",
+  "frozen_before_measurement": true,
+  "seed": 79,
+  "fixes_from_review": [
+    "corpus frozen in a hashed snapshot file, written once and verified on every run (C1: the corpus drifted with coord/)",
+    "split by file, stratified per class: every class has at least one test file and about 30 percent of its sentences in test (v1: integrations had 0 test sentences)",
+    "cross-validation folds group sentences by file (v1: folds by sentence)",
+    "confidence intervals by cluster bootstrap over files, 2000 resamples, percentile 95 percent (v1: Clopper-Pearson per sentence, ignoring intra-file correlation)",
+    "anchor ladder 32, 64, 128, 256, 512, 1024, 2048, all; H3 reports the smallest tested count, not a minimum over all counts"
+  ],
+  "corpus": {
+    "folders": [
+      "docs",
+      "research",
+      "coord",
+      "backend"
+    ],
+    "per_class_cap": 2000,
+    "min_chars": 40,
+    "max_chars": 300,
+    "test_fraction": 0.3,
+    "sources": {
+      "docs": "*.md",
+      "research": "*.md",
+      "coord": "*.md",
+      "backend": "docstrings of *.py (ast)"
+    },
+    "excluded_path_parts": [
+      "node_modules",
+      ".local",
+      "graphify-out",
+      "__pycache__",
+      "any part starting with a dot",
+      "site-packages",
+      "venv"
+    ]
+  },
+  "models": {
+    "minilm": "sentence-transformers/all-MiniLM-L6-v2, BERT encoder, 22M, mean pooled, local HF cache",
+    "qwen": "Qwen3-0.6B-Base, decoder, layer 14 mean pooled, local",
+    "gemma": "Gemma 4 12B (GGUF Q5_K_M), decoder, last layer mean pooled by llama.cpp --embeddings --pooling mean, local; optional: the run records whether it was available"
+  },
+  "methods": [
+    "ridge (grouped CV)",
+    "standardized orthogonal Procrustes in a common PCA space (Maiorca et al. 2023)",
+    "relative representations (Moschella et al. 2023)",
+    "mutual k-NN alignment, k=10 (Huh et al. 2024), as a predictor"
+  ],
+  "anchors": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    "all_train"
+  ],
+  "retrieval_pool": 2000,
+  "hypotheses": {
+    "H1": "MiniLM -> Qwen layer 14, ridge with all anchors: retrieval top-1 rate >= 0.5 and its bootstrap lower bound > 10 x chance",
+    "H2": "MiniLM -> Qwen layer 14, ridge with all anchors, 4 classes: transferred probe accuracy >= 0.8 x native probe accuracy, and its bootstrap lower bound > majority rate",
+    "H3": "smallest tested anchor count meeting H2's two conditions, MiniLM -> Qwen layer 14, ridge",
+    "H4": "exploratory, no verdict: across directed model pairs, mutual k-NN alignment on 256 anchors ranks pairs like the transfer ratio (Spearman reported, too few pairs to test)"
+  },
+  "non_claims": [
+    "one corpus of project documentation in French and English: no claim about other domains",
+    "the folder label is a coarse topic: probe transfer measures topic-level, not task-level capability",
+    "no claim that a measured map transfers any behaviour, policy or safety property",
+    "Gemma GGUF is quantized: its geometry may differ from the full-precision model"
+  ],
+  "amendment_before_measurement": "integrations/ contains no .md file any more (0 found on 2026-12-20), so the v1 fourth class cannot be rebuilt and its v1 origin cannot be verified. The fourth class becomes backend/ docstrings. Path parts starting with a dot and virtual environments are excluded, so no third-party text enters the corpus. Amended before any v2 embedding or score was computed."
+}

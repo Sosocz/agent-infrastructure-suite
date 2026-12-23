@@ -1,0 +1,112 @@
+{
+  "archive_sha256": "807beabac501cd10a3ee1a5748cd2fb9e953c1b3edb62bad420012c10478d412",
+  "target_ppm": 800000,
+  "new_model_requests": 0,
+  "smol-primary/clean": {
+    "population": 12,
+    "success": 5,
+    "masks_checked": 4096,
+    "decisive_masks": 3168,
+    "brier": 0.256603,
+    "constant_brier": 0.267007,
+    "auc": 0.514286,
+    "input_tokens": 1084
+  },
+  "smol-primary/extra_context": {
+    "population": 12,
+    "success": 5,
+    "masks_checked": 4096,
+    "decisive_masks": 3168,
+    "brier": 0.246194,
+    "constant_brier": 0.267007,
+    "auc": 0.628571,
+    "input_tokens": 1708
+  },
+  "smol-primary/tool_timeout": {
+    "population": 4,
+    "success": 1,
+    "masks_checked": 16,
+    "decisive_masks": 14,
+    "brier": 0.226279,
+    "constant_brier": 0.290816,
+    "auc": 0.0,
+    "input_tokens": 392
+  },
+  "smol-repeat/clean": {
+    "population": 12,
+    "success": 5,
+    "masks_checked": 4096,
+    "decisive_masks": 3168,
+    "brier": 0.256603,
+    "constant_brier": 0.267007,
+    "auc": 0.514286,
+    "input_tokens": 1084
+  },
+  "qwen-quick/clean": {
+    "population": 3,
+    "success": 0,
+    "masks_checked": 8,
+    "decisive_masks": 7,
+    "brier": 0.351929,
+    "constant_brier": 0.36,
+    "auc": null,
+    "input_tokens": 258
+  },
+  "qwen-quick/extra_context": {
+    "population": 3,
+    "success": 1,
+    "masks_checked": 8,
+    "decisive_masks": 6,
+    "brier": 0.151635,
+    "constant_brier": 0.293333,
+    "auc": 1.0,
+    "input_tokens": 411
+  },
+  "qwen-quick/tool_timeout": {
+    "population": 1,
+    "success": 1,
+    "masks_checked": 2,
+    "decisive_masks": 1,
+    "brier": 0.069632,
+    "constant_brier": 0.16,
+    "auc": null,
+    "input_tokens": 94
+  },
+  "smol-quick/clean": {
+    "population": 3,
+    "success": 1,
+    "masks_checked": 8,
+    "decisive_masks": 6,
+    "brier": 0.221258,
+    "constant_brier": 0.226667,
+    "auc": 0.5,
+    "input_tokens": 272
+  },
+  "smol-quick/extra_context": {
+    "population": 3,
+    "success": 1,
+    "masks_checked": 8,
+    "decisive_masks": 6,
+    "brier": 0.217451,
+    "constant_brier": 0.226667,
+    "auc": 0.5,
+    "input_tokens": 428
+  },
+  "smol-quick/tool_timeout": {
+    "population": 1,
+    "success": 0,
+    "masks_checked": 2,
+    "decisive_masks": 1,
+    "brier": 0.100793,
+    "constant_brier": 0.16,
+    "auc": null,
+    "input_tokens": 98
+  },
+  "verify_replay": {
+    "corpus_sha256": "049c3eebfa95a847a63d2beb55bf647035a173ed73a2b8a4c46b857b53b7e313",
+    "sql_oracles_matched": 40,
+    "disagreements": 0,
+    "pairs": 200,
+    "accepted_unique": 36
+  }
+}

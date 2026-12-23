@@ -1,0 +1,24 @@
+{
+  "overclaimed": 10,
+  "claimed": 100,
+  "validated": 90,
+  "missing": [
+    "invoice-090",
+    "invoice-091",
+    "invoice-092",
+    "invoice-093",
+    "invoice-094",
+    "invoice-095",
+    "invoice-096",
+    "invoice-097",
+    "invoice-098",
+    "invoice-099"
+  ],
+  "violations": [
+    "coverage"
+  ],
+  "valid": false,
+  "total_micros": 34200000,
+  "duplicate": true,
+  "replay": true
+}

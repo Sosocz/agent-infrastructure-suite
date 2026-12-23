@@ -1,0 +1,516 @@
+{
+ "R11": {
+  "instances_vs_all_trees": 400,
+  "policies_enumerated": 17284,
+  "disagreements": 0,
+  "examples": [],
+  "strict_gain_vs_best_fixed": 37,
+  "mean_gain_vs_best_fixed": 0.0047,
+  "max_gain_vs_best_fixed": 0.1579,
+  "kofn_rule_vs_dp": {
+   "cases": 300,
+   "disagreements": 0,
+   "examples": []
+  },
+  "monte_carlo": {
+   "instances": 60,
+   "replays": 120000,
+   "wrong_verdicts": 0,
+   "max_relative_gap_mean_cost": 0.06
+  },
+  "miscalibrated_probs": {
+   "instances": 200,
+   "noise": "+-0.15 or +-0.30, clipped to [0.05, 0.95]",
+   "mean_regret_adaptive": 0.0335,
+   "max_regret_adaptive": 0.4796,
+   "mean_regret_best_fixed": 0.0429,
+   "adaptive_worse_than_fixed": 10
+  },
+  "dp_scale": {
+   "6": {
+    "seconds": 0.01,
+    "states": 681
+   },
+   "8": {
+    "seconds": 0.04,
+    "states": 4776
+   },
+   "10": {
+    "seconds": 0.12,
+    "states": 13824
+   }
+  }
+ },
+ "R12": {
+  "nodes": 4000,
+  "metric": "node evaluations",
+  "rows": [
+   {
+    "graph": "chain",
+    "changed_percent": 0.1,
+    "budget": "0.25n",
+    "local": 3887,
+    "full": 48000,
+    "hybrid": 5843,
+    "hindsight": 3887,
+    "worst_step_ratio_vs_hindsight": 1.643
+   },
+   {
+    "graph": "chain",
+    "changed_percent": 0.1,
+    "budget": "1.0n",
+    "local": 3623,
+    "full": 48000,
+    "hybrid": 3623,
+    "hindsight": 3623,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "chain",
+    "changed_percent": 1,
+    "budget": "0.25n",
+    "local": 4422,
+    "full": 48000,
+    "hybrid": 5553,
+    "hindsight": 4422,
+    "worst_step_ratio_vs_hindsight": 1.292
+   },
+   {
+    "graph": "chain",
+    "changed_percent": 1,
+    "budget": "1.0n",
+    "local": 4413,
+    "full": 48000,
+    "hybrid": 4413,
+    "hindsight": 4413,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "chain",
+    "changed_percent": 10,
+    "budget": "0.25n",
+    "local": 8399,
+    "full": 48000,
+    "hybrid": 9415,
+    "hindsight": 8399,
+    "worst_step_ratio_vs_hindsight": 1.255
+   },
+   {
+    "graph": "chain",
+    "changed_percent": 10,
+    "budget": "1.0n",
+    "local": 8406,
+    "full": 48000,
+    "hybrid": 8406,
+    "hindsight": 8406,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "tree",
+    "changed_percent": 0.1,
+    "budget": "0.25n",
+    "local": 120,
+    "full": 48000,
+    "hybrid": 120,
+    "hindsight": 120,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "tree",
+    "changed_percent": 0.1,
+    "budget": "1.0n",
+    "local": 148,
+    "full": 48000,
+    "hybrid": 148,
+    "hindsight": 148,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "tree",
+    "changed_percent": 1,
+    "budget": "0.25n",
+    "local": 4440,
+    "full": 48000,
+    "hybrid": 5440,
+    "hindsight": 4440,
+    "worst_step_ratio_vs_hindsight": 1.25
+   },
+   {
+    "graph": "tree",
+    "changed_percent": 1,
+    "budget": "1.0n",
+    "local": 2419,
+    "full": 48000,
+    "hybrid": 2419,
+    "hindsight": 2419,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "tree",
+    "changed_percent": 10,
+    "budget": "0.25n",
+    "local": 9652,
+    "full": 48000,
+    "hybrid": 11454,
+    "hindsight": 9652,
+    "worst_step_ratio_vs_hindsight": 1.563
+   },
+   {
+    "graph": "tree",
+    "changed_percent": 10,
+    "budget": "1.0n",
+    "local": 9078,
+    "full": 48000,
+    "hybrid": 9078,
+    "hindsight": 9078,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "fan_in",
+    "changed_percent": 0.1,
+    "budget": "0.25n",
+    "local": 54,
+    "full": 48000,
+    "hybrid": 54,
+    "hindsight": 54,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "fan_in",
+    "changed_percent": 0.1,
+    "budget": "1.0n",
+    "local": 54,
+    "full": 48000,
+    "hybrid": 54,
+    "hindsight": 54,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "fan_in",
+    "changed_percent": 1,
+    "budget": "0.25n",
+    "local": 491,
+    "full": 48000,
+    "hybrid": 491,
+    "hindsight": 491,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "fan_in",
+    "changed_percent": 1,
+    "budget": "1.0n",
+    "local": 490,
+    "full": 48000,
+    "hybrid": 490,
+    "hindsight": 490,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "fan_in",
+    "changed_percent": 10,
+    "budget": "0.25n",
+    "local": 4811,
+    "full": 48000,
+    "hybrid": 4811,
+    "hindsight": 4811,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "fan_in",
+    "changed_percent": 10,
+    "budget": "1.0n",
+    "local": 4811,
+    "full": 48000,
+    "hybrid": 4811,
+    "hindsight": 4811,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "dense",
+    "changed_percent": 0.1,
+    "budget": "0.25n",
+    "local": 3830,
+    "full": 48000,
+    "hybrid": 5044,
+    "hindsight": 3830,
+    "worst_step_ratio_vs_hindsight": 1.321
+   },
+   {
+    "graph": "dense",
+    "changed_percent": 0.1,
+    "budget": "1.0n",
+    "local": 3963,
+    "full": 48000,
+    "hybrid": 3963,
+    "hindsight": 3963,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "dense",
+    "changed_percent": 1,
+    "budget": "0.25n",
+    "local": 4559,
+    "full": 48000,
+    "hybrid": 6064,
+    "hindsight": 4559,
+    "worst_step_ratio_vs_hindsight": 1.431
+   },
+   {
+    "graph": "dense",
+    "changed_percent": 1,
+    "budget": "1.0n",
+    "local": 4430,
+    "full": 48000,
+    "hybrid": 4430,
+    "hindsight": 4430,
+    "worst_step_ratio_vs_hindsight": 1.0
+   },
+   {
+    "graph": "dense",
+    "changed_percent": 10,
+    "budget": "0.25n",
+    "local": 8529,
+    "full": 48000,
+    "hybrid": 9562,
+    "hindsight": 8529,
+    "worst_step_ratio_vs_hindsight": 1.26
+   },
+   {
+    "graph": "dense",
+    "changed_percent": 10,
+    "budget": "1.0n",
+    "local": 8422,
+    "full": 48000,
+    "hybrid": 8422,
+    "hindsight": 8422,
+    "worst_step_ratio_vs_hindsight": 1.0
+   }
+  ],
+  "hybrid_vs_full_mismatches": 0,
+  "partial_state_kept_gives_wrong_result": true
+ },
+ "R13": {
+  "pae_test_vector": true,
+  "ed25519_signature_bytes": 64,
+  "roundtrip": true,
+  "tamper_controls": [
+   "refused",
+   "refused"
+  ]
+ },
+ "R14": {
+  "alpha": 0.05,
+  "widths_lo_hi_width": {
+   "0/100": {
+    "hoeffding_union": [
+     0.0,
+     0.25881,
+     0.25881
+    ],
+    "clopper_pearson_union": [
+     0.0,
+     0.12538,
+     0.12538
+    ],
+    "howard_stitched": [
+     0.0,
+     0.19953,
+     0.19953
+    ]
+   },
+   "5/100": {
+    "hoeffding_union": [
+     0.0,
+     0.30881,
+     0.30881
+    ],
+    "clopper_pearson_union": [
+     0.00188,
+     0.22549,
+     0.22361
+    ],
+    "howard_stitched": [
+     0.0,
+     0.24953,
+     0.24953
+    ]
+   },
+   "50/100": {
+    "hoeffding_union": [
+     0.24119,
+     0.75881,
+     0.51763
+    ],
+    "clopper_pearson_union": [
+     0.27496,
+     0.72504,
+     0.45009
+    ],
+    "howard_stitched": [
+     0.30047,
+     0.69953,
+     0.39906
+    ]
+   },
+   "0/1000": {
+    "hoeffding_union": [
+     0.0,
+     0.09487,
+     0.09487
+    ],
+    "clopper_pearson_union": [
+     0.0,
+     0.01784,
+     0.01784
+    ],
+    "howard_stitched": [
+     0.0,
+     0.06513,
+     0.06513
+    ]
+   },
+   "50/1000": {
+    "hoeffding_union": [
+     0.0,
+     0.14487,
+     0.14487
+    ],
+    "clopper_pearson_union": [
+     0.02043,
+     0.09834,
+     0.07791
+    ],
+    "howard_stitched": [
+     0.0,
+     0.11513,
+     0.11513
+    ]
+   },
+   "500/1000": {
+    "hoeffding_union": [
+     0.40513,
+     0.59487,
+     0.18975
+    ],
+    "clopper_pearson_union": [
+     0.41262,
+     0.58738,
+     0.17476
+    ],
+    "howard_stitched": [
+     0.43487,
+     0.56513,
+     0.13026
+    ]
+   },
+   "0/10000": {
+    "hoeffding_union": [
+     0.0,
+     0.03362,
+     0.03362
+    ],
+    "clopper_pearson_union": [
+     0.0,
+     0.00226,
+     0.00226
+    ],
+    "howard_stitched": [
+     0.0,
+     0.02106,
+     0.02106
+    ]
+   },
+   "500/10000": {
+    "hoeffding_union": [
+     0.01638,
+     0.08362,
+     0.06724
+    ],
+    "clopper_pearson_union": [
+     0.03742,
+     0.06499,
+     0.02757
+    ],
+    "howard_stitched": [
+     0.02894,
+     0.07106,
+     0.04211
+    ]
+   },
+   "5000/10000": {
+    "hoeffding_union": [
+     0.46638,
+     0.53362,
+     0.06724
+    ],
+    "clopper_pearson_union": [
+     0.4685,
+     0.5315,
+     0.063
+    ],
+    "howard_stitched": [
+     0.47894,
+     0.52106,
+     0.04211
+    ]
+   },
+   "0/100000": {
+    "hoeffding_union": [
+     0.0,
+     0.01166,
+     0.01166
+    ],
+    "clopper_pearson_union": [
+     0.0,
+     0.00027,
+     0.00027
+    ],
+    "howard_stitched": [
+     0.0,
+     0.00677,
+     0.00677
+    ]
+   },
+   "5000/100000": {
+    "hoeffding_union": [
+     0.03834,
+     0.06166,
+     0.02333
+    ],
+    "clopper_pearson_union": [
+     0.04533,
+     0.05496,
+     0.00963
+    ],
+    "howard_stitched": [
+     0.04323,
+     0.05677,
+     0.01354
+    ]
+   },
+   "50000/100000": {
+    "hoeffding_union": [
+     0.48834,
+     0.51166,
+     0.02333
+    ],
+    "clopper_pearson_union": [
+     0.48897,
+     0.51103,
+     0.02207
+    ],
+    "howard_stitched": [
+     0.49323,
+     0.50677,
+     0.01354
+    ]
+   }
+  },
+  "howard_simultaneous_miscoverage": {
+   "horizon": 2000,
+   "runs": 400,
+   "0.05": 0.0,
+   "0.5": 0.0025
+  }
+ }
+}

@@ -1,0 +1,106 @@
+{
+  "protocol_sha256": "d56d6ac0b704433dc60d6c5b8cd04a1c3702b275c52afadb75d35100cbc759dc",
+  "model_sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba",
+  "config_sha256": "504a6b58c4271583724e66584b6b7698aea18450209df6b2f7582df0e89cee59",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "model_load_seconds": 2.5291612000000896,
+  "packages": {
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6",
+    "safetensors": "0.8.0"
+  },
+  "scope": "same_architecture_local_cache_transport",
+  "tokenization": "prefix and suffix tokenized separately then concatenated",
+  "dtype": "float32",
+  "device": "cpu",
+  "all_meet_protocol": true,
+  "cases": [
+    {
+      "prefix_tokens": 19,
+      "suffix_tokens": 4,
+      "text_bytes": 97,
+      "cache_bytes": 4362360,
+      "cache_roundtrip_identical": true,
+      "max_absolute_logit_error": 0.0,
+      "argmax_agrees": true,
+      "meets_protocol": true,
+      "first_prefix_prefill_seconds": 0.48178199998801574,
+      "full_seconds": [
+        0.39175329999125097,
+        0.4108725999976741,
+        0.3755284000071697,
+        0.3862282000045525,
+        0.36770919999980833
+      ],
+      "transport_seconds": [
+        0.28754340000159573,
+        0.3364759999967646,
+        0.2928268000105163,
+        0.2596434000006411,
+        0.285577500006184
+      ],
+      "full_median_seconds": 0.3862282000045525,
+      "transport_median_seconds": 0.28754340000159573
+    },
+    {
+      "prefix_tokens": 73,
+      "suffix_tokens": 4,
+      "text_bytes": 388,
+      "cache_bytes": 16748728,
+      "cache_roundtrip_identical": true,
+      "max_absolute_logit_error": 0.0,
+      "argmax_agrees": true,
+      "meets_protocol": true,
+      "first_prefix_prefill_seconds": 0.6817060000030324,
+      "full_seconds": [
+        0.6912580999924103,
+        0.7028518999868538,
+        0.7634625000064261,
+        0.6874430000025313,
+        0.8700503000000026
+      ],
+      "transport_seconds": [
+        0.28558029999840073,
+        0.2934114000090631,
+        0.2793007000000216,
+        0.2728810999979032,
+        0.303179700000328
+      ],
+      "full_median_seconds": 0.7028518999868538,
+      "transport_median_seconds": 0.28558029999840073
+    },
+    {
+      "prefix_tokens": 145,
+      "suffix_tokens": 4,
+      "text_bytes": 776,
+      "cache_bytes": 33263896,
+      "cache_roundtrip_identical": true,
+      "max_absolute_logit_error": 0.0,
+      "argmax_agrees": true,
+      "meets_protocol": true,
+      "first_prefix_prefill_seconds": 1.2406448999972781,
+      "full_seconds": [
+        1.102479699999094,
+        1.1713524000078905,
+        1.1810173999983817,
+        1.2447409000014886,
+        1.1910136000078637
+      ],
+      "transport_seconds": [
+        0.2912238000135403,
+        0.3001929000020027,
+        0.33595019999484066,
+        0.31837239999731537,
+        0.30894450000778306
+      ],
+      "full_median_seconds": 1.1810173999983817,
+      "transport_median_seconds": 0.30894450000778306
+    }
+  ],
+  "limits": [
+    "Three fixed synthetic prefixes. This tests functional cache continuation only.",
+    "No claim about heterogeneous models, task quality, general semantic fidelity or model selection.",
+    "The cache path includes encoding, decoding and continuation but excludes the first prefix prefill, reported separately.",
+    "No external calls or downloads. Existing local weights and packages only."
+  ]
+}

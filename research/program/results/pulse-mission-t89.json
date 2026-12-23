@@ -1,0 +1,7363 @@
+{
+  "scope": "synthetic two-cell conditional Bernoulli streams; frozen risk and costs; same draws across policies",
+  "results": {
+    "strong": {
+      "true_probabilities": [
+        0.98,
+        0.98
+      ],
+      "summary": {
+        "fixed": {
+          "decisions": {
+            "qualified": 86,
+            "inconclusive": 14
+          },
+          "mean_cost": 96,
+          "mean_units": 64,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "fixed_order_anytime": {
+          "decisions": {
+            "qualified": 88,
+            "inconclusive": 12
+          },
+          "mean_cost": 74.43,
+          "mean_units": 49.79,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "adaptive": {
+          "decisions": {
+            "qualified": 89,
+            "inconclusive": 11
+          },
+          "mean_cost": 73.46,
+          "mean_units": 52.73,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "adaptive_probe": {
+          "decisions": {
+            "qualified": 89,
+            "inconclusive": 11
+          },
+          "mean_cost": 73.46,
+          "mean_units": 52.73,
+          "wrong_decisions_under_simulated_independence": 0
+        }
+      },
+      "trials": {
+        "fixed": [
+          {
+            "seed": 8900,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8901,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8902,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8905,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8906,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8907,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8908,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8909,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8910,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8911,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8916,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8918,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8919,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8922,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8925,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8926,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8927,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8930,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8931,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8932,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8933,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8934,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8935,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8937,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8939,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8942,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8943,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8944,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8946,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8947,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8952,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8954,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8958,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8959,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8960,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8961,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8962,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8963,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8964,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8965,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8966,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8967,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8968,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8969,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8970,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8971,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8972,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8973,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8974,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8975,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8976,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8978,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8979,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8980,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8982,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8983,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8986,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8988,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8989,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8990,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8991,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8992,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8993,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8996,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8997,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8998,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8999,
+            "status": "qualified",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "fixed_order_anytime": [
+          {
+            "seed": 8900,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8901,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8902,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8905,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8906,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8907,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8908,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8909,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8910,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8911,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8912,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8913,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8916,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8917,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8918,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8919,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8920,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8921,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8922,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8925,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8926,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8927,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8930,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8931,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8932,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8933,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8934,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8935,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8936,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8937,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8938,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8939,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8942,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8943,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8944,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8946,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8947,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8951,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8952,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8953,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8954,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8957,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8958,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8959,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8960,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8961,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8962,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8963,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8964,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8965,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8966,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8967,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8968,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8969,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8970,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8971,
+            "status": "qualified",
+            "cost": 90,
+            "units": 60
+          },
+          {
+            "seed": 8972,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8973,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8974,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8975,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8976,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8977,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8978,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8979,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8980,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8981,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8982,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8983,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8986,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8987,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8988,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8989,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8990,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8991,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8992,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8993,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8996,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8997,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8998,
+            "status": "qualified",
+            "cost": 78,
+            "units": 52
+          },
+          {
+            "seed": 8999,
+            "status": "qualified",
+            "cost": 61,
+            "units": 41
+          }
+        ],
+        "adaptive": [
+          {
+            "seed": 8900,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8901,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8902,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8905,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8906,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8907,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8908,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8909,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8910,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8911,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8912,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8913,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8916,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8917,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8918,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8919,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8922,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8925,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8926,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8927,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8930,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8931,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8932,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8933,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8934,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8935,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8936,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8937,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8938,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8939,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8942,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8943,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8944,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8945,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8946,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8947,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8951,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8952,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8953,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8954,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "qualified",
+            "cost": 90,
+            "units": 61
+          },
+          {
+            "seed": 8957,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8958,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8959,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8960,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8961,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8962,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8963,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8964,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8965,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8966,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8967,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8968,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8969,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8970,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8971,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8972,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8973,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8974,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8975,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8976,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8977,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8978,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8979,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8980,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8981,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8982,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8983,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8986,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8987,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8988,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8989,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8990,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8991,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8992,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8993,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8996,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8997,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8998,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8999,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          }
+        ],
+        "adaptive_probe": [
+          {
+            "seed": 8900,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8901,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8902,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8905,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8906,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8907,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8908,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8909,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8910,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8911,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8912,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8913,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8916,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8917,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8918,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8919,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8922,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8925,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8926,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8927,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8930,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8931,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8932,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8933,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8934,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8935,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8936,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8937,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8938,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8939,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8942,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8943,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8944,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8945,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8946,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8947,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8951,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8952,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8953,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8954,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "qualified",
+            "cost": 90,
+            "units": 61
+          },
+          {
+            "seed": 8957,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8958,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8959,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8960,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8961,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8962,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8963,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8964,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8965,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8966,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8967,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8968,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8969,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8970,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8971,
+            "status": "qualified",
+            "cost": 86,
+            "units": 59
+          },
+          {
+            "seed": 8972,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8973,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8974,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8975,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8976,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8977,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8978,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8979,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8980,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8981,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8982,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8983,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8986,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8987,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8988,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8989,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8990,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8991,
+            "status": "qualified",
+            "cost": 78,
+            "units": 55
+          },
+          {
+            "seed": 8992,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          },
+          {
+            "seed": 8993,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8996,
+            "status": "qualified",
+            "cost": 94,
+            "units": 63
+          },
+          {
+            "seed": 8997,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8998,
+            "status": "qualified",
+            "cost": 72,
+            "units": 52
+          },
+          {
+            "seed": 8999,
+            "status": "qualified",
+            "cost": 62,
+            "units": 47
+          }
+        ]
+      }
+    },
+    "weak": {
+      "true_probabilities": [
+        0.15,
+        0.95
+      ],
+      "summary": {
+        "fixed": {
+          "decisions": {
+            "below_target": 80,
+            "inconclusive": 20
+          },
+          "mean_cost": 96,
+          "mean_units": 64,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "fixed_order_anytime": {
+          "decisions": {
+            "below_target": 84,
+            "inconclusive": 16
+          },
+          "mean_cost": 55.89,
+          "mean_units": 37.54,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "adaptive": {
+          "decisions": {
+            "below_target": 84,
+            "inconclusive": 16
+          },
+          "mean_cost": 30.81,
+          "mean_units": 25,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "adaptive_probe": {
+          "decisions": {
+            "below_target": 84,
+            "inconclusive": 16
+          },
+          "mean_cost": 29.43,
+          "mean_units": 24.31,
+          "wrong_decisions_under_simulated_independence": 0
+        }
+      },
+      "trials": {
+        "fixed": [
+          {
+            "seed": 8900,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8901,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8902,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8903,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8905,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8906,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8907,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8908,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8909,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8910,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8914,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8918,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8919,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8920,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8922,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8923,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8925,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8926,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8930,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8931,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8932,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8933,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8934,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8942,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8943,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8944,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8946,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8947,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8948,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8958,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8959,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8960,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8961,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8962,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8963,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8964,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8965,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8966,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8967,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8968,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8969,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8970,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8971,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8972,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8973,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8974,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8975,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8978,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8979,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8982,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8983,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8984,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8988,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8989,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8990,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8991,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8992,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8993,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8996,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8997,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8998,
+            "status": "below_target",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "fixed_order_anytime": [
+          {
+            "seed": 8900,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8901,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8902,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8903,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8904,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8905,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8906,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8907,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8908,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8909,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8910,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8914,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8915,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8918,
+            "status": "below_target",
+            "cost": 88,
+            "units": 59
+          },
+          {
+            "seed": 8919,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8920,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8921,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8922,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8923,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8924,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8925,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8926,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8929,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8930,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8931,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8932,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8933,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8934,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8941,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8942,
+            "status": "below_target",
+            "cost": 88,
+            "units": 59
+          },
+          {
+            "seed": 8943,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8944,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8945,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8946,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8947,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8948,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8949,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8958,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8959,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8960,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8961,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8962,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8963,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8964,
+            "status": "below_target",
+            "cost": 88,
+            "units": 59
+          },
+          {
+            "seed": 8965,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8966,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8967,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8968,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8969,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8970,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8971,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8972,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8973,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8974,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8975,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8978,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8979,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8982,
+            "status": "below_target",
+            "cost": 70,
+            "units": 47
+          },
+          {
+            "seed": 8983,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8984,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8985,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "below_target",
+            "cost": 49,
+            "units": 33
+          },
+          {
+            "seed": 8988,
+            "status": "below_target",
+            "cost": 88,
+            "units": 59
+          },
+          {
+            "seed": 8989,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8990,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8991,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8992,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8993,
+            "status": "below_target",
+            "cost": 79,
+            "units": 53
+          },
+          {
+            "seed": 8994,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8995,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8996,
+            "status": "below_target",
+            "cost": 61,
+            "units": 41
+          },
+          {
+            "seed": 8997,
+            "status": "below_target",
+            "cost": 37,
+            "units": 25
+          },
+          {
+            "seed": 8998,
+            "status": "below_target",
+            "cost": 22,
+            "units": 15
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "adaptive": [
+          {
+            "seed": 8900,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8901,
+            "status": "below_target",
+            "cost": 28,
+            "units": 26
+          },
+          {
+            "seed": 8902,
+            "status": "below_target",
+            "cost": 27,
+            "units": 24
+          },
+          {
+            "seed": 8903,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8904,
+            "status": "below_target",
+            "cost": 28,
+            "units": 26
+          },
+          {
+            "seed": 8905,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8906,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8907,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8908,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8909,
+            "status": "below_target",
+            "cost": 28,
+            "units": 26
+          },
+          {
+            "seed": 8910,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8914,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8915,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8918,
+            "status": "below_target",
+            "cost": 34,
+            "units": 32
+          },
+          {
+            "seed": 8919,
+            "status": "below_target",
+            "cost": 28,
+            "units": 26
+          },
+          {
+            "seed": 8920,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8921,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8922,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8923,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8924,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8925,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8926,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8929,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8930,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8931,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8932,
+            "status": "below_target",
+            "cost": 28,
+            "units": 26
+          },
+          {
+            "seed": 8933,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8934,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8941,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8942,
+            "status": "below_target",
+            "cost": 34,
+            "units": 32
+          },
+          {
+            "seed": 8943,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8944,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8945,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8946,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8947,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8948,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8949,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8958,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8959,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8960,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8961,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8962,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8963,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8964,
+            "status": "below_target",
+            "cost": 34,
+            "units": 32
+          },
+          {
+            "seed": 8965,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8966,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8967,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8968,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8969,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8970,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8971,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8972,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8973,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8974,
+            "status": "below_target",
+            "cost": 30,
+            "units": 27
+          },
+          {
+            "seed": 8975,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8978,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8979,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8982,
+            "status": "below_target",
+            "cost": 30,
+            "units": 27
+          },
+          {
+            "seed": 8983,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8984,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8985,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8988,
+            "status": "below_target",
+            "cost": 34,
+            "units": 32
+          },
+          {
+            "seed": 8989,
+            "status": "below_target",
+            "cost": 35,
+            "units": 31
+          },
+          {
+            "seed": 8990,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8991,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8992,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8993,
+            "status": "below_target",
+            "cost": 31,
+            "units": 29
+          },
+          {
+            "seed": 8994,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8995,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8996,
+            "status": "below_target",
+            "cost": 25,
+            "units": 23
+          },
+          {
+            "seed": 8997,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8998,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "adaptive_probe": [
+          {
+            "seed": 8900,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8901,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8902,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8903,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8904,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8905,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8906,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8907,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8908,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8909,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8910,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8914,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8915,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8918,
+            "status": "below_target",
+            "cost": 30,
+            "units": 30
+          },
+          {
+            "seed": 8919,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8920,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8921,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8922,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8923,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8924,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8925,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8926,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8929,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8930,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8931,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8932,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8933,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8934,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8941,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8942,
+            "status": "below_target",
+            "cost": 30,
+            "units": 30
+          },
+          {
+            "seed": 8943,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8944,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8945,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8946,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8947,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8948,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8949,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8958,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8959,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8960,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8961,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8962,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8963,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8964,
+            "status": "below_target",
+            "cost": 30,
+            "units": 30
+          },
+          {
+            "seed": 8965,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8966,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8967,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8968,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8969,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8970,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8971,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8972,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8973,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8974,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8975,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8978,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8979,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8982,
+            "status": "below_target",
+            "cost": 24,
+            "units": 24
+          },
+          {
+            "seed": 8983,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8984,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8985,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "below_target",
+            "cost": 17,
+            "units": 17
+          },
+          {
+            "seed": 8988,
+            "status": "below_target",
+            "cost": 30,
+            "units": 30
+          },
+          {
+            "seed": 8989,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8990,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8991,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8992,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8993,
+            "status": "below_target",
+            "cost": 27,
+            "units": 27
+          },
+          {
+            "seed": 8994,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8995,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8996,
+            "status": "below_target",
+            "cost": 21,
+            "units": 21
+          },
+          {
+            "seed": 8997,
+            "status": "below_target",
+            "cost": 13,
+            "units": 13
+          },
+          {
+            "seed": 8998,
+            "status": "below_target",
+            "cost": 8,
+            "units": 8
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ]
+      }
+    },
+    "border": {
+      "true_probabilities": [
+        0.7,
+        0.9
+      ],
+      "summary": {
+        "fixed": {
+          "decisions": {
+            "inconclusive": 100
+          },
+          "mean_cost": 96,
+          "mean_units": 64,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "fixed_order_anytime": {
+          "decisions": {
+            "inconclusive": 100
+          },
+          "mean_cost": 96,
+          "mean_units": 64,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "adaptive": {
+          "decisions": {
+            "inconclusive": 100
+          },
+          "mean_cost": 96,
+          "mean_units": 64,
+          "wrong_decisions_under_simulated_independence": 0
+        },
+        "adaptive_probe": {
+          "decisions": {
+            "inconclusive": 100
+          },
+          "mean_cost": 96,
+          "mean_units": 64,
+          "wrong_decisions_under_simulated_independence": 0
+        }
+      },
+      "trials": {
+        "fixed": [
+          {
+            "seed": 8900,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8901,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8902,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8905,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8906,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8907,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8908,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8909,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8910,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8918,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8919,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8922,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8925,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8926,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8930,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8931,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8932,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8933,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8934,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8942,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8943,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8944,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8946,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8947,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8958,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8959,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8960,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8961,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8962,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8963,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8964,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8965,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8966,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8967,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8968,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8969,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8970,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8971,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8972,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8973,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8974,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8975,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8978,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8979,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8982,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8983,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8988,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8989,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8990,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8991,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8992,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8993,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8996,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8997,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8998,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "fixed_order_anytime": [
+          {
+            "seed": 8900,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8901,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8902,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8905,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8906,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8907,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8908,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8909,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8910,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8918,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8919,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8922,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8925,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8926,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8930,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8931,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8932,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8933,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8934,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8942,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8943,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8944,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8946,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8947,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8958,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8959,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8960,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8961,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8962,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8963,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8964,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8965,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8966,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8967,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8968,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8969,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8970,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8971,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8972,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8973,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8974,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8975,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8978,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8979,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8982,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8983,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8988,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8989,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8990,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8991,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8992,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8993,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8996,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8997,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8998,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "adaptive": [
+          {
+            "seed": 8900,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8901,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8902,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8905,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8906,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8907,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8908,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8909,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8910,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8918,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8919,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8922,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8925,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8926,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8930,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8931,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8932,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8933,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8934,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8942,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8943,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8944,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8946,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8947,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8958,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8959,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8960,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8961,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8962,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8963,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8964,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8965,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8966,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8967,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8968,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8969,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8970,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8971,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8972,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8973,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8974,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8975,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8978,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8979,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8982,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8983,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8988,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8989,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8990,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8991,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8992,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8993,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8996,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8997,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8998,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ],
+        "adaptive_probe": [
+          {
+            "seed": 8900,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8901,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8902,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8903,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8904,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8905,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8906,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8907,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8908,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8909,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8910,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8911,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8912,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8913,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8914,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8915,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8916,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8917,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8918,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8919,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8920,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8921,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8922,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8923,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8924,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8925,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8926,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8927,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8928,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8929,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8930,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8931,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8932,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8933,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8934,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8935,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8936,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8937,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8938,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8939,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8940,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8941,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8942,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8943,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8944,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8945,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8946,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8947,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8948,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8949,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8950,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8951,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8952,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8953,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8954,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8955,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8956,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8957,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8958,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8959,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8960,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8961,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8962,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8963,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8964,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8965,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8966,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8967,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8968,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8969,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8970,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8971,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8972,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8973,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8974,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8975,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8976,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8977,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8978,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8979,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8980,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8981,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8982,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8983,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8984,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8985,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8986,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8987,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8988,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8989,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8990,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8991,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8992,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8993,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8994,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8995,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8996,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8997,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8998,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          },
+          {
+            "seed": 8999,
+            "status": "inconclusive",
+            "cost": 96,
+            "units": 64
+          }
+        ]
+      }
+    }
+  }
+}

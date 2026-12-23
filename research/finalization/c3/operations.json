@@ -1,0 +1,5555 @@
+[
+  {
+    "product": "verify",
+    "trial": 0,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/engines/trust.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/oauth_tenants.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/trust-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/billing.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/collab.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/certification.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "pyproject.toml"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 5430300
+    },
+    "classic": {
+      "accept": true,
+      "ns": 4685100
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 0,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "defects": 0,
+    "grouped": false,
+    "order_sha": "d9f0c3cbd93be04e5454d973ad930f0fc25b983208a3974211c30aa8836bf1a3",
+    "ais": {
+      "reads": 44,
+      "accept": true,
+      "ns": 23987300
+    },
+    "classic": {
+      "reads": 46,
+      "accept": true,
+      "ns": 21630600
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 0,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 3,
+    "traces": {
+      "5": [
+        "concepts",
+        "distribution"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "2": [
+        "analysis-capabilities",
+        "api-reference"
+      ],
+      "4": [
+        "certification",
+        "concepts"
+      ],
+      "7": [
+        "mcp",
+        "observer-separation"
+      ],
+      "6": [
+        "distribution",
+        "mcp"
+      ]
+    },
+    "classic": {
+      "count": 3,
+      "ns": 15500
+    },
+    "ais": {
+      "count": 3,
+      "ns": 46300
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 0,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      2530,
+      1764
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          365,
+          304,
+          297,
+          299,
+          288
+        ],
+        "whole": [
+          282,
+          281,
+          284,
+          281,
+          280
+        ]
+      },
+      "1": {
+        "stream": [
+          391,
+          397,
+          385,
+          372,
+          372
+        ],
+        "whole": [
+          388,
+          393,
+          376,
+          371,
+          372
+        ]
+      },
+      "2": {
+        "stream": [
+          1554,
+          1520,
+          1528,
+          1490,
+          1511
+        ],
+        "whole": [
+          1490,
+          1483,
+          1743,
+          1454,
+          1294
+        ]
+      },
+      "3": {
+        "stream": [
+          415,
+          381,
+          386,
+          378,
+          375
+        ],
+        "whole": [
+          380,
+          373,
+          384,
+          397,
+          376
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "pyproject.toml"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0004_accounts.py"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "third-party-licenses/NOTICES.txt"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "integrations/agent_team/rotate.py"
+      ]
+    },
+    "deadline_us": 1764,
+    "budget_us": 2530,
+    "ais": {
+      "predicted": [
+        2530,
+        1764
+      ],
+      "planning_ns": 310608400,
+      "execution_ns": 3426300,
+      "occupied_us": 4267,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 281
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 385
+        },
+        "2": {
+          "agent": "whole",
+          "start": 281,
+          "end": 1764
+        },
+        "3": {
+          "agent": "stream",
+          "start": 385,
+          "end": 766
+        }
+      },
+      "ns": 314039800
+    },
+    "classic": {
+      "predicted": [
+        2530,
+        1764
+      ],
+      "planning_ns": 90600,
+      "execution_ns": 2487600,
+      "occupied_us": 3593,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 281,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 385,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 281,
+          "end": 1764,
+          "agent": "whole"
+        },
+        "3": {
+          "start": 385,
+          "end": 766,
+          "agent": "stream"
+        }
+      },
+      "ns": 2582300
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 1,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "sdk/typescript/package.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "docs/distribution.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/agent_contract.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/verify/criteria.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/dsse-v1.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_supervisor/__main__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/public_rate.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/failure_bank.py"
+      ]
+    ],
+    "ais": {
+      "accept": false,
+      "ns": 4199000
+    },
+    "classic": {
+      "accept": false,
+      "ns": 2819900
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 1,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 9,
+    "grouped": true,
+    "order_sha": "26ffcf45d43ba5f7d5152ceba5eaf73d037e29ba342b344f338abee126a259fd",
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 38127100
+    },
+    "ais": {
+      "reads": 99,
+      "accept": true,
+      "ns": 39430800
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 1,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "8": [
+        "index_runner",
+        "observer-separation",
+        "quickstart"
+      ],
+      "0": null,
+      "4": [
+        "certification",
+        "concepts",
+        "index_runner"
+      ],
+      "3": [
+        "api-reference",
+        "certification",
+        "index_runner"
+      ],
+      "2": [
+        "analysis-capabilities",
+        "api-reference",
+        "index_runner"
+      ],
+      "1": [
+        "agent-team",
+        "analysis-capabilities",
+        "index_runner"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 29100
+    },
+    "classic": {
+      "count": 1,
+      "ns": 4100
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 1,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1794,
+      996
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          295,
+          281,
+          282,
+          288,
+          278
+        ],
+        "whole": [
+          275,
+          274,
+          273,
+          271,
+          272
+        ]
+      },
+      "1": {
+        "stream": [
+          985,
+          965,
+          964,
+          953,
+          960
+        ],
+        "whole": [
+          771,
+          769,
+          720,
+          712,
+          723
+        ]
+      },
+      "2": {
+        "stream": [
+          445,
+          433,
+          425,
+          424,
+          439
+        ],
+        "whole": [
+          424,
+          403,
+          400,
+          399,
+          392
+        ]
+      },
+      "3": {
+        "stream": [
+          365,
+          366,
+          364,
+          391,
+          362
+        ],
+        "whole": [
+          361,
+          364,
+          363,
+          377,
+          363
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "schemas/openapi.json"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/missions.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        ".dockerignore"
+      ]
+    },
+    "deadline_us": 1036,
+    "budget_us": 2000,
+    "ais": {
+      "predicted": [
+        1794,
+        996
+      ],
+      "planning_ns": 2525700,
+      "execution_ns": 2172800,
+      "occupied_us": 3297,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 723,
+          "end": 996
+        },
+        "1": {
+          "agent": "whole",
+          "start": 0,
+          "end": 723
+        },
+        "2": {
+          "agent": "stream",
+          "start": 0,
+          "end": 433
+        },
+        "3": {
+          "agent": "stream",
+          "start": 433,
+          "end": 798
+        }
+      },
+      "ns": 4703200
+    },
+    "classic": {
+      "predicted": [
+        1794,
+        996
+      ],
+      "planning_ns": 98700,
+      "execution_ns": 2175700,
+      "occupied_us": 3826,
+      "schedule": {
+        "1": {
+          "agent": "whole",
+          "start": 0,
+          "end": 723
+        },
+        "2": {
+          "agent": "stream",
+          "start": 0,
+          "end": 433
+        },
+        "3": {
+          "agent": "stream",
+          "start": 433,
+          "end": 798
+        },
+        "0": {
+          "agent": "whole",
+          "start": 723,
+          "end": 996
+        }
+      },
+      "ns": 2277600
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 2,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/responses.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "sdk/typescript/package.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/service/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/assurance.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/audit_family.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/trust-v1.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/collab.py"
+      ]
+    ],
+    "classic": {
+      "accept": true,
+      "ns": 2986400
+    },
+    "ais": {
+      "accept": true,
+      "ns": 2909900
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 2,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 10,
+    "grouped": false,
+    "order_sha": "f73e6302e84e94b0d3e9ef546d243c9fbf7dbbd1ed5ff812ac78c6cc0f842c91",
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 37714800
+    },
+    "ais": {
+      "reads": 100,
+      "accept": true,
+      "ns": 39878100
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 2,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 3,
+    "traces": {
+      "11": null,
+      "8": [
+        "observer-separation",
+        "quickstart"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "10": null,
+      "2": [
+        "analysis-capabilities",
+        "api-reference"
+      ],
+      "4": [
+        "certification",
+        "concepts"
+      ]
+    },
+    "ais": {
+      "count": 3,
+      "ns": 24800
+    },
+    "classic": {
+      "count": 3,
+      "ns": 3800
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 2,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      1442,
+      771
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          440,
+          417,
+          408,
+          406,
+          404
+        ],
+        "whole": [
+          408,
+          395,
+          393,
+          390,
+          388
+        ]
+      },
+      "1": {
+        "stream": [
+          384,
+          368,
+          369,
+          369,
+          368
+        ],
+        "whole": [
+          373,
+          486,
+          614,
+          400,
+          405
+        ]
+      },
+      "2": {
+        "stream": [
+          408,
+          414,
+          406,
+          383,
+          392
+        ],
+        "whole": [
+          402,
+          378,
+          382,
+          371,
+          375
+        ]
+      },
+      "3": {
+        "stream": [
+          284,
+          280,
+          302,
+          323,
+          305
+        ],
+        "whole": [
+          294,
+          306,
+          282,
+          273,
+          276
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "backend/core.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0005_issuer_rate.py"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "integrations/agent_team/secret.py"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "sdk/typescript/package.json"
+      ]
+    },
+    "deadline_us": 771,
+    "budget_us": 1442,
+    "classic": {
+      "predicted": [
+        1442,
+        771
+      ],
+      "planning_ns": 77900,
+      "execution_ns": 1907500,
+      "occupied_us": 3144,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 393,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 369,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 393,
+          "end": 771,
+          "agent": "whole"
+        },
+        "3": {
+          "start": 369,
+          "end": 671,
+          "agent": "stream"
+        }
+      },
+      "ns": 1988900
+    },
+    "ais": {
+      "predicted": [
+        1442,
+        771
+      ],
+      "planning_ns": 2341100,
+      "execution_ns": 1966800,
+      "occupied_us": 3339,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 393
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 369
+        },
+        "2": {
+          "agent": "whole",
+          "start": 393,
+          "end": 771
+        },
+        "3": {
+          "agent": "stream",
+          "start": 369,
+          "end": 671
+        }
+      },
+      "ns": 4312300
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 3,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "docs/finalization.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        "third-party-licenses/NOTICES.txt"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0004_accounts.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "schemas/certificate-v4.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/accounts.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "uv.lock"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/certificate-v1.json"
+      ]
+    ],
+    "classic": {
+      "accept": false,
+      "ns": 6598400
+    },
+    "ais": {
+      "accept": false,
+      "ns": 6774400
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 3,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "defects": 11,
+    "grouped": true,
+    "order_sha": "0ee3ad60396d6eb008d0209b2e2800fae4564a12c4961c74167447790fa327b8",
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 56381100
+    },
+    "ais": {
+      "reads": 83,
+      "accept": false,
+      "ns": 52962000
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 3,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 1,
+    "traces": {
+      "1": [
+        "agent-team",
+        "analysis-capabilities",
+        "index_runner"
+      ],
+      "11": [
+        "accounts",
+        "index_runner",
+        "sdks"
+      ],
+      "8": [
+        "index_runner",
+        "observer-separation",
+        "quickstart"
+      ],
+      "4": [
+        "certification",
+        "concepts",
+        "index_runner"
+      ],
+      "9": [
+        "index_runner",
+        "quickstart",
+        "references"
+      ],
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ]
+    },
+    "classic": {
+      "count": 1,
+      "ns": 7600
+    },
+    "ais": {
+      "count": 1,
+      "ns": 36300
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 3,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      2120,
+      1170
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          544,
+          548,
+          542,
+          545,
+          529
+        ],
+        "whole": [
+          517,
+          539,
+          513,
+          549,
+          517
+        ]
+      },
+      "1": {
+        "stream": [
+          466,
+          454,
+          450,
+          448,
+          451
+        ],
+        "whole": [
+          414,
+          459,
+          450,
+          448,
+          454
+        ]
+      },
+      "2": {
+        "stream": [
+          775,
+          767,
+          748,
+          773,
+          767
+        ],
+        "whole": [
+          733,
+          710,
+          740,
+          720,
+          709
+        ]
+      },
+      "3": {
+        "stream": [
+          668,
+          678,
+          406,
+          388,
+          383
+        ],
+        "whole": [
+          550,
+          623,
+          649,
+          635,
+          633
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "integrations/agent_team/team.py"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "sdk/typescript/tsconfig.json"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/modules/sync.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "backend/engines/experiments.py"
+      ]
+    },
+    "deadline_us": 1218,
+    "budget_us": 2368,
+    "ais": {
+      "predicted": [
+        2120,
+        1170
+      ],
+      "planning_ns": 3164600,
+      "execution_ns": 2093100,
+      "occupied_us": 3446,
+      "schedule": {
+        "0": {
+          "agent": "stream",
+          "start": 0,
+          "end": 544
+        },
+        "1": {
+          "agent": "whole",
+          "start": 720,
+          "end": 1170
+        },
+        "2": {
+          "agent": "whole",
+          "start": 0,
+          "end": 720
+        },
+        "3": {
+          "agent": "stream",
+          "start": 544,
+          "end": 950
+        }
+      },
+      "ns": 5263400
+    },
+    "classic": {
+      "predicted": [
+        2120,
+        1170
+      ],
+      "planning_ns": 140400,
+      "execution_ns": 2245700,
+      "occupied_us": 3586,
+      "schedule": {
+        "2": {
+          "agent": "whole",
+          "start": 0,
+          "end": 720
+        },
+        "0": {
+          "agent": "stream",
+          "start": 0,
+          "end": 544
+        },
+        "1": {
+          "agent": "whole",
+          "start": 720,
+          "end": 1170
+        },
+        "3": {
+          "agent": "stream",
+          "start": 544,
+          "end": 950
+        }
+      },
+      "ns": 2389800
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 4,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "schemas/event-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/public_rate.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/trust-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "schemas/event-v1.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "docs/concepts.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/coverage.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/team.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "docs/agent-supervisor.md"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 3105200
+    },
+    "classic": {
+      "accept": true,
+      "ns": 4371000
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 4,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "defects": 18,
+    "grouped": false,
+    "order_sha": "f4ee92abec5ea197cbac371a3efa3aa212d3a1af8e4f677f6caa751f9bf13908",
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 55277000
+    },
+    "ais": {
+      "reads": 62,
+      "accept": false,
+      "ns": 36658100
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 4,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 3,
+    "traces": {
+      "0": null,
+      "7": [
+        "mcp",
+        "observer-separation"
+      ],
+      "6": [
+        "distribution",
+        "mcp"
+      ],
+      "10": [
+        "references",
+        "sdks"
+      ],
+      "9": [
+        "quickstart",
+        "references"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ]
+    },
+    "ais": {
+      "count": 3,
+      "ns": 27500
+    },
+    "classic": {
+      "count": 3,
+      "ns": 4100
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 4,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1450,
+      764
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          466,
+          440,
+          429,
+          421,
+          430
+        ],
+        "whole": [
+          419,
+          412,
+          402,
+          406,
+          408
+        ]
+      },
+      "1": {
+        "stream": [
+          400,
+          391,
+          394,
+          389,
+          400
+        ],
+        "whole": [
+          401,
+          382,
+          380,
+          378,
+          390
+        ]
+      },
+      "2": {
+        "stream": [
+          298,
+          298,
+          292,
+          290,
+          290
+        ],
+        "whole": [
+          284,
+          290,
+          283,
+          282,
+          282
+        ]
+      },
+      "3": {
+        "stream": [
+          391,
+          367,
+          352,
+          338,
+          378
+        ],
+        "whole": [
+          375,
+          356,
+          342,
+          349,
+          383
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "backend/engines/topology.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "schemas/certificate-v5.json"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "schemas/certificate-v1.json"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "integrations/agent_supervisor/__main__.py"
+      ]
+    },
+    "deadline_us": 764,
+    "budget_us": 1450,
+    "ais": {
+      "predicted": [
+        1450,
+        764
+      ],
+      "planning_ns": 2809100,
+      "execution_ns": 2478600,
+      "occupied_us": 4375,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 408
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 394
+        },
+        "2": {
+          "agent": "stream",
+          "start": 394,
+          "end": 686
+        },
+        "3": {
+          "agent": "whole",
+          "start": 408,
+          "end": 764
+        }
+      },
+      "ns": 5293900
+    },
+    "classic": {
+      "predicted": [
+        1450,
+        764
+      ],
+      "planning_ns": 147400,
+      "execution_ns": 2372100,
+      "occupied_us": 4363,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 408,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 394,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 394,
+          "end": 686,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 408,
+          "end": 764,
+          "agent": "whole"
+        }
+      },
+      "ns": 2523800
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 5,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "schemas/event-v1.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "sdk/typescript/src/index.ts"
+      ],
+      [
+        "ais-v6-server.zip",
+        "docs/analysis-capabilities.md"
+      ],
+      [
+        "ais-v6-client.zip",
+        "third-party-licenses/sbom.cdx.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        ".dockerignore"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/contract.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/main.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/event-v1.json"
+      ]
+    ],
+    "classic": {
+      "accept": false,
+      "ns": 4702500
+    },
+    "ais": {
+      "accept": false,
+      "ns": 3917500
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 5,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "defects": 0,
+    "grouped": true,
+    "order_sha": "f0631ebdc9c049b877cf20a831346fa0bec013b601ab5b10eacbea1bf32b106e",
+    "ais": {
+      "reads": 44,
+      "accept": true,
+      "ns": 22532200
+    },
+    "classic": {
+      "reads": 46,
+      "accept": true,
+      "ns": 26221300
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 5,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "6": [
+        "distribution",
+        "index_runner",
+        "mcp"
+      ],
+      "4": [
+        "certification",
+        "concepts",
+        "index_runner"
+      ],
+      "1": null,
+      "3": null,
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ],
+      "9": [
+        "index_runner",
+        "quickstart",
+        "references"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 29800
+    },
+    "classic": {
+      "count": 1,
+      "ns": 4900
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 5,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1380,
+      703
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          711,
+          695,
+          683,
+          693,
+          708
+        ],
+        "whole": [
+          412,
+          393,
+          392,
+          388,
+          388
+        ]
+      },
+      "1": {
+        "stream": [
+          379,
+          377,
+          385,
+          376,
+          370
+        ],
+        "whole": [
+          365,
+          371,
+          381,
+          370,
+          368
+        ]
+      },
+      "2": {
+        "stream": [
+          326,
+          315,
+          311,
+          409,
+          357
+        ],
+        "whole": [
+          337,
+          338,
+          315,
+          302,
+          306
+        ]
+      },
+      "3": {
+        "stream": [
+          295,
+          318,
+          287,
+          284,
+          285
+        ],
+        "whole": [
+          294,
+          285,
+          284,
+          286,
+          283
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "backend/engines/datasets.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "backend/engines/experiments.py"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "integrations/remote.py"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "docs/observer-separation.md"
+      ]
+    },
+    "deadline_us": 703,
+    "budget_us": 1380,
+    "ais": {
+      "predicted": [
+        1380,
+        703
+      ],
+      "planning_ns": 2017300,
+      "execution_ns": 1689300,
+      "occupied_us": 2998,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 392
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 377
+        },
+        "2": {
+          "agent": "stream",
+          "start": 377,
+          "end": 703
+        },
+        "3": {
+          "agent": "whole",
+          "start": 392,
+          "end": 677
+        }
+      },
+      "ns": 3711700
+    },
+    "classic": {
+      "predicted": [
+        1380,
+        703
+      ],
+      "planning_ns": 144700,
+      "execution_ns": 1651000,
+      "occupied_us": 2960,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 392,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 377,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 377,
+          "end": 703,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 392,
+          "end": 677,
+          "agent": "whole"
+        }
+      },
+      "ns": 1799600
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 6,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/cost.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/bench.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/math_engine.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/missions.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/attestations.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "pyproject.toml"
+      ],
+      [
+        "ais-v6-client.zip",
+        "sdk/typescript/package-lock.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0002_event_order.py"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 4835200
+    },
+    "classic": {
+      "accept": true,
+      "ns": 4757700
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 6,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "defects": 9,
+    "grouped": false,
+    "order_sha": "2a58a74c4b41a64d3a80048b49664d87c2a69a0005cb87c9b7be7a6760d96a89",
+    "ais": {
+      "reads": 99,
+      "accept": true,
+      "ns": 63703900
+    },
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 57997300
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 6,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 4,
+    "traces": {
+      "10": [
+        "references",
+        "sdks"
+      ],
+      "4": [
+        "certification",
+        "concepts"
+      ],
+      "2": [
+        "analysis-capabilities",
+        "api-reference"
+      ],
+      "11": [
+        "accounts",
+        "sdks"
+      ],
+      "8": [
+        "observer-separation",
+        "quickstart"
+      ],
+      "7": [
+        "mcp",
+        "observer-separation"
+      ]
+    },
+    "classic": {
+      "count": 4,
+      "ns": 5600
+    },
+    "ais": {
+      "count": 4,
+      "ns": 27700
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 6,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1293,
+      693
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          372,
+          348,
+          338,
+          344,
+          331
+        ],
+        "whole": [
+          324,
+          323,
+          314,
+          312,
+          317
+        ]
+      },
+      "1": {
+        "stream": [
+          311,
+          296,
+          301,
+          290,
+          287
+        ],
+        "whole": [
+          294,
+          287,
+          283,
+          280,
+          282
+        ]
+      },
+      "2": {
+        "stream": [
+          308,
+          326,
+          305,
+          296,
+          298
+        ],
+        "whole": [
+          315,
+          365,
+          290,
+          295,
+          285
+        ]
+      },
+      "3": {
+        "stream": [
+          395,
+          388,
+          383,
+          392,
+          384
+        ],
+        "whole": [
+          380,
+          418,
+          375,
+          490,
+          391
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "docs/distribution.md"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "integrations/oauth_tenants.py"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "integrations/agent_supervisor/providers.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "backend/modules/failure_bank.py"
+      ]
+    },
+    "deadline_us": 708,
+    "budget_us": 1309,
+    "ais": {
+      "predicted": [
+        1293,
+        693
+      ],
+      "planning_ns": 2694200,
+      "execution_ns": 1670300,
+      "occupied_us": 2929,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 317
+        },
+        "1": {
+          "agent": "whole",
+          "start": 388,
+          "end": 671
+        },
+        "2": {
+          "agent": "stream",
+          "start": 0,
+          "end": 305
+        },
+        "3": {
+          "agent": "stream",
+          "start": 305,
+          "end": 693
+        }
+      },
+      "ns": 4368000
+    },
+    "classic": {
+      "predicted": [
+        1296,
+        684
+      ],
+      "planning_ns": 94400,
+      "execution_ns": 1812700,
+      "occupied_us": 3221,
+      "schedule": {
+        "3": {
+          "agent": "stream",
+          "start": 0,
+          "end": 388
+        },
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 317
+        },
+        "2": {
+          "agent": "whole",
+          "start": 317,
+          "end": 612
+        },
+        "1": {
+          "agent": "stream",
+          "start": 388,
+          "end": 684
+        }
+      },
+      "ns": 1909800
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 7,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0008_sync.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/certificate-v2.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/adaptive.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/runtime.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/attestations.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/certificate-v1.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0004_accounts.py"
+      ]
+    ],
+    "classic": {
+      "accept": false,
+      "ns": 3027200
+    },
+    "ais": {
+      "accept": false,
+      "ns": 3021700
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 7,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 10,
+    "grouped": true,
+    "order_sha": "d90a988913c46c2e5a60e4f04b960c6cd5521d87d737d0b413af3daab1d8e654",
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 59694400
+    },
+    "ais": {
+      "reads": 100,
+      "accept": true,
+      "ns": 63758400
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 7,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "8": [
+        "index_runner",
+        "observer-separation",
+        "quickstart"
+      ],
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ],
+      "0": null,
+      "10": [
+        "index_runner",
+        "references",
+        "sdks"
+      ],
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ],
+      "11": [
+        "accounts",
+        "index_runner",
+        "sdks"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 34100
+    },
+    "classic": {
+      "count": 1,
+      "ns": 6000
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 7,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      2259,
+      1141
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          655,
+          654,
+          638,
+          596,
+          672
+        ],
+        "whole": [
+          640,
+          625,
+          650,
+          638,
+          634
+        ]
+      },
+      "1": {
+        "stream": [
+          681,
+          661,
+          669,
+          660,
+          666
+        ],
+        "whole": [
+          656,
+          641,
+          653,
+          657,
+          671
+        ]
+      },
+      "2": {
+        "stream": [
+          492,
+          475,
+          468,
+          476,
+          442
+        ],
+        "whole": [
+          476,
+          503,
+          494,
+          467,
+          452
+        ]
+      },
+      "3": {
+        "stream": [
+          553,
+          562,
+          538,
+          502,
+          573
+        ],
+        "whole": [
+          486,
+          439,
+          480,
+          490,
+          475
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "schemas/dsse-v1.json"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "backend/sampling.py"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "docs/concepts.md"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "integrations/agent_team/team.py"
+      ]
+    },
+    "deadline_us": 1219,
+    "budget_us": 2333,
+    "classic": {
+      "predicted": [
+        2265,
+        1136
+      ],
+      "planning_ns": 117300,
+      "execution_ns": 2305100,
+      "occupied_us": 4062,
+      "schedule": {
+        "1": {
+          "agent": "whole",
+          "start": 0,
+          "end": 656
+        },
+        "0": {
+          "agent": "stream",
+          "start": 0,
+          "end": 654
+        },
+        "3": {
+          "agent": "whole",
+          "start": 656,
+          "end": 1136
+        },
+        "2": {
+          "agent": "stream",
+          "start": 654,
+          "end": 1129
+        }
+      },
+      "ns": 2426800
+    },
+    "ais": {
+      "predicted": [
+        2259,
+        1141
+      ],
+      "planning_ns": 4237500,
+      "execution_ns": 2069700,
+      "occupied_us": 3325,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 638
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 666
+        },
+        "2": {
+          "agent": "stream",
+          "start": 666,
+          "end": 1141
+        },
+        "3": {
+          "agent": "whole",
+          "start": 656,
+          "end": 1136
+        }
+      },
+      "ns": 6313100
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 8,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0006_console.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/collab.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0003_job_events.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        ".dockerignore"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/trust.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/provision.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/certification.py"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 4190600
+    },
+    "classic": {
+      "accept": true,
+      "ns": 4329100
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 8,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "defects": 11,
+    "grouped": false,
+    "order_sha": "23662de394a2f2e7b62a825333fcd3203f0a9f0242a95cdd9f70d654e225bad1",
+    "classic": {
+      "reads": 46,
+      "accept": true,
+      "ns": 17842100
+    },
+    "ais": {
+      "reads": 44,
+      "accept": true,
+      "ns": 19452200
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 8,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 3,
+    "traces": {
+      "4": [
+        "certification",
+        "concepts"
+      ],
+      "0": null,
+      "5": [
+        "concepts",
+        "distribution"
+      ],
+      "2": null,
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "9": [
+        "quickstart",
+        "references"
+      ]
+    },
+    "classic": {
+      "count": 3,
+      "ns": 4700
+    },
+    "ais": {
+      "count": 3,
+      "ns": 25900
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 8,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      1438,
+      768
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          426,
+          386,
+          428,
+          388,
+          387
+        ],
+        "whole": [
+          507,
+          454,
+          439,
+          393,
+          376
+        ]
+      },
+      "1": {
+        "stream": [
+          413,
+          443,
+          386,
+          377,
+          406
+        ],
+        "whole": [
+          426,
+          373,
+          393,
+          394,
+          377
+        ]
+      },
+      "2": {
+        "stream": [
+          288,
+          302,
+          282,
+          282,
+          292
+        ],
+        "whole": [
+          277,
+          276,
+          277,
+          276,
+          277
+        ]
+      },
+      "3": {
+        "stream": [
+          380,
+          382,
+          376,
+          374,
+          396
+        ],
+        "whole": [
+          371,
+          374,
+          371,
+          366,
+          368
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "integrations/agent_team/secret.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "schemas/dsse-v1.json"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "schemas/trust-v1.json"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "backend/engines/failures.py"
+      ]
+    },
+    "deadline_us": 768,
+    "budget_us": 1438,
+    "classic": {
+      "predicted": [
+        1438,
+        768
+      ],
+      "planning_ns": 76100,
+      "execution_ns": 1747800,
+      "occupied_us": 3062,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 388,
+          "agent": "stream"
+        },
+        "1": {
+          "start": 0,
+          "end": 393,
+          "agent": "whole"
+        },
+        "2": {
+          "start": 393,
+          "end": 670,
+          "agent": "whole"
+        },
+        "3": {
+          "start": 388,
+          "end": 768,
+          "agent": "stream"
+        }
+      },
+      "ns": 1826900
+    },
+    "ais": {
+      "predicted": [
+        1438,
+        768
+      ],
+      "planning_ns": 1959500,
+      "execution_ns": 1734500,
+      "occupied_us": 2919,
+      "schedule": {
+        "0": {
+          "agent": "stream",
+          "start": 0,
+          "end": 388
+        },
+        "1": {
+          "agent": "whole",
+          "start": 0,
+          "end": 393
+        },
+        "2": {
+          "agent": "whole",
+          "start": 393,
+          "end": 670
+        },
+        "3": {
+          "agent": "stream",
+          "start": 388,
+          "end": 768
+        }
+      },
+      "ns": 3697900
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 9,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/history.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_supervisor/providers.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/run.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/certificate-v4.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "docs/agent-supervisor.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/economics.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/dsse-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0006_console.py"
+      ]
+    ],
+    "ais": {
+      "accept": false,
+      "ns": 2911600
+    },
+    "classic": {
+      "accept": false,
+      "ns": 2834900
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 9,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "defects": 18,
+    "grouped": true,
+    "order_sha": "8272bc92cb1152b13292e90adf9a7f2030ae10f7652b67871f91893e6c98907c",
+    "ais": {
+      "reads": 77,
+      "accept": false,
+      "ns": 30961100
+    },
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 38382000
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 9,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "6": [
+        "distribution",
+        "index_runner",
+        "mcp"
+      ],
+      "4": [
+        "certification",
+        "concepts",
+        "index_runner"
+      ],
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ],
+      "0": [
+        "accounts",
+        "agent-team",
+        "index_runner"
+      ],
+      "10": [
+        "index_runner",
+        "references",
+        "sdks"
+      ],
+      "11": [
+        "accounts",
+        "index_runner",
+        "sdks"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 25300
+    },
+    "classic": {
+      "count": 1,
+      "ns": 4200
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 9,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1250,
+      655
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          360,
+          329,
+          344,
+          297,
+          286
+        ],
+        "whole": [
+          311,
+          287,
+          288,
+          281,
+          292
+        ]
+      },
+      "1": {
+        "stream": [
+          387,
+          372,
+          368,
+          367,
+          374
+        ],
+        "whole": [
+          378,
+          363,
+          370,
+          364,
+          369
+        ]
+      },
+      "2": {
+        "stream": [
+          289,
+          285,
+          283,
+          279,
+          283
+        ],
+        "whole": [
+          281,
+          303,
+          280,
+          282,
+          277
+        ]
+      },
+      "3": {
+        "stream": [
+          327,
+          319,
+          316,
+          322,
+          307
+        ],
+        "whole": [
+          317,
+          305,
+          301,
+          307,
+          327
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "integrations/verify/files.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0007_public_rate.py"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "third-party-licenses/supplement/httpx2-jsfetch-1.0.txt"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "integrations/transfer/evidence.py"
+      ]
+    },
+    "deadline_us": 691,
+    "budget_us": 1260,
+    "ais": {
+      "predicted": [
+        1250,
+        655
+      ],
+      "planning_ns": 2572400,
+      "execution_ns": 2059000,
+      "occupied_us": 2803,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 307,
+          "end": 595
+        },
+        "1": {
+          "agent": "stream",
+          "start": 283,
+          "end": 655
+        },
+        "2": {
+          "agent": "stream",
+          "start": 0,
+          "end": 283
+        },
+        "3": {
+          "agent": "whole",
+          "start": 0,
+          "end": 307
+        }
+      },
+      "ns": 4636000
+    },
+    "classic": {
+      "predicted": [
+        1259,
+        657
+      ],
+      "planning_ns": 89300,
+      "execution_ns": 1568100,
+      "occupied_us": 2848,
+      "schedule": {
+        "1": {
+          "agent": "whole",
+          "start": 0,
+          "end": 369
+        },
+        "3": {
+          "agent": "stream",
+          "start": 0,
+          "end": 319
+        },
+        "0": {
+          "agent": "whole",
+          "start": 369,
+          "end": 657
+        },
+        "2": {
+          "agent": "stream",
+          "start": 319,
+          "end": 602
+        }
+      },
+      "ns": 1660400
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 10,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/enroll.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/topology.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/oauth.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/transfers.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "third-party-licenses/sbom.cdx.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/verify/files.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "schemas/certificate-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/math_engine.py"
+      ]
+    ],
+    "classic": {
+      "accept": true,
+      "ns": 2993600
+    },
+    "ais": {
+      "accept": true,
+      "ns": 2990400
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 10,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 0,
+    "grouped": false,
+    "order_sha": "25c75bb360d05324c1d7997d594dd301cb83a28e9dfecab7df1d517f62e1e322",
+    "classic": {
+      "reads": 46,
+      "accept": true,
+      "ns": 17971400
+    },
+    "ais": {
+      "reads": 44,
+      "accept": true,
+      "ns": 18539800
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 10,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 3,
+    "traces": {
+      "5": [
+        "concepts",
+        "distribution"
+      ],
+      "6": [
+        "distribution",
+        "mcp"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "2": null,
+      "8": [
+        "observer-separation",
+        "quickstart"
+      ],
+      "7": [
+        "mcp",
+        "observer-separation"
+      ]
+    },
+    "ais": {
+      "count": 3,
+      "ns": 25200
+    },
+    "classic": {
+      "count": 3,
+      "ns": 4200
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 10,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      1467,
+      772
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          400,
+          874,
+          607,
+          593,
+          406
+        ],
+        "whole": [
+          377,
+          376,
+          370,
+          371,
+          383
+        ]
+      },
+      "1": {
+        "stream": [
+          392,
+          391,
+          384,
+          380,
+          417
+        ],
+        "whole": [
+          380,
+          377,
+          385,
+          375,
+          388
+        ]
+      },
+      "2": {
+        "stream": [
+          373,
+          353,
+          356,
+          338,
+          346
+        ],
+        "whole": [
+          338,
+          342,
+          319,
+          319,
+          315
+        ]
+      },
+      "3": {
+        "stream": [
+          394,
+          381,
+          392,
+          370,
+          375
+        ],
+        "whole": [
+          382,
+          373,
+          368,
+          506,
+          486
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0001.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "schemas/event-v1.json"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "integrations/agent_supervisor/__main__.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "backend/engines/knowledge.py"
+      ]
+    },
+    "deadline_us": 772,
+    "budget_us": 1467,
+    "classic": {
+      "predicted": [
+        1467,
+        772
+      ],
+      "planning_ns": 120300,
+      "execution_ns": 1943400,
+      "occupied_us": 3267,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 376,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 391,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 376,
+          "end": 695,
+          "agent": "whole"
+        },
+        "3": {
+          "start": 391,
+          "end": 772,
+          "agent": "stream"
+        }
+      },
+      "ns": 2067400
+    },
+    "ais": {
+      "predicted": [
+        1467,
+        772
+      ],
+      "planning_ns": 1914200,
+      "execution_ns": 2049100,
+      "occupied_us": 3507,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 376
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 391
+        },
+        "2": {
+          "agent": "whole",
+          "start": 376,
+          "end": 695
+        },
+        "3": {
+          "agent": "stream",
+          "start": 391,
+          "end": 772
+        }
+      },
+      "ns": 3966800
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 11,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/engines/failures.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_supervisor/__main__.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "docs/agent-supervisor.md"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/collab.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "schemas/trust-v1.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/trust-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "schemas/certificate-v4.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_supervisor/providers.py"
+      ]
+    ],
+    "classic": {
+      "accept": false,
+      "ns": 2954000
+    },
+    "ais": {
+      "accept": false,
+      "ns": 3012500
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 11,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 9,
+    "grouped": true,
+    "order_sha": "b60854f0d86650846a0b3aa71b7324097664c646961d66c46f7b5b58dc935fcd",
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 38914000
+    },
+    "ais": {
+      "reads": 99,
+      "accept": true,
+      "ns": 39208600
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 11,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "10": null,
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ],
+      "0": null,
+      "2": [
+        "analysis-capabilities",
+        "api-reference",
+        "index_runner"
+      ],
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ],
+      "3": [
+        "api-reference",
+        "certification",
+        "index_runner"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 22700
+    },
+    "classic": {
+      "count": 1,
+      "ns": 3500
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 11,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1294,
+      666
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          409,
+          395,
+          393,
+          400,
+          386
+        ],
+        "whole": [
+          385,
+          376,
+          376,
+          381,
+          378
+        ]
+      },
+      "1": {
+        "stream": [
+          443,
+          379,
+          315,
+          342,
+          319
+        ],
+        "whole": [
+          301,
+          313,
+          298,
+          298,
+          296
+        ]
+      },
+      "2": {
+        "stream": [
+          300,
+          286,
+          286,
+          283,
+          286
+        ],
+        "whole": [
+          283,
+          282,
+          290,
+          278,
+          278
+        ]
+      },
+      "3": {
+        "stream": [
+          310,
+          303,
+          300,
+          300,
+          316
+        ],
+        "whole": [
+          293,
+          288,
+          290,
+          287,
+          287
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "backend/sampling.py"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "third-party-licenses/sbom.cdx.json"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "integrations/oauth.py"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "docs/finalization.md"
+      ]
+    },
+    "deadline_us": 666,
+    "budget_us": 1294,
+    "ais": {
+      "predicted": [
+        1294,
+        666
+      ],
+      "planning_ns": 2011200,
+      "execution_ns": 1976800,
+      "occupied_us": 3528,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 378
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 342
+        },
+        "2": {
+          "agent": "stream",
+          "start": 342,
+          "end": 628
+        },
+        "3": {
+          "agent": "whole",
+          "start": 378,
+          "end": 666
+        }
+      },
+      "ns": 3992300
+    },
+    "classic": {
+      "predicted": [
+        1294,
+        666
+      ],
+      "planning_ns": 108100,
+      "execution_ns": 1659100,
+      "occupied_us": 2906,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 378,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 342,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 342,
+          "end": 628,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 378,
+          "end": 666,
+          "agent": "whole"
+        }
+      },
+      "ns": 1770000
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 12,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "uv.lock"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0004_accounts.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/oauth_tenants.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "third-party-licenses/sbom.cdx.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/postgres/01-suite.sql"
+      ],
+      [
+        "ais-v6-server.zip",
+        "docs/analysis-capabilities.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        ".dockerignore"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/sync.py"
+      ]
+    ],
+    "classic": {
+      "accept": true,
+      "ns": 3836300
+    },
+    "ais": {
+      "accept": true,
+      "ns": 3761800
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 12,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "defects": 10,
+    "grouped": false,
+    "order_sha": "87ce9e626894d525984e0e086f2b02056125bfcfa75ef8e77e71beaa0f26e225",
+    "ais": {
+      "reads": 100,
+      "accept": true,
+      "ns": 40399800
+    },
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 41899100
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 12,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 3,
+    "traces": {
+      "9": [
+        "quickstart",
+        "references"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "10": [
+        "references",
+        "sdks"
+      ],
+      "0": [
+        "accounts",
+        "agent-team"
+      ],
+      "4": [
+        "certification",
+        "concepts"
+      ],
+      "11": [
+        "accounts",
+        "sdks"
+      ]
+    },
+    "classic": {
+      "count": 3,
+      "ns": 5400
+    },
+    "ais": {
+      "count": 3,
+      "ns": 26500
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 12,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      3200,
+      1645
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          1539,
+          1580,
+          2282,
+          2107,
+          2270
+        ],
+        "whole": [
+          1550,
+          1636,
+          1555,
+          1585,
+          1522
+        ]
+      },
+      "1": {
+        "stream": [
+          533,
+          487,
+          483,
+          551,
+          530
+        ],
+        "whole": [
+          480,
+          444,
+          462,
+          418,
+          510
+        ]
+      },
+      "2": {
+        "stream": [
+          665,
+          670,
+          670,
+          651,
+          652
+        ],
+        "whole": [
+          662,
+          656,
+          637,
+          622,
+          619
+        ]
+      },
+      "3": {
+        "stream": [
+          463,
+          439,
+          472,
+          437,
+          450
+        ],
+        "whole": [
+          486,
+          502,
+          489,
+          497,
+          493
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "third-party-licenses/NOTICES.txt"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "integrations/remote.py"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0002_event_order.py"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "sdk/typescript/tsconfig.json"
+      ]
+    },
+    "deadline_us": 1645,
+    "budget_us": 3200,
+    "classic": {
+      "predicted": [
+        3200,
+        1645
+      ],
+      "planning_ns": 155600,
+      "execution_ns": 2378800,
+      "occupied_us": 3905,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 1555,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 530,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 530,
+          "end": 1195,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 1195,
+          "end": 1645,
+          "agent": "stream"
+        }
+      },
+      "ns": 2544000
+    },
+    "ais": {
+      "predicted": [
+        3200,
+        1645
+      ],
+      "planning_ns": 2797100,
+      "execution_ns": 2305000,
+      "occupied_us": 3933,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 1555
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 530
+        },
+        "2": {
+          "agent": "stream",
+          "start": 530,
+          "end": 1195
+        },
+        "3": {
+          "agent": "stream",
+          "start": 1195,
+          "end": 1645
+        }
+      },
+      "ns": 5108700
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 13,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/modules/certification.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/responses.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "third-party-licenses/sbom.cdx.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "third-party-licenses/supplement/httpx2-jsfetch-1.0.txt"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/enroll.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/rotate.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "sdk/typescript/package-lock.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/team.py"
+      ]
+    ],
+    "ais": {
+      "accept": false,
+      "ns": 4997700
+    },
+    "classic": {
+      "accept": false,
+      "ns": 5156000
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 13,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "defects": 11,
+    "grouped": true,
+    "order_sha": "671910cedab76269fdc7d504332deed9118c111b5a79f7359861d0425a8640d7",
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 61669100
+    },
+    "ais": {
+      "reads": 89,
+      "accept": false,
+      "ns": 54566300
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 13,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 1,
+    "traces": {
+      "11": [
+        "accounts",
+        "index_runner",
+        "sdks"
+      ],
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ],
+      "4": [
+        "certification",
+        "concepts",
+        "index_runner"
+      ],
+      "8": [
+        "index_runner",
+        "observer-separation",
+        "quickstart"
+      ],
+      "3": [
+        "api-reference",
+        "certification",
+        "index_runner"
+      ],
+      "10": null
+    },
+    "classic": {
+      "count": 1,
+      "ns": 6600
+    },
+    "ais": {
+      "count": 1,
+      "ns": 35600
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 13,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      2502,
+      1287
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          731,
+          704,
+          682,
+          710,
+          761
+        ],
+        "whole": [
+          729,
+          676,
+          704,
+          628,
+          674
+        ]
+      },
+      "1": {
+        "stream": [
+          664,
+          703,
+          636,
+          639,
+          619
+        ],
+        "whole": [
+          642,
+          755,
+          654,
+          755,
+          630
+        ]
+      },
+      "2": {
+        "stream": [
+          646,
+          648,
+          648,
+          654,
+          700
+        ],
+        "whole": [
+          639,
+          590,
+          642,
+          643,
+          652
+        ]
+      },
+      "3": {
+        "stream": [
+          582,
+          616,
+          717,
+          700,
+          596
+        ],
+        "whole": [
+          581,
+          539,
+          511,
+          538,
+          554
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "third-party-licenses/sbom.cdx.json"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "backend/engines/contract.py"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/responses.py"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "sdk/typescript/src/index.ts"
+      ]
+    },
+    "deadline_us": 1287,
+    "budget_us": 2502,
+    "classic": {
+      "predicted": [
+        2502,
+        1287
+      ],
+      "planning_ns": 140400,
+      "execution_ns": 2305900,
+      "occupied_us": 3721,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 676,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 639,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 639,
+          "end": 1287,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 676,
+          "end": 1215,
+          "agent": "whole"
+        }
+      },
+      "ns": 2450000
+    },
+    "ais": {
+      "predicted": [
+        2502,
+        1287
+      ],
+      "planning_ns": 1990400,
+      "execution_ns": 2406200,
+      "occupied_us": 3920,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 676
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 639
+        },
+        "2": {
+          "agent": "stream",
+          "start": 639,
+          "end": 1287
+        },
+        "3": {
+          "agent": "whole",
+          "start": 676,
+          "end": 1215
+        }
+      },
+      "ns": 4401600
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 14,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/provision.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/transfers.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "uv.lock"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/bench.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "pyproject.toml"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/datasets.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0006_console.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/agent_contract.py"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 4883100
+    },
+    "classic": {
+      "accept": true,
+      "ns": 3512800
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 14,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "defects": 18,
+    "grouped": false,
+    "order_sha": "c897c9f82a62334ac6e272dba576bdbfb59d0b8a9ddf7121d08d50c369d69161",
+    "ais": {
+      "reads": 46,
+      "accept": false,
+      "ns": 23723400
+    },
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 59747700
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 14,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 3,
+    "traces": {
+      "6": [
+        "distribution",
+        "mcp"
+      ],
+      "0": null,
+      "8": [
+        "observer-separation",
+        "quickstart"
+      ],
+      "11": null,
+      "4": [
+        "certification",
+        "concepts"
+      ],
+      "5": [
+        "concepts",
+        "distribution"
+      ]
+    },
+    "classic": {
+      "count": 3,
+      "ns": 6600
+    },
+    "ais": {
+      "count": 3,
+      "ns": 35100
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 14,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1800,
+      906
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          547,
+          518,
+          509,
+          513,
+          480
+        ],
+        "whole": [
+          501,
+          500,
+          487,
+          502,
+          491
+        ]
+      },
+      "1": {
+        "stream": [
+          492,
+          459,
+          494,
+          488,
+          482
+        ],
+        "whole": [
+          474,
+          461,
+          473,
+          452,
+          536
+        ]
+      },
+      "2": {
+        "stream": [
+          676,
+          680,
+          673,
+          682,
+          659
+        ],
+        "whole": [
+          527,
+          433,
+          433,
+          468,
+          383
+        ]
+      },
+      "3": {
+        "stream": [
+          396,
+          387,
+          381,
+          379,
+          381
+        ],
+        "whole": [
+          400,
+          375,
+          370,
+          370,
+          373
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "sdk/python/ais_client/verify.py"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "docs/finalization.md"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/sampling.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "backend/engines/coverage.py"
+      ]
+    },
+    "deadline_us": 933,
+    "budget_us": 1802,
+    "ais": {
+      "predicted": [
+        1800,
+        906
+      ],
+      "planning_ns": 2534500,
+      "execution_ns": 2003300,
+      "occupied_us": 3058,
+      "schedule": {
+        "0": {
+          "agent": "stream",
+          "start": 0,
+          "end": 513
+        },
+        "1": {
+          "agent": "whole",
+          "start": 433,
+          "end": 906
+        },
+        "2": {
+          "agent": "whole",
+          "start": 0,
+          "end": 433
+        },
+        "3": {
+          "agent": "stream",
+          "start": 513,
+          "end": 894
+        }
+      },
+      "ns": 4541900
+    },
+    "classic": {
+      "predicted": [
+        1802,
+        933
+      ],
+      "planning_ns": 86300,
+      "execution_ns": 1913900,
+      "occupied_us": 2987,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 500,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 488,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 500,
+          "end": 933,
+          "agent": "whole"
+        },
+        "3": {
+          "start": 488,
+          "end": 869,
+          "agent": "stream"
+        }
+      },
+      "ns": 2003000
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 15,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/public_rate.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "docs/finalization.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/audit_family.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "docs/agent-team.md"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/independence.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "sdk/python/examples/invoices.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/expiration.py"
+      ]
+    ],
+    "classic": {
+      "accept": false,
+      "ns": 2973500
+    },
+    "ais": {
+      "accept": false,
+      "ns": 2999700
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 15,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "defects": 0,
+    "grouped": true,
+    "order_sha": "50243cb21e3f48a4507ba5b2b6098ea7c600256186075760d802628068570e11",
+    "ais": {
+      "reads": 44,
+      "accept": true,
+      "ns": 22827200
+    },
+    "classic": {
+      "reads": 46,
+      "accept": true,
+      "ns": 26901100
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 15,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "8": [
+        "index_runner",
+        "observer-separation",
+        "quickstart"
+      ],
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ],
+      "6": [
+        "distribution",
+        "index_runner",
+        "mcp"
+      ],
+      "0": [
+        "accounts",
+        "agent-team",
+        "index_runner"
+      ],
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ],
+      "11": [
+        "accounts",
+        "index_runner",
+        "sdks"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 36400
+    },
+    "classic": {
+      "count": 1,
+      "ns": 6500
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 15,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": [
+      1751,
+      957
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          518,
+          482,
+          470,
+          519,
+          383
+        ],
+        "whole": [
+          371,
+          367,
+          415,
+          623,
+          385
+        ]
+      },
+      "1": {
+        "stream": [
+          298,
+          291,
+          286,
+          293,
+          285
+        ],
+        "whole": [
+          319,
+          303,
+          283,
+          286,
+          282
+        ]
+      },
+      "2": {
+        "stream": [
+          439,
+          666,
+          428,
+          687,
+          673
+        ],
+        "whole": [
+          664,
+          667,
+          629,
+          490,
+          451
+        ]
+      },
+      "3": {
+        "stream": [
+          503,
+          590,
+          461,
+          386,
+          415
+        ],
+        "whole": [
+          409,
+          388,
+          378,
+          459,
+          418
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "Dockerfile"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "sdk/python/examples/invoices.py"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/engines/experiments.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "integrations/agent_team/service/agent-sync.ps1"
+      ]
+    },
+    "deadline_us": 957,
+    "budget_us": 1751,
+    "classic": {
+      "predicted": [
+        1751,
+        957
+      ],
+      "planning_ns": 73100,
+      "execution_ns": 2076100,
+      "occupied_us": 3676,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 385,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 291,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 291,
+          "end": 957,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 385,
+          "end": 794,
+          "agent": "whole"
+        }
+      },
+      "ns": 2152900
+    },
+    "ais": {
+      "predicted": [
+        1751,
+        957
+      ],
+      "planning_ns": 3172400,
+      "execution_ns": 1964800,
+      "occupied_us": 3281,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 385
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 291
+        },
+        "2": {
+          "agent": "stream",
+          "start": 291,
+          "end": 957
+        },
+        "3": {
+          "agent": "whole",
+          "start": 385,
+          "end": 794
+        }
+      },
+      "ns": 5142100
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 16,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/hook.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0003_job_events.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/independence.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/event-v1.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/passports.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/service/agent-sync.ps1"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/transfer.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/transfers.py"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 5227900
+    },
+    "classic": {
+      "accept": true,
+      "ns": 4985000
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 16,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 9,
+    "grouped": false,
+    "order_sha": "362e96b31758b2754bb7520ee15b7568170b88c8b0668c848d51f2e699b18b4f",
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 49878600
+    },
+    "ais": {
+      "reads": 99,
+      "accept": true,
+      "ns": 49803000
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 16,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 4,
+    "traces": {
+      "10": [
+        "references",
+        "sdks"
+      ],
+      "4": [
+        "certification",
+        "concepts"
+      ],
+      "2": [
+        "analysis-capabilities",
+        "api-reference"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "7": [
+        "mcp",
+        "observer-separation"
+      ],
+      "1": null
+    },
+    "classic": {
+      "count": 4,
+      "ns": 5700
+    },
+    "ais": {
+      "count": 4,
+      "ns": 27200
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 16,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1406,
+      712
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          419,
+          394,
+          401,
+          387,
+          392
+        ],
+        "whole": [
+          377,
+          367,
+          389,
+          407,
+          396
+        ]
+      },
+      "1": {
+        "stream": [
+          364,
+          345,
+          367,
+          343,
+          330
+        ],
+        "whole": [
+          393,
+          323,
+          322,
+          324,
+          319
+        ]
+      },
+      "2": {
+        "stream": [
+          280,
+          285,
+          296,
+          292,
+          296
+        ],
+        "whole": [
+          289,
+          289,
+          289,
+          292,
+          294
+        ]
+      },
+      "3": {
+        "stream": [
+          428,
+          419,
+          402,
+          392,
+          396
+        ],
+        "whole": [
+          396,
+          411,
+          396,
+          410,
+          413
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "backend/history.py"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "docs/distribution.md"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "schemas/event-v1.json"
+      ]
+    },
+    "deadline_us": 799,
+    "budget_us": 1436,
+    "ais": {
+      "predicted": [
+        1406,
+        712
+      ],
+      "planning_ns": 1993900,
+      "execution_ns": 1621200,
+      "occupied_us": 2865,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 389
+        },
+        "1": {
+          "agent": "whole",
+          "start": 389,
+          "end": 712
+        },
+        "2": {
+          "agent": "stream",
+          "start": 402,
+          "end": 694
+        },
+        "3": {
+          "agent": "stream",
+          "start": 0,
+          "end": 402
+        }
+      },
+      "ns": 3619900
+    },
+    "classic": {
+      "predicted": [
+        1406,
+        712
+      ],
+      "planning_ns": 150300,
+      "execution_ns": 1626200,
+      "occupied_us": 2685,
+      "schedule": {
+        "3": {
+          "agent": "stream",
+          "start": 0,
+          "end": 402
+        },
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 389
+        },
+        "1": {
+          "agent": "whole",
+          "start": 389,
+          "end": 712
+        },
+        "2": {
+          "agent": "stream",
+          "start": 402,
+          "end": 694
+        }
+      },
+      "ns": 1780300
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 17,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/admin.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/certificate-v2.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/service/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/modules/passports.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/verify/criteria.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/rotate.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "integrations/agent_team/secret.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "third-party-licenses/supplement/httpx2-jsfetch-1.0.txt"
+      ]
+    ],
+    "classic": {
+      "accept": false,
+      "ns": 4841100
+    },
+    "ais": {
+      "accept": false,
+      "ns": 4859000
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 17,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": true,
+    "defects": 10,
+    "grouped": true,
+    "order_sha": "2bb2116d16678f84634c254a1cce4d46cbdb0021473d75b91c90ad7791cf8fab",
+    "classic": {
+      "reads": 100,
+      "accept": true,
+      "ns": 52325300
+    },
+    "ais": {
+      "reads": 100,
+      "accept": true,
+      "ns": 39973600
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 17,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "2": [
+        "analysis-capabilities",
+        "api-reference",
+        "index_runner"
+      ],
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ],
+      "0": null,
+      "11": null,
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ],
+      "3": [
+        "api-reference",
+        "certification",
+        "index_runner"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 24100
+    },
+    "classic": {
+      "count": 1,
+      "ns": 3600
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 17,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1317,
+      746
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          296,
+          306,
+          300,
+          283,
+          295
+        ],
+        "whole": [
+          289,
+          278,
+          278,
+          276,
+          274
+        ]
+      },
+      "1": {
+        "stream": [
+          377,
+          382,
+          369,
+          369,
+          368
+        ],
+        "whole": [
+          368,
+          374,
+          368,
+          365,
+          364
+        ]
+      },
+      "2": {
+        "stream": [
+          522,
+          323,
+          315,
+          298,
+          293
+        ],
+        "whole": [
+          293,
+          286,
+          284,
+          295,
+          363
+        ]
+      },
+      "3": {
+        "stream": [
+          609,
+          382,
+          375,
+          377,
+          368
+        ],
+        "whole": [
+          369,
+          372,
+          372,
+          374,
+          364
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "sdk/typescript/package.json"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "third-party-licenses/supplement/httpx2-jsfetch-1.0.txt"
+      ],
+      "2": [
+        "ais-v6-client.zip",
+        "integrations/agent_team/provision.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "docker-compose.yml"
+      ]
+    },
+    "deadline_us": 746,
+    "budget_us": 1317,
+    "ais": {
+      "predicted": [
+        1317,
+        746
+      ],
+      "planning_ns": 1987400,
+      "execution_ns": 1978000,
+      "occupied_us": 3332,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 278
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 369
+        },
+        "2": {
+          "agent": "whole",
+          "start": 278,
+          "end": 571
+        },
+        "3": {
+          "agent": "stream",
+          "start": 369,
+          "end": 746
+        }
+      },
+      "ns": 3970200
+    },
+    "classic": {
+      "predicted": [
+        1317,
+        746
+      ],
+      "planning_ns": 132300,
+      "execution_ns": 2067100,
+      "occupied_us": 3467,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 278,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 369,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 278,
+          "end": 571,
+          "agent": "whole"
+        },
+        "3": {
+          "start": 369,
+          "end": 746,
+          "agent": "stream"
+        }
+      },
+      "ns": 2202800
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 18,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": true,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/modules/agent_economics.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/adaptive.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "schemas/certificate-v5.json"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/trust.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/__init__.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/economics.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0004_accounts.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0002_event_order.py"
+      ]
+    ],
+    "ais": {
+      "accept": true,
+      "ns": 3625400
+    },
+    "classic": {
+      "accept": true,
+      "ns": 3024900
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 18,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": false,
+    "defects": 11,
+    "grouped": false,
+    "order_sha": "3f6b42f24049c2bade9fcaa3ee0f8a86c4c270089db2a02d21fbed3d75c94001",
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 37785000
+    },
+    "ais": {
+      "reads": 90,
+      "accept": false,
+      "ns": 47641600
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 18,
+    "order": [
+      "classic",
+      "ais"
+    ],
+    "expected": 4,
+    "traces": {
+      "9": [
+        "quickstart",
+        "references"
+      ],
+      "6": [
+        "distribution",
+        "mcp"
+      ],
+      "1": [
+        "agent-team",
+        "analysis-capabilities"
+      ],
+      "2": [
+        "analysis-capabilities",
+        "api-reference"
+      ],
+      "3": [
+        "api-reference",
+        "certification"
+      ],
+      "5": [
+        "concepts",
+        "distribution"
+      ]
+    },
+    "classic": {
+      "count": 4,
+      "ns": 8200
+    },
+    "ais": {
+      "count": 4,
+      "ns": 38700
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 18,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1512,
+      843
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          506,
+          498,
+          464,
+          480,
+          480
+        ],
+        "whole": [
+          483,
+          466,
+          463,
+          500,
+          313
+        ]
+      },
+      "1": {
+        "stream": [
+          320,
+          297,
+          293,
+          300,
+          292
+        ],
+        "whole": [
+          285,
+          297,
+          286,
+          284,
+          287
+        ]
+      },
+      "2": {
+        "stream": [
+          384,
+          367,
+          384,
+          368,
+          372
+        ],
+        "whole": [
+          386,
+          364,
+          382,
+          364,
+          361
+        ]
+      },
+      "3": {
+        "stream": [
+          408,
+          387,
+          396,
+          382,
+          406
+        ],
+        "whole": [
+          379,
+          377,
+          386,
+          374,
+          376
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-client.zip",
+        "integrations/agent_team/provision.py"
+      ],
+      "1": [
+        "ais-v6-client.zip",
+        "schemas/certificate-v3.json"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/engines/__init__.py"
+      ],
+      "3": [
+        "ais-v6-server.zip",
+        "schemas/certificate-v4.json"
+      ]
+    },
+    "deadline_us": 843,
+    "budget_us": 1512,
+    "ais": {
+      "predicted": [
+        1512,
+        843
+      ],
+      "planning_ns": 2072000,
+      "execution_ns": 1792400,
+      "occupied_us": 2899,
+      "schedule": {
+        "0": {
+          "agent": "whole",
+          "start": 0,
+          "end": 466
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 297
+        },
+        "2": {
+          "agent": "stream",
+          "start": 297,
+          "end": 669
+        },
+        "3": {
+          "agent": "whole",
+          "start": 466,
+          "end": 843
+        }
+      },
+      "ns": 3868600
+    },
+    "classic": {
+      "predicted": [
+        1512,
+        843
+      ],
+      "planning_ns": 87100,
+      "execution_ns": 2148800,
+      "occupied_us": 3893,
+      "schedule": {
+        "0": {
+          "start": 0,
+          "end": 466,
+          "agent": "whole"
+        },
+        "1": {
+          "start": 0,
+          "end": 297,
+          "agent": "stream"
+        },
+        "2": {
+          "start": 297,
+          "end": 669,
+          "agent": "stream"
+        },
+        "3": {
+          "start": 466,
+          "end": 843,
+          "agent": "whole"
+        }
+      },
+      "ns": 2238700
+    }
+  },
+  {
+    "product": "verify",
+    "trial": 19,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "group": [
+      [
+        "ais-v6-server.zip",
+        "backend/engines/coverage.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/serve.py"
+      ],
+      [
+        "ais-v6-client.zip",
+        "third-party-licenses/supplement/httpx2-jsfetch-1.0.txt"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/accounts.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "backend/engines/topology.py"
+      ],
+      [
+        "ais-v6-server.zip",
+        "schemas/certificate-v5.json"
+      ],
+      [
+        "ais-v6-client.zip",
+        "docs/observer-separation.md"
+      ],
+      [
+        "ais-v6-client.zip",
+        "integrations/agent_team/bench.py"
+      ]
+    ],
+    "ais": {
+      "accept": false,
+      "ns": 3146600
+    },
+    "classic": {
+      "accept": false,
+      "ns": 3031500
+    }
+  },
+  {
+    "product": "audit",
+    "trial": 19,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": false,
+    "defects": 18,
+    "grouped": true,
+    "order_sha": "734ab8ebdfb464d5736e0f5cb7ad80d0244fe4ea2564406a74d25bcc9dc16bac",
+    "ais": {
+      "reads": 69,
+      "accept": false,
+      "ns": 29873300
+    },
+    "classic": {
+      "reads": 100,
+      "accept": false,
+      "ns": 48048300
+    }
+  },
+  {
+    "product": "independence",
+    "trial": 19,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": 1,
+    "traces": {
+      "4": [
+        "certification",
+        "concepts",
+        "index_runner"
+      ],
+      "3": [
+        "api-reference",
+        "certification",
+        "index_runner"
+      ],
+      "5": [
+        "concepts",
+        "distribution",
+        "index_runner"
+      ],
+      "11": null,
+      "9": [
+        "index_runner",
+        "quickstart",
+        "references"
+      ],
+      "7": [
+        "index_runner",
+        "mcp",
+        "observer-separation"
+      ]
+    },
+    "ais": {
+      "count": 1,
+      "ns": 24400
+    },
+    "classic": {
+      "count": 1,
+      "ns": 4100
+    }
+  },
+  {
+    "product": "topology",
+    "trial": 19,
+    "order": [
+      "ais",
+      "classic"
+    ],
+    "expected": [
+      1468,
+      747
+    ],
+    "train": {
+      "0": {
+        "stream": [
+          389,
+          389,
+          375,
+          371,
+          371
+        ],
+        "whole": [
+          367,
+          378,
+          367,
+          362,
+          370
+        ]
+      },
+      "1": {
+        "stream": [
+          380,
+          385,
+          372,
+          372,
+          370
+        ],
+        "whole": [
+          371,
+          384,
+          370,
+          367,
+          369
+        ]
+      },
+      "2": {
+        "stream": [
+          751,
+          605,
+          484,
+          400,
+          381
+        ],
+        "whole": [
+          497,
+          393,
+          372,
+          528,
+          413
+        ]
+      },
+      "3": {
+        "stream": [
+          333,
+          316,
+          404,
+          318,
+          302
+        ],
+        "whole": [
+          308,
+          334,
+          293,
+          328,
+          289
+        ]
+      }
+    },
+    "files": {
+      "0": [
+        "ais-v6-server.zip",
+        "infrastructure/migrations/versions/0005_issuer_rate.py"
+      ],
+      "1": [
+        "ais-v6-server.zip",
+        "backend/public_rate.py"
+      ],
+      "2": [
+        "ais-v6-server.zip",
+        "backend/modules/agent_economics.py"
+      ],
+      "3": [
+        "ais-v6-client.zip",
+        "integrations/transfer/capture.py"
+      ]
+    },
+    "deadline_us": 780,
+    "budget_us": 1470,
+    "ais": {
+      "predicted": [
+        1468,
+        747
+      ],
+      "planning_ns": 2106000,
+      "execution_ns": 1951000,
+      "occupied_us": 3302,
+      "schedule": {
+        "0": {
+          "agent": "stream",
+          "start": 372,
+          "end": 747
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 372
+        },
+        "2": {
+          "agent": "whole",
+          "start": 0,
+          "end": 413
+        },
+        "3": {
+          "agent": "whole",
+          "start": 413,
+          "end": 721
+        }
+      },
+      "ns": 4062200
+    },
+    "classic": {
+      "predicted": [
+        1468,
+        747
+      ],
+      "planning_ns": 151300,
+      "execution_ns": 1707400,
+      "occupied_us": 2879,
+      "schedule": {
+        "2": {
+          "agent": "whole",
+          "start": 0,
+          "end": 413
+        },
+        "1": {
+          "agent": "stream",
+          "start": 0,
+          "end": 372
+        },
+        "0": {
+          "agent": "stream",
+          "start": 372,
+          "end": 747
+        },
+        "3": {
+          "agent": "whole",
+          "start": 413,
+          "end": 721
+        }
+      },
+      "ns": 1862000
+    }
+  }
+]

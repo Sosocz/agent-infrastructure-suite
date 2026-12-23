@@ -1,0 +1,15 @@
+Independent failure before Codex3's fix, 17 December 2026.
+
+Command ran in the C2 PostgreSQL test database.
+python -m pytest -q -o addopts= tests/independent/test_t73_c2_economics.py::test_rebuild_detects_reservation_projection_divergence --tb=line
+
+Expected false projection_matches after changing the mutable reservation from
+unknown back to reserved while retaining its unknown journal transition.
+
+Observed
+E assert True is False
+1 failed in 0.31s
+
+Codex3 added full projection comparison and operation-history validation.
+The unchanged drift assertion passed afterwards. Cancellation of that divergent
+projection now fails with economic_projection_divergence.

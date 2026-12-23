@@ -1,0 +1,887 @@
+{
+  "scope": "test-only fixed hard quota per new tenant/period, 16 escrow slots, actual REST+PG workload, ABBA; no plan transitions or old counter migration",
+  "external_spend": 0,
+  "cases": [
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 1,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 6.0636724999931175,
+      "throughput_ops_s": 32.98331168120096,
+      "active_throughput_ops_s": 36.57436990316862,
+      "active_elapsed_s": 5.468310199998086,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 25.10745000472525,
+        "p95": 46.935199992731214,
+        "p99": 54.28080000274349
+      },
+      "host_api_process_cpu_s": 4.5625,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 115171328,
+      "api_process_rss_bytes": 115236864,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 1.002942699677078,
+        "resources": 0.8751541997480672,
+        "meter": 0.2566127999598393
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "79b95bdd5f7d438cb23f668aa26bce77",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 8,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 4.488773600009154,
+      "throughput_ops_s": 44.55559977442216,
+      "active_throughput_ops_s": 52.607332504769275,
+      "active_elapsed_s": 3.801751399994828,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 139.77845000044908,
+        "p95": 192.08619999699295,
+        "p99": 297.10250000061933
+      },
+      "host_api_process_cpu_s": 8.171875,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 125345792,
+      "api_process_rss_bytes": 124772352,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 8.184996799842338,
+        "resources": 4.80398630030686,
+        "meter": 4.077469899784774
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "59b642d4c3d8488a912474af560e8d5a",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 16,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 4.840876999995089,
+      "throughput_ops_s": 41.314827871107425,
+      "active_throughput_ops_s": 50.54098948795787,
+      "active_elapsed_s": 3.957184099999722,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 191.24954999278998,
+        "p95": 669.8773000098299,
+        "p99": 992.0475999970222
+      },
+      "host_api_process_cpu_s": 13.0,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 141385728,
+      "api_process_rss_bytes": 140333056,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 9.972198599774856,
+        "resources": 7.111108600074658,
+        "meter": 18.250669899804052
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "b2a3a279e216473c9931d15fb93094e5",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 32,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 5.983729900006438,
+      "throughput_ops_s": 33.42396855175312,
+      "active_throughput_ops_s": 45.07550349671579,
+      "active_elapsed_s": 4.436999800003832,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 512.6025499921525,
+        "p95": 1031.6377999988617,
+        "p99": 1389.5418000029167
+      },
+      "host_api_process_cpu_s": 20.453125,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 169615360,
+      "api_process_rss_bytes": 167337984,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 11.591419299627887,
+        "resources": 9.489360200139345,
+        "meter": 21.696929099955014
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "c140b0705035440792ce059483655ada",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 1,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 6.036507499986328,
+      "throughput_ops_s": 33.13174049737418,
+      "active_throughput_ops_s": 36.41945215390273,
+      "active_elapsed_s": 5.491570799989859,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 24.361949996091425,
+        "p95": 46.721100006834604,
+        "p99": 70.79180001164787
+      },
+      "host_api_process_cpu_s": 4.4375,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 165068800,
+      "api_process_rss_bytes": 165064704,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 1.1286039995320607,
+        "resources": 0.8175602999981493,
+        "meter": 0.16586629996891133
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "cc51d037027542d9a64f714b30059a8f",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 8,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 4.822049499998684,
+      "throughput_ops_s": 41.47613996912611,
+      "active_throughput_ops_s": 49.31065309564166,
+      "active_elapsed_s": 4.055918700003531,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 134.32945000386098,
+        "p95": 297.97319999488536,
+        "p99": 395.0047000107588
+      },
+      "host_api_process_cpu_s": 8.765625,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 165982208,
+      "api_process_rss_bytes": 165408768,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 8.639340400113724,
+        "resources": 4.475952700551716,
+        "meter": 0.7786288999195676
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "416ece58b7954ab3b679f66b9e1d3ee7",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 16,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 5.5967568999913055,
+      "throughput_ops_s": 35.73498073505939,
+      "active_throughput_ops_s": 43.53083760446119,
+      "active_elapsed_s": 4.594444100002875,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 259.96650000161026,
+        "p95": 861.3767999922857,
+        "p99": 1067.6122000004398
+      },
+      "host_api_process_cpu_s": 13.78125,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 153767936,
+      "api_process_rss_bytes": 152547328,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 16.9989893000311,
+        "resources": 8.494310299982317,
+        "meter": 1.428997400100343
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 4,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "6a11892502e145d69e8800b47dbf5830",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 32,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 8.099405999993905,
+      "throughput_ops_s": 24.69316885709279,
+      "active_throughput_ops_s": 30.729282229530636,
+      "active_elapsed_s": 6.508450100009213,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 943.2278500025859,
+        "p95": 1299.5589000056498,
+        "p99": 1425.9524999943096
+      },
+      "host_api_process_cpu_s": 23.03125,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 163491840,
+      "api_process_rss_bytes": 161198080,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 28.46461699984502,
+        "resources": 13.523418100143317,
+        "meter": 2.72432539993315
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "3a367b0bcfce40228275a6df682ffbe8",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 1,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 5.999425100002554,
+      "throughput_ops_s": 33.336527528265144,
+      "active_throughput_ops_s": 36.34621132910974,
+      "active_elapsed_s": 5.502636799996253,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 23.76209999783896,
+        "p95": 49.46860000200104,
+        "p99": 52.13089998869691
+      },
+      "host_api_process_cpu_s": 4.515625,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 160874496,
+      "api_process_rss_bytes": 160866304,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 1.1152034002152504,
+        "resources": 0.7558930002560373,
+        "meter": 0.16275489998224657
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "c831685340714570ba414dc5c5829bd0",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 8,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 4.300143300002674,
+      "throughput_ops_s": 46.51007793156001,
+      "active_throughput_ops_s": 54.09303173841448,
+      "active_elapsed_s": 3.6973338999960106,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 135.89104999846313,
+        "p95": 200.8062999957474,
+        "p99": 458.48990000376943
+      },
+      "host_api_process_cpu_s": 8.03125,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 162856960,
+      "api_process_rss_bytes": 162271232,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 9.189631100132829,
+        "resources": 4.54173439994338,
+        "meter": 0.9583098000002792
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "f8b9318485c4412498dd0091b9163054",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 16,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 5.847786999991513,
+      "throughput_ops_s": 34.20097209427947,
+      "active_throughput_ops_s": 44.19335645244977,
+      "active_elapsed_s": 4.5255671000049915,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 270.2815000011469,
+        "p95": 561.5312000008998,
+        "p99": 638.5396999976365
+      },
+      "host_api_process_cpu_s": 13.8125,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 168079360,
+      "api_process_rss_bytes": 166981632,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 17.75025130037102,
+        "resources": 8.61220699986734,
+        "meter": 1.7043232998403255
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "ca727482b75a4e86b882d2d167de924a",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 32,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 6.499908500001766,
+      "throughput_ops_s": 30.769663911414394,
+      "active_throughput_ops_s": 36.231860428576695,
+      "active_elapsed_s": 5.520003599987831,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 663.5384999972302,
+        "p95": 1412.9936000099406,
+        "p99": 2059.718700009398
+      },
+      "host_api_process_cpu_s": 20.1875,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 192630784,
+      "api_process_rss_bytes": 190341120,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 2000,
+        "resources": 1000,
+        "meter": 200
+      },
+      "sql_elapsed_s": {
+        "other": 22.13013930010493,
+        "resources": 11.752064800079097,
+        "meter": 2.137461500009522
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "19a011bc47384b279396eb07a9b6539f",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "usage_verified": {
+        "capacity": 10000,
+        "used": 272,
+        "modules": {
+          "sync": 272
+        }
+      },
+      "meter": "escrow"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 1,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 8.896949699992547,
+      "throughput_ops_s": 22.479614558253324,
+      "active_throughput_ops_s": 23.71786920986896,
+      "active_elapsed_s": 8.432460700001684,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 48.80050000065239,
+        "p95": 62.82029999420047,
+        "p99": 68.91659999382682
+      },
+      "host_api_process_cpu_s": 7.046875,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 190754816,
+      "api_process_rss_bytes": 190738432,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 1.596561599872075,
+        "resources": 1.2941081997414585,
+        "meter": 0.4477577000216115
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "d32f454c61364a1a9fddddcbbf3c3d34",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 8,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 4.392957100004423,
+      "throughput_ops_s": 45.5274193321393,
+      "active_throughput_ops_s": 51.3842783275332,
+      "active_elapsed_s": 3.8922410999948625,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 127.60810000327183,
+        "p95": 261.1397000000579,
+        "p99": 382.5495999917621
+      },
+      "host_api_process_cpu_s": 7.8125,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 140460032,
+      "api_process_rss_bytes": 139878400,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 7.360222099945531,
+        "resources": 4.423481199788512,
+        "meter": 4.966900700193946
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-3",
+        "actor": "73655ecb04184cbf81c7a5c01a7ac130",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-199"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 16,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 8.249052200000733,
+      "throughput_ops_s": 24.245209649659174,
+      "active_throughput_ops_s": 27.28054699354967,
+      "active_elapsed_s": 7.331231299991487,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 403.21779999067076,
+        "p95": 1278.982799994992,
+        "p99": 1794.337400002405
+      },
+      "host_api_process_cpu_s": 14.34375,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 149204992,
+      "api_process_rss_bytes": 148094976,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 18.525275100080762,
+        "resources": 12.80312660006166,
+        "meter": 28.8239990001166
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "ceeb9c816ea04cbe96d58f50847c6ff8",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "meter": "original"
+    },
+    {
+      "flows_per_tree": 8,
+      "trees": 8,
+      "workers": 32,
+      "worker_type": "thread",
+      "mode": "distinct",
+      "agents": 7,
+      "operations": 200,
+      "elapsed_s": 6.287362799994298,
+      "throughput_ops_s": 31.80983925409575,
+      "active_throughput_ops_s": 39.721869850581925,
+      "active_elapsed_s": 5.0350097000045935,
+      "client_processes_observed": 1,
+      "latency_ms": {
+        "p50": 552.9382000022451,
+        "p95": 1169.5135000045411,
+        "p99": 1691.23579999723
+      },
+      "host_api_process_cpu_s": 20.875,
+      "client_process_cpu_s": null,
+      "max_sampled_process_rss_bytes": 173158400,
+      "api_process_rss_bytes": 170987520,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "logical_resource_bytes_delta": 88000,
+      "sql_counts": {
+        "other": 1600,
+        "resources": 1000,
+        "meter": 400
+      },
+      "sql_elapsed_s": {
+        "other": 13.50575740027125,
+        "resources": 9.650890500226524,
+        "meter": 26.766106599985505
+      },
+      "external_spend": 0,
+      "llm_tokens_consumed": 0,
+      "invariants_verified": true,
+      "last_response": {
+        "seq": 5,
+        "op": "effect",
+        "flow": "child-2",
+        "actor": "d92134b2bf05498d853065538cdad213",
+        "epoch": 1,
+        "right": "compute",
+        "cost": 1,
+        "payload_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "key": "effect-191"
+      },
+      "meter": "original"
+    }
+  ],
+  "exhaustion": {
+    "capacity": 17,
+    "attempted_effects": 32,
+    "accepted_effects": 16,
+    "refused": 16,
+    "rollback_preserved": true,
+    "replay_at_capacity": true,
+    "rls_verified": true
+  }
+}

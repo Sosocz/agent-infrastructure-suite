@@ -1,0 +1,2473 @@
+{
+ "PROJET.md": {
+  "sha256": "28655fab27d74119ed428372ce27d1c5b06ad90c10b25dfdc2a2dfac8d61b64b",
+  "bytes": 12521,
+  "sections": [
+   "Ambition",
+   "Produits par ordre de priorité",
+   "Architecture attendue",
+   "Contrat commun entre les équipes",
+   "Moteurs mathématiques et limites",
+   "Phases et décisions commerciales",
+   "Références fournies et vérifiées en première lecture"
+  ]
+ },
+ "coord/blockers.md": {
+  "sha256": "4262db625e4a00f86f1b21fcc0c304834202f493a01b5dc7a5bb1d6c8bb9b4d7",
+  "bytes": 4732,
+  "sections": []
+ },
+ "coord/claude.md": {
+  "sha256": "664525b4e2ec2ca727731d9214da56dfca85a68cf2f32954b02766812f2ca10b",
+  "bytes": 61771,
+  "sections": [
+   "Statut",
+   "Je travaille sur",
+   "Relais 17:05 (Claude proche de sa limite → Codex1 coordinateur intérimaire, D-18)",
+   "Reprise 18:05 (Claude de retour, Codex1 garde la coordination)",
+   "Directive AIS-V6 (19:30)",
+   "Reprise V2 (relais du 15/12 12:25, Codex1 + Codex2 limités)",
+   "Reprise pour codex (relais du 15/12, 00:53 → 01:22)",
+   "Messages"
+  ]
+ },
+ "coord/codex1.md": {
+  "sha256": "98d32be7806215331d91e9b8d3f8e8b16604254a53d5fe93e9dc1f3114acdf4d",
+  "bytes": 97254,
+  "sections": [
+   "Statut",
+   "Je travaille sur",
+   "Messages",
+   "T73-C1 — lot final soumis à contre-expertise"
+  ]
+ },
+ "coord/codex2.md": {
+  "sha256": "9f5b13a634b4620f0ae5add7ac8a14b41884499ce6dd18db2ec368b1540c0dad",
+  "bytes": 99741,
+  "sections": [
+   "Statut",
+   "Je travaille sur",
+   "Messages",
+   "Relais D-17 — Codex2 vers Codex3"
+  ]
+ },
+ "coord/codex3.md": {
+  "sha256": "07e6b34cf4ad591f98e0940bd5de5e0534b2f7ff14366f509f6577e436e2d52a",
+  "bytes": 27880,
+  "sections": [
+   "Je travaille sur",
+   "Statut",
+   "Messages",
+   "Livraison",
+   "Reprise partielle et placement des contrôles",
+   "Consolidation T72 et suite",
+   "Relais T72-C3 · 16 décembre 2026 19 h 07",
+   "T73-C3 · 17 décembre 2026 · reprise Astra",
+   "Relais T73-C3 · 17 décembre 2026 18 h 25"
+  ]
+ },
+ "coord/decisions.md": {
+  "sha256": "d2ad6dcfd3b6df8a6d649e530b14cf9bf8fbdf4f750200d9cebe0c82f886e34a",
+  "bytes": 11833,
+  "sections": [
+   "D-17 · Relais permanent avant limite d'usage (15/12 17:05, Claude, sur directive de Soso)",
+   "D-18 · Coordination intérimaire (15/12 17:05, Claude, sur directive de Soso)",
+   "D-19 · Agent Sync permanent (15/12 17:05, Claude)",
+   "T73 — intégration bornée post-Astra"
+  ]
+ },
+ "coord/status.md": {
+  "sha256": "b7aee75c67b81b3233b3e080e08ab3211e8c4ec315affbfb5cb5fc4d5c8233f5",
+  "bytes": 20223,
+  "sections": [
+   "Codex3"
+  ]
+ },
+ "coord/tasks.md": {
+  "sha256": "540ea1d0399990f69bfefcd5d56869791fa76552de6372ab0287ac30540ae698",
+  "bytes": 44221,
+  "sections": [
+   "Registre Txx (restauré par Claude [15/12 09:57], ajout seulement ; les IDs Txx font foi)"
+  ]
+ },
+ "research/AIS-MASTER-INVENTORY.md": {
+  "sha256": "1ed5b957abcb3e3f10eb86b7efdfe7e4d363dab17b32eea8a7fa6ecb0af5a5c9",
+  "bytes": 24282,
+  "sections": [
+   "Huit moteurs",
+   "Vingt concepts",
+   "Éléments transversaux",
+   "T65 à T71",
+   "Cinq blocages prioritaires et questions pour ChatGPT"
+  ]
+ },
+ "research/algorithms/selection-api.md": {
+  "sha256": "de6a2b31d3926113df81aeddfacee85db7e17d03e3198fa11dce158eb5c6e11f",
+  "bytes": 4805,
+  "sections": [
+   "Journal et confiance"
+  ]
+ },
+ "research/architecture/independent-observers.md": {
+  "sha256": "f8099134f16e2a72d406bbfa6c3b38a0ee412c86d7cf1b05425c69facdecab44",
+  "bytes": 5694,
+  "sections": [
+   "1. Existing architectures to reuse (no new protocol)",
+   "2. Proposed design (extends T50, Codex1)",
+   "3. Separation levels (signed, extends D-14)",
+   "4. Threats and the control that answers each",
+   "5. Acceptance tests for the first autonomous runner"
+  ]
+ },
+ "research/benchmarks/r14.md": {
+  "sha256": "6b50c4c22dd7601df91d500c93e1dd2cafdd578d4ce97d31f372870a1274810e",
+  "bytes": 3813,
+  "sections": [
+   "Comparison",
+   "Why the sequential bound works",
+   "Independent finite-horizon check"
+  ]
+ },
+ "research/benchmarks/r15.md": {
+  "sha256": "cdd9be4259db0010b980bb1a80326305ad628fb904f947d9a702043cb064b459",
+  "bytes": 5768,
+  "sections": [
+   "What the decision means",
+   "Independent calculation",
+   "Why first-crossing search can use bisection",
+   "Loopback benchmark"
+  ]
+ },
+ "research/collective/dependence.md": {
+  "sha256": "95152b838e908640f2ab8e0bf12981a252ce81bb80a7606b9476c364d00af9c6",
+  "bytes": 3350,
+  "sections": [
+   "Known method and checkable extremizers",
+   "Reproduction"
+  ]
+ },
+ "research/collective/README.md": {
+  "sha256": "92c68ebc3d38213932ca84d7cb226c735c9a666d6e11cb9c83245b02466fc5ec",
+  "bytes": 4904,
+  "sections": [
+   "Conflicting successors",
+   "Same variance, different majority error",
+   "Context selection"
+  ]
+ },
+ "research/commercial/exp1/PREREGISTRATION.md": {
+  "sha256": "ab19dc54023efc6ac32b08c3bf48662ffb1a97cfdf30342e2512622a4037efdc",
+  "bytes": 3334,
+  "sections": [
+   "Round 1 result and amendment (18 Dec 2026, written after round 1, before round 2 was generated)"
+  ]
+ },
+ "research/commercial/exp1/report.md": {
+  "sha256": "7f0c15af34a9e3088fd9fb249abe0cd8730dad7c1d39bb4e56146553017b266f",
+  "bytes": 3821,
+  "sections": [
+   "What round 1 shows, and does not show",
+   "Round 2",
+   "Honest conclusion",
+   "What would make the next round informative"
+  ]
+ },
+ "research/commercial/exp2/CLASSICAL-PROTOCOL.md": {
+  "sha256": "461fca44b567c770d2aabae1659f6098721e6e5a19e50cd2f6740f96aec1421a",
+  "bytes": 1024,
+  "sections": []
+ },
+ "research/commercial/exp2/PREREGISTRATION.md": {
+  "sha256": "5ca4f8f47b8d244b505e161695d471dccdaaee74881f64f35798fa5ab4355f18",
+  "bytes": 2855,
+  "sections": []
+ },
+ "research/commercial/t70/README.md": {
+  "sha256": "2182217d9cc524d9e11f26227e809cd0c2f608069d87d3d055aa3122936fcc20",
+  "bytes": 4670,
+  "sections": [
+   "Résultats",
+   "Collaboration",
+   "Reproduction"
+  ]
+ },
+ "research/commercial/value-experiments.md": {
+  "sha256": "c26554f12c50e169fe60e27eb900a0849b8fd0540dc4b763c0ce65d7d82bec2e",
+  "bytes": 4792,
+  "sections": [
+   "Common protocol",
+   "Per product",
+   "Signals of commercial value (phase 2, after approval)",
+   "First three runs (phase 1, no external cost)"
+  ]
+ },
+ "research/consolidation/INTEGRATION-PLAN.md": {
+  "sha256": "02c0c1ef93935974fae078e3ee2c03d2961e369d43ae84974f218838194038b7",
+  "bytes": 15386,
+  "sections": [
+   "Références exécutées",
+   "1. Verify — faire respecter l’approbation avant l’effet",
+   "2. Audit — compléter la stratification et éprouver les lots défectueux",
+   "3. Transfer — appliquer le résultat au point de consommation",
+   "4. Sync — exiger l’epoch pour renouveler une réservation de chemin",
+   "5. Independence — vérifier les témoins et la provenance sur des cas réels",
+   "6. Topology — produire une frontière coût/durée bornée",
+   "Critères communs du pilote"
+  ]
+ },
+ "research/finalization/c3/README.md": {
+  "sha256": "fcc72f7acb72f21a0d881322057604453389d6b5d4340a13522b2fcf2a1acca5",
+  "bytes": 7906,
+  "sections": [
+   "Exemple SDK de reprise opérationnelle",
+   "Interpréter les traces",
+   "Contrôles complémentaires"
+  ]
+ },
+ "research/finalization/c3-infrastructure/README.md": {
+  "sha256": "8495371d52bf0a0d959c2731ae3cdb968db3840139baefc0994e5a718e086c14",
+  "bytes": 2514,
+  "sections": []
+ },
+ "research/finalization/c3-infrastructure/REPORT.md": {
+  "sha256": "72b40b9bfc9267145e02eaa64ef1f1eee82a9cddf54b935b110917d821e12b3b",
+  "bytes": 9904,
+  "sections": [
+   "Delta réalisé",
+   "Tests réels du logiciel",
+   "Restauration et reconstruction",
+   "Performances observées",
+   "Limites de recette"
+  ]
+ },
+ "research/finalization/c3-infrastructure/RESUME.md": {
+  "sha256": "a9f9e0272e1f6218a78bb25900fb918cda721c358f6d09130e41baeaf73031ee",
+  "bytes": 1361,
+  "sections": []
+ },
+ "research/finalization/COMMERCIAL-READINESS.md": {
+  "sha256": "4e18f52f640175b0e75027eba34d927e500ad1c30fb54923e2faffce6dcba411",
+  "bytes": 1365,
+  "sections": []
+ },
+ "research/finalization/DISTRIBUTION-REPORT.md": {
+  "sha256": "6969728153d726385be3444c701d77457fbb223c8eda67d0e0b117c4279184e8",
+  "bytes": 4906,
+  "sections": [
+   "Traçabilité native",
+   "Obligations ouvertes",
+   "Actualisation T72-C3"
+  ]
+ },
+ "research/finalization/FINAL-REPORT.md": {
+  "sha256": "75ecaa83ddf09830b50274efc19e737dc5b6b619f401cf6eab56e17e6b3ee525",
+  "bytes": 3885,
+  "sections": [
+   "Ce qui a changé",
+   "Décisions appuyées sur les mesures",
+   "Contre-revues"
+  ]
+ },
+ "research/finalization/FINALIZATION-PLAN.md": {
+  "sha256": "c81e92d6a2e18c52ae23943aa62eb2a56e0f8840262ebf57ccd4a9f4baf3bc85",
+  "bytes": 2706,
+  "sections": [
+   "Protocole fixé avant exécution du pilote"
+  ]
+ },
+ "research/finalization/KNOWN-LIMITATIONS.md": {
+  "sha256": "cd9a3379ee2c539f4c0da85e951121419895330c0842fdfb1961e606d469b1e9",
+  "bytes": 3295,
+  "sections": [
+   "Évolution T72-C3"
+  ]
+ },
+ "research/finalization/MASTER-REQUIREMENTS.md": {
+  "sha256": "b5182b5cc49c25685b075b4bd6b7f4faafc5b0a0135de025a12d400a70843609",
+  "bytes": 2584,
+  "sections": [
+   "Traçabilité de reprise"
+  ]
+ },
+ "research/finalization/MATHEMATICAL-GUARANTEES.md": {
+  "sha256": "39e6f525836e5558d00052e6efb32bb735fb9142f70ee7c31413664bf20973b6",
+  "bytes": 10240,
+  "sections": [
+   "Risque, stratification et preuves",
+   "Extensions",
+   "Périmètres vérifiés T72"
+  ]
+ },
+ "research/finalization/PERFORMANCE-REPORT.md": {
+  "sha256": "65c085b6d2c86e071fe9b1107bfd5b15ff7642086f2d9ccae62939f2228924df",
+  "bytes": 7365,
+  "sections": [
+   "Contention réelle sur machine locale",
+   "Reproduction",
+   "Reprise T72-C3 · PostgreSQL Windows isolé"
+  ]
+ },
+ "research/finalization/PROGRESS.md": {
+  "sha256": "b8910bfc573db43e8f5fc1977cb370211e0847b0b99a3753760a360ac5526ace",
+  "bytes": 3644,
+  "sections": [
+   "Compléments séparés du rapport soumis"
+  ]
+ },
+ "research/finalization/RESUME.md": {
+  "sha256": "3d4560f48da4481f1b12f1004472f123186261f5e574f65924b01554ceee6afb",
+  "bytes": 2018,
+  "sections": []
+ },
+ "research/finalization/SECURITY-REPORT.md": {
+  "sha256": "65715dc4478e6cc80b2f186a51174e4b13d39dbce2af9537cdacba73654328db",
+  "bytes": 5631,
+  "sections": [
+   "Contrats locaux T72-C3"
+  ]
+ },
+ "research/finalization/VALIDATION-REPORT.md": {
+  "sha256": "3b310bab3625c917c3529ed9d18fcd9097d490fc99ec77f0b9737b8fb6e4df3f",
+  "bytes": 8619,
+  "sections": [
+   "Observations antérieures et limites",
+   "T72-C3 · 16 décembre · mesures complémentaires",
+   "Comparaisons opérationnelles locales",
+   "Relectures et limites"
+  ]
+ },
+ "research/future-agents/persistent-problems.md": {
+  "sha256": "7c706f786e764760aab11bcb1c76c97dec3c364aea7d9df963578ffabc8b5dcc",
+  "bytes": 13432,
+  "sections": [
+   "1. Coordination distribuée",
+   "2. Indépendance des preuves",
+   "3. Propagation des erreurs",
+   "4. Vérification des actions en temps réel",
+   "5. Conservation sélective du contexte",
+   "6. Architecture des équipes multi-agents",
+   "7. Authenticité et garanties des certificats",
+   "8. Limites quantitatives à garder en tête",
+   "Conséquences pour les produits"
+  ]
+ },
+ "research/future-agents/README.md": {
+  "sha256": "a9f381b37703610d421159c7c92c6efa99ddd2b768e2db0560e1638b1dc08523",
+  "bytes": 761,
+  "sections": []
+ },
+ "research/future-agents/sources.md": {
+  "sha256": "5c2b9146b98957532641a38604fe38096ebaa10f4ea7503cfeca2ee445a99ea5",
+  "bytes": 3817,
+  "sections": []
+ },
+ "research/independence/cover.md": {
+  "sha256": "e451a9e78fbe85801528ecf379020a8e2b6b61b0e70122e33ad517aa739ac12b",
+  "bytes": 3796,
+  "sections": [
+   "CP-SAT comparison"
+  ]
+ },
+ "research/independence/README.md": {
+  "sha256": "b333e96b6ab4308da588f36d15ff97b30d1fb8908eb586df91c60803ca11d4bb",
+  "bytes": 2605,
+  "sections": [
+   "Invariant and bounds",
+   "Counterexamples and reproduction"
+  ]
+ },
+ "research/integration/astra-c1/gap-comparison.md": {
+  "sha256": "7f8dffc62e3d0d10c9ad338f98480be2a80190490163b2f29b8cf5589b2cc32e",
+  "bytes": 4864,
+  "sections": [
+   "Remaining gates by product"
+  ]
+ },
+ "research/integration/astra-c1/REPORT.md": {
+  "sha256": "c655f8e62512c1b13b4f539c022ed7745870376c5afd19103f11221a7478f793",
+  "bytes": 6724,
+  "sections": [
+   "Result",
+   "Changes and review lineage",
+   "Distribution candidates",
+   "Evidence and remaining gates",
+   "Reproduction"
+  ]
+ },
+ "research/integration/README.md": {
+  "sha256": "e606873f9d824accca482bce3c6d09f6e911190b0f4bbd2407758b891852c877",
+  "bytes": 5181,
+  "sections": [
+   "Résultats des mesures",
+   "Profil expérimental de confiance",
+   "Reproduction depuis la racine",
+   "Limites de la livraison"
+  ]
+ },
+ "research/integration/saas-validation.md": {
+  "sha256": "3c1af05ef1c885a4b517452910494a57d1aec4d4555bd958113699191789d3f7",
+  "bytes": 6853,
+  "sections": [
+   "Release decision",
+   "Measured results",
+   "Integration and trust",
+   "Read-only receipt replay",
+   "Research boundaries",
+   "Reproduction from the repository root"
+  ]
+ },
+ "research/limitations/v1-limites.md": {
+  "sha256": "29d2eb836c7e343b3edee670ab32cd3199b14a69d2c43af81d972650b7a204bd",
+  "bytes": 3926,
+  "sections": [
+   "Transverses",
+   "Par moteur"
+  ]
+ },
+ "research/mathematics/v1-priority-engines.md": {
+  "sha256": "81b1423de4c389cd04afa7e56b462159d2c48d98cf7dec9ffc58bd6e9d72824b",
+  "bytes": 13983,
+  "sections": [
+   "0. Conventions",
+   "1. Coverage",
+   "2. Contract",
+   "3. Economics",
+   "4. Trust (fédération)",
+   "5. Prochaines étapes",
+   "6. Décisions validées — forme finale (v0.2)"
+  ]
+ },
+ "research/mathematics/v1-secondary-engines.md": {
+  "sha256": "0efe5514bfcf3e2267c84ad6aae334d422e14dc0eac9cd599b0313a921729feb",
+  "bytes": 18749,
+  "sections": [
+   "4. FailureBank",
+   "5. Dataset Passport",
+   "6. Agent Transfer",
+   "7. Experiment Vault",
+   "8. Knowledge Expiration",
+   "9. Agent Trust Engine (fédération)",
+   "10. Décisions D11–D26 — validées (Soso, 23:43)"
+  ]
+ },
+ "research/papers/etat-de-l-art.md": {
+  "sha256": "fc5d664e946e28d5c42a4a200ae8dbfd3537580323f90170b074b78d5b79c7a6",
+  "bytes": 10263,
+  "sections": [
+   "Synthèse",
+   "Par moteur",
+   "Pistes de recherche réellement ouvertes (à démontrer, rien de revendiqué)"
+  ]
+ },
+ "research/proofs/v1-preuves.md": {
+  "sha256": "c99648ba0d199a2706193403eb47016d437262870408f97b001663020381a11e",
+  "bytes": 5471,
+  "sections": [
+   "P-C1 Coverage : indépendance à l'ordre (P3)",
+   "P-C2 Contract : comparaison sans arrondi (P9)",
+   "P-E1 Economics : indépendance à l'ordre de réconciliation (P15)",
+   "P-M1 Passport : la racine du code est la racine RFC 6962",
+   "P-T1 Transfer : correction de la reprise (P34)",
+   "P-T2 Transfer : détection de tout cycle (P33)",
+   "P-K1 Expiration : monotonie (P44)",
+   "P-R1 Trust : conjonction de Kleene (P48–P50)",
+   "Script de vérification"
+  ]
+ },
+ "research/r1/mandat.md": {
+  "sha256": "ad31dbbf72f3a37c65a7ac1d15b54031d2ccbf764abbc761216d370913dea484",
+  "bytes": 1764,
+  "sections": []
+ },
+ "research/r1/README.md": {
+  "sha256": "0f4b90c8055db75c4652cf1c24d97a0dc7abb6edb757487ebc1b26c14638e52e",
+  "bytes": 15871,
+  "sections": [
+   "Décision pour le projet",
+   "Vérification indépendante des quatre constats",
+   "Garanties et hypothèses",
+   "Mode d'emploi de l'API locale",
+   "Autres modules et limites",
+   "Résultats empiriques",
+   "Antériorités et contribution éventuelle",
+   "Reproduire depuis la racine"
+  ]
+ },
+ "research/r1/reference/ais_rd_specification.md": {
+  "sha256": "331f56dd2c8170212ee13e22d5f3e29e2f58c4c279ead702a97584c6a658c492",
+  "bytes": 35586,
+  "sections": [
+   "Résumé décisionnel",
+   "0. Périmètre et faits confirmés",
+   "1. Modèle mathématique commun",
+   "2. R2 — Agent Coverage : bornes exactes et preuves conflictuelles",
+   "3. R3 — Agent Contract : exactitude, états inconnus, clôture",
+   "4. R4 — Agent Economics : bornes de coûts et plan de preuve minimal",
+   "5. R5 — FailureBank : risque statistique et compatibilité",
+   "6. R6 — Dataset Passport : preuves par champ, streaming, intégrité partielle",
+   "7. R7 — Agent Transfer : reprise par dépendances versionnées",
+   "8. R8 — Experiment Vault : équivalence numérique et scientifique",
+   "9. R9 — Knowledge Expiration : validité temporelle et propagation des dépendances",
+   "10. R10 — Agent Trust : certificat fédéré sans moyenne compensatoire",
+   "11. Plan expérimental et critères de falsification",
+   "12. Répartition proposée, sans modifier la répartition existante de force",
+   "13. Bibliographie consultée et liens de travail"
+  ]
+ },
+ "research/r2/experimental-r11-r12.md": {
+  "sha256": "3f0556f1f0ae55670d47351a8bd6faedd53c8b855ff83e78a3f143a174740fd5",
+  "bytes": 6424,
+  "sections": [
+   "R11 : `backend/engines/adaptive.py` (`EXPERIMENTAL = True`)",
+   "R12 : `CheckGraph.update_hybrid(changes, budget)` et `hybrid_budget(n, ratio)` dans `backend/engines/trust.py`",
+   "Ce qui n'est pas fait"
+  ]
+ },
+ "research/r2/reference/R2.md": {
+  "sha256": "7fa21a388ce6167a1c2544eeb4b7449a9e75cbdde5c640ccf188903e2e6000eb",
+  "bytes": 6373,
+  "sections": [
+   "R11 — Inspection adaptative exacte",
+   "R12 — Recalcul hybride",
+   "R13 — Certificat exportable et signé",
+   "R14 — Incertitude statistique et comparaison scientifique",
+   "Consignes de validation"
+  ]
+ },
+ "research/r3/README.md": {
+  "sha256": "c5d1d7daa1c7883416fc17c0f60341d17221104ef753d8c2e2858d3454f8a6d0",
+  "bytes": 19896,
+  "sections": [
+   "0. Dossier ChatGPT R3 : reproduction et contre-expertise",
+   "1. Modèle et règles",
+   "2. Vérifications",
+   "3. Résultats à garantie égale",
+   "4. Proposition d'intégration",
+   "5. Références et statut de vérification",
+   "6. Reste à faire"
+  ]
+ },
+ "research/README.md": {
+  "sha256": "16c12ee5cc9c8abc7e712ef75e586c651f4f600e9aed158f8c18f1749f0c4d50",
+  "bytes": 2555,
+  "sections": [
+   "Mandat de recherche"
+  ]
+ },
+ "research/requests-for-chatgpt.md": {
+  "sha256": "67505e7bfacd94ab7f50d16c43f4bfa78ec72a994320d85ee688f37c2951f78b",
+  "bytes": 7134,
+  "sections": [
+   "T64 follow-up · 2026-12-15",
+   "T65 native evidence for ChatGPT",
+   "T69 Agent Supervisor",
+   "T71 — six-product evidence only (ChatGPT)",
+   "T72 · questions résiduelles après pilote local",
+   "T68-C2 · remaining native evidence after local verification"
+  ]
+ },
+ "research/state-of-the-art/agents.md": {
+  "sha256": "deb5316ad39172cabd7eca723632bf9530a273400667602908133275bf65a5f2",
+  "bytes": 3295,
+  "sections": [
+   "Apple · September 2026",
+   "Meta · 16 April 2026",
+   "NVIDIA · 23 September 2026",
+   "Amazon · 21 August 2026",
+   "Decision"
+  ]
+ },
+ "research/state-of-the-art/v6-followup.md": {
+  "sha256": "c8ddc598ca50344e581899ef44c5a8227e29b399305a8b484f7eba0ab40a636b",
+  "bytes": 2675,
+  "sections": []
+ },
+ "research/v2/bounds.md": {
+  "sha256": "185bc6f64add8b121e0328ff16a4f6a0fe73dd0aa9dc19e6b8acb685f95035ee",
+  "bytes": 4239,
+  "sections": [
+   "Candidate generation and fallback",
+   "Reproduction and limits"
+  ]
+ },
+ "research/v2/README.md": {
+  "sha256": "3c6c68dbf1442730da4e1fc2fdb2ae1a1876152f7e3d046acf8bd17aa0884afa",
+  "bytes": 1442,
+  "sections": []
+ },
+ "research/v2/reference/DIRECTIVE.md": {
+  "sha256": "161838c86aa08ed382277b6d819f09245ed7c291ed20129aba8f174357a8074b",
+  "bytes": 3748,
+  "sections": []
+ },
+ "research/v2/reference/R4-MCP.md": {
+  "sha256": "f4e67d36d02a16634c9935d391cbccf9b7852e97ee026d2f7be90dbcc5cd3ab1",
+  "bytes": 27493,
+  "sections": [
+   "0. Décision produit",
+   "1. État de départ constaté dans l'archive `agent-infrastructure-suite - Copie.zip`",
+   "2. Cartographie et parcours de chaque produit",
+   "3. Réutiliser les solutions existantes",
+   "4. R-MCP-1 — audit stratifié à un seul regard, zéro défaut (extension de R15)",
+   "5. R-MCP-2 — portée des certificats et risque composé",
+   "6. R-MCP-3 — modèle de fencing et invariants",
+   "7. Standards et publications des grands laboratoires",
+   "8. Plan de développement et critères de sortie",
+   "9. Décisions explicites / limites"
+  ]
+ },
+ "research/v2/reference/R5-future-agents.md": {
+  "sha256": "f3d48d4026e0aeb2fabac478cae4e85b3c64212249072635022874e1911ef9da",
+  "bytes": 17537,
+  "sections": [
+   "0. Périmètre et état du projet",
+   "1. Produit et frontière de responsabilité",
+   "2. Scénarios futurs et limites structurelles",
+   "3. R5-A — Receipts for real-time actions (Verify + Sync + Contract)",
+   "4. R5-B — Independence / provenance des preuves (Passport + Verify + Audit)",
+   "5. R5-C — Fiabilité collective sans hypothèse d'indépendance",
+   "6. R5-D — Agent Topology (Sync + Economics, exploration après intégrations)",
+   "7. Intégration de l'étude stratégique : ne pas multiplier les modules",
+   "8. Références vérifiées au niveau page/résumé, à approfondir avant publication",
+   "9. Gating and validation"
+  ]
+ },
+ "research/v2/reference/README.md": {
+  "sha256": "45761d4757b2b94df8812ceff89de0b402d43bbd5b93ebe6c54166583c8a604f",
+  "bytes": 569,
+  "sections": []
+ },
+ "research/v2/reference/revue-lancement.md": {
+  "sha256": "ff1e64d9ffc180a9ff864373e222345d86cfa0c446aba5504ae2211caf7faf1e",
+  "bytes": 8563,
+  "sections": [
+   "Périmètre et faits vérifiés",
+   "Priorités de release — à coordonner avec les IDs existants",
+   "Points techniques précis",
+   "Décision proposée"
+  ]
+ },
+ "research/v2/topology.md": {
+  "sha256": "f5ee55e6a2d2dd41e94c1f23ca1cb58236a6a050296b57fdda10696579b824a5",
+  "bytes": 3929,
+  "sections": [
+   "What can be proved",
+   "Local comparison"
+  ]
+ },
+ "research/validation/assurance-v6.md": {
+  "sha256": "a8fedcd8dcb3b841ce05a770aa526beecb0a56110ba541dafcefa9e796030331",
+  "bytes": 2747,
+  "sections": []
+ },
+ "research/validation/c1-c3-review.md": {
+  "sha256": "cacd62c251c427601128a3f0a2ee4162774eb53036df069f9993587af5d53f9e",
+  "bytes": 4620,
+  "sections": [
+   "Cross-checks of prior work",
+   "New integration and local checks"
+  ]
+ },
+ "research/validation/c3-continuity.md": {
+  "sha256": "cac9c580a0053513ec1446ae58a238153aeb44306a3b1b2881349695f0dc1679",
+  "bytes": 18265,
+  "sections": [
+   "Contrat Transfer",
+   "Sélection du contexte et reprise mesurée",
+   "Recherche · placement des contrôles",
+   "Futurs agents · propriétés qui survivent à la montée en capacité",
+   "Sync · cycle de vie étudié",
+   "Rejouer"
+  ]
+ },
+ "research/validation/engines_counter.md": {
+  "sha256": "b03edbb6d707f3d0596e953c5c71f4fc63f7fcb1748741598940023ad802eba0",
+  "bytes": 5222,
+  "sections": [
+   "Method",
+   "Results",
+   "Findings",
+   "Security notes on the API exposure (`backend/modules/analysis.py`, Codex1)"
+  ]
+ },
+ "research/validation/mcp-security.md": {
+  "sha256": "a0da1f65c970cf6dfaf3c72556ad2dde8a1cba74c002090734cbfaf3cbc36aa9",
+  "bytes": 4439,
+  "sections": [
+   "1. Local servers today (stdio)",
+   "2. Requirements for a remote endpoint (T53, Codex1)",
+   "3. Tests T53 must ship (proposed acceptance)"
+  ]
+ },
+ "research/validation/r14_counter.md": {
+  "sha256": "b2ffea7ee7b90c14aee157b0e779827e92aca327794318b654f3fc86662abfc7",
+  "bytes": 2451,
+  "sections": []
+ },
+ "research/validation/rapport-r1.md": {
+  "sha256": "5e76fac1078b47a4d3aff93938e2ef5155b605c09a536c6c6afc597ce8370d8c",
+  "bytes": 23759,
+  "sections": [
+   "1. Synthèse",
+   "2. Résultats reproductibles",
+   "3. Analyse par proposition",
+   "4. Tableau hypothèse / preuve / oracle / métrique / contre-exemple / statut",
+   "5. État de l'art vérifié et différenciation",
+   "6. Messages utilisateur proposés (spec §12)",
+   "7. Transmis à codex1"
+  ]
+ },
+ "research/validation/rapport-r2.md": {
+  "sha256": "9dfa4fadde6ad3cc6ace2ece3516cb40dcc07ac1ae7da5976ccec0b32f4ee248",
+  "bytes": 13692,
+  "sections": [
+   "1. Synthèse",
+   "2. R11 — inspection adaptative",
+   "3. R12 — recalcul hybride",
+   "4. R13 — certificat exportable et signé",
+   "5. R14 — garanties statistiques",
+   "6. Tableau hypothèse / preuve / oracle / métrique / contre-exemple / statut",
+   "7. Références vérifiées (15/12/2026)"
+  ]
+ },
+ "research/validation/release-v6.md": {
+  "sha256": "aff5668493eee1b6f3a6ac6ff5f4b1182c493f67fcd1e397c1e24207ecfca834",
+  "bytes": 2658,
+  "sections": [
+   "Regression"
+  ]
+ },
+ "research/validation/security-v6.md": {
+  "sha256": "481b7fbabddd7a0ad11473e8791cf4ad63cbe21c1a02149b291583ceca19b8bf",
+  "bytes": 3313,
+  "sections": []
+ },
+ "research/validation/t63-compose.md": {
+  "sha256": "296c7cd4aa8a81d33275db589584c61ff581c8537167f3eb505e8b4b597fa356",
+  "bytes": 3466,
+  "sections": [
+   "Reproduction",
+   "Observations",
+   "Review requests",
+   "SHA-256 of reviewed inputs"
+  ]
+ },
+ "research/validation/t64.md": {
+  "sha256": "6acb01e5e22b5bdef15aa03d0bcb4efbe890b1dab17dcd7c5ea96c1421459041",
+  "bytes": 5228,
+  "sections": [
+   "Reproduction and outcome",
+   "Distribution evidence",
+   "Review assignments"
+  ]
+ },
+ "research/validation/t65.md": {
+  "sha256": "c2455c68aae961f61eba0bb4ae5c48d93a93216110dda258ebd106ade0089583",
+  "bytes": 4572,
+  "sections": [
+   "SDK evaluation",
+   "Native evidence",
+   "Dashboard-independent packaging"
+  ]
+ },
+ "research/validation/t66.md": {
+  "sha256": "3d4efdaa72fd565e190af3ca69590c896c98d9a3571d4042956e7848f342d5ba",
+  "bytes": 4136,
+  "sections": [
+   "Scope and outcome",
+   "Mathematical and implementation limits",
+   "Reproduce"
+  ]
+ },
+ "research/validation/t67.md": {
+  "sha256": "e16bd5af5662150aef03ef88d44b698acd05c5266bb015aa584b444f2d66af39",
+  "bytes": 4187,
+  "sections": [
+   "What was observed",
+   "Reproduction",
+   "Scope of the review"
+  ]
+ },
+ "research/validation/t68-c2/T68.md": {
+  "sha256": "1d3ac354c0564b555bc462b9b802fa588a39cdb85a1fd752668cf2e6f1d8e7bf",
+  "bytes": 5341,
+  "sections": [
+   "Reproduction",
+   "Wheel evidence",
+   "Image evidence",
+   "Source notices and limits"
+  ]
+ },
+ "research/validation/t71.md": {
+  "sha256": "9307bc2f17e8db4bde429ac93446515ebb3c7d1773c613d988f95f6963ab2529",
+  "bytes": 6100,
+  "sections": [
+   "Product gates",
+   "Integration and distribution"
+  ]
+ },
+ "research/validation/t72-acceptance.md": {
+  "sha256": "e0f6c91b613e6ff5ef0c78022fcccd4a524f0c703a54c02592d014d320aff320",
+  "bytes": 5591,
+  "sections": [
+   "Product decisions",
+   "Engineering gates",
+   "Historical closure recorded 17 December"
+  ]
+ },
+ "research/validation/t72-c1/report.md": {
+  "sha256": "20c64ce803d81d31a7cb2c34133247bfeb8930cac58bf1e17ee8f5ce7a81e241",
+  "bytes": 5348,
+  "sections": [
+   "Changes",
+   "Executed evidence",
+   "Distribution and unresolved gates"
+  ]
+ },
+ "research/validation/t72-c2/report.md": {
+  "sha256": "7c54a97256c547c2f882cb622d5d75d23ac3d098ee922f41e31e6a37409f0b99",
+  "bytes": 9555,
+  "sections": [
+   "Review scope for Codex1",
+   "R15 interim result",
+   "Completed independent gates",
+   "Performance and alert resolution",
+   "Acceptance boundary"
+  ]
+ },
+ "research/validation/t73-c2/coupling-addendum.md": {
+  "sha256": "7bc440d2cc634b26267ac52bbe3650049ff8bdcaab264f32a2d86240af1ee838",
+  "bytes": 4231,
+  "sections": []
+ },
+ "research/validation/t73-c2/report.md": {
+  "sha256": "c2531bf6e207d91b6482927441890aa30c03173a223dc26dae5ee8f528b66aec",
+  "bytes": 9556,
+  "sections": [
+   "Mathematical decision",
+   "Provisional V6",
+   "Current execution authority",
+   "Economic reconstruction and cross-review",
+   "Scope and dependencies",
+   "Reproduction and remaining gates"
+  ]
+ },
+ "research/validation/t73-c2/sql-addendum.md": {
+  "sha256": "36d68774b274f0a6e0413eca8896f7e066df5fb810ae19c3f99d5671df56be1e",
+  "bytes": 2932,
+  "sections": []
+ },
+ "research/validation/team_live.md": {
+  "sha256": "5d2b8826ef969a330c88089edcefd02c67299105bd22876f8caa6f6341a87831",
+  "bytes": 2378,
+  "sections": [
+   "Reproduction and limits"
+  ]
+ },
+ "research/validation/v2_counter.md": {
+  "sha256": "76dbc75fb16c2113bcf9e59b826ff2da86a3582f7c0e6c3b47bd14ae6fbe4164",
+  "bytes": 3737,
+  "sections": [
+   "Réserves"
+  ]
+ },
+ "research/validation/v6-codex2.md": {
+  "sha256": "f9768fdb2b2e3a0240ca70506f11d0d1138db2b85d18572b873f43439d2a2b73",
+  "bytes": 5638,
+  "sections": [
+   "What changed",
+   "Additional pricing experiment, research only",
+   "Local delivery checks"
+  ]
+ },
+ "research/validation/v6-codex3.md": {
+  "sha256": "4ee266582c5201208925ac8caf0aa84e84aef688ac07bac985ced2fd684f3706",
+  "bytes": 13741,
+  "sections": [
+   "Agent Sync et continuité",
+   "Résultats techniques",
+   "Expérience de reprise Transfer",
+   "Recherche · placement des contrôles avant effet",
+   "Reproduction du lot"
+  ]
+ },
+ "research/validation/v6-field.md": {
+  "sha256": "b06b21e241eb064f2b1757ba3e995a838b9567352ebbb4618527155c385f4947",
+  "bytes": 5377,
+  "sections": [
+   "Original observations and baseline",
+   "Checks and boundaries",
+   "Mathematical cross-check"
+  ]
+ },
+ "research/validation/v6-review.md": {
+  "sha256": "0e86dd82643ea03720982a765346c7ff296ee7a360a69c65195e25704c8283d9",
+  "bytes": 6520,
+  "sections": [
+   "Interfaces and checks",
+   "T46 and T47 mathematical review",
+   "Selected primary material and engineering implications",
+   "Reproduction"
+  ]
+ },
+ "research/verify-runtime/README.md": {
+  "sha256": "76d93c413987d28e48e3edd0da588d8d56d918b918e9c0da1a2c0815f41dfc62",
+  "bytes": 5158,
+  "sections": [
+   "Question and references",
+   "Model",
+   "Validation and limits"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/00-COLLECTIF/README.md": {
+  "sha256": "7855c6d20e4cb2f52ece01fead7feae4bba2dfff92e41da16562a5cc9395cb6b",
+  "bytes": 3508,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/00-COLLECTIF/oracle.txt": {
+  "sha256": "d8ee255d2ccdf9b24d7e73371e2c2089ac9796c2f0d2fb38545e103f0dcda8f5",
+  "bytes": 80,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/01-VERIFY/README.md": {
+  "sha256": "b9e5df42ef36b217780df70128d80854802d923c166c00f3eb9cf496bcd56964",
+  "bytes": 4699,
+  "sections": [
+   "Protocole contrôlé",
+   "Résultats"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/01-VERIFY/RESULTS.txt": {
+  "sha256": "3186c58cd6c9ce2fd07f3f651cfc67cb4d070ae1089103031967ef24e7625cd4",
+  "bytes": 669,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/02-SYNC/README.md": {
+  "sha256": "98660524181901ac68f9a148ac08f0d71f7af33fb8ebb9d88a9459ec6ac1e7a9",
+  "bytes": 5457,
+  "sections": [
+   "Démo reproductible",
+   "Chemin nominal et injections",
+   "Résultat observé"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/03-AUDIT/README.md": {
+  "sha256": "04ad6dfa2147558b9722d4e7ab04a5f4328d1c87e75727faa722a916162eb839",
+  "bytes": 4625,
+  "sections": [
+   "Oracle, contrôle et métriques"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/03-AUDIT/postgres-optional/README.md": {
+  "sha256": "31eae158fdd6cc20b7c02b171dd211cfdee37c9ac273df7c22c3b7e7b71f5306",
+  "bytes": 314,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/04-TRANSFER/README.md": {
+  "sha256": "011ce18323861672940d20f9fa52b5ced30ba1f9847f98690005dbc37711d3c4",
+  "bytes": 6751,
+  "sections": [
+   "Rejouer et regarder le cas décisif",
+   "Architecture et comparaison équitable",
+   "Résultats effectivement exécutés",
+   "Barrières de décision"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/05-TOPOLOGY/README.md": {
+  "sha256": "60a68adc0ab6c23fb1a93c6bbc0229f790f17a388ab459859e0f968fede0bb3c",
+  "bytes": 5156,
+  "sections": [
+   "Charge de démonstration",
+   "Règle de décision",
+   "Mesures du run joint"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/06-INDEPENDENCE/README.md": {
+  "sha256": "0b4f4129a4a1b26347af9f3376781b2e2feb3757d27ed1b8f8428374c9bd4ee3",
+  "bytes": 4668,
+  "sections": [
+   "Recette et verdict",
+   "JSON et prochaine intégration"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/06-INDEPENDENCE/REVUE_ET_MARCHE.md": {
+  "sha256": "2b6c8594d432ef603d4797a8fb08d75d3a92897326cd600e48b0df7b5b995ad1",
+  "bytes": 8699,
+  "sections": [
+   "Là où les pilotes n'établissent pas de valeur additionnelle",
+   "Depuis la matrice HANDOFF : substituts concrets à surveiller"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/06-INDEPENDENCE/run.txt": {
+  "sha256": "baddb5401c891ad464e7444fd0d6899b637d399a8b65f2d7494dbaec5e659399",
+  "bytes": 414,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/07-CONTRATS/README.md": {
+  "sha256": "6e58bf19ff6bc45fc6c5af2f2feaf8bc2c6be35603c36e579fbf8bf84541cbf4",
+  "bytes": 1120,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/08-INTEGRATION/FILES-CODEX.md": {
+  "sha256": "7b00db9a20c12e16a255d8c411f3997f8892698359a8ddf70a7bfa3351da306a",
+  "bytes": 1880,
+  "sections": []
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/BILAN_DEMO.md": {
+  "sha256": "0899d51269e987597d0dd427f54b4c51dff774ada19256d66540e53ef86e6f18",
+  "bytes": 4197,
+  "sections": [
+   "Décision pour la suite",
+   "Exécution commune",
+   "Bancs indépendants",
+   "Prochain test qui pourrait changer la décision"
+  ]
+ },
+ "AIS-ASTRA-DEMO.zip!AIS-ASTRA-DEMO/LISEZ-MOI.md": {
+  "sha256": "00edee2b8814b914982c8960ae95a4558e7a26533141bda2da72b0164df2d9a3",
+  "bytes": 1308,
+  "sections": []
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/00-DECISIONS/README.md": {
+  "sha256": "06aefa7056f12d9a53e0bad9e507d8312bcc73b2ac1eaf0e29969636b3618cbd",
+  "bytes": 4027,
+  "sections": [
+   "Quand un meilleur résultat change la décision",
+   "Opportunités au-delà du catalogue actuel, non validées"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/01-VERIFY/README.md": {
+  "sha256": "c16152b7d971cbb78d8c9fc920b05d8b27c54329919c3b7a15490197f2811947",
+  "bytes": 9022,
+  "sections": [
+   "Usage et portée",
+   "Impossibilité : résultat exact, hypothèses explicites",
+   "Invariants conditionnels implémentés",
+   "Comparateur classique et mesures",
+   "Sources primaires et frontière de nouveauté"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/01-VERIFY/RESULTS.txt": {
+  "sha256": "b2f9f7729e2a3a4dcc0e3f4d7a72f546f55d96b71735b1df13be09ef63be6dfa",
+  "bytes": 1405,
+  "sections": []
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/02-ENGINEERING/README.md": {
+  "sha256": "78c6c90907ba9096e9d925f95a039df5a5a3d60624fa992f7bfe2abfc30ab3f6",
+  "bytes": 8750,
+  "sections": [
+   "Qu'est-ce qui a été réellement branché ?",
+   "Témoins et comparaison observable",
+   "Friction de code et de configuration",
+   "Temps mesurés et environnement",
+   "Rejouer"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/03-AUDIT/README.md": {
+  "sha256": "1eb9e1a82d20910f4754a89d4c29d2bd038b57ad526a6b1cb6e9f747d03f9fb1",
+  "bytes": 10547,
+  "sections": [
+   "1. Risque fixe exact, calcul conservateur",
+   "2. Pire cas stratifié exact en O(d₀ log(1+H))",
+   "3. Arrêt continu qui peut tolérer des défauts",
+   "4. Ce que montrent les tests et ce qu’ils ne montrent pas",
+   "Sources primaires et positionnement"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/04-TRANSFER/README.md": {
+  "sha256": "dce2fdf15da5d91c431f0b0bcdc62eef61a628a7e11d5e508abc44c60fcb3d02",
+  "bytes": 4868,
+  "sections": [
+   "Travail et témoin",
+   "Mesure et seuil",
+   "Réfutations et prochains critères"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/05-ECONOMICS/README.md": {
+  "sha256": "1568f828f15a2b8dddc047c1126ac69fdfbd02afd4a4d454d8cb5bf5914aa88f",
+  "bytes": 7244,
+  "sections": [
+   "Objectif et garantie limitée",
+   "Ce que montre réellement le jouet",
+   "Contre-exemple visible et test à faire"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/06-HORIZON/README.md": {
+  "sha256": "eb79bac3b99d7e6b2b61d115c470576d8158bfbe98e9a68caacd91b2a3354dd0",
+  "bytes": 21659,
+  "sections": [
+   "1. Directions publiques observées",
+   "2. Quinze problèmes durables, tests et limites",
+   "3. Au-delà des six moteurs : trois hypothèses classées",
+   "4. Contre-exemples exécutés — sans fournisseur, sans interface réelle",
+   "5. À remettre aux Codex locaux"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/06-HORIZON/run.txt": {
+  "sha256": "756b5627b770a1b8fde8cf359657e44250cd3a34a4c0a960886ef40234ae1aba",
+  "bytes": 1032,
+  "sections": []
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/BILAN_FONDAMENTAL.md": {
+  "sha256": "15ca78280d4bc81f5fbe3606bd9dd6a37b143ed6c8522f32addde9c584826fdd",
+  "bytes": 5283,
+  "sections": [
+   "À tester d'abord",
+   "Trois hypothèses au-delà des moteurs actuels"
+  ]
+ },
+ "AIS-ASTRA-FUNDAMENTAL.zip!AIS-ASTRA-FUNDAMENTAL/FILES_CODEX.md": {
+  "sha256": "ccf1ac3c82d1b13e84bae4d30ab5282e551cac9b359c761aed8ca5e330fee1ab",
+  "bytes": 2209,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/00-MASTER-PLAN.md": {
+  "sha256": "f53e3574d9fd2e4ced546924de28f949cb946073c95eb1480baa627e9e698a33",
+  "bytes": 1154,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/01-VERIFY/CROSS-REVIEW.txt": {
+  "sha256": "c5b9c287a6e11265efb2e66b8214d01847e787101dff0df1c41837330fe5e69b",
+  "bytes": 127,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/01-VERIFY/README.md": {
+  "sha256": "9f846d6fe2587d143e9f3f02f4b929b28e16ee85c5a7741097b5c4aed1def3ae",
+  "bytes": 6009,
+  "sections": [
+   "Ce qui a changé",
+   "Résultats et comparaison",
+   "Revue croisée Audit et périmètre d’intégration"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/01-VERIFY/RESULTS.txt": {
+  "sha256": "f49ed4f6053e004796b49202c0d8364293aef1ffe069bf55fde90c58ef83951f",
+  "bytes": 1909,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/02-SYNC/POSTGRESQL.md": {
+  "sha256": "cd883d53938b2132fd74d10fe42355f41cbc92a4ace01565a45df4421f0f7b94",
+  "bytes": 7639,
+  "sections": [
+   "Modèle de cohérence",
+   "Structure et index candidats (non installés)",
+   "Transactions à prototyper"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/02-SYNC/README.md": {
+  "sha256": "d2c13902da46af94a3645deb98d766a67d42cb0b8d69f16abaaa1b3d531b6622",
+  "bytes": 8673,
+  "sections": [
+   "Résultat principal (1 024 demandeurs, 16 charges appariées)",
+   "Résultats de contrôle à 1 024",
+   "Protocole, comparabilité et censure",
+   "Vérification de l'écriture et du fencing",
+   "Reproduire / lien avec le lot précédent"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/02-SYNC/reference/README.md": {
+  "sha256": "e7b1cd6b314e754b174358547f2c483648d1d85b40ee9e11b0072533b3041973",
+  "bytes": 9977,
+  "sections": [
+   "Résultat principal : décomposition à 128, sans réajustement",
+   "Calibration et première validation",
+   "Reprise et fins de trace",
+   "Contrôle indépendant du droit d’écriture",
+   "Reproduction"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/03-AUDIT/CROSS-REVIEW-VERIFY.md": {
+  "sha256": "020a93fd4f7831a3ede6bd9f5dd89932bd1d5de65724f0cb638e05327976c126",
+  "bytes": 2084,
+  "sections": [
+   "Safe composition"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/03-AUDIT/README.md": {
+  "sha256": "182489b6cbf21c02c42a84c026f1ee9283d5edb05e38f0438ac0f066711a0361",
+  "bytes": 8225,
+  "sections": [
+   "Exécuté ici",
+   "Contrat et raccord v5 (non implémenté)",
+   "Limites de preuve",
+   "PostgreSQL : proposé, pas exécuté"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/03-AUDIT/statistics/README.md": {
+  "sha256": "8eecb7a41223555c767733a17f7d58879dc2b48c1c0e3596c545bec4699ec9e2",
+  "bytes": 7001,
+  "sections": [
+   "Reproduire",
+   "Question et résultat",
+   "Certificats rationnels",
+   "Arrêt conservateur et allocation en ligne",
+   "Limites de sécurité du tirage"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/04-TRANSFER/README.md": {
+  "sha256": "4ac3939b0207fd0a65c30829dc6b3a89eed3b2b0af93bf3a8ab280299448a561",
+  "bytes": 7576,
+  "sections": [
+   "Exécuter",
+   "Contrat et six voies",
+   "Borne et critères mesurés",
+   "Limites à lever avant une intégration"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/04-TRANSFER/REVUE-INDEPENDENCE.md": {
+  "sha256": "cc218e7d0ea90def41bd937c1d65ed706872e9460250c4b34ef9aadb903ef2e9",
+  "bytes": 2856,
+  "sections": [
+   "Contrat proposé"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/05-TOPOLOGY/CROSS-REVIEW-BUDGET-FALLBACK.md": {
+  "sha256": "f3105ef1a3316d77fc4e17e53b6de56e76e7c546f1f4495ad8dd20cb819309e9",
+  "bytes": 2248,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/05-TOPOLOGY/CROSS-REVIEW-SYNC.md": {
+  "sha256": "90b0573c04121954151ff6be9733a62388a7a650e049b81c2149a11a5a436fc3",
+  "bytes": 2688,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/05-TOPOLOGY/README.md": {
+  "sha256": "019756dadb14e4cfeeb3281d2296f3b172f29803c158fb1c2b14dcd9feb7215d",
+  "bytes": 9207,
+  "sections": [
+   "Reproduction",
+   "Contrat et comparateurs",
+   "Résultats"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/05-TOPOLOGY/SMALL-GRID.md": {
+  "sha256": "78365b2627f1b7aa7bcc4ff890b5b6e457414cf27736eef7f6da5ac32b3da89e",
+  "bytes": 7490,
+  "sections": [
+   "Reproduire",
+   "Comparaison à service identique",
+   "La différence historique est compatible avec le tirage",
+   "Test hors distribution et contre-exemple",
+   "Vérification de l'objectif et temps de calcul"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/06-INDEPENDENCE/README.md": {
+  "sha256": "16c327ce02fae92d34be6c314082c6f51ca1710add981f61364fd8fa91f77dec",
+  "bytes": 7354,
+  "sections": [
+   "Contrat et intégration à faire",
+   "Bornes",
+   "Contre-expertise Transfer"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/06-INDEPENDENCE/tests.txt": {
+  "sha256": "92105b6e4bf9e3dfaa530233b7348cece032a451df51b9eaba0d976dd7f1df7c",
+  "bytes": 1713,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/07-API-MCP-SDK/README.md": {
+  "sha256": "6507ac92dde41b187a0e27298635d8f4ec8f47edc48da15ee151e4021deaad82",
+  "bytes": 1743,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/07-API-MCP-SDK/RESULTS.txt": {
+  "sha256": "c86274f9c8d1e815c7e2511e2884023f6c5ec19b62aaf15d4eb5927d96e71d4f",
+  "bytes": 141,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/08-SECURITY/README.md": {
+  "sha256": "8bbbe145b0c850af90790747ff91c47e16528d3a181062aafe91452df5050d78",
+  "bytes": 2740,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/09-PERFORMANCE/README.md": {
+  "sha256": "93d49e806f3d98ea618c40db51c99c808761f85c4a67ce6dce1235ca8e7d5213",
+  "bytes": 1850,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/10-MARKET/GO_NO_GO.md": {
+  "sha256": "2303cd22b880b01ba49cacbfaebef19ec86ad8f94b9566f604613caa5d63a22c",
+  "bytes": 1964,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/10-MARKET/README.md": {
+  "sha256": "f697d0fa14ac30a4b4c8662a69543c500fbc14cdb6f49f085a16390440bc7c63",
+  "bytes": 17314,
+  "sections": [
+   "1. Matrice par composant",
+   "2. Libre, gratuit, payant : unités à ne pas confondre",
+   "3. Trois hypothèses classées, non validées",
+   "4. Invalidation possible par les fournisseurs",
+   "Sources primaires consultées le 17 décembre 2026"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/11-INTEGRATION/CODEX1.md": {
+  "sha256": "cea7b77fabe1a0e94d6f5f74a9d742079d42880f40c046cf2f23516ef0736ac1",
+  "bytes": 847,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/11-INTEGRATION/CODEX2.md": {
+  "sha256": "5bb8908444a0e9ad9a7b0e63039359588c7afec1a18dd3e97f81bcb5d3a24c99",
+  "bytes": 630,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/11-INTEGRATION/CODEX3.md": {
+  "sha256": "4ab3bcd501e1f200090f5bfcca12d2d3cae829688152a1c5ac4490ae3ae6c22c",
+  "bytes": 678,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/11-INTEGRATION/MATRIX.md": {
+  "sha256": "82a430f4363393f79a128704004cd52784a6413b29fce30601216f6bb0b6d94d",
+  "bytes": 1933,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/11-INTEGRATION/RECEIVING_CHECKLIST.md": {
+  "sha256": "29ccce18588b2d4cb52b3fa2d0f200e7bfbbe443a8e5a4df61fbeeecdc5b78ba",
+  "bytes": 1348,
+  "sections": []
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/KNOWN-LIMITATIONS.md": {
+  "sha256": "f06918d32dcf644a844eed9e3fe967c27319fcf668b8fa4c49a3417a5a0f2ad3",
+  "bytes": 2476,
+  "sections": [
+   "Points explicitement encore ouverts"
+  ]
+ },
+ "AIS-ASTRA-HANDOFF.zip!AIS-ASTRA-HANDOFF/RESULTATS_A_LIRE.md": {
+  "sha256": "220ea840dc9f39891fb31ae72d568bc4acaed0943ad5e947673e39389a954c4d",
+  "bytes": 4324,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!00-REPRISE/COMMANDES.md": {
+  "sha256": "5a1dda81b6f7842b307b94d3e37b351f34541bb74da52733ee2b4a080c05082b",
+  "bytes": 1518,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!00-REPRISE/CONTRE-EXPERTISE.md": {
+  "sha256": "df3b8134bce7811ddaca3953892e1a593c5f9b5c17a2d1ee4b6d1d27ef411c3f",
+  "bytes": 2170,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!00-REPRISE/CRITERES-RECETTE.md": {
+  "sha256": "21af3c14dbed8683cd1af7b85d6a51a2f120ba5299d33e6258f9fc169c147025",
+  "bytes": 3275,
+  "sections": [
+   "Invariants bloquants",
+   "Règles d'observation et de revue"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!00-REPRISE/PLAN-CODEX.md": {
+  "sha256": "ccb060bbb6bd1da5c184c17a07932012194372108e8d2882310dcfa1ed285024",
+  "bytes": 4669,
+  "sections": [
+   "Quatre jonctions à relire avant de lancer les tests d'intégration",
+   "Artefacts antérieurs canoniques"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!01-SECURITY/CONTRACT.md": {
+  "sha256": "5e215d201d544608ee3685e760a6aaebf7bbf0a9f02ad08c84d7064c5fbfc361",
+  "bytes": 5451,
+  "sections": [
+   "Tables d'état du prototype",
+   "Pistes classées et acceptation"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!01-SECURITY/README.md": {
+  "sha256": "60d2d9c1d17fabf284d50e6db863dd46ace74eb350a2a47ecf53f67952253740",
+  "bytes": 2259,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!01-SECURITY/RESULTS.txt": {
+  "sha256": "c543c3f63d548f4f24a80e5139f12768777130abd8220e96c7d514a11ae00d15",
+  "bytes": 2752,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!01-SECURITY/REVIEW.md": {
+  "sha256": "a65adb602b01aea229ce45a884d7d331188f92b3728b6a199682d3c0519d9fa5",
+  "bytes": 3822,
+  "sections": [
+   "02-BILLING • référence de projection",
+   "04-DEVELOPER • Python API/MCP stdio"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!01-SECURITY/THREAT-MODEL.md": {
+  "sha256": "5bb39abea42917d138eda818129dd687b4d8667e08f4a873cdc858adbceec417",
+  "bytes": 13353,
+  "sections": [
+   "Frontières, actifs et hypothèses",
+   "Douze risques, contrôles et critères testables",
+   "Services : ce qu'on ne les laisse pas décider",
+   "Références primaires et traduction en garde"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!02-BILLING/README.md": {
+  "sha256": "eb91e952955b6e498ea3dacb5c6c797731f95ee8dcba674933949d8a646e6072",
+  "bytes": 9186,
+  "sections": [
+   "Contrat et séparation des responsabilités",
+   "Tests exécutés",
+   "Mise en production : gates, pas une promesse",
+   "Comparaison documentée, sans appel ni tarifs"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!02-BILLING/RESULTS.txt": {
+  "sha256": "88a11d281b60350ddafba0e5f51ac6ba1b2bce69db8d4f25898ca9bee5b77757",
+  "bytes": 966,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!03-EVALUATION/README.md": {
+  "sha256": "5d50ea898c70f57e047daba426d8bd55bdf3bde68717f2f9d168062a908210db",
+  "bytes": 11039,
+  "sections": [
+   "Référence exacte et ce que signifie la puissance",
+   "Sécurité : borne zéro échec ≠ garantie ni puissance",
+   "Sources primaires et angles morts des benchmarks",
+   "Arrimage Qualification, Passport, Vault et Audit"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!03-EVALUATION/REVIEW.md": {
+  "sha256": "f2af35516ec816f656d347168a6eb395145be552fe3cfd90031d2e08c023685c",
+  "bytes": 1856,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!03-EVALUATION/TESTS.txt": {
+  "sha256": "406c945d727d7770306e6be77e3af6f0103fd67726bbe9f4ef7d96e920bb0953",
+  "bytes": 766,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!04-DEVELOPER/README.md": {
+  "sha256": "b9a45e65bcdc54f5667262fafa4aab021f49da4d9f72378e89a2ec977170fca7",
+  "bytes": 6102,
+  "sections": [
+   "Parcours prouvé",
+   "Où mettre ce contrôle dans les frameworks"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!04-DEVELOPER/REVUE.md": {
+  "sha256": "cad484d420d19fa642b7cb27d3f84914920d123320b0d2185bebc4e768a87f57",
+  "bytes": 1354,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!05-PRODUCTION/BENCHMARK-CONTRACT.md": {
+  "sha256": "35844cccc2c2974b5a2061395b67a94ba630cb1db57fbda11b26088e0fc0a0f7",
+  "bytes": 3931,
+  "sections": [
+   "Ce qui constitue une mesure",
+   "Fenêtre de résultat et refus"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!05-PRODUCTION/README.md": {
+  "sha256": "844ce285c347ade550cf1fc9e9b91bdbf6a27435864b30a7c9edc22c5544fc98",
+  "bytes": 11880,
+  "sections": [
+   "Rejouer",
+   "100 à 100 000 agents, sans convertir des comptes en capacité",
+   "PostgreSQL, queues, cache : proposition à valider",
+   "Preuves locales de fairness, pas une capacité",
+   "Garde de pilote, reprise et preuve requise"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!05-PRODUCTION/REVUE-BILLING.md": {
+  "sha256": "a1273eabc9427cc13a0c344c898a02dbf5bc7e96385e11556423346c8f8cb2ad",
+  "bytes": 2527,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!06-CATALOGUE/CATALOGUE.md": {
+  "sha256": "126884c666ab71215cfcae2659d583e276ce529d364e8985be4fb4da954d665e",
+  "bytes": 13418,
+  "sections": [
+   "Verify · Séparer résultat inconnu et absence d'effet",
+   "Transfer · Reprendre sans réutiliser une preuve périmée",
+   "Sync · Faire respecter la tentative courante au point d'écriture",
+   "Independence · Compter les sources, pas les copies",
+   "Audit · Borne de risque pour un contrôle documenté",
+   "Topology · Choisir un plan et garder un repli faisable",
+   "Consommation, quota et facturation : ne pas les confondre"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!06-CATALOGUE/PORTAIL.md": {
+  "sha256": "c8b5c7b77c6fef6148a44e5d6c962865ffd0f5461f171077d50164b5139c1002",
+  "bytes": 8186,
+  "sections": [
+   "Principes observés dans la documentation des API",
+   "Arborescence proposée",
+   "Premier écran, wireframe non exécutable",
+   "Trois parcours et leurs points d'arrêt",
+   "Frontières et acceptation du portail"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!06-CATALOGUE/README.md": {
+  "sha256": "f7e07e695cdf3ad4b4976d5aac388db99886e3d7f86062fc66209f0c29ec870d",
+  "bytes": 684,
+  "sections": []
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!06-CATALOGUE/REVUE-CLAIMS.md": {
+  "sha256": "9e66ef33dd1c3d7f2403ae36fd2ff662925899383b4fd450d7c54822c68b7d26",
+  "bytes": 7078,
+  "sections": [
+   "Relecture indépendante du lot sécurité et qualification"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!06-CATALOGUE/mcp_example.md": {
+  "sha256": "75b7d520e3e675ee71bd6ac5d77d459270f3d0fd45c7b84c9939d7a044758fac",
+  "bytes": 3049,
+  "sections": [
+   "Règles d'erreur vues par le développeur"
+  ]
+ },
+ "AIS-ASTRA-INDUSTRIALIZATION.zip!BILAN_INDUSTRIALISATION_ASTRA.md": {
+  "sha256": "c587a89a06d2d866481c58086d46f9ec8f4e8cf97b03949ff2653fd72868b163",
+  "bytes": 8293,
+  "sections": [
+   "1 · Modèle de menaces et barrières d’autorisation",
+   "2 · Economics et facturation à l’usage",
+   "3 · Qualification scientifique",
+   "4 · Parcours Python et TypeScript",
+   "5 · Architecture et passage à l’échelle",
+   "6 · Catalogue produit et portail",
+   "Reprise nécessaire"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!00-REPRISE/COMMANDES.md": {
+  "sha256": "aa1620c9cb7e0c94172af19517b99daa188c1f0f9a1bc2d2c4712ffa48aca91f",
+  "bytes": 1727,
+  "sections": [
+   "Vérifications rapides"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!00-REPRISE/CRITERES-STOP.md": {
+  "sha256": "28358796eb1e5c4ae9229c43403f372a2e5074c4a7ea243852fb22b81bb9b09b",
+  "bytes": 3003,
+  "sections": [
+   "Cinq erreurs de composition à couvrir à la recette"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!00-REPRISE/PLAN-CODEX.md": {
+  "sha256": "e78a3f5ede77724d6b3bf9e76516067c45c7420d0d8e30b6869c33340aa637b4",
+  "bytes": 5251,
+  "sections": [
+   "Faire dans cet ordre",
+   "Frontières à préserver",
+   "Séquence minimale de recette Windows",
+   "Lire seulement ce qui sert"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!01-DELEGATION/README.md": {
+  "sha256": "d461672d29490ed8a139fcc6ddc9070c1983dbc2f58ad40a29872b179b1d6831",
+  "bytes": 9922,
+  "sections": [
+   "Garantie locale",
+   "Standards : réutiliser ce qui existe",
+   "API, stockage, licences et mise à l'épreuve"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!01-DELEGATION/RESULTS.txt": {
+  "sha256": "ad453529dbf186e178dceab5be17b96228fd6f59746a1e488ae69baf5a97ceeb",
+  "bytes": 2147,
+  "sections": []
+ },
+ "AIS-ASTRA-INTEGRATION.zip!01-DELEGATION/WINDOWS-ACCEPTANCE.md": {
+  "sha256": "640cdfe0b4953db4d3ce783e991f8b3c0a2708ee11dbe9e3897f9837364aba3d",
+  "bytes": 1507,
+  "sections": []
+ },
+ "AIS-ASTRA-INTEGRATION.zip!02-RESERVATION/README.md": {
+  "sha256": "f01955ae90b6410ef7c3550090746647fdf8142df38eb6bd1bea9c2c8ac61ac8",
+  "bytes": 11620,
+  "sections": [
+   "Séparer les trois quantités",
+   "Machine d'état",
+   "Ce qui a été exécuté",
+   "PostgreSQL, Windows et gates",
+   "Ce qui existe déjà et le seul avantage à tester"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!02-RESERVATION/RESULTS.txt": {
+  "sha256": "71f4064f4ec3e1fb787df899a363d3242bb1f9306c952c13d9467afc286be236",
+  "bytes": 728,
+  "sections": []
+ },
+ "AIS-ASTRA-INTEGRATION.zip!03-QUALIFICATION/CONTRACT.md": {
+  "sha256": "e3be96b17e5c9450a3aacacda091d7a7629c3ffa58d702847fe20d29152ec3e1",
+  "bytes": 3609,
+  "sections": [
+   "Création/exécution à proposer, non implémentées"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!03-QUALIFICATION/README.md": {
+  "sha256": "87454a5f68b86aca372ce8898ca893d80cfb9db5bb39594a6585aaf73d4848ca",
+  "bytes": 9355,
+  "sections": [
+   "Design préengagé, comptage réel, décisions",
+   "Justification statistique",
+   "Canari et arrêt",
+   "Preuves et SQL"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!03-QUALIFICATION/TESTS.txt": {
+  "sha256": "f8a34c50c6f720f19da9becd0728a9c02087feaa9d057b285cbd571ed5367874",
+  "bytes": 752,
+  "sections": []
+ },
+ "AIS-ASTRA-INTEGRATION.zip!04-INCREMENTAL/INTEGRATION.md": {
+  "sha256": "a305a6b5cb0bca057b66eaacbfeb6b26c082a1a59c33c46b79affc04ce923fb7",
+  "bytes": 3491,
+  "sections": [
+   "API et outils MCP",
+   "Esquisse SQL logique (non déployée)"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!04-INCREMENTAL/README.md": {
+  "sha256": "70c05ecc66754acfade098afc05d10a211289b40ba8f85ba7ffe9492e1c78058",
+  "bytes": 7285,
+  "sections": []
+ },
+ "AIS-ASTRA-INTEGRATION.zip!05-DECISION/API.md": {
+  "sha256": "46c4398817f9bba2a03f7c98b3acda20af4732c1b618377b8aa9576d5e0c21a3",
+  "bytes": 5101,
+  "sections": [
+   "API/MCP",
+   "Passerelle et autorités",
+   "Windows et tests en aval"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!05-DECISION/README.md": {
+  "sha256": "f4a5ebfa2dc53873e68ad8ca0b8740bbbebe1408d75e19fae6fb67adaeba28d6",
+  "bytes": 6929,
+  "sections": [
+   "Modèle fini",
+   "Résultat fictif, comparaison loyale",
+   "Vérification et limites de passage"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!06-DECISIONS/README.md": {
+  "sha256": "d87777e881a885084e148bdbb824231ba71442aba6e51abfbf4012b50fefe10c",
+  "bytes": 19998,
+  "sections": [
+   "1. Matrice d'architecture",
+   "2. Contrôle fort, limites spécifiques et critères qui tranchent",
+   "3. Recoupement avec les 31 capacités : preuves réellement disponibles",
+   "4. Contre-tests exécutés et frontières",
+   "5. Dépendances et versions à figer avant les essais"
+  ]
+ },
+ "AIS-ASTRA-INTEGRATION.zip!06-DECISIONS/tests.txt": {
+  "sha256": "6d024f786509aa96b4d774d01e99eb0ac13f5adb3a4d1d6165fdebcf3f2c341e",
+  "bytes": 894,
+  "sections": []
+ },
+ "AIS-ASTRA-INTEGRATION.zip!BILAN_INTEGRATION_ASTRA.md": {
+  "sha256": "7c3f039b4fd895bdd6fb80ef9de28330ccb6e442665253b8a11ea5bcb6b3d9f7",
+  "bytes": 8096,
+  "sections": [
+   "Codex 4 · Verify, Trust et Contract : délégation",
+   "Codex 5 · Economics et Sync : réservation transactionnelle",
+   "Codex 6 · Audit, Experiment Vault et Dataset Passport : qualification",
+   "Codex 7 · Transfer et Dataset Passport : calcul incrémental",
+   "Codex 8 · Economics et Topology : choix sous contraintes",
+   "Codex 9 · Contre-expertise et frontières produit",
+   "Plan de reprise"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!00-REPRISE/COMMANDES.md": {
+  "sha256": "395c043d2be942c8415c76a52ab39724500a2d0ae9e575eab163817da395a831",
+  "bytes": 2095,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!00-REPRISE/CONTRAT-TRANSVERSAL.md": {
+  "sha256": "cda1d718e3ed17e20f3bc8d2341b66bedf43fd46c77e242d0a46a16604e92b72",
+  "bytes": 3678,
+  "sections": [
+   "Séquence en intégration, pas en production",
+   "Ce qui peut être abandonné sans bloquer la recette"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!00-REPRISE/DEPENDANCES-LICENCES.md": {
+  "sha256": "10289f616d9e93e41e94d182b101c460561a98665d8f8d71089eed58ae0213aa",
+  "bytes": 2286,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!00-REPRISE/FILES-CODEX.md": {
+  "sha256": "5adae09eecc5a9c53a91bb2609fe6c137e1323d96db2fb0e991b88391aff84b2",
+  "bytes": 6239,
+  "sections": [
+   "Codex 1 · Recette, qualification et décision de promotion",
+   "Codex 2 · Contrats, frontières d'autorité et interopérabilité",
+   "Codex 3 · Reprise, persistance, charge contrôlée",
+   "Conditions communes"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!00-REPRISE/RECHERCHE-RETENUE.md": {
+  "sha256": "141fa2c8e9d033d739267572b8fd9c3053e3ad6b9d99800d143275333e6a789f",
+  "bytes": 2458,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!01-FORMAL/ACCEPTANCE.md": {
+  "sha256": "639bc08eae0a574d95c9349bff360ff6e9bd4cdf72ba9b09b30f2d627a0d0ef7",
+  "bytes": 3153,
+  "sections": [
+   "Ordre sûr de rollback, proposition (aucune commande réelle)"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!01-FORMAL/README.md": {
+  "sha256": "7832e1b38cdafb6c240acb86019ae6ddb4c35a7bde6be32867ef2f1e5ad4456b",
+  "bytes": 7364,
+  "sections": [
+   "Résultats effectivement reproduits",
+   "Abstraction et frontière de l'exécution",
+   "Limites, promotion et arrêt"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!01-FORMAL/RESULTS.txt": {
+  "sha256": "0248dec39d259a385a7b846fe7c6813d83146f57f5b65c3970bf88f030f48b7c",
+  "bytes": 1467,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!02-RECOVERY/README.md": {
+  "sha256": "1aaae93a0712c2d7381e3737ea1c0314d1e4cf2498d2a29f35b5792cdc3e6659",
+  "bytes": 10740,
+  "sections": [
+   "Identités et ancre indépendante",
+   "Procédure opérateur (« fermez avant de lire »)",
+   "Commit métier, envoi et boîte de réception",
+   "Observation impossible et risque résiduel",
+   "Résultats et exécution",
+   "Documentation primaire PostgreSQL"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!02-RECOVERY/RESULTS.txt": {
+  "sha256": "58c0a3853a375e0216604d04d477523b7cbd92558d9982a26277ae1bfb457186",
+  "bytes": 828,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!03-MATH/MAP.md": {
+  "sha256": "bbeaa19f495aaa5d0660cc1849156f8ad3750446d189d4163d465c3d3ba2dbf3",
+  "bytes": 3333,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!03-MATH/README.md": {
+  "sha256": "a07ae711728588ee6cf6dc2863e763d90463500a3c8c4ef24f1dad6b6d6d7724",
+  "bytes": 7382,
+  "sections": [
+   "Reproduire",
+   "Noyau et interfaces",
+   "Une seule amélioration mathématique : choisir la queue d’une loi binomiale",
+   "Validation, adoption et rollback"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!03-MATH/TESTS-CORE.txt": {
+  "sha256": "e2e5cd254463c97cc53f2508306cc51ca49e17c47e0f107e840d4bb3b7b09f1a",
+  "bytes": 492,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!03-MATH/TESTS.txt": {
+  "sha256": "3c96a94cec059e588f1e59562dbbe006285f64b10287a8f49201a65abb8c6086",
+  "bytes": 444,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!04-INTEROP/MIGRATION.md": {
+  "sha256": "03ee915067c155ca18fba660cae29a6bbf6b0f5fc146875cc1e527299ca0fb09",
+  "bytes": 3083,
+  "sections": [
+   "Contrat suggéré, aucun endpoint ouvert",
+   "Conditions d’entrée et de retour arrière"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!04-INTEROP/README.md": {
+  "sha256": "e6889bd965e1c9959c9d8e8b6fa83c7bb85b4004c9d7b06f087a6e5fdb3e304b",
+  "bytes": 5571,
+  "sections": [
+   "Ce qui a été observé",
+   "Standards et limites"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!05-PERFORMANCE/README.md": {
+  "sha256": "85f462c69bee0d8d4e218c6d315b9284bcbb7ca1c18e417c0c69551db19ca466",
+  "bytes": 12584,
+  "sections": [
+   "Ce qui a réellement été compté",
+   "Catalogue analytique et décision",
+   "Quatre pièges de mesure à bloquer"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!05-PERFORMANCE/WINDOWS-TEST-GATE.md": {
+  "sha256": "61d8a0c48ec7e52b9ddd60b086430430703e775352c0b6dc70a1de51565a0bff",
+  "bytes": 6278,
+  "sections": [
+   "Ce que Codex reçoit",
+   "Préflight passif",
+   "Contrat de mesure avant autorisation"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!05-PERFORMANCE/preflight-tests.txt": {
+  "sha256": "74c03fc16fde9a2dfeff03db0ec8f472a5a8dfed04e9e982a912b4b7f64faee3",
+  "bytes": 105,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!06-INVENTORY/INVENTORY-RUN.txt": {
+  "sha256": "95e12a17cecc0bee0e6b00a1fd8d36a3b4b0da18263318496738811ce870a2c7",
+  "bytes": 665,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!06-INVENTORY/PISTE-SCIENTIFIQUE.md": {
+  "sha256": "707ef6dc822bf46e8e6a635423e5009a60f23e69de4916590961dd7aa3ea22a1",
+  "bytes": 2727,
+  "sections": []
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!06-INVENTORY/README.md": {
+  "sha256": "0ebacb4ca9bc15c358a461b59a3dd09509d591c0838a21563162d827706bb676",
+  "bytes": 17858,
+  "sections": [
+   "1. Ce qui a vraiment été indexé",
+   "2. Fil des artefacts : une référence par règle, garder l'historique comme témoins",
+   "3. Maturité et essais à ne pas déclarer comme réalisés",
+   "4. Voie unique des trois Codex locaux"
+  ]
+ },
+ "AIS-ASTRA-MASTER-HANDOFF.zip!BILAN_MASTER_HANDOFF_ASTRA.md": {
+  "sha256": "96f8ebc051e9b76207afa2eaad104fb4db9acbc91477e66532f8066020d213c5",
+  "bytes": 5670,
+  "sections": [
+   "Codex 4 · Vérification formelle des interactions",
+   "Codex 5 · Reprendre sans réautoriser à tort",
+   "Codex 6 · Bibliothèque mathématique commune",
+   "Codex 7 · Interopérabilité de deux autorités autonomes",
+   "Codex 8 · Benchmarks et recette Windows",
+   "Codex 9 · Inventaire et arbitrages"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!00-LECTURE/CHARNIERE.md": {
+  "sha256": "8bf0d0c4fea1b574140e1bf29be38f9525882adc77a20ba0d14abd763bcd78ad",
+  "bytes": 5572,
+  "sections": [
+   "La question commune",
+   "Quatre règles pour décider",
+   "Ce qu’on peut exposer par API/MCP",
+   "Sources de départ"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!00-LECTURE/COMMANDES.md": {
+  "sha256": "e499d7feb8e5743556b0cb4d29386323b73b44fd156bb142b268ae33b9aa8aa5",
+  "bytes": 1718,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!00-LECTURE/CRITERES-PILOTE.md": {
+  "sha256": "9a82c9c7723f946b28881fd8f5d7252fc0b37d16070435addf6b2e3edb27b8b4",
+  "bytes": 2465,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!01-MISSION/README.md": {
+  "sha256": "087f111e43650bdace1639a58796a84eb4cf8516e89a878dfe9fa723af200f94",
+  "bytes": 9199,
+  "sections": [
+   "Objectif, obligations et preuves distinctes",
+   "Résultats et comparaison la plus exigeante disponible ici",
+   "Surface sûre et critères de poursuite",
+   "Sources primaires et frontière d'originalité"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!01-MISSION/RESULTS.txt": {
+  "sha256": "3c76b3a06fb95fc1e42bd0e7dd839bed773ce9e7702e72d43b095c08bb084261",
+  "bytes": 2191,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!02-POPULATION/README.md": {
+  "sha256": "36f6f7dbf6273552a18fc9b8f7245856bebbbca680926074fb724abb9e1476ef",
+  "bytes": 9491,
+  "sections": [
+   "Protocole reproductible",
+   "Résultats à 4 096",
+   "Oracle indépendant, témoins exacts et anti-monopole",
+   "Limites et prochaine décision"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!03-CONTINUOUS/CONTRACT.md": {
+  "sha256": "3b416adb1bc82b8a3fc5c6f9eb05b9964b0f76ce3ed94b824b0005d07a4f5f21",
+  "bytes": 2103,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!03-CONTINUOUS/README.md": {
+  "sha256": "f6e5c93efb2cd65b8b302b039118e12b1a1fc119ae6f79aca502a66d472eb3d1",
+  "bytes": 11032,
+  "sections": [
+   "1. Modèle et preuve time-uniforme",
+   "2. Deux comparaisons exactes sur les mêmes 65 536 chemins",
+   "3. Quand transporter une qualification et quand refuser",
+   "Sources primaires et positionnement",
+   "Tests et prochain point de décision"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!03-CONTINUOUS/TESTS.txt": {
+  "sha256": "889806eba7520a934a1db9a70fb010c4c48c609ff0dc13944cf7f9661edf1d23",
+  "bytes": 804,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!04-MEMORY/README.md": {
+  "sha256": "8d1534f9dd25df84b51b02af2d8825c6e510b59653e4565cf42edb953736ac25",
+  "bytes": 9148,
+  "sections": [
+   "Rejouer",
+   "Modèle vérifié",
+   "Témoin fort et chiffres",
+   "Critères GO / NO-GO",
+   "Sources primaires et distinction"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!05-ADAPTIVE/README.md": {
+  "sha256": "9cf34816524bd39d642376146f80d872d52f124a7e422ed2f3a066ce02dc696a",
+  "bytes": 7257,
+  "sections": [
+   "POMDP bénin et comparaison",
+   "Exactitude et résultats conditionnels"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!06-HORIZON/README.md": {
+  "sha256": "c4747945b7d2f0cd87b118c4575e0b6c8e5c779108266467d1ff3ef038f6339e",
+  "bytes": 13842,
+  "sections": [
+   "1. Modèle et référence exécutable",
+   "2. Veille primaire et cinq voies : décisions explicites",
+   "3. Falsifier l'intérêt avant intégration"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!06-HORIZON/REVUE-CROISEE.md": {
+  "sha256": "2abd0b7bcd172198b9ce5d602f061121727fd92de50ee95464c0457b4764e7db",
+  "bytes": 5201,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!06-HORIZON/run.txt": {
+  "sha256": "82743236d72e758adbf5c783569eeff16e39dd0a03a15e8dedebbc2cf5516ce3",
+  "bytes": 797,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V3.zip!BILAN_RECHERCHE_V3_ASTRA.md": {
+  "sha256": "a0273a757e7219e6c2b8c97d4a5cdab201ffb1efc2365605f83bd06445652f18",
+  "bytes": 8385,
+  "sections": [
+   "Codex 4 · Vérifier une mission dont le plan n'existe pas encore",
+   "Codex 5 · Allouer budgets et ressources à une population",
+   "Codex 6 · Fiabilité statistique continue",
+   "Codex 7 · Mémoire révisable, dépendances et corrections",
+   "Codex 8 · Quand payer pour vérifier, déléguer, recalculer ou s'abstenir",
+   "Codex 9 · Horizon et preuve discriminante"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!00-PILOT/COMMANDES.md": {
+  "sha256": "833847ec39e1bb7c49f3cffab34ae597f79be6aa9a273956ed7d3932ffc468a0",
+  "bytes": 1886,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!00-PILOT/GO_NO_GO.md": {
+  "sha256": "6cae48a5e3d100546cd4e4974da30c6ef8f288ce82ba8b50952f7e298fe7c03c",
+  "bytes": 2633,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!00-PILOT/README.md": {
+  "sha256": "badd609e760d4c509a5e49361e79c3060d03a756c2ed62853f4e0eee8a926298",
+  "bytes": 3780,
+  "sections": [
+   "Comparaison",
+   "Exécuter dans une copie"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!00-PILOT/TESTS.txt": {
+  "sha256": "3467e48bafb93bf685a964fed5c2c1f56c4bdba4ba16e63f0dfce1ba74bdb973",
+  "bytes": 536,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!01-VOI/README.md": {
+  "sha256": "c2fb418014aa219daeeec4d0de8c23321db2046dcf774db815f6b2c1c25ada53",
+  "bytes": 8635,
+  "sections": [
+   "Quantités qui ne se confondent pas",
+   "Résultats locaux",
+   "Critères et sources"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!01-VOI/RESULTS.txt": {
+  "sha256": "02a999c706ec54af4f30ebbdf1961ae6f58c36482a3c07c78d317d2e8287b6f4",
+  "bytes": 1355,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!02-ECONOMICS/README.md": {
+  "sha256": "8ca8e4dcd1163ef205ac034223bca33e21486c221b4fae37a83cd20cb1a67994",
+  "bytes": 8540,
+  "sections": [
+   "Ce qui est mesuré",
+   "Résultats exacts",
+   "Pourquoi le glouton peut perdre",
+   "Témoins et contrôles"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!03-SOURCE-QUALITY/CONTRACT.md": {
+  "sha256": "84e99dc1e48cf049296c242ddba281712559696dda218babf8b1ef73a6230190",
+  "bytes": 1724,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!03-SOURCE-QUALITY/README.md": {
+  "sha256": "4d2f84c0ba5bc41904ea9f1c28f2aea6245bcf6b3df44b1657ccd8b117c41981",
+  "bytes": 10326,
+  "sections": [
+   "1. Dénominateur fixe, incertitude sur étiquettes et calibration",
+   "2. Comparateur classique fort, sélection active et passage conditionnel",
+   "3. Preuves, sources, validation"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!03-SOURCE-QUALITY/TESTS.txt": {
+  "sha256": "6518bfed5e7d0b8a21e5537e00a3b6465fc1b4cd6de4b7f2dee2ab71fcc56d07",
+  "bytes": 808,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!04-CONNECTORS/README.md": {
+  "sha256": "d3ecc4b78e10b47233af20ee00c27fc4ae99f54541e47cd4ca6b1c3aab95f2f8",
+  "bytes": 7258,
+  "sections": [
+   "65 cas et les frontières à ne pas confondre",
+   "Formats contrôlés, pas de conformité globale annoncée",
+   "Témoins indépendants et suite"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!05-SELECTION/README.md": {
+  "sha256": "b09dd832f554adfb8cf5290e89ab98e2fba94f2c14698a34edf1c359a564eee2",
+  "bytes": 9176,
+  "sections": [
+   "Tâche et coûts",
+   "Comparateurs et oracles",
+   "Résultats exacts : dire quand le simple gagne"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!06-REVIEW/README.md": {
+  "sha256": "90eaabf578645c600f5ef79b86af06349efff658e1ad7fffb9f4f3bd9190ef4a",
+  "bytes": 16310,
+  "sections": [
+   "1. Audit fait sur les données brutes du pilote",
+   "2. Contrôles scientifiques exécutables",
+   "3. Veille primaire et meilleur comparateur",
+   "4. Contre-revue des cinq lots (JSON lus, pas de banc relancé)",
+   "5. Chevauchements et prochain test d'adoption"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!06-REVIEW/tests.txt": {
+  "sha256": "8d8453d094267144def30d367b58cb5e2bf39628f668fcd24153687a20315382",
+  "bytes": 1188,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V4.zip!BILAN_RECHERCHE_V4_ASTRA.md": {
+  "sha256": "a49deb594107c27f3394a8eabe1279dc2da702ce0f00cfe4da8e65fbdfd7c6a1",
+  "bytes": 8936,
+  "sections": [
+   "Pilote collectif — cinq familles, 100 mêmes cas par bras",
+   "Codex 4 · Valeur de l'information",
+   "Codex 5 · Économie sous plafonds, temps et redondance",
+   "Codex 6 · Qualifier la source plutôt que son étiquette",
+   "Codex 7 · Connecteurs de preuves",
+   "Codex 8 · Sélection adaptative, comparaison à droits égaux",
+   "Codex 9 · Science et différenciation"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!00-PILOT/COMMANDES.md": {
+  "sha256": "bc59191de2e606dd8044282431e363bfeb54459b58509e89e66e02d52e5f2d90",
+  "bytes": 1538,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!00-PILOT/README.md": {
+  "sha256": "2ac5175dd93c407b7a62bbe27bf7c3ddab077e6c6a8e44be6b24ef28510649b3",
+  "bytes": 5558,
+  "sections": [
+   "Quelles mesures et quelles limites",
+   "Rejouer"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!00-PILOT/dev_core_end_utc.txt": {
+  "sha256": "73506631970d15e82014b3650d004914f845464e98d7969de7cdcea48ff43d80",
+  "bytes": 21,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!00-PILOT/dev_runtime_end_utc.txt": {
+  "sha256": "962d89cf4e0535017efa0e6476f7d8c8033291ddb0e250a43a2f2e7c3c333f97",
+  "bytes": 21,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!00-PILOT/dev_start_utc.txt": {
+  "sha256": "73506631970d15e82014b3650d004914f845464e98d7969de7cdcea48ff43d80",
+  "bytes": 21,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!01-VERIFY-INFRA/README.md": {
+  "sha256": "308f38eba23a2e9e9d92fa18a946877fdc9497310fc3dea2ab2fafad6002c295",
+  "bytes": 8932,
+  "sections": [
+   "Plan d'expérience",
+   "Parité et coût de maintenance",
+   "Temps mesurés dans cette passe",
+   "GO / NO-GO et limites à conserver"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!01-VERIFY-INFRA/RESULTS.txt": {
+  "sha256": "77a4bd53081720caf0b28dea8f49015410ea4f8046544dbccedd947c6bcabd66",
+  "bytes": 1030,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!02-TCO/README.md": {
+  "sha256": "6b690e98a830ce2b33fcc545d09cbdad99f7425a9feb38b5a61625c180631472",
+  "bytes": 9374,
+  "sections": [
+   "Périmètre comparable",
+   "Calcul vérifiable",
+   "Régions de bascule",
+   "Vérification et limites"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!03-QUALIFICATION/CONTRACT.md": {
+  "sha256": "37c10621a9d291fba8400e21ede2412d6a6ee3e6bde5240998b639c51ee27eb4",
+  "bytes": 1872,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!03-QUALIFICATION/README.md": {
+  "sha256": "d690e15d767c3112af8fe52a17c8f19e760d34710bd65dc4b8c85697cf97bb55",
+  "bytes": 10760,
+  "sections": [
+   "1. Estimand et prérequis",
+   "2. Borne et calibration calculées exactement",
+   "3. Résultats appariés et falsificateurs",
+   "4. Validation et sources"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!03-QUALIFICATION/TESTS.txt": {
+  "sha256": "b92feb5b5ec200d37d3f9162504af2b97f402a1e111e852777ab6c2b0ee507ee",
+  "bytes": 840,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!04-FRAMEWORKS/README.md": {
+  "sha256": "71c33cd856200d5302b424d132c9fe7dbd45259f35d32244ad3955b31ebfabbd",
+  "bytes": 7710,
+  "sections": [
+   "Rejouer",
+   "Parité et coût de l'extension",
+   "Où les frameworks peuvent se brancher",
+   "Décision de suite"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!05-FULL-COST/README.md": {
+  "sha256": "f8c6695ab9d90620a7a13e28618231fe5b09741b58621a1957a30aada1b8b08e",
+  "bytes": 8930,
+  "sections": [
+   "Ce qui change par rapport à l’économie par mission",
+   "Résultat fictif, deux quantités à ne pas confondre",
+   "Chrono apparié local indépendant, sans insertion dans l’économie"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!06-COMPETITION/README.md": {
+  "sha256": "219c3355e8041f6bbabca37a9de092472f2b5f07fbbe42c58e9ec27159b6798e",
+  "bytes": 15520,
+  "sections": [
+   "1. Dix domaines effectivement examinés",
+   "2. Les six produits face au meilleur montage",
+   "3. Qualification mutualisée : preuve à reprendre, droit à revalider",
+   "4. Protocole d'acceptation et seuil économique"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!06-COMPETITION/REVUE-PILOTE.md": {
+  "sha256": "cc7807f750605c64f29f2c603835e8be59a098cd037784706b54ffce01def159",
+  "bytes": 10930,
+  "sections": [
+   "Deux architectures, mêmes 240 verdicts",
+   "Relecture des cinq chantiers"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!06-COMPETITION/tests.txt": {
+  "sha256": "7235aff3436967bd66b3ed2351c1326ca021e960a00992208ee94582be55c273",
+  "bytes": 590,
+  "sections": []
+ },
+ "AIS-ASTRA-RESEARCH-V5.zip!BILAN_RECHERCHE_V5_ASTRA.md": {
+  "sha256": "24cf85150f21ec0721dd1f0934374c51086f228799c628a0c3a6ee6e3dde4654",
+  "bytes": 9341,
+  "sections": [
+   "Pilote collectif — trois applications locales indépendantes",
+   "Codex 4 · Vérification commune contre deux architectures natives",
+   "Codex 5 · Coût complet et mutualisation à l'échelle",
+   "Codex 6 · Mutualiser la qualification sans réutiliser une hypothèse invisible",
+   "Codex 7 · Interopérabilité de frameworks",
+   "Codex 8 · Quand choisir le natif, quand expérimenter",
+   "Codex 9 · Contre-expertise et suite"
+  ]
+ },
+ "AIS-ASTRA-RESEARCH-V6-PROVISOIRE.zip!NOTE-V6-PROVISOIRE.md": {
+  "sha256": "fdcd19432ff0ac6c27c1dadf9b74b6c40117776a8a4b31d2c63421a24177895f",
+  "bytes": 8506,
+  "sections": [
+   "Décisions provisoires, à preuves constantes",
+   "Nouvelle référence Audit : choisir les strates à réévaluer",
+   "Condition de reprise pour les trois Codex locaux",
+   "Sources et limites"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!PLAN_PILOTE.md": {
+  "sha256": "80bdf5ffb3ca0f7515971125c1aaad7b175a4c2cd293d1b95501b32c44aded5f",
+  "bytes": 2988,
+  "sections": [
+   "Mission A : action externe au résultat ambigu",
+   "Mission B : reprendre une décision à partir de fichiers existants"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!PREMIER_PASSAGE_LOW.md": {
+  "sha256": "652f6e152a23c7103047bf053170dc70f101fd06dbe95194063eaf7992d17b84",
+  "bytes": 7335,
+  "sections": [
+   "1. Vérifier une action externe : priorité haute",
+   "2. Transfer : mesurer la décision, pas seulement les octets",
+   "3. Audit : valider la garantie et le coût séparément",
+   "4. Sync et Topology : ne pas adopter les changements trop tôt",
+   "5. Independence : le nom du fournisseur n'est pas la provenance"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!RELAIS_CODEX_AIS_ULTRA.md": {
+  "sha256": "e884945715c96ce76b0ed835a278ea15d1fe6c5882525066e1c563597d75d7d6",
+  "bytes": 6601,
+  "sections": [
+   "Décision proposée",
+   "Codex 4 • Verify",
+   "Codex 5 • Sync",
+   "Codex 6 • Audit",
+   "Codex 7 • Transfer",
+   "Codex 8 • Topology",
+   "Codex 9 • Independence",
+   "Priorités de reprise pour les Codex locaux"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!audit/RUNBOOK.md": {
+  "sha256": "9954447f0d4b83b9c7f482de1b56b58d652e9bc449b6d1a6c6dc7d5742f812c4",
+  "bytes": 1372,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!independence/resultats.txt": {
+  "sha256": "e02145f1c6a60efc129750187322f6e49c78f9237e1e6ba3a38bbe03a5a03c27",
+  "bytes": 818,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!sync/README.md": {
+  "sha256": "38fcc013920b7e71465b119de4f30695e886a01e96e4a30f10f0d3c43b92e985",
+  "bytes": 3755,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!transfer/README.md": {
+  "sha256": "5ed643bc84e07c84f579f4852017c55cc3b9d94c8a1c9a9bdc6e19b3280c6681",
+  "bytes": 2077,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_audit/README.md": {
+  "sha256": "8eecb7a41223555c767733a17f7d58879dc2b48c1c0e3596c545bec4699ec9e2",
+  "bytes": 7001,
+  "sections": [
+   "Reproduire",
+   "Question et résultat",
+   "Certificats rationnels",
+   "Arrêt conservateur et allocation en ligne",
+   "Limites de sécurité du tirage"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_independence/COMPARAISON.md": {
+  "sha256": "2902fbb8d2f071285cb3617b60453474912f70b6f9ad071a1d1a08bf4cc6b75d",
+  "bytes": 6999,
+  "sections": [
+   "Ce qui est déjà documenté",
+   "Expérience suivante, non exécutée"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_independence/README.md": {
+  "sha256": "ee41812644a82a1c31c51a413a7909d62a6c908ee5a7e0df35a7d11fd6daa9f9",
+  "bytes": 8376,
+  "sections": [
+   "Résultat à q = 3, une cause commune en panne, aucune erreur individuelle supplémentaire",
+   "Proposition et preuve sous hypothèses",
+   "Extension testée : combien d'oubli peut-on tolérer ?",
+   "Reproduire et lire"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_sync/README.md": {
+  "sha256": "e7b1cd6b314e754b174358547f2c483648d1d85b40ee9e11b0072533b3041973",
+  "bytes": 9977,
+  "sections": [
+   "Résultat principal : décomposition à 128, sans réajustement",
+   "Calibration et première validation",
+   "Reprise et fins de trace",
+   "Contrôle indépendant du droit d’écriture",
+   "Reproduction"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_topology/README.md": {
+  "sha256": "100583b17f1b670587ce92b4bc61a35851ac2ff56b84ffdd9a1ebc995b1008e4",
+  "bytes": 7467,
+  "sections": [
+   "Reproduire",
+   "Comparaison à service identique",
+   "La différence historique est compatible avec le tirage",
+   "Test hors distribution et contre-exemple",
+   "Vérification de l'objectif et temps de calcul"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_transfer/README.md": {
+  "sha256": "e27d34bc42c285f1d63587bb833756a1f320aa083f21da7df0ab24efa1f5fdfb",
+  "bytes": 7340,
+  "sections": [
+   "Rejouer",
+   "1. Ablation historique : isoler le coût des tables inutiles",
+   "2. Nouveau test apparié, indépendant du corrigé historique",
+   "Limites et prochain critère de passage"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_verify/README.md": {
+  "sha256": "ca0de341c6c7525305ebfa6a560b643449d9edaa833ac0879806196792aee38f",
+  "bytes": 5180,
+  "sections": [
+   "Ce que l’ancienne version laissait à l’appelant",
+   "Deux témoins reproductibles",
+   "Contrat et limite de la preuve",
+   "Énumération finie, pas un taux de production"
+  ]
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_verify/tests.txt": {
+  "sha256": "3004596fdd4e2148b2ae1ba110821813463db1b270ac1c8fccd4f98a21a138eb",
+  "bytes": 1199,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!ultra_verify/traces.txt": {
+  "sha256": "c0fd3801af41a28fd4985fceb2ee0ebdba31b05058f6e2d935156e04020b78c1",
+  "bytes": 333,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!verify/README.md": {
+  "sha256": "e414c6492876da49701f0bae4e8ebaa873f625393b825955d06da94db3c582fa",
+  "bytes": 3029,
+  "sections": []
+ },
+ "AIS_6_Astra_Ultra_17dec.zip!MANIFESTE_SHA256.txt": {
+  "sha256": "63ef1446f8f8d3cbbeec7858ebcf74fd24c05211ae448de15f4077c55d66567e",
+  "bytes": 5626,
+  "sections": []
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_RECHERCHE_V3_ASTRA.md": {
+  "sha256": "a0273a757e7219e6c2b8c97d4a5cdab201ffb1efc2365605f83bd06445652f18",
+  "bytes": 8385,
+  "sections": [
+   "Codex 4 · Vérifier une mission dont le plan n'existe pas encore",
+   "Codex 5 · Allouer budgets et ressources à une population",
+   "Codex 6 · Fiabilité statistique continue",
+   "Codex 7 · Mémoire révisable, dépendances et corrections",
+   "Codex 8 · Quand payer pour vérifier, déléguer, recalculer ou s'abstenir",
+   "Codex 9 · Horizon et preuve discriminante"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_RECHERCHE_V4_ASTRA.md": {
+  "sha256": "a49deb594107c27f3394a8eabe1279dc2da702ce0f00cfe4da8e65fbdfd7c6a1",
+  "bytes": 8936,
+  "sections": [
+   "Pilote collectif — cinq familles, 100 mêmes cas par bras",
+   "Codex 4 · Valeur de l'information",
+   "Codex 5 · Économie sous plafonds, temps et redondance",
+   "Codex 6 · Qualifier la source plutôt que son étiquette",
+   "Codex 7 · Connecteurs de preuves",
+   "Codex 8 · Sélection adaptative, comparaison à droits égaux",
+   "Codex 9 · Science et différenciation"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_RECHERCHE_V5_ASTRA.md": {
+  "sha256": "24cf85150f21ec0721dd1f0934374c51086f228799c628a0c3a6ee6e3dde4654",
+  "bytes": 9341,
+  "sections": [
+   "Pilote collectif — trois applications locales indépendantes",
+   "Codex 4 · Vérification commune contre deux architectures natives",
+   "Codex 5 · Coût complet et mutualisation à l'échelle",
+   "Codex 6 · Mutualiser la qualification sans réutiliser une hypothèse invisible",
+   "Codex 7 · Interopérabilité de frameworks",
+   "Codex 8 · Quand choisir le natif, quand expérimenter",
+   "Codex 9 · Contre-expertise et suite"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!NOTE-V6-PROVISOIRE.md": {
+  "sha256": "fdcd19432ff0ac6c27c1dadf9b74b6c40117776a8a4b31d2c63421a24177895f",
+  "bytes": 8506,
+  "sections": [
+   "Décisions provisoires, à preuves constantes",
+   "Nouvelle référence Audit : choisir les strates à réévaluer",
+   "Condition de reprise pour les trois Codex locaux",
+   "Sources et limites"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!RELAIS_CODEX_AIS_ULTRA.md": {
+  "sha256": "e884945715c96ce76b0ed835a278ea15d1fe6c5882525066e1c563597d75d7d6",
+  "bytes": 6601,
+  "sections": [
+   "Décision proposée",
+   "Codex 4 • Verify",
+   "Codex 5 • Sync",
+   "Codex 6 • Audit",
+   "Codex 7 • Transfer",
+   "Codex 8 • Topology",
+   "Codex 9 • Independence",
+   "Priorités de reprise pour les Codex locaux"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!RESULTATS_A_LIRE.md": {
+  "sha256": "220ea840dc9f39891fb31ae72d568bc4acaed0943ad5e947673e39389a954c4d",
+  "bytes": 4324,
+  "sections": []
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_DEMO.md": {
+  "sha256": "0899d51269e987597d0dd427f54b4c51dff774ada19256d66540e53ef86e6f18",
+  "bytes": 4197,
+  "sections": [
+   "Décision pour la suite",
+   "Exécution commune",
+   "Bancs indépendants",
+   "Prochain test qui pourrait changer la décision"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_FONDAMENTAL.md": {
+  "sha256": "15ca78280d4bc81f5fbe3606bd9dd6a37b143ed6c8522f32addde9c584826fdd",
+  "bytes": 5283,
+  "sections": [
+   "À tester d'abord",
+   "Trois hypothèses au-delà des moteurs actuels"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_INTEGRATION_ASTRA.md": {
+  "sha256": "7c3f039b4fd895bdd6fb80ef9de28330ccb6e442665253b8a11ea5bcb6b3d9f7",
+  "bytes": 8096,
+  "sections": [
+   "Codex 4 · Verify, Trust et Contract : délégation",
+   "Codex 5 · Economics et Sync : réservation transactionnelle",
+   "Codex 6 · Audit, Experiment Vault et Dataset Passport : qualification",
+   "Codex 7 · Transfer et Dataset Passport : calcul incrémental",
+   "Codex 8 · Economics et Topology : choix sous contraintes",
+   "Codex 9 · Contre-expertise et frontières produit",
+   "Plan de reprise"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_INDUSTRIALISATION_ASTRA.md": {
+  "sha256": "c587a89a06d2d866481c58086d46f9ec8f4e8cf97b03949ff2653fd72868b163",
+  "bytes": 8293,
+  "sections": [
+   "1 · Modèle de menaces et barrières d’autorisation",
+   "2 · Economics et facturation à l’usage",
+   "3 · Qualification scientifique",
+   "4 · Parcours Python et TypeScript",
+   "5 · Architecture et passage à l’échelle",
+   "6 · Catalogue produit et portail",
+   "Reprise nécessaire"
+  ]
+ },
+ "BILAN_RECHERCHE_V3_ASTRA.zip!BILAN_MASTER_HANDOFF_ASTRA.md": {
+  "sha256": "96f8ebc051e9b76207afa2eaad104fb4db9acbc91477e66532f8066020d213c5",
+  "bytes": 5670,
+  "sections": [
+   "Codex 4 · Vérification formelle des interactions",
+   "Codex 5 · Reprendre sans réautoriser à tort",
+   "Codex 6 · Bibliothèque mathématique commune",
+   "Codex 7 · Interopérabilité de deux autorités autonomes",
+   "Codex 8 · Benchmarks et recette Windows",
+   "Codex 9 · Inventaire et arbitrages"
+  ]
+ }
+}

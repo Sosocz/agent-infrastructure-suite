@@ -1,0 +1,21 @@
+{
+  "threshold_cases": 240,
+  "ordered_pairs": 17568,
+  "xor_bits": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "majority_errors_per_100": [
+    3,
+    1
+  ],
+  "context": {
+    "graphs": 500,
+    "subsets_checked": 17390,
+    "minimal": 500,
+    "last_k_sufficient": 251,
+    "retained": 1259,
+    "all_completed": 1966
+  }
+}

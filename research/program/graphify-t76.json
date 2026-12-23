@@ -1,0 +1,276 @@
+{
+  "sha256": "7d9ba11b3ad13becb2a66a2600e527691354630ad4bee3a82222e3e0d5ed8dcc",
+  "encoding": "o200k_base",
+  "samples": [
+    {
+      "symbol": "facts_at",
+      "iteration": 0,
+      "rg": {
+        "ms": 35.239,
+        "tokens": 14
+      },
+      "mcp": {
+        "ms": 74.476,
+        "tokens": 44
+      },
+      "file": {
+        "ms": 0.203,
+        "tokens": 2580
+      }
+    },
+    {
+      "symbol": "recheck_feed",
+      "iteration": 0,
+      "mcp": {
+        "ms": 3.38,
+        "tokens": 45
+      },
+      "file": {
+        "ms": 0.178,
+        "tokens": 2580
+      },
+      "rg": {
+        "ms": 34.707,
+        "tokens": 31
+      }
+    },
+    {
+      "symbol": "observer_separation",
+      "iteration": 0,
+      "file": {
+        "ms": 0.191,
+        "tokens": 2769
+      },
+      "rg": {
+        "ms": 34.22,
+        "tokens": 18
+      },
+      "mcp": {
+        "ms": 3.775,
+        "tokens": 46
+      }
+    },
+    {
+      "symbol": "analytical_bounds",
+      "iteration": 0,
+      "rg": {
+        "ms": 40.504,
+        "tokens": 16
+      },
+      "mcp": {
+        "ms": 3.554,
+        "tokens": 48
+      },
+      "file": {
+        "ms": 0.275,
+        "tokens": 4181
+      }
+    },
+    {
+      "symbol": "recheck_claims",
+      "iteration": 0,
+      "mcp": {
+        "ms": 3.863,
+        "tokens": 46
+      },
+      "file": {
+        "ms": 0.192,
+        "tokens": 4192
+      },
+      "rg": {
+        "ms": 37.877,
+        "tokens": 30
+      }
+    },
+    {
+      "symbol": "facts_at",
+      "iteration": 1,
+      "mcp": {
+        "ms": 3.607,
+        "tokens": 44
+      },
+      "file": {
+        "ms": 0.203,
+        "tokens": 2580
+      },
+      "rg": {
+        "ms": 36.876,
+        "tokens": 14
+      }
+    },
+    {
+      "symbol": "recheck_feed",
+      "iteration": 1,
+      "file": {
+        "ms": 0.174,
+        "tokens": 2580
+      },
+      "rg": {
+        "ms": 34.993,
+        "tokens": 31
+      },
+      "mcp": {
+        "ms": 3.207,
+        "tokens": 45
+      }
+    },
+    {
+      "symbol": "observer_separation",
+      "iteration": 1,
+      "rg": {
+        "ms": 35.26,
+        "tokens": 18
+      },
+      "mcp": {
+        "ms": 2.916,
+        "tokens": 46
+      },
+      "file": {
+        "ms": 0.2,
+        "tokens": 2769
+      }
+    },
+    {
+      "symbol": "analytical_bounds",
+      "iteration": 1,
+      "mcp": {
+        "ms": 3.069,
+        "tokens": 48
+      },
+      "file": {
+        "ms": 0.187,
+        "tokens": 4181
+      },
+      "rg": {
+        "ms": 37.683,
+        "tokens": 16
+      }
+    },
+    {
+      "symbol": "recheck_claims",
+      "iteration": 1,
+      "file": {
+        "ms": 0.272,
+        "tokens": 4192
+      },
+      "rg": {
+        "ms": 36.316,
+        "tokens": 30
+      },
+      "mcp": {
+        "ms": 3.444,
+        "tokens": 46
+      }
+    },
+    {
+      "symbol": "facts_at",
+      "iteration": 2,
+      "file": {
+        "ms": 0.199,
+        "tokens": 2580
+      },
+      "rg": {
+        "ms": 35.876,
+        "tokens": 14
+      },
+      "mcp": {
+        "ms": 3.422,
+        "tokens": 44
+      }
+    },
+    {
+      "symbol": "recheck_feed",
+      "iteration": 2,
+      "rg": {
+        "ms": 39.778,
+        "tokens": 31
+      },
+      "mcp": {
+        "ms": 3.315,
+        "tokens": 45
+      },
+      "file": {
+        "ms": 0.169,
+        "tokens": 2580
+      }
+    },
+    {
+      "symbol": "observer_separation",
+      "iteration": 2,
+      "mcp": {
+        "ms": 3.3,
+        "tokens": 46
+      },
+      "file": {
+        "ms": 0.172,
+        "tokens": 2769
+      },
+      "rg": {
+        "ms": 36.312,
+        "tokens": 18
+      }
+    },
+    {
+      "symbol": "analytical_bounds",
+      "iteration": 2,
+      "file": {
+        "ms": 0.218,
+        "tokens": 4181
+      },
+      "rg": {
+        "ms": 34.96,
+        "tokens": 16
+      },
+      "mcp": {
+        "ms": 3.185,
+        "tokens": 48
+      }
+    },
+    {
+      "symbol": "recheck_claims",
+      "iteration": 2,
+      "rg": {
+        "ms": 33.489,
+        "tokens": 30
+      },
+      "mcp": {
+        "ms": 4.237,
+        "tokens": 46
+      },
+      "file": {
+        "ms": 0.192,
+        "tokens": 4192
+      }
+    }
+  ],
+  "startup_ms": 1761.317,
+  "tools": [
+    "affected",
+    "get_community",
+    "get_neighbors",
+    "get_node",
+    "get_pr_impact",
+    "get_section",
+    "god_nodes",
+    "graph_stats",
+    "import_cycles",
+    "list_prs",
+    "query_graph",
+    "shortest_path",
+    "triage_prs"
+  ],
+  "summary": {
+    "file": {
+      "median_ms": 0.192,
+      "tokens": 48906
+    },
+    "rg": {
+      "median_ms": 35.876,
+      "tokens": 327
+    },
+    "mcp": {
+      "median_ms": 3.422,
+      "tokens": 687
+    }
+  }
+}

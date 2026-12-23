@@ -1,0 +1,793 @@
+{
+ "routes": 223,
+ "anonymous_status": {
+  "401": 6489,
+  "400": 81,
+  "200": 1
+ },
+ "foreign_status": {
+  "200": 821,
+  "422": 454,
+  "404": 4858,
+  "500": 2,
+  "400": 107,
+  "403": 3,
+  "401": 284,
+  "429": 15,
+  "409": 23,
+  "402": 4
+ },
+ "opened_to_a_stranger": {},
+ "values_seen_by_both": {
+  "GET /v1/capabilities: independence": 160,
+  "POST /datasets/fingerprint-stream: 9656ab74c5c5e4fce6f29cf68d204f4627f399b0bab024d98419529977cb": 40,
+  "GET /v1/capabilities: organization": 33,
+  "POST /audit/preview: applied_micros": 25,
+  "GET /knowledge/federation/resolve: a_retraction_unknown_to_every_reachable_node_is_bounded_by_m": 23,
+  "POST /independence/analyze: cardinality_bound": 14,
+  "POST /transfers/export: 7cce08efba43a2ebc719898b191cf8c11c06fe45f902d4f31f571ad9f23e": 13,
+  "GET /knowledge/catalog: evaluated_at": 11,
+  "POST /independence/analyze: ae031a8d255155005d644b324b5c4a1419837a03a12285ce2959f81442d7": 11,
+  "POST /knowledge/federation/entries: f5cdc19afd84dcbbbe1588f61bfc1dda09a794d3ccbb880f6083312ef549": 7,
+  "POST /transfers/export: canonical_json": 7,
+  "POST /topology/solve: agent_capacity": 6,
+  "GET /economics/compare: cost_per_validated_job_micros": 6,
+  "POST /knowledge/federation/entries: issuer_equivocated": 5,
+  "POST /knowledge/federation/entries: f216ccffff954b8592357cd0e4b43cad98b258bfe0ee97af7d1c64879409": 4,
+  "POST /knowledge/federation/issuers: e5dfbe5a8a859022ef67dd4be440cb08e1f7b726b0b4660faaf778367cbb": 4,
+  "POST /audit/observation-plan: 63fc745e856b283784fd61446d1a61525c90a4bbd81334e311e170f431cd": 4,
+  "POST /audit/prediction: bin_lower_ppm": 4,
+  "POST /independence/quorum: 8c38ad70733d716ab58ba2bda2be45ad3b4c96f32d7a9c8a6d71a46cf754": 4,
+  "POST /topology/solve: d1b39ffa644fbbc71f698b7d6bc5939e753b4a34b1d595a7dcdc45781e16": 4,
+  "POST /knowledge/federation/issuers: 80a18ee5b87031a6ea8e2cdde0d2b813dc52801cc655ca19c691764c0631": 3,
+  "POST /knowledge/federation/entries: fedd339a9d61f73a878303afbc782767c427f90c9d9698252bc01937fed6": 3,
+  "POST /transfers/import: artifact_integrity_only": 3,
+  "GET /failures/statistics: cause_frequency": 3,
+  "POST /transfers/export: 590ae9ce6aaa5fa894adf12888d196bc4618c02ab98d111ea77de464f600": 3,
+  "POST /knowledge/federation/entries: 8ce20204d3e9dcb02fda74cafc455b391a76b529b32b2a35dbbaa5f1926e": 3,
+  "POST /failures/attempts: 3f8b80195554228115f8640596209bcc3cbb9a0c0fef1c954be7152a6bbf": 3,
+  "POST /transfers/validate: required_results": 3,
+  "POST /topology/fixed-risk: 1a0d1f9caf8c07b9bf55447c9a7af0ec5ab684e0a441d0d9d3871cef2e75": 3,
+  "POST /audit/reevaluation-plan: authorizes_action": 3,
+  "POST /audit/counterfactual: 63b117d90b0fabdb96d98cc681777be499dbe032cba1e3392edfa6837e66": 3,
+  "POST /audit/causal-bounds: 0d21bb0fc31b33189bb61d8816eb4b99f9e455605894802286d8803366d4": 3,
+  "POST /audit/adaptive-test: -231059/500000": 3,
+  "GET /economics/forecast: forecast_micros": 3,
+  "POST /audit/pulse/trials: 762fe1868175b57c390d53062aea10067b75b5903ddef833bf13ce1725a8": 3,
+  "POST /audit/allocation: cb0153d6875ed0d9f158ab7a3383fffd12d04f060eac31904935894f93fd": 3,
+  "POST /knowledge/federation/issuers: bd55176182eab00d78e095a9c5b782cdae73d07fa733722394982cb8b0b9": 2,
+  "POST /knowledge/federation/entries: 0e6551af84af29a0ca1a526358c6095cfd2098b12cdd067f093c40cf4faa": 2,
+  "POST /knowledge/federation/issuers/state: :1798022119607826,": 2,
+  "POST /independence/analyze: 3b7ea30f01577bfad1380e6581e8a13f1dfe984f3e7e524cb29323ee97b2": 2,
+  "POST /audit/observation-plan: declared_finite_joint_distribution": 2,
+  "POST /audit/pulse/trials: f88ff832750d2d0845d46d86d791b051a3ea4d6ee760aa00c44300591f9f": 2,
+  "POST /audit/computation: 73f03f8ff11edde8db7b9667b1920835e6be2d78e316b373d8a5fd60f864": 2,
+  "POST /knowledge/federation/issuers: 9b1292b7549f0fa88f2430a2279df6721f24704588cf497d67915fc724af": 2,
+  "GET /account/me: email_verified": 2,
+  "POST /audit/collective-advice: 0bf3624517928d33bbc198075f1b5f73bd8cf17b5a7bea0972c0a86b4e11": 2,
+  "POST /audit/pulse/trials: b6d2c056be29ce40ca3cfff9d510d0453bcda8d6e728c1f340abd9c2b33c": 2,
+  "POST /transfers/export: 1f988aaf47369a5ab8185864d1a0b5c3a05749c2b9ef5490d6bb3c66a82c": 2,
+  "POST /audit/drift: af090d8af2996288321d7542e26449c7d78c60a63a6dc8755c1aee514db1": 2,
+  "POST /audit/drift: 4051987734947/8388608": 2,
+  "POST /audit/compact-computation: 094decfd50eaac8acd5e3b01d6512b651fff5b034926f22d6b2631f74ac6": 2,
+  "POST /knowledge/federation/issuers: bf34de7648565b21a2f6fc03e5dba4cadd94d5fc131799de74a3af8d2a2c": 1,
+  "POST /knowledge/federation/entries: invalid_signature": 1,
+  "POST /knowledge/federation/entries: 8e442a479f409968630ce34bd75b07e845f3228b3b8e2d809103719aefbb": 1,
+  "POST /knowledge/federation/entries: 3c2170f3f16cc7319d52e8721f1d4bf6325438b080bfc90c4c2d1624ed06": 1,
+  "POST /knowledge/federation/entries: invalid_time": 1,
+  "POST /knowledge/federation/issuers: 5d7479f93fec91abf4f6dbb5127412a9206e27bdede4f3a0a477ee142001": 1,
+  "POST /knowledge/federation/entries: dde890c6fb0ea475eaa2b3877d0656e91b3a60d5d38dfc2b9242de37cfef": 1,
+  "POST /knowledge/federation/entries: 6d44f23725e6e3beddd7fa8bdba046c818ae7f1f3d71f49b7c492e63f3cc": 1,
+  "POST /knowledge/federation/issuers: 7abf19c45e27e3c049b8de569f037633ed9ca2e8917b2ae748a88601d67c": 1
+ },
+ "server_errors_during_replay": {
+  "foreign POST /topology/solve: Apps\\Python.Python.3.13\\Lib\\threading.py\", line 768, in _wait\n    raise BrokenBarrierError\nthreading.BrokenBarrierError\n": 1,
+  "foreign POST /topology/solve: pps\\Python.Python.3.13\\Lib\\threading.py\", line 745, in _enter\n    raise BrokenBarrierError\nthreading.BrokenBarrierError\n": 1
+ },
+ "roles_not_refused": {
+  "manager": 121,
+  "manager reader": 38,
+  "manager agent reviewer reader": 12,
+  "manager agent": 11,
+  "observer": 8,
+  "manager agent reader": 2,
+  "agent observer": 2,
+  "manager agent observer reviewer reader": 1,
+  "agent": 1,
+  "reviewer": 1,
+  "manager agent reviewer": 1
+ },
+ "roles_by_route": {
+  "GET /audit/adaptive-test/{id}": [
+   "manager"
+  ],
+  "GET /audit/allocation/{id}": [
+   "manager"
+  ],
+  "GET /audit/autonomy/{id}": [
+   "manager"
+  ],
+  "GET /audit/autonomy/{id}/permits": [
+   "manager"
+  ],
+  "GET /audit/cache/{id}": [
+   "manager"
+  ],
+  "GET /audit/causal-bounds/{id}": [
+   "manager"
+  ],
+  "GET /audit/collective-advice/{id}": [
+   "manager"
+  ],
+  "GET /audit/compact-computation/{id}": [
+   "manager"
+  ],
+  "GET /audit/computation/{id}": [
+   "manager"
+  ],
+  "GET /audit/counterfactual/{id}": [
+   "manager"
+  ],
+  "GET /audit/drift/{id}": [
+   "manager"
+  ],
+  "GET /audit/observation-plan/{id}": [
+   "manager"
+  ],
+  "GET /audit/prediction/{id}": [
+   "manager"
+  ],
+  "GET /audit/preview/{id}": [
+   "manager"
+  ],
+  "GET /audit/pulse/missions/{id}": [
+   "manager"
+  ],
+  "GET /audit/pulse/trials/{trial_id}/evaluation": [
+   "manager"
+  ],
+  "GET /audit/pulse/trials/{trial_id}/monitor": [
+   "manager"
+  ],
+  "GET /audit/pulse/trials/{trial_id}/pool": [
+   "manager"
+  ],
+  "GET /audit/pulse/{baseline}/compare/{candidate}": [
+   "manager"
+  ],
+  "GET /audit/pulse/{baseline}/standardized/{candidate}": [
+   "manager"
+  ],
+  "GET /audit/pulse/{session_id}/history": [
+   "manager"
+  ],
+  "GET /audit/pulse/{session_id}/status": [
+   "manager"
+  ],
+  "GET /audit/reevaluation-plan/{id}": [
+   "manager"
+  ],
+  "GET /audit/signal/{feed}/changes": [
+   "manager"
+  ],
+  "GET /audit/signal/{feed}/cursor": [
+   "manager"
+  ],
+  "GET /audit/web/{web}/agenda": [
+   "manager"
+  ],
+  "GET /audit/web/{web}/conclusions": [
+   "manager"
+  ],
+  "GET /audit/web/{web}/history": [
+   "manager"
+  ],
+  "GET /audit/web/{web}/notices": [
+   "manager"
+  ],
+  "GET /contracts/{id}/audit": [
+   "manager",
+   "reader"
+  ],
+  "GET /contracts/{id}/report": [
+   "manager",
+   "reader"
+  ],
+  "GET /contracts/{id}/violations": [
+   "manager",
+   "reader"
+  ],
+  "GET /coverage/jobs/{id}": [
+   "manager",
+   "reader"
+  ],
+  "GET /coverage/jobs/{id}/discrepancies": [
+   "manager",
+   "reader"
+  ],
+  "GET /coverage/jobs/{id}/missing": [
+   "manager",
+   "reader"
+  ],
+  "GET /datasets": [
+   "manager",
+   "reader"
+  ],
+  "GET /datasets/{id}/lineage": [
+   "manager",
+   "reader"
+  ],
+  "GET /datasets/{id}/passport": [
+   "manager",
+   "reader"
+  ],
+  "GET /datasets/{id}/privacy": [
+   "manager",
+   "reader"
+  ],
+  "GET /datasets/{id}/secure-sums/{round_id}": [
+   "manager",
+   "agent",
+   "reader"
+  ],
+  "GET /datasets/{id}/secure-sums/{round_id}/inbox": [
+   "manager",
+   "agent"
+  ],
+  "GET /economics/compare": [
+   "manager",
+   "reader"
+  ],
+  "GET /economics/forecast": [
+   "manager",
+   "reader"
+  ],
+  "GET /economics/jobs/{id}": [
+   "manager",
+   "reader"
+  ],
+  "GET /experiments": [
+   "manager",
+   "reader"
+  ],
+  "GET /experiments/{id}/compare": [
+   "manager",
+   "reader"
+  ],
+  "GET /experiments/{id}/manifest": [
+   "manager",
+   "reader"
+  ],
+  "GET /failures": [
+   "manager",
+   "reader"
+  ],
+  "GET /failures/cohorts/{id}": [
+   "manager",
+   "reader"
+  ],
+  "GET /failures/statistics": [
+   "manager",
+   "reader"
+  ],
+  "GET /independence/{id}": [
+   "manager",
+   "reader"
+  ],
+  "GET /jobs": [
+   "manager",
+   "reader"
+  ],
+  "GET /jobs/{id}/certificate": [
+   "manager"
+  ],
+  "GET /jobs/{id}/replay": [
+   "manager"
+  ],
+  "GET /knowledge": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/catalog": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/expired": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/federation/entries": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/federation/heads": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/federation/resolve": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/{id}/as-of": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/{id}/history": [
+   "manager",
+   "reader"
+  ],
+  "GET /knowledge/{id}/status": [
+   "manager",
+   "reader"
+  ],
+  "GET /sync/exchanges/{workspace}": [
+   "manager",
+   "agent"
+  ],
+  "GET /sync/exchanges/{workspace}/{cycle}": [
+   "manager",
+   "agent"
+  ],
+  "GET /sync/flows/{tree}": [
+   "manager",
+   "agent",
+   "reader"
+  ],
+  "GET /sync/observations/{id}": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/capabilities/{capability}": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/inbox": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/members": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/messages": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/reservations": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/resolve/{name}": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/tasks": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /sync/{workspace}/tasks/{task}": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "GET /topology/{id}": [
+   "manager",
+   "reader"
+  ],
+  "GET /transfers": [
+   "manager",
+   "reader"
+  ],
+  "GET /transfers/{id}": [
+   "manager",
+   "reader"
+  ],
+  "GET /v1/capabilities": [
+   "manager",
+   "agent",
+   "observer",
+   "reviewer",
+   "reader"
+  ],
+  "GET /verify/runtime/{job}/status": [
+   "manager"
+  ],
+  "GET /{id}/status": [
+   "manager"
+  ],
+  "POST /audit/adaptive-test": [
+   "manager"
+  ],
+  "POST /audit/allocation": [
+   "manager"
+  ],
+  "POST /audit/autonomy": [
+   "manager"
+  ],
+  "POST /audit/autonomy/{id}/observe": [
+   "observer"
+  ],
+  "POST /audit/autonomy/{id}/permits": [
+   "manager"
+  ],
+  "POST /audit/autonomy/{id}/permits/{permit}/approve": [
+   "manager"
+  ],
+  "POST /audit/autonomy/{id}/permits/{permit}/redeem": [
+   "manager"
+  ],
+  "POST /audit/autonomy/{id}/reset": [
+   "manager"
+  ],
+  "POST /audit/cache": [
+   "manager"
+  ],
+  "POST /audit/cache/check": [
+   "manager"
+  ],
+  "POST /audit/causal-bounds": [
+   "manager"
+  ],
+  "POST /audit/collective-advice": [
+   "manager"
+  ],
+  "POST /audit/compact-computation": [
+   "manager"
+  ],
+  "POST /audit/computation": [
+   "manager"
+  ],
+  "POST /audit/counterfactual": [
+   "manager"
+  ],
+  "POST /audit/drift": [
+   "manager"
+  ],
+  "POST /audit/observation-plan": [
+   "manager"
+  ],
+  "POST /audit/prediction": [
+   "manager"
+  ],
+  "POST /audit/prepare": [
+   "manager"
+  ],
+  "POST /audit/preview": [
+   "manager"
+  ],
+  "POST /audit/pulse/missions": [
+   "manager"
+  ],
+  "POST /audit/pulse/sessions": [
+   "manager"
+  ],
+  "POST /audit/pulse/trials": [
+   "manager"
+  ],
+  "POST /audit/pulse/trials/{trial_id}/pool": [
+   "manager"
+  ],
+  "POST /audit/pulse/trials/{trial_id}/pool/revoke": [
+   "manager"
+  ],
+  "POST /audit/pulse/trials/{trial_id}/sessions": [
+   "manager"
+  ],
+  "POST /audit/pulse/{session_id}/observe": [
+   "observer"
+  ],
+  "POST /audit/recheck": [
+   "manager"
+  ],
+  "POST /audit/reevaluation-plan": [
+   "manager"
+  ],
+  "POST /audit/signal/feeds": [
+   "manager"
+  ],
+  "POST /audit/signal/{feed}/ack": [
+   "manager"
+  ],
+  "POST /audit/signal/{feed}/authority": [
+   "manager"
+  ],
+  "POST /audit/signal/{feed}/observe": [
+   "observer"
+  ],
+  "POST /audit/signal/{feed}/recheck": [
+   "manager"
+  ],
+  "POST /audit/web": [
+   "manager"
+  ],
+  "POST /audit/web/{web}/ack": [
+   "manager"
+  ],
+  "POST /audit/web/{web}/conclusions": [
+   "manager"
+  ],
+  "POST /audit/web/{web}/refresh": [
+   "manager"
+  ],
+  "POST /audit/web/{web}/withdraw": [
+   "manager"
+  ],
+  "POST /audit/{id}/start": [
+   "manager"
+  ],
+  "POST /contracts": [
+   "manager"
+  ],
+  "POST /contracts/missions": [
+   "manager"
+  ],
+  "POST /contracts/{id}/audit/start": [
+   "manager"
+  ],
+  "POST /contracts/{id}/validate": [
+   "manager"
+  ],
+  "POST /coverage/events": [
+   "agent",
+   "observer"
+  ],
+  "POST /coverage/jobs": [
+   "manager"
+  ],
+  "POST /coverage/jobs/{id}/close": [
+   "manager"
+  ],
+  "POST /datasets/fingerprint-stream": [
+   "manager",
+   "reader"
+  ],
+  "POST /datasets/register": [
+   "manager"
+  ],
+  "POST /datasets/{id}/privacy": [
+   "manager"
+  ],
+  "POST /datasets/{id}/privacy/releases": [
+   "manager"
+  ],
+  "POST /datasets/{id}/secure-sums": [
+   "manager"
+  ],
+  "POST /datasets/{id}/secure-sums/{round_id}/close": [
+   "manager"
+  ],
+  "POST /datasets/{id}/secure-sums/{round_id}/messages": [
+   "manager",
+   "agent"
+  ],
+  "POST /datasets/{id}/verify": [
+   "manager",
+   "reader"
+  ],
+  "POST /datasets/{id}/verify-block": [
+   "manager",
+   "reader"
+  ],
+  "POST /datasets/{id}/versions": [
+   "manager"
+  ],
+  "POST /economics/budgets": [
+   "manager"
+  ],
+  "POST /economics/events": [
+   "observer"
+  ],
+  "POST /events": [
+   "agent",
+   "observer"
+  ],
+  "POST /experiments": [
+   "manager"
+  ],
+  "POST /experiments/{id}/artifacts": [
+   "manager"
+  ],
+  "POST /experiments/{id}/metrics": [
+   "manager"
+  ],
+  "POST /failures": [
+   "manager"
+  ],
+  "POST /failures/attempts": [
+   "observer"
+  ],
+  "POST /failures/compatibility": [
+   "manager"
+  ],
+  "POST /failures/search": [
+   "manager",
+   "reader"
+  ],
+  "POST /failures/{id}/resolution": [
+   "observer"
+  ],
+  "POST /independence/analyze": [
+   "manager"
+  ],
+  "POST /independence/quorum": [
+   "manager"
+  ],
+  "POST /jobs": [
+   "manager"
+  ],
+  "POST /jobs/{id}/certificate/export": [
+   "manager"
+  ],
+  "POST /jobs/{id}/certificate/verify": [
+   "manager"
+  ],
+  "POST /jobs/{id}/close": [
+   "manager"
+  ],
+  "POST /jobs/{id}/inspection-plan": [
+   "manager"
+  ],
+  "POST /jobs/{id}/revoke-certificate": [
+   "manager"
+  ],
+  "POST /knowledge": [
+   "manager"
+  ],
+  "POST /knowledge/catalog": [
+   "manager"
+  ],
+  "POST /knowledge/federation/entries": [
+   "manager"
+  ],
+  "POST /knowledge/federation/issuers": [
+   "manager"
+  ],
+  "POST /knowledge/federation/issuers/state": [
+   "manager"
+  ],
+  "POST /knowledge/{id}/invalidate": [
+   "manager"
+  ],
+  "POST /knowledge/{id}/refresh": [
+   "manager"
+  ],
+  "POST /observe": [
+   "observer"
+  ],
+  "POST /sync": [
+   "manager"
+  ],
+  "POST /sync/attention": [
+   "manager",
+   "agent",
+   "reviewer"
+  ],
+  "POST /sync/attention/drain": [
+   "manager"
+  ],
+  "POST /sync/attention/from-preview": [
+   "manager"
+  ],
+  "POST /sync/attention/policy": [
+   "manager"
+  ],
+  "POST /sync/exchanges/{workspace}/offers": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/exchanges/{workspace}/offers/{offer_id}/withdraw": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/exchanges/{workspace}/{cycle}/accept": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/flows": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/flows/{tree}/ops": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/lifecycle": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "POST /sync/lifecycle/inspect-inventory": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "POST /sync/lifecycle/inventories": [
+   "manager"
+  ],
+  "POST /sync/observations": [
+   "manager"
+  ],
+  "POST /sync/observations/{id}/collect": [
+   "agent"
+  ],
+  "POST /sync/observations/{id}/validate": [
+   "reviewer"
+  ],
+  "POST /sync/preview-grants": [
+   "manager"
+  ],
+  "POST /sync/preview-grants/{grant_id}/use": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/preview-grants/{grant_id}/withdraw": [
+   "manager"
+  ],
+  "POST /sync/{workspace}/capabilities": [
+   "manager",
+   "agent"
+  ],
+  "POST /sync/{workspace}/reservation-flow": [
+   "manager",
+   "agent",
+   "reviewer",
+   "reader"
+  ],
+  "POST /topology/fixed-risk": [
+   "manager"
+  ],
+  "POST /topology/solve": [
+   "manager"
+  ],
+  "POST /transfers/export": [
+   "manager"
+  ],
+  "POST /transfers/import": [
+   "manager"
+  ],
+  "POST /transfers/validate": [
+   "manager",
+   "reader"
+  ],
+  "POST /transfers/{id}/revalidate": [
+   "manager"
+  ],
+  "POST /verify/prepare": [
+   "manager"
+  ],
+  "POST /verify/runtime/{job}/observe": [
+   "observer"
+  ],
+  "POST /{id}/certificate": [
+   "manager"
+  ],
+  "POST /{id}/check": [
+   "manager"
+  ],
+  "POST /{id}/finalize": [
+   "manager"
+  ],
+  "POST /{id}/revoke": [
+   "manager"
+  ]
+ }
+}

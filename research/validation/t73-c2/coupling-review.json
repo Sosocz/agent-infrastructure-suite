@@ -1,0 +1,40 @@
+{
+  "task": "T73-C2B",
+  "observed_at": "2026-12-17T18:41:05.797940+01:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "database": {
+    "scope": "dedicated Codex2 PostgreSQL",
+    "port": 21562,
+    "schema": "0009"
+  },
+  "counts": {
+    "tests": 61,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "sha256": {
+    "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf",
+    "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+    "integrations/verify/cooperative.py": "f4289729c93159242eb0d98d1f59000d7f3c0c636800067045f0b064c0572869",
+    "integrations/verify/recovery.py": "f999fb81344a9a017419412f642cc4c70d588cb7c90f7b0010a351f0950f071a",
+    "tests/independent/test_t73_c2_coupling.py": "6918225022a3c5ef0c9a68b64d16949f032ad2878101adfb459601cddec8209a",
+    "tests/independent/test_t73_c2_economics.py": "f54c234f7f6ab18f1ba86f8da0ec4fdcc51655acfaa9e4568c843c365f98d6e8",
+    "tests/api/test_c3_economic_reservations.py": "29b389da2d933309f4100fa91934118dc83a21a930baa4ccf444eb792a3d4ff9",
+    "tests/independent/test_t73_c2_execution.py": "4ff888aa2cd5355bb2c68bb084e7efc1c49947b3488f758bc382054a2acd5d5e",
+    "tests/api/test_t72_cooperative.py": "c40a1f4f15e597e2df1b671f7abe33c93adac93222abdad00c147afa4e1113e5",
+    "research/validation/t73-c2/coupling-addendum.md": "7bc440d2cc634b26267ac52bbe3650049ff8bdcaab264f32a2d86240af1ee838",
+    "research/validation/t73-c2/coupling-tests.xml": "82891bcdd19d84bc09fd992e95007eeadc4e89cb20b217684376b5562e63d634"
+  },
+  "authors": {
+    "backend/modules/agent_economics.py mark_bound_attempt": "Codex2; independent reviewer Codex1",
+    "backend/modules/runtime.py hook": "Codex1; reviewer Codex2",
+    "integrations/verify/cooperative.py pool option": "Codex1; reviewer Codex2"
+  },
+  "limits": [
+    "DEMO bookkeeping only",
+    "no real provider or financial bound demonstrated",
+    "recovery store must be separately anchored",
+    "no global exactly-once guarantee"
+  ]
+}

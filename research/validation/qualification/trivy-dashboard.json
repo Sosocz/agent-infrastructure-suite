@@ -1,0 +1,22 @@
+{
+ "image": "dashboard",
+ "os": {
+  "Family": "alpine",
+  "Name": "3.25.1"
+ },
+ "image_id": "sha256:87f99161e3aa19ea1824afbf6630958e3caaa0973cbb08a5e9d56e8e886830dd",
+ "results": [
+  {
+   "target": "image (alpine 3.25.1)",
+   "type": "alpine",
+   "vulnerabilities": 0,
+   "secrets": 0
+  },
+  {
+   "target": "Node.js",
+   "type": "node-pkg",
+   "vulnerabilities": 0,
+   "secrets": 0
+  }
+ ]
+}

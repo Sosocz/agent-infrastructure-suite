@@ -1,0 +1,166 @@
+{
+  "transfer": [
+    {
+      "label": "changed",
+      "verdict": "changed evidence",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_unobserved",
+      "verdict": "used",
+      "expected_reuse": false
+    },
+    {
+      "label": "acl_removed",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "valid",
+      "verdict": "used",
+      "expected_reuse": true
+    },
+    {
+      "label": "hidden_unobserved",
+      "verdict": "used",
+      "expected_reuse": false
+    },
+    {
+      "label": "changed",
+      "verdict": "changed evidence",
+      "expected_reuse": false
+    },
+    {
+      "label": "contradiction",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_reported",
+      "verdict": "inconsistent evidence dependencies",
+      "expected_reuse": false
+    },
+    {
+      "label": "valid",
+      "verdict": "used",
+      "expected_reuse": true
+    },
+    {
+      "label": "hidden_reported",
+      "verdict": "inconsistent evidence dependencies",
+      "expected_reuse": false
+    },
+    {
+      "label": "valid",
+      "verdict": "used",
+      "expected_reuse": true
+    },
+    {
+      "label": "contradiction",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "acl_removed",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "changed",
+      "verdict": "changed evidence",
+      "expected_reuse": false
+    },
+    {
+      "label": "acl_removed",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "acl_removed",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "changed",
+      "verdict": "changed evidence",
+      "expected_reuse": false
+    },
+    {
+      "label": "valid",
+      "verdict": "used",
+      "expected_reuse": true
+    },
+    {
+      "label": "contradiction",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "acl_removed",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_unobserved",
+      "verdict": "used",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_reported",
+      "verdict": "inconsistent evidence dependencies",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_unobserved",
+      "verdict": "used",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_unobserved",
+      "verdict": "used",
+      "expected_reuse": false
+    },
+    {
+      "label": "contradiction",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_reported",
+      "verdict": "inconsistent evidence dependencies",
+      "expected_reuse": false
+    },
+    {
+      "label": "hidden_reported",
+      "verdict": "inconsistent evidence dependencies",
+      "expected_reuse": false
+    },
+    {
+      "label": "changed",
+      "verdict": "changed evidence",
+      "expected_reuse": false
+    },
+    {
+      "label": "contradiction",
+      "verdict": "evidence unavailable",
+      "expected_reuse": false
+    },
+    {
+      "label": "valid",
+      "verdict": "used",
+      "expected_reuse": true
+    }
+  ],
+  "audit": {
+    "correct": {
+      "checked": 54,
+      "state": "refuted",
+      "true_defects": 15
+    },
+    "blind": {
+      "checked": 44,
+      "state": "certified",
+      "true_defects": 15
+    }
+  }
+}

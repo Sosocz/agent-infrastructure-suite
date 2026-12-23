@@ -1,0 +1,21 @@
+{
+  "independence": {
+    "cases": 3000,
+    "violations": 0,
+    "optimal_claims": 3000,
+    "proved_optimal_wrong": 0
+  },
+  "independence_beyond_exhaustive": {
+    "cases": 300,
+    "violations": 0,
+    "optimal_claims": 283,
+    "proved_optimal_wrong": 0
+  },
+  "topology": {
+    "cases": 400,
+    "optimal": 266,
+    "infeasible": 134,
+    "other": 0,
+    "mismatches": 0
+  }
+}

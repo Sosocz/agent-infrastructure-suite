@@ -1,0 +1,59 @@
+{
+  "db": {
+    "name": "ais_c2_t72_test",
+    "rolbypassrls": false,
+    "rolsuper": false,
+    "version": "17.12"
+  },
+  "node": "v24.19.0",
+  "os": "Windows 10.0.26300",
+  "packages": {
+    "cryptography": "51.0.1",
+    "fastapi": "0.168.1",
+    "mcp": "1.30.0",
+    "ortools": "9.14.6206",
+    "psycopg": "3.3.10",
+    "pydantic": "2.14.4",
+    "pytest": "9.2.0",
+    "sqlalchemy": "2.0.59"
+  },
+  "plan_sha256": "689c2516aa61e43e397be3440b662c76372d6685b31ef902c636fcb275c47c5a",
+  "python": "3.13.14",
+  "review_compared": 25,
+  "review_sources_changed_at_start": [
+    "backend/core.py",
+    "backend/main.py",
+    "backend/billing.py",
+    "integrations/remote.py"
+  ],
+  "sha256": {
+    "AIS-CHATGPT-REVIEW.zip": "c458504fb18447439d76b214d85d12ec45e23d5aafafb2ed486ddc7eea36f392",
+    "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+    "backend/audit_family.py": "bde864743b11b457eb89ae8b90f8f03a2867d4700bbda80ae45c90cc51f3d116",
+    "backend/billing.py": "f720a4da7d71050017054f21b492716863aea4ba71f8d02dace3b6032fd28886",
+    "backend/core.py": "99dd52ff5aa330858ea45971135a5139a657b3204d365f4fb3dd66f0fc82205e",
+    "backend/engines/audit.py": "423877c08c0d7c7465d10dc82c47b034b70b59e2932eaa068be1fa9488b14851",
+    "backend/engines/independence.py": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30",
+    "backend/engines/topology.py": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6",
+    "backend/main.py": "ec560cd20ee2f72a4840dc00a806cff830fd86e2cf03b59df68ea04376974d6a",
+    "backend/missions.py": "fa99f8134cec54b92e638095ae7d3275628c4b32c28f26499fa91a9a5daec932",
+    "backend/modules/agent_contract.py": "cc212f57988181bfae7200d49492777b2a691799b02cc49e34e1a3da9d8b54a4",
+    "backend/modules/analysis.py": "e689ab46cfdac3c1c0424253257e81346fba687c86dc89649eab60f86490ac9b",
+    "backend/modules/assurance.py": "f710a7f520488ba613f77b9f69bce36206aff97d054e92c3ef9abf9cbc92715c",
+    "backend/modules/certification.py": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79",
+    "backend/modules/runtime.py": "f56b49e063a2f7351ea32a931ccc78d4a2361b5f6703b481ec8ae61a2f5c466e",
+    "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1",
+    "backend/sampling.py": "098db814d458a75b061fb1b6b9f4cbe2951c73020ed81d091a8e705c7a995161",
+    "integrations/remote.py": "6bf9b04680e827c785f20e87f23e51e14e3ef95ee6decbc8035bd4b7160cf09b",
+    "integrations/transfer/evidence.py": "9e964acd99d3a3eb80f63398e7cafbbfd52bcce750d1d254f22940638b157fed",
+    "package-lock.json": "b7ced20a6f49d11dc37ce71318f388e8d57bc83c0552cda3b1687a7111a18f2f",
+    "pyproject.toml": "ba5e05bebabb2f46f1e515abaac96e1bba11b4d1f2526a60a37c9958d180812f",
+    "research/validation/t68.py": "cb094c90271375a49e824ad80e42b64db62b5a0921f5a964e85b4bf55d3424ec",
+    "scripts/inventory.py": "c6cfc060678a5a8cc987f4338c9c78cfef89c431bc7aab457cf1273c4233c20e",
+    "scripts/target_inventory.py": "0a44ab347a230b86c4ef8c4d5b10309e50349379632ac201b59f67faf6fd3970",
+    "sdk/python/ais_client/verify.py": "889694d772bd0d986d4ba08e79fb538d7dc7cf201ba73382b2b7501178c52a92",
+    "sdk/typescript/src/verify.ts": "03b02292e83b1aeb6216c191daadc8a4e78a47b9e9d5a90c142a108e97044c81",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac"
+  },
+  "time_utc": "2026-12-16T17:46:36.405513+00:00"
+}

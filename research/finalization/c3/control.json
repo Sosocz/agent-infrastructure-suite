@@ -1,0 +1,16 @@
+{
+  "pg_database": "ais_c3_t72_test",
+  "observed": "0008",
+  "head": "0008",
+  "c1_match": {
+    "backend/core.py": true,
+    "backend/billing.py": true,
+    "backend/main.py": true,
+    "backend/accounts.py": true,
+    "backend/modules/runtime.py": true,
+    "integrations/remote.py": true,
+    "integrations/verify/cooperative.py": true,
+    "scripts/distribution.py": true,
+    "uv.lock": true
+  }
+}

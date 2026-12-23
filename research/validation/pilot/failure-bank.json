@@ -1,0 +1,353 @@
+{
+ "criterion": "docstring of tests/pilot/failure_bank.py",
+ "former_code_first_measure": {
+  "1000": {
+   "cohort": {
+    "n": 34,
+    "status": [
+     200
+    ],
+    "ms_p50": 25.6,
+    "ms_p95": 30.3
+   },
+   "search": {
+    "n": 31,
+    "status": [
+     200
+    ],
+    "ms_p50": 30.6,
+    "ms_p95": 39.6
+   },
+   "statistics": {
+    "n": 36,
+    "status": [
+     200
+    ],
+    "ms_p50": 18.2,
+    "ms_p95": 21.3
+   }
+  },
+  "10000": {
+   "cohort": {
+    "n": 27,
+    "status": [
+     200
+    ],
+    "ms_p50": 73.7,
+    "ms_p95": 83.0
+   },
+   "search": {
+    "n": 21,
+    "status": [
+     200
+    ],
+    "ms_p50": 133.0,
+    "ms_p95": 197.3
+   },
+   "statistics": {
+    "n": 35,
+    "status": [
+     200
+    ],
+    "ms_p50": 21.9,
+    "ms_p95": 25.7
+   }
+  },
+  "100000": {
+   "cohort": {
+    "n": 20,
+    "status": [
+     200
+    ],
+    "ms_p50": 597.8,
+    "ms_p95": 1809.2
+   },
+   "search": {
+    "n": 20,
+    "status": [
+     200
+    ],
+    "ms_p50": 1330.4,
+    "ms_p95": 1551.9
+   },
+   "statistics": {
+    "n": 29,
+    "status": [
+     200
+    ],
+    "ms_p50": 51.0,
+    "ms_p95": 74.6
+   },
+   "neighbour_during_cohort": {
+    "n": 22,
+    "status": [
+     200
+    ],
+    "ms_p50": 147.5,
+    "ms_p95": 453.8
+   },
+   "neighbour_during_search": {
+    "n": 20,
+    "status": [
+     200
+    ],
+    "ms_p50": 366.4,
+    "ms_p95": 948.5
+   },
+   "neighbour_alone": {
+    "n": 36,
+    "status": [
+     200
+    ],
+    "ms_p50": 18.3,
+    "ms_p95": 21.8
+   }
+  },
+  "1000000": {
+   "cohort": {
+    "n": 20,
+    "status": [
+     200
+    ],
+    "ms_p50": 4500.4,
+    "ms_p95": 7056.3
+   }
+  }
+ },
+ "new_code_all_sizes": {
+  "1000": {
+   "cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 21.2,
+    "ms_p95": 237.8
+   },
+   "search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 23.3,
+    "ms_p95": 27.4
+   },
+   "statistics": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 17.1,
+    "ms_p95": 21.7
+   }
+  },
+  "10000": {
+   "cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 25.5,
+    "ms_p95": 29.3
+   },
+   "search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 54.4,
+    "ms_p95": 65.8
+   },
+   "statistics": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 21.8,
+    "ms_p95": 26.1
+   }
+  },
+  "100000": {
+   "cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 48.7,
+    "ms_p95": 59.3
+   },
+   "search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 365.4,
+    "ms_p95": 402.6
+   },
+   "statistics": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 76.3,
+    "ms_p95": 80.9
+   },
+   "neighbour_during_cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 39.4,
+    "ms_p95": 137.8
+   },
+   "neighbour_during_search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 46.4,
+    "ms_p95": 139.3
+   },
+   "neighbour_alone": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 18.2,
+    "ms_p95": 22.2
+   }
+  },
+  "1000000": {
+   "cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 254.0,
+    "ms_p95": 429.2
+   }
+  }
+ },
+ "same_method_100000": {
+  "former_code": {
+   "cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 483.7,
+    "ms_p95": 504.6
+   },
+   "search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 1418.4,
+    "ms_p95": 2272.2
+   },
+   "statistics": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 57.5,
+    "ms_p95": 90.6
+   },
+   "neighbour_during_light_route": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 47.5,
+    "ms_p95": 140.4
+   },
+   "neighbour_during_cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 932.1,
+    "ms_p95": 3192.9
+   },
+   "neighbour_during_search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 26.4,
+    "ms_p95": 1626.8
+   },
+   "neighbour_alone": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 18.4,
+    "ms_p95": 22.4
+   }
+  },
+  "new_code": {
+   "cohort": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 49.3,
+    "ms_p95": 55.3
+   },
+   "search": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 375.2,
+    "ms_p95": 416.2
+   },
+   "statistics": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 55.1,
+    "ms_p95": 64.0
+   },
+   "neighbour_during_light_route": {
+    "n": 43,
+    "status": [
+     200
+    ],
+    "ms_p50": 33.6,
+    "ms_p95": 52.8
+   },
+   "neighbour_during_cohort": {
+    "n": 41,
+    "status": [
+     200
+    ],
+    "ms_p50": 40.0,
+    "ms_p95": 91.1
+   },
+   "neighbour_during_search": {
+    "n": 41,
+    "status": [
+     200
+    ],
+    "ms_p50": 47.9,
+    "ms_p95": 88.4
+   },
+   "neighbour_alone": {
+    "n": 40,
+    "status": [
+     200
+    ],
+    "ms_p50": 19.1,
+    "ms_p95": 26.2
+   }
+  }
+ },
+ "notes": [
+  "Neighbour figures of the two first blocks shared one client process with the load: use same_method_100000.",
+  "PostgreSQL settings jit=off and random_page_cost=1.1 were already active for former_code in same_method_100000."
+ ]
+}

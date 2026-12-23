@@ -1,0 +1,497 @@
+{
+  "date": "2026-12-16",
+  "fuseau": "Europe/Paris",
+  "sources_fondatrices": [
+    "PROJET.md § Produits et § Moteurs mathématiques et limites",
+    "research/v2/reference/DIRECTIVE.md",
+    "research/v2/reference/R5-future-agents.md §3–7",
+    "docs/agent-supervisor.md",
+    "research/validation/t71.md"
+  ],
+  "methode": "Lecture ciblée du code et des rapports existants. Aucun test relancé. État de développement et état du registre Sync distincts.",
+  "etats": {
+    "implémenté": "Chemin exécutable pour le cœur du périmètre",
+    "partiel": "Sous-ensemble exécutable",
+    "absent": "Aucun moteur correspondant identifié",
+    "fusionné": "Capacité absorbée par un moteur ou produit existant"
+  },
+  "elements": [
+    {
+      "categorie": "moteur",
+      "element": "Coverage",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Coverage → Verify / Audit",
+      "fonction_initiale": "Compter les obligations attestées uniques, les omissions et les critiques, avec couverture brute et pondérée.",
+      "code": "backend/engines/coverage.py::coverage; backend/modules/agent_coverage.py::coverage_report",
+      "algorithme": "Intersection et déduplication d’identifiants, sommes pondérées et bornes par état.",
+      "validation": "tests/test_math.py::test_ten_thousand_obligations; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+      "limitation": "Mesure les preuves acceptées selon le manifeste. La compréhension et la vérité externe restent hors de cette mesure."
+    },
+    {
+      "categorie": "moteur",
+      "element": "Contract",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Contract → Verify / Audit",
+      "fonction_initiale": "Figer seuil, format, délai, budget et revue technique avant exécution puis expliquer les violations.",
+      "code": "backend/engines/contract.py::verdict; backend/modules/agent_contract.py::create_contract",
+      "algorithme": "Prédicats de conformité, comparaison exacte de ratios et conditions critiques.",
+      "validation": "tests/test_math.py::test_contract_does_not_round_to_pass_or_accept_unsettled_budget; tests/api/test_policy.py",
+      "limitation": "Le verdict porte sur les événements déclarés. Le système exécutant l’effet doit faire respecter ses permissions."
+    },
+    {
+      "categorie": "moteur",
+      "element": "Economics",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Economics → Topology pour la planification",
+      "fonction_initiale": "Imputer les coûts par mission et tentative, distinguer estimation et facture, comparer le coût par résultat validé.",
+      "code": "backend/engines/economics.py::ledger; backend/engines/economics.py::unit_cost; backend/modules/agent_economics.py::cost_report",
+      "algorithme": "Réconciliation déterministe par clés de charge, montants entiers en micros et ratio exact.",
+      "validation": "tests/test_math.py::test_billed_supersedes_estimate_in_either_order; tests/api/test_sdk_products.py",
+      "limitation": "Exhaustivité conditionnée aux charges saisies et aux sources de facturation."
+    },
+    {
+      "categorie": "moteur",
+      "element": "FailureBank",
+      "etat": "implémenté",
+      "produit_commercial": "FailureBank",
+      "fonction_initiale": "Index des échecs et résolutions vérifiées avec compatibilité d’environnement et risque par cohorte.",
+      "code": "backend/modules/failure_bank.py::compatible; backend/modules/failure_bank.py::search; backend/engines/failures.py::rank; backend/engines/failures.py::risk",
+      "algorithme": "Filtre de compatibilité, recouvrement lexical, intervalle de Wilson si dénominateur disponible.",
+      "validation": "tests/api/test_modules.py::test_failure_bank; tests/test_secondary_properties.py::test_p20_to_p22_wilson_contraction",
+      "limitation": "Le registre seul ne révèle pas le taux d’échec. La comparaison dépend du choix de cohorte et des observations."
+    },
+    {
+      "categorie": "moteur",
+      "element": "Transfer",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Transfer",
+      "fonction_initiale": "Exporter une reprise portable avec objectifs, artefacts, permissions séparées et fermeture des prérequis réutilisables.",
+      "code": "integrations/transfer/capture.py::capture; backend/modules/transfer.py::recheck; backend/engines/transfers.py::revalidate",
+      "algorithme": "SHA-256, tri topologique, invalidation des descendants, sélection d’indices sous budget par CP-SAT pour les paquets de preuves.",
+      "validation": "tests/api/test_capture.py; tests/api/test_transfer_evidence.py; research/commercial/t70/README.md",
+      "limitation": "Les dépendances cachées échappent à la validation. Le consommateur doit imposer la liste revalidée."
+    },
+    {
+      "categorie": "moteur",
+      "element": "Dataset Passport",
+      "etat": "implémenté",
+      "produit_commercial": "Dataset Passport → Independence pour la provenance",
+      "fonction_initiale": "Conserver sources, licences déclarées, données sensibles signalées, versions, transformations et preuves d’intégrité.",
+      "code": "backend/modules/passports.py::passport; backend/modules/passports.py::verify_block; backend/engines/datasets.py::Stream",
+      "algorithme": "SHA-256 par bloc, arbre de Merkle et preuve de branche.",
+      "validation": "tests/api/test_modules.py::test_dataset_passport; tests/test_secondary_properties.py::test_p26_to_p30_merkle_boundaries",
+      "limitation": "L’empreinte établit l’intégrité des octets. Les droits et la provenance déclarée nécessitent leurs propres preuves."
+    },
+    {
+      "categorie": "moteur",
+      "element": "Experiment Vault",
+      "etat": "partiel",
+      "produit_commercial": "Experiment Vault",
+      "fonction_initiale": "Archiver un manifeste scientifique complet et rejouer les expériences pour comparer les résultats.",
+      "code": "backend/modules/vault.py::manifest; backend/modules/vault.py::comparison; backend/engines/experiments.py::compare",
+      "algorithme": "Égalité des résultats déterministes et seuils numériques absolus ou relatifs.",
+      "validation": "tests/api/test_modules.py::test_vault; tests/test_secondary_properties.py::test_p38_to_p40_symmetry",
+      "limitation": "Le code compare des résultats fournis. Le rejeu autonome de l’environnement complet et l’inférence sur répétitions restent ouverts."
+    },
+    {
+      "categorie": "moteur",
+      "element": "Knowledge Expiration",
+      "etat": "implémenté",
+      "produit_commercial": "Knowledge Expiration → Transfer pour la revalidation",
+      "fonction_initiale": "Versionner les sources, expirer au TTL et consulter ou invalider l’historique temporel.",
+      "code": "backend/modules/expiration.py::historical; backend/modules/expiration.py::evaluate; backend/engines/knowledge.py::as_of",
+      "algorithme": "Intervalles temporels, TTL et décroissance exponentielle facultative.",
+      "validation": "tests/api/test_expiration_history.py; tests/test_secondary_properties.py::test_p43_to_p47_timezones_and_decay",
+      "limitation": "La fraîcheur dépend des versions et dates enregistrées. Une source fraîche peut rester fausse."
+    },
+    {
+      "categorie": "concept",
+      "element": "Execution Passport",
+      "etat": "partiel",
+      "produit_commercial": "Verify / Contract",
+      "fonction_initiale": "Relier intention, approbation, dispatch, issue et provenance au reçu d’exécution versionné.",
+      "code": "backend/modules/runtime.py::observe; backend/modules/certification.py::export_certificate; backend/attestations.py::sign",
+      "algorithme": "Journal d’événements ordonnés et enveloppe DSSE avec Ed25519 pour les certificats.",
+      "validation": "tests/api/test_verify_runtime.py; tests/api/test_signed.py",
+      "limitation": "Le journal Runtime observe un préfixe. L’attestation d’une action externe complète et sa frontière d’exécution restent à intégrer."
+    },
+    {
+      "categorie": "concept",
+      "element": "Topology",
+      "etat": "implémenté",
+      "produit_commercial": "Topology, extension Sync / Economics",
+      "fonction_initiale": "Optimiser l’affectation des tâches sous précédences, budget, échéance et capacité.",
+      "code": "backend/modules/analysis.py::schedule; backend/engines/topology.py::solve; backend/modules/analysis.py::fixed_risk",
+      "algorithme": "CP-SAT avec intervalles optionnels, précédence et non-chevauchement. Coupe pondérée par flot maximal pour le risque d’une architecture fixe.",
+      "validation": "tests/independent/test_topology.py; research/validation/t66.md; research/commercial/t70/README.md",
+      "limitation": "Performances déclarées, capacité unitaire et solveur borné. Aucun gain monétaire réel validé sur T70."
+    },
+    {
+      "categorie": "concept",
+      "element": "Independence",
+      "etat": "implémenté",
+      "produit_commercial": "Independence, extension Dataset Passport / Verify / Audit",
+      "fonction_initiale": "Tracer les origines communes et compter des preuves disjointes sur les sources connues.",
+      "code": "backend/modules/analysis.py::analyze; backend/engines/independence.py::disjoint",
+      "algorithme": "Fermeture de provenance, set packing, programmation par masques bornée et témoin de transversal.",
+      "validation": "tests/independent/test_cover.py; research/commercial/t70/README.md",
+      "limitation": "Disjonction des origines déclarées seulement. Les dépendances non observées et la corrélation des erreurs restent indéterminées."
+    },
+    {
+      "categorie": "concept",
+      "element": "Error Propagation",
+      "etat": "fusionné",
+      "produit_commercial": "Transfer / Independence",
+      "fonction_initiale": "Tracer les effets en aval d’une entrée changée ou d’une source défaillante.",
+      "code": "backend/engines/transfers.py::descendants; backend/engines/independence.py::analyze",
+      "algorithme": "Accessibilité dans un DAG et fermeture transitive sur les descendants.",
+      "validation": "tests/api/test_capture.py::test_transitive_invalidation_preserves_independent_branch; tests/api/test_analysis.py::test_analysis_independence",
+      "limitation": "Propagation structurelle déclarée. Les corrélations et l’amplification des erreurs demandent des hypothèses supplémentaires."
+    },
+    {
+      "categorie": "concept",
+      "element": "Context Loss",
+      "etat": "partiel",
+      "produit_commercial": "Transfer / Verify",
+      "fonction_initiale": "Mesurer les obligations de contexte couvertes et préserver les preuves nécessaires à la reprise.",
+      "code": "integrations/transfer/evidence.py::prepare; integrations/transfer/evidence.py::Packet.check; backend/engines/coverage.py::coverage",
+      "algorithme": "Clôtures ancestrales et sélection pondérée sous budget. Couverture par objectif déclaré.",
+      "validation": "tests/api/test_transfer_evidence.py; research/validation/c3-continuity.md",
+      "limitation": "La suffisance porte sur le catalogue déclaré. Les petites évaluations locales ne couvrent pas la perte sémantique générale."
+    },
+    {
+      "categorie": "concept",
+      "element": "Deduplication",
+      "etat": "fusionné",
+      "produit_commercial": "Sync / Transfer / Coverage",
+      "fonction_initiale": "Éviter le double comptage, le doublon de reprise et le rejeu de la même commande.",
+      "code": "backend/modules/sync.py::mutate; backend/engines/coverage.py::coverage; backend/engines/transfers.py::revalidate",
+      "algorithme": "Clé de requête et comparaison d’empreinte, ensembles d’identifiants, contrôle des reçus.",
+      "validation": "tests/independent/test_release_v6.py; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+      "limitation": "Identités et périmètre définis. Les effets externes exigent leur propre idempotence."
+    },
+    {
+      "categorie": "concept",
+      "element": "Temporal Verification",
+      "etat": "partiel",
+      "produit_commercial": "Verify",
+      "fonction_initiale": "Surveiller si l’approbation précède le dispatch, respecter l’échéance et réconcilier l’issue.",
+      "code": "backend/modules/runtime.py::advance; backend/modules/runtime.py::observe",
+      "algorithme": "Automate à état borné, séquence contiguë, fenêtre semi-ouverte et violation persistante.",
+      "validation": "tests/api/test_verify_runtime.py; tests/independent/test_runtime_v6.py",
+      "limitation": "Moniteur passif de faits déclarés. Ni interposition bloquante ni horloge distribuée intégrées."
+    },
+    {
+      "categorie": "concept",
+      "element": "Memory Contradiction",
+      "etat": "partiel",
+      "produit_commercial": "Knowledge Expiration / Verify",
+      "fonction_initiale": "Détecter des faits structurés incompatibles et raisonner sur leurs périodes de validité.",
+      "code": "backend/engines/knowledge.py::as_of; backend/engines/coverage.py::coverage; backend/modules/runtime.py::advance",
+      "algorithme": "Filtrage bitemporel et règles locales de contradiction ou d’ambiguïté.",
+      "validation": "tests/api/test_expiration_history.py; tests/api/test_verify_runtime.py",
+      "limitation": "Les contrôles couvrent l’historique d’une source et des contradictions spécialisées. La réconciliation générique d’une mémoire multisource reste ouverte."
+    },
+    {
+      "categorie": "concept",
+      "element": "Uncertainty",
+      "etat": "fusionné",
+      "produit_commercial": "Audit / Trust",
+      "fonction_initiale": "Distinguer preuve, risque statistique, estimation et état inconnu.",
+      "code": "backend/sampling.py::state; backend/engines/audit.py::ppr_certifies; backend/engines/trust.py::assess",
+      "algorithme": "Audit séquentiel sur population finie, rapports prédictifs a priori/a posteriori et logique trivalente.",
+      "validation": "tests/test_r15_audit.py; tests/independent/test_sampling_oracle.py; tests/test_trust.py",
+      "limitation": "Les garanties dépendent du protocole et de la population. Aucun score universel de confiance."
+    },
+    {
+      "categorie": "concept",
+      "element": "Conflict",
+      "etat": "fusionné",
+      "produit_commercial": "Sync / Transfer",
+      "fonction_initiale": "Prévenir les collisions de révisions et de ressources et signaler les reprises incompatibles.",
+      "code": "backend/modules/sync.py::reserve; backend/modules/sync.py::release; backend/modules/sync.py::assert_live; backend/engines/transfers.py::revalidate",
+      "algorithme": "Verrous PostgreSQL, baux, versions et jetons d’époque.",
+      "validation": "tests/api/test_sync_team.py; tests/independent/test_sync_fencing.py",
+      "limitation": "Protection pour les clients et ressources qui respectent la réservation. Les conflits sémantiques entre sorties restent à traiter."
+    },
+    {
+      "categorie": "concept",
+      "element": "Forecast",
+      "etat": "fusionné",
+      "produit_commercial": "Agent Economics",
+      "fonction_initiale": "Projeter la dépense d’un volume futur de missions à partir des coûts observés.",
+      "code": "backend/modules/agent_economics.py::forecast",
+      "algorithme": "Moyenne des 100 dernières missions réglées au maximum, multipliée par le volume, arrondie en micros.",
+      "validation": "tests/api/test_sdk_products.py; route contrôlée dans le code, aucune validation prédictive hors échantillon identifiée",
+      "limitation": "Pas d’intervalle prédictif ni correction du mélange de tâches ou de la dérive."
+    },
+    {
+      "categorie": "concept",
+      "element": "Reversibility",
+      "etat": "partiel",
+      "produit_commercial": "Verify / Sync / Transfer",
+      "fonction_initiale": "Distinguer annulation avant envoi, effet inconnu et compensation effectivement constatée.",
+      "code": "backend/modules/runtime.py::advance; backend/engines/transfers.py::revalidate",
+      "algorithme": "Transitions cancel, timeout, outcome et exclusion des effets externes de la réutilisation.",
+      "validation": "tests/api/test_verify_runtime.py; tests/api/test_c3_effect_boundary.py",
+      "limitation": "Le statut inconnu est représenté. Les compensations, lectures fournisseur et garanties d’annulation restent propres à l’intégration externe."
+    },
+    {
+      "categorie": "concept",
+      "element": "Dependency",
+      "etat": "fusionné",
+      "produit_commercial": "Transfer / Sync / Topology",
+      "fonction_initiale": "Rendre explicites les prérequis et empêcher une reprise ou un plan incohérent.",
+      "code": "backend/engines/transfers.py::plan; backend/modules/sync.py::transition; backend/engines/topology.py::solve",
+      "algorithme": "Tri topologique, rejet de cycles et précédences du solveur.",
+      "validation": "tests/api/test_capture.py; tests/api/test_sync.py; tests/independent/test_topology.py",
+      "limitation": "Le graphe est fourni. Une dépendance implicite reste invisible."
+    },
+    {
+      "categorie": "concept",
+      "element": "Consensus",
+      "etat": "fusionné",
+      "produit_commercial": "Sync",
+      "fonction_initiale": "Coordonner les décisions concurrentes au moyen du stockage transactionnel partagé.",
+      "code": "backend/modules/sync.py::mutate; backend/modules/sync.py::transition",
+      "algorithme": "Arbitrage sérialisé par PostgreSQL, verrous et fencing.",
+      "validation": "tests/api/test_sync_team.py; tests/independent/test_tenant_transactions.py",
+      "limitation": "Coordination centralisée. Un consensus distribué tolérant des nœuds byzantins reste hors périmètre."
+    },
+    {
+      "categorie": "concept",
+      "element": "Counterfactual",
+      "etat": "absent",
+      "produit_commercial": "Différé dans R5, aucun produit dédié",
+      "fonction_initiale": "Estimer ce qui se serait passé dans un scénario alternatif à partir d’hypothèses causales identifiables.",
+      "code": "Aucun moteur causal trouvé dans le périmètre. backend/modules/vault.py::compare compare des observations fournies.",
+      "algorithme": "Aucun algorithme causal commercial. Comparaison numérique observée dans Experiment Vault.",
+      "validation": "Aucune validation causale identifiée. Revue fondatrice dans R5 §7.",
+      "limitation": "Sans intervention, hypothèses d’identification et données appropriées, un résultat alternatif reste indéterminé."
+    },
+    {
+      "categorie": "concept",
+      "element": "Resource Allocation",
+      "etat": "fusionné",
+      "produit_commercial": "Topology / Sync",
+      "fonction_initiale": "Affecter tâches et ressources sous compatibilité, capacité et exclusivité.",
+      "code": "backend/engines/topology.py::solve; backend/modules/sync.py::reserve",
+      "algorithme": "Variables binaires, intervalles optionnels, non-chevauchement et baux transactionnels.",
+      "validation": "tests/independent/test_topology.py; tests/api/test_sync_team.py",
+      "limitation": "Allocation déclarative et réservations coopératives. La contention et les durées réelles restent à mesurer."
+    },
+    {
+      "categorie": "concept",
+      "element": "Budget Optimization",
+      "etat": "fusionné",
+      "produit_commercial": "Economics / Topology / Audit",
+      "fonction_initiale": "Minimiser le coût de planification ou d’inspection sous contrainte de couverture, délai ou budget.",
+      "code": "backend/engines/economics.py::minimum_inspection; backend/engines/topology.py::solve; backend/engines/adaptive.py::adaptive_policy",
+      "algorithme": "Programmation dynamique bornée, CP-SAT et politiques d’inspection spécialisées.",
+      "validation": "tests/independent/test_schedule_bounds.py; tests/test_r11_r12_experimental.py; research/commercial/t70/README.md",
+      "limitation": "Les coûts et probabilités d’inspection sont déclarés ou estimés. Les garanties restent propres aux hypothèses et profils de chaque solveur."
+    },
+    {
+      "categorie": "concept",
+      "element": "Permission Proof",
+      "etat": "partiel",
+      "produit_commercial": "Verify / Contract / Sync",
+      "fonction_initiale": "Lier l’autorisation d’exécuter à l’acteur, à l’intention versionnée et à la frontière de dispatch.",
+      "code": "backend/core.py::authorize; backend/modules/runtime.py::observe; backend/attestations.py::verify",
+      "algorithme": "Portées et rôles, contrôle de tenant, empreinte de liaison et signature de certificat.",
+      "validation": "tests/api/test_security.py; tests/independent/test_tenant_transactions.py; tests/api/test_verify_runtime.py",
+      "limitation": "L’API contrôle ses opérations. Une approbation externe consommée atomiquement par l’actionneur reste à intégrer."
+    },
+    {
+      "categorie": "concept",
+      "element": "Drift",
+      "etat": "partiel",
+      "produit_commercial": "Audit / Knowledge Expiration",
+      "fonction_initiale": "Repérer les changements de version et la dérive affectant la représentativité des observations.",
+      "code": "backend/modules/expiration.py::evaluate; backend/engines/failures.py::anytime_hoeffding; backend/sampling.py::state",
+      "algorithme": "Contrôle de version, borne séquentielle de Hoeffding et audit à population figée.",
+      "validation": "tests/api/test_expiration_history.py; tests/independent/test_r14.py; tests/api/test_statistical.py",
+      "limitation": "La dérive de distribution n’est pas détectée par un changement de version seul. Aucun détecteur multivarié général identifié."
+    },
+    {
+      "categorie": "concept",
+      "element": "Swarm Verification",
+      "etat": "partiel",
+      "produit_commercial": "Verify / Audit / Independence / Trust",
+      "fonction_initiale": "Vérifier collectivement les obligations avec preuves indépendantes, couverture et risque explicites.",
+      "code": "backend/modules/assurance.py::audit_prepare; backend/engines/independence.py::analyze; research/collective/dependence.py",
+      "algorithme": "Contrat et audit déployables. Bornes de dépendance de quorums dans la recherche.",
+      "validation": "tests/independent/test_campaign.py; tests/independent/test_dependence.py; research/validation/t66.md",
+      "limitation": "Le contrat collectif et les mécanismes de preuve existent. L’attestation de quorum intégrée avec dépendances réelles reste ouverte."
+    },
+    {
+      "categorie": "transversal",
+      "element": "Trust",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Trust, socle Verify / Audit",
+      "fonction_initiale": "Combiner exigences et preuves, émettre et vérifier des certificats avec un registre d’émetteurs.",
+      "code": "backend/engines/trust.py::assess; backend/modules/certification.py::export_certificate; backend/attestations.py::verify",
+      "algorithme": "Logique trivalente, empreintes et DSSE/Ed25519.",
+      "validation": "tests/test_trust.py; tests/api/test_signed.py; tests/independent/test_certificate_policy.py",
+      "limitation": "Le certificat lie des faits observés à une politique et un émetteur. Il ne prouve pas la vérité générale du résultat."
+    },
+    {
+      "categorie": "transversal",
+      "element": "Sync",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Sync",
+      "fonction_initiale": "Coordonner missions, messagerie, réservations, avis, rotation et reprise de baux.",
+      "code": "backend/modules/sync.py::mutate; backend/modules/sync.py::reserve; backend/modules/sync.py::inbox; integrations/agent_team/rotate.py",
+      "algorithme": "Transactions verrouillées, échéances et fencing par époque, journal et curseurs.",
+      "validation": "research/validation/team_live.md; research/validation/t67.md; research/validation/t71.md",
+      "limitation": "Baux coopératifs. Le gain contre un registre de fichiers pour des agents réels reste à mesurer."
+    },
+    {
+      "categorie": "transversal",
+      "element": "Supervisor",
+      "etat": "implémenté",
+      "produit_commercial": "Agent Sync, outil opérateur local",
+      "fonction_initiale": "Superviser clients locaux et réveiller un agent autorisé sur tâche ou revue, avec quotas et reprise.",
+      "code": "integrations/agent_supervisor/__main__.py::Supervisor.tick; integrations/agent_supervisor/providers.py::run",
+      "algorithme": "Éligibilité, polling, machine d’état de processus, compteurs de quota et réutilisation des baux Sync.",
+      "validation": "tests/test_agent_supervisor.py::test_four_processes_quota_and_recovery; tests/api/test_supervisor_sync.py; docs/agent-supervisor.md",
+      "limitation": "Exécution réelle en pause selon T71. Validation à quatre sur processus simulés et workspace jetable, sans pilote multi-agents réel."
+    }
+  ],
+  "taches": [
+    {
+      "id": "T65",
+      "responsable": "codex1",
+      "etat_sync": "in_review",
+      "intitule_exact": "MCP 2 isolé et compatibilité, scan ELF local, notices images API et distribution autonome",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "observation": "Livré localement. Revue indépendante ouverte.",
+      "sources": [
+        "coord/codex1.md:248",
+        "research/validation/t65.md"
+      ]
+    },
+    {
+      "id": "T66",
+      "responsable": "codex2",
+      "etat_sync": "in_review",
+      "intitule_exact": "Codex2: contre-expertise T62, oracle joint exhaustif du risque fixe et revue selection; tests/independent/test_fixed_risk_joint.py et research/validation/t66.md; validation marginales, temoins et limites, sans modification produit.",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "observation": "Rapport disponible, 160 comparaisons et 12 tests documentés. Revue ouverte.",
+      "sources": [
+        "coord/codex2.md:201",
+        "research/validation/t66.md"
+      ]
+    },
+    {
+      "id": "T67",
+      "responsable": "codex2",
+      "etat_sync": "in_review",
+      "intitule_exact": "Revue T63/T64 sur base locale de test. Vérifier la matrice des six produits, les transactions RLS réutilisées, le rejeu, la rotation et la reprise Sync avec des données synthétiques.",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "observation": "Rapport disponible, 27 cas documentés. Revue ouverte.",
+      "sources": [
+        "coord/codex2.md:206",
+        "research/validation/t67.md"
+      ]
+    },
+    {
+      "id": "T68",
+      "responsable": "codex2",
+      "etat_sync": "leased",
+      "intitule_exact": "Contre-expertise T65 hors ligne. Relier les quatre wheels verrouillés aux fichiers ELF, aux notices et aux inventaires des images, contrôler les deux ZIP par empreinte et documenter les écarts.",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "expiration_bail": "2026-12-16T00:45:45.675282+01:00",
+      "observation": "Bail expiré à 00:45:45 +01:00 et lease_active=false. Livraison annoncée par Codex2. Rapport final, JSON et répertoire de distribution T68 absents à la lecture. T71 apporte ses propres preuves de correction.",
+      "sources": [
+        "coord/codex2.md:211",
+        "research/validation/t68.py",
+        "research/validation/t71.md"
+      ]
+    },
+    {
+      "id": "T69",
+      "responsable": "codex1",
+      "etat_sync": "in_review",
+      "intitule_exact": "Agent Supervisor local et validation simulée",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "observation": "Code livré pour revue. Superviseur en pause selon T71.",
+      "sources": [
+        "coord/codex1.md:254",
+        "docs/agent-supervisor.md",
+        "research/validation/t71.md"
+      ]
+    },
+    {
+      "id": "T70",
+      "responsable": "codex3",
+      "etat_sync": "reviewed",
+      "intitule_exact": "Codex3 : démonstrations comparatives de Transfer, Independence et Topology sur un cas AIS existant, limitations et coûts observés.",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "observation": "Approbation locale par Codex1 consignée dans T71. Les entrées sont des fixtures et les clients locaux ont réellement tourné.",
+      "sources": [
+        "coord/codex1.md:257",
+        "research/commercial/t70/README.md",
+        "research/validation/t71.md"
+      ]
+    },
+    {
+      "id": "T71",
+      "responsable": "codex1",
+      "etat_sync": "in_review",
+      "intitule_exact": "Codex1 : T65/T68 distribution et diagnostic, preuves des six capacités, Verify Audit Sync.",
+      "revision": 1,
+      "epoque": 1,
+      "bail_actif": false,
+      "observation": "Compose et six profils locaux documentés, notices corrigées et pilote Audit. Revue indépendante ouverte.",
+      "sources": [
+        "coord/codex1.md:258",
+        "research/validation/t71.md"
+      ]
+    }
+  ],
+  "blocages_prioritaires": [
+    {
+      "priorite": 1,
+      "blocage": "Valeur des six capacités",
+      "constat": "Les essais actuels couvrent quelques scénarios locaux. Aucun gain net établi face à une baseline forte sur une cohorte variée ni sur une collaboration réelle appariée.",
+      "question_chatgpt": "Proposer un protocole préenregistré à faible budget pour les six capacités. Définir les tâches, la baseline, les métriques et les critères de décision pour tokens, erreurs, coût complet et temps."
+    },
+    {
+      "priorite": 2,
+      "blocage": "Autorisation et effet externe",
+      "constat": "Runtime observe après coup. Le lien atomique entre autorisation, version, dispatch et effet reste à intégrer aux actionneurs coopératifs.",
+      "question_chatgpt": "Quels invariants et scénarios falsifiables prouvent la consommation unique d’une approbation et la réconciliation après crash, avec ou sans idempotence du fournisseur ?"
+    },
+    {
+      "priorite": 3,
+      "blocage": "Calibration du risque et dépendances cachées",
+      "constat": "Les certificats Audit et les coupes Topology dépendent de la population, des marginales et du graphe fournis. Le pilote Audit sur population saine ne calibre pas les erreurs sous dérive.",
+      "question_chatgpt": "Quel plan peu coûteux peut borner les faux accords par strate et sous tentatives adaptatives, en testant la sensibilité aux causes communes et aux chemins manquants ?"
+    },
+    {
+      "priorite": 4,
+      "blocage": "Frontière de reprise et coordination",
+      "constat": "Le hash vérifie des artefacts connus. Préconditions implicites, contradictions multisources et collisions entre agents réels restent faiblement évaluées.",
+      "question_chatgpt": "Concevoir un corpus aveugle avec dépendances cachées, effets ambigus et concurrence. Préciser un oracle de réutilisation et une baseline Git plus registre transactionnel ou fichiers partagés."
+    },
+    {
+      "priorite": 5,
+      "blocage": "Distribution et accès externe",
+      "constat": "T65 et T71 attendent une revue indépendante. Les obligations relatives à la liaison statique native restent ouvertes et OAuth multi-utilisateur exige un IdP réel. Le suivi T68 reste incohérent.",
+      "question_chatgpt": "Identifier les preuves minimales de provenance et de liaison par binaire verrouillé, puis proposer un protocole d’interopérabilité IdP/JWKS multi-tenant sans transmettre d’artefacts ni de données privés."
+    }
+  ]
+}

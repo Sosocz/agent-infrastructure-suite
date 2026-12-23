@@ -1,0 +1,24 @@
+{
+  "version": "t77-kv-transport-1",
+  "scope": "same_architecture_local_cache_transport",
+  "model": "Qwen3-0.6B-Base",
+  "revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+  "dtype": "float32",
+  "device": "cpu",
+  "threads": 4,
+  "prefix_repetitions": [1, 4, 8],
+  "prefix": "A research team checks the provenance and validity of every observation before reusing a result. ",
+  "suffix": "The next step is",
+  "max_absolute_logit_error": 0.0001,
+  "required_argmax_agreement": true,
+  "repetitions": 5,
+  "warmups": 1,
+  "comparators": ["full_prefix_and_suffix", "serialized_prefix_cache_then_suffix"],
+  "failure_criteria": ["any_logit_error_above_tolerance", "any_argmax_disagreement", "any_cache_byte_roundtrip_difference"],
+  "limits": [
+    "Three fixed synthetic prefixes. This tests functional cache continuation only.",
+    "No claim about heterogeneous models, task quality, general semantic fidelity or model selection.",
+    "The cache path includes encoding, decoding and continuation but excludes the first prefix prefill, reported separately.",
+    "No external calls or downloads. Existing local weights and packages only."
+  ]
+}

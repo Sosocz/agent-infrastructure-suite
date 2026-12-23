@@ -1,0 +1,97 @@
+{
+ "organizations": 1223,
+ "sealed_by_version": {
+  "policy3|missions/3+1.1.0 -> match": 263,
+  "policy1|missions/1+1.0.0 -> match": 93,
+  "policy2|missions/2+1.0.0 -> match": 93,
+  "policy1|missions/1+1.0.0 -> digest_only": 12
+ },
+ "unsealed": 341,
+ "non_matching": [
+  {
+   "org_prefix": "3a32a3a200dc46",
+   "job": "2e0a3f27",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:38.001043+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "3a4d01739fe644",
+   "job": "dab7ca39",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:38.089572+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "3a828ad69c9e4f",
+   "job": "77dc5759",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.117515+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "3c246c6a98d64d",
+   "job": "00995c23",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.822055+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "86c7ab7e7ff64f",
+   "job": "89281a8e",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.933831+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "9876a88e851a4b",
+   "job": "0892e75d",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.190952+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "a87daab0974241",
+   "job": "1cc371bc",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:38.216695+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "be5ef6e8281b43",
+   "job": "de62a616",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.332030+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "be5ef6e8281b43",
+   "job": "51242c5f",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.276189+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "e107d55ab0b745",
+   "job": "76a521b6",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.036791+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "e2e-dashboard-",
+   "job": "b24e09fd",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:53.327392+01:00",
+   "kind": "digest_only"
+  },
+  {
+   "org_prefix": "e3809dd5e71d4f",
+   "job": "48a24881",
+   "label": "policy1|missions/1+1.0.0",
+   "closed_at": "2026-12-14T23:27:37.465112+01:00",
+   "kind": "digest_only"
+  }
+ ],
+ "non_matching_count": 12
+}

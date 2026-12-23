@@ -1,0 +1,1494 @@
+{
+ "lot": "T98",
+ "base": "research/program/matrix-t97.json",
+ "échelle": {
+  "0": "absent",
+  "1": "spécification",
+  "2": "prototype",
+  "3": "implémentation complète",
+  "4": "intégration à AIS",
+  "5": "validation expérimentale reproductible",
+  "6": "qualification sécurité, performance et résilience",
+  "7": "missions externes représentatives",
+  "8": "aptitude commerciale"
+ },
+ "ordre_des_dépendances": [
+  "01",
+  "02",
+  "16",
+  "06",
+  "09",
+  "10",
+  "11",
+  "13",
+  "14",
+  "18",
+  "19",
+  "20",
+  "21",
+  "22",
+  "03",
+  "04",
+  "17",
+  "08",
+  "05",
+  "07",
+  "15",
+  "12"
+ ],
+ "concepts": [
+  {
+   "id": "01",
+   "nom": "Verify avancé",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Measure unresolved and double effects after failure with a consenting external provider.",
+   "reste": "Tester l’attestation d’effet d’un fournisseur coopératif et le mode inconnu.",
+   "preuves": [
+    "tests/api/test_c3_recovery.py"
+   ],
+   "capacités": [
+    9,
+    15,
+    20
+   ],
+   "produits": [
+    "Verify"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [
+    {
+     "titre": "RFC 9162",
+     "lien": "https://www.rfc-editor.org/rfc/rfc9162.html"
+    },
+    {
+     "titre": "RFC 8785",
+     "lien": "https://www.rfc-editor.org/rfc/rfc8785.html"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg",
+    "cryptography",
+    "securesystemslib"
+   ]
+  },
+  {
+   "id": "02",
+   "nom": "Recheck",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Field use; facts remain declared by the publisher.",
+   "reste": "Mesurer la réévaluation sur un flux terrain avec révisions.",
+   "preuves": [
+    "tests/test_recheck.py",
+    "tests/api/test_t75_signal.py"
+   ],
+   "capacités": [
+    8,
+    12,
+    21
+   ],
+   "produits": [
+    "Audit"
+   ],
+   "dépend_de": [],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Build Systems à la Carte",
+     "lien": "https://www.microsoft.com/en-us/research/publication/build-systems-la-carte"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "03",
+   "nom": "Signal",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "No push; consumers poll. Feed limited to 2048 events per feed.",
+   "reste": "Qualifier Signal v2 en montée, en RLS et sous forte charge.",
+   "preuves": [
+    "research/program/results/t86-signal-v2-perf.json",
+    "tests/api/test_t75_signal.py"
+   ],
+   "capacités": [
+    8,
+    27
+   ],
+   "produits": [
+    "Audit"
+   ],
+   "dépend_de": [
+    "02"
+   ],
+   "origine": "interne",
+   "références": [
+    {
+     "titre": "RFC 9110",
+     "lien": "https://www.rfc-editor.org/rfc/rfc9110.html"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "04",
+   "nom": "Preview",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Declared dependencies and scenarios only; Grants disclose a state and confer no authority to execute; External provider dry-run parity pending",
+   "reste": "Comparer les verdicts à des opérations déclarées par un fournisseur coopératif.",
+   "preuves": [
+    "tests/api/test_preview_api.py",
+    "tests/api/test_t79_client.py",
+    "research/program/results/t77-preview-perf.json"
+   ],
+   "capacités": [
+    15,
+    26
+   ],
+   "produits": [
+    "Audit",
+    "Sync"
+   ],
+   "dépend_de": [
+    "16"
+   ],
+   "origine": "interne",
+   "références": [],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "05",
+   "nom": "Web de conclusions corrigibles",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 5,
+   "ajouté": "Graphe durable de conclusions, propagation incrémentale, avis signés, historique, agenda de vérification.",
+   "mesure": "Verdicts égaux au recalcul complet à chaque correction. 1 200 conclusions : 39 ms en HTTP contre 35 ms pour tout relire en base. Aucun gain de temps établi à cette taille (H3 fausse).",
+   "limite": "Une organisation par graphe. La véracité des sources reste déclarée. Un cycle entre conclusions est refusé.",
+   "reste": "Mesurer au-delà de 10 000 conclusions et sur des révisions réelles.",
+   "preuves": [
+    "research/program/results/conclusion-web-t92.json",
+    "tests/api/test_conclusion_web_api.py",
+    "tests/independent/test_conclusion_web.py",
+    "tests/api/test_t75_signal.py"
+   ],
+   "capacités": [
+    8,
+    12,
+    16,
+    21
+   ],
+   "produits": [
+    "Audit"
+   ],
+   "dépend_de": [
+    "02",
+    "03"
+   ],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Build Systems à la Carte",
+     "lien": "https://www.microsoft.com/en-us/research/publication/build-systems-la-carte"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "06",
+   "nom": "Contrat d'observation",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Declared finite model; No causal identification",
+   "reste": "Éprouver les contrats sur hypothèses et budgets observés.",
+   "preuves": [
+    "tests/api/test_observation_api.py",
+    "tests/independent/test_observation.py",
+    "docs/T77-STATUS.md"
+   ],
+   "capacités": [
+    1,
+    17,
+    25
+   ],
+   "produits": [
+    "Audit",
+    "Topology"
+   ],
+   "dépend_de": [],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Confidence sequences",
+     "lien": "https://arxiv.org/abs/1810.08240"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "07",
+   "nom": "Réseau mondial de connaissances",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "Journaux signés par émetteur, confiance par espace de noms, détection de journaux contradictoires, rotation de clé, synchronisation entre installations.",
+   "mesure": "1 000 faits à deux sauts en 0,81 s. Émetteur menteur détecté par les trois nœuds. Usage arrêté 4,05 s après un silence, limite fixée à 4 s.",
+   "limite": "Trois processus sur une machine. Un émetteur qui ment de façon constante n’est pas détecté. Pas de découverte automatique des émetteurs.",
+   "reste": "Piloter entre deux organisations réelles sur deux réseaux.",
+   "preuves": [
+    "research/program/results/federation-t94.json",
+    "tests/api/test_federation_api.py",
+    "tests/independent/test_federation.py",
+    "tests/api/test_source_catalog.py"
+   ],
+   "capacités": [
+    6,
+    8,
+    16,
+    29
+   ],
+   "produits": [
+    "Transfer",
+    "Audit"
+   ],
+   "dépend_de": [
+    "03"
+   ],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Gossip, Certificate Transparency",
+     "lien": "https://arxiv.org/abs/1806.08817"
+    },
+    {
+     "titre": "RFC 8785",
+     "lien": "https://www.rfc-editor.org/rfc/rfc8785.html"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg",
+    "cryptography"
+   ]
+  },
+  {
+   "id": "08",
+   "nom": "Production d'informations",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Chaîne complète : demande datée, relevé par l’agent qui tient la tâche, second relevé par un relecteur distinct, puis comparaison exacte.",
+   "mesure": "",
+   "limite": "Égalité de texte stricte, sans tolérance numérique. AIS compare deux relevés déclarés et ne mesure rien lui-même. Aucun achat ni envoi automatique.",
+   "reste": "Essayer avec des capteurs ou sources réels et indépendants.",
+   "preuves": [
+    "tests/api/test_observation_measurements.py",
+    "tests/api/test_observation_requests.py",
+    "tests/independent/test_observation.py",
+    "docs/T84-C1.md",
+    "research/program/results/t84-observation-plan-perf.json"
+   ],
+   "capacités": [
+    17,
+    25
+   ],
+   "produits": [
+    "Audit",
+    "Sync"
+   ],
+   "dépend_de": [
+    "06"
+   ],
+   "origine": "interne",
+   "références": [],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "09",
+   "nom": "Mutualisation des observations",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Explicit mutual consent for trial aggregates only",
+   "reste": "Mesurer la valeur du pooling consensuel sur des cohortes comparables.",
+   "preuves": [
+    "tests/api/test_t77_pool.py",
+    "docs/T77-STATUS.md"
+   ],
+   "capacités": [
+    17,
+    24
+   ],
+   "produits": [
+    "Audit"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "10",
+   "nom": "Compression des connaissances",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "Sélection de passages sous budget, passages obligatoires, empreintes, score externe facultatif.",
+   "mesure": "À 10 % du volume, le passage utile est conservé dans 68 % des cas avec BM25, 79 % avec MiniLM, 17 % par simple troncature. H2 et H3 fausses.",
+   "limite": "Questions construites sur la bibliothèque standard Python. La qualité des réponses d’un grand modèle n’est pas mesurée.",
+   "reste": "Mesurer le succès des missions et le coût total avec un modèle réel.",
+   "preuves": [
+    "research/program/results/context-t95.json",
+    "tests/api/test_t94_clients.py",
+    "tests/independent/test_computation.py",
+    "tests/api/test_computation_compact_api.py",
+    "tests/api/test_t86_sdk.py",
+    "research/program/results/computation-t77.json",
+    "docs/T86-C1.md",
+    "research/program/results/computation-t88.json"
+   ],
+   "capacités": [
+    13,
+    14
+   ],
+   "produits": [
+    "Transfer"
+   ],
+   "dépend_de": [],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "BEIR",
+     "lien": "https://arxiv.org/abs/2104.08663"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "11",
+   "nom": "Calcul collectif",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "Opérations sur ensembles de bits (et, ou, ou exclusif) dans le calcul rejouable.",
+   "mesure": "",
+   "limite": "Arithmétique entière déclarée. Le gain dépend des expressions répétées. Une simple mise en cache est plus rapide si la preuve et le rejeu ne servent pas.",
+   "reste": "Étendre le rejeu exact à d’autres types de calcul.",
+   "preuves": [
+    "research/program/results/computation-t88.json",
+    "tests/independent/test_computation_bitsets.py",
+    "tests/independent/test_computation.py",
+    "tests/api/test_computation_compact_api.py",
+    "tests/api/test_t86_sdk.py",
+    "research/program/results/computation-t77.json",
+    "docs/T86-C1.md"
+   ],
+   "capacités": [
+    14,
+    28
+   ],
+   "produits": [
+    "Verify"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [
+    {
+     "titre": "RFC 9162",
+     "lien": "https://www.rfc-editor.org/rfc/rfc9162.html"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "12",
+   "nom": "Connaissances privées",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "Statistiques bruitées avec budget zCDP. Depuis T98, somme sécurisée : chaque participant masque son vecteur et ajoute sa part de bruit, l’hôte ne lit que le total bruité.",
+   "mesure": "Attaquant le plus informé : 57 à 60 % de réussite avec budget (borne 61 %), 100 % après 200 réponses sans registre. Erreur moyenne d’un comptage à rho 0,1 : 1,7.",
+   "limite": "Les entrées ne sont pas vérifiées : un participant peut fausser le total. Aucune revue cryptographique externe. L’hôte peut interrompre un tour ou publier un faux total.",
+   "reste": "Faire relire le protocole par un cryptographe, puis essayer entre organisations réelles.",
+   "preuves": [
+    "research/program/results/privacy-t97.json",
+    "tests/api/test_secure_sum_api.py",
+    "tests/independent/test_secure_sum.py",
+    "tests/api/test_privacy_api.py",
+    "tests/independent/test_privacy.py",
+    "tests/api/test_private_observation.py"
+   ],
+   "capacités": [
+    6,
+    29
+   ],
+   "produits": [
+    "Transfer"
+   ],
+   "dépend_de": [
+    "03",
+    "15"
+   ],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Canonne, Kamath, Steinke",
+     "lien": "https://arxiv.org/abs/2004.00010"
+    },
+    {
+     "titre": "Bun, Steinke, zCDP",
+     "lien": "https://arxiv.org/abs/1605.02065"
+    },
+    {
+     "titre": "Bonawitz et al., secure aggregation",
+     "lien": "https://arxiv.org/abs/1611.04482"
+    },
+    {
+     "titre": "Kairouz, Liu, Steinke",
+     "lien": "https://arxiv.org/abs/2102.06387"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg",
+    "cryptography"
+   ]
+  },
+  {
+   "id": "13",
+   "nom": "DNS agentique",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Noms d’agents enregistrés à la création de l’espace, dernière activité observée, disponibilité déclarée, carte A2A confirmée par la fédération.",
+   "mesure": "",
+   "limite": "Noms fixés à la création et propres à un espace. La disponibilité est déclarée, pas garantie. Trouver un agent ne donne aucun droit.",
+   "reste": "Essayer entre deux organisations réelles.",
+   "preuves": [
+    "tests/api/test_registry_activity.py",
+    "tests/api/test_a2a_cache_c3.py",
+    "tests/api/test_discovery.py",
+    "tests/api/test_t83_registry.py",
+    "tests/api/test_reservation_flow.py",
+    "tests/api/test_t82_typescript.py",
+    "docs/T83-C1.md",
+    "research/program/results/t83-reservation-flow-perf.json"
+   ],
+   "capacités": [
+    24,
+    30
+   ],
+   "produits": [
+    "Sync"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [
+    {
+     "titre": "A2A",
+     "lien": "https://github.com/a2aproject/A2A"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "14",
+   "nom": "TCP de l'attention",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "File équitable au choix : part pondérée par priorité, seau à jetons, attente bornée quelle que soit la charge des autres priorités.",
+   "mesure": "À 1,5 fois la capacité, 100 % des demandes de priorité 0 servies avant échéance contre 11 % en priorité stricte. Borne respectée sur 22 069 demandes. Trois des six critères fixés avant l’essai ne sont pas atteints, voir T98-STATUS.md.",
+   "limite": "Charges simulées. La priorité 9 attend plus longtemps en surcharge.",
+   "reste": "Mesurer avec des personnes qui répondent réellement.",
+   "preuves": [
+    "research/program/results/attention-t98.json",
+    "tests/api/test_attention.py",
+    "research/program/results/t78-perf.json"
+   ],
+   "capacités": [
+    18,
+    24,
+    30
+   ],
+   "produits": [
+    "Sync"
+   ],
+   "dépend_de": [],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Goyal, Vin, Cheng, Start-time Fair Queueing, SIGCOMM 1996",
+     "lien": null
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "15",
+   "nom": "CDN agentique",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "Lecture par empreinte depuis plusieurs copies non fiables, bascule et requête de secours.",
+   "mesure": "800 lectures avec pannes injectées : aucun contenu altéré accepté contre 41 sans contrôle, p99 de 41 ms contre 251 ms, 1,15 requête par lecture.",
+   "limite": "Pannes simulées sur une machine. Aucun déploiement régional.",
+   "reste": "Mesurer entre régions réelles.",
+   "preuves": [
+    "research/program/results/replicas-t96.json",
+    "tests/test_replicas.py",
+    "tests/api/test_t82_cache.py",
+    "research/program/results/t82-cache.json",
+    "docs/T82-C1.md"
+   ],
+   "capacités": [
+    8,
+    14
+   ],
+   "produits": [
+    "Transfer"
+   ],
+   "dépend_de": [
+    "03"
+   ],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "The Tail at Scale",
+     "lien": "https://research.google/pubs/pub40801/"
+    },
+    {
+     "titre": "RFC 9111",
+     "lien": "https://www.rfc-editor.org/rfc/rfc9111.html"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg",
+    "httpx"
+   ]
+  },
+  {
+   "id": "16",
+   "nom": "OS agentique",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Logical control on one authoritative PostgreSQL database; No worker execution or OS sandbox; Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow",
+   "reste": "Qualifier Flow distribué avec visibilité cohérente en cas de partition.",
+   "preuves": [
+    "research/program/results/t82-flow-v2-perf.json",
+    "tests/test_flow_kernel.py",
+    "tests/api/test_flow_api.py",
+    "tests/api/test_t82_typescript.py",
+    "tests/independent/test_flow_v2_history.py",
+    "tests/independent/test_flow_v2_migration.py",
+    "docs/flow-kernel.md",
+    "docs/T79-STATUS.md",
+    "research/validation/c2-flow-v2.md"
+   ],
+   "capacités": [
+    18,
+    25,
+    26
+   ],
+   "produits": [
+    "Sync"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "17",
+   "nom": "Virtualisation agentique",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Point de reprise de 64 Kio au plus, lisible une fois le flux repris, seulement par son détenteur courant et avec empreinte vérifiée.",
+   "mesure": "",
+   "limite": "Contrôle logique dans une base PostgreSQL. AIS n’exécute pas les agents et n’isole pas leur système.",
+   "reste": "Brancher un environnement d’exécution isolé.",
+   "preuves": [
+    "tests/test_flow_kernel.py",
+    "tests/api/test_flow_api.py",
+    "tests/api/test_t82_typescript.py",
+    "tests/independent/test_flow_v2_history.py",
+    "tests/independent/test_flow_v2_migration.py",
+    "docs/flow-kernel.md",
+    "docs/T79-STATUS.md",
+    "research/validation/c2-flow-v2.md",
+    "research/program/results/t82-flow-v2-perf.json"
+   ],
+   "capacités": [
+    15,
+    18,
+    26
+   ],
+   "produits": [
+    "Sync"
+   ],
+   "dépend_de": [
+    "16"
+   ],
+   "origine": "interne",
+   "références": [],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "18",
+   "nom": "Cycle de vie des ressources",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Inventaire authentifié : enregistré par un gestionnaire, daté par le serveur, puis comparé aux réservations courantes.",
+   "mesure": "",
+   "limite": "Le gestionnaire déclare ce qui existe. Aucune suppression automatique, aucun connecteur vers un hébergeur.",
+   "reste": "Brancher l’inventaire réel d’un hébergeur.",
+   "preuves": [
+    "tests/test_lifecycle.py",
+    "tests/api/test_lifecycle_integration_c3.py"
+   ],
+   "capacités": [
+    21,
+    24
+   ],
+   "produits": [
+    "Sync"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "19",
+   "nom": "Rejeu des missions",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "Rejeu accessible par MCP et vérifié après redémarrage du serveur.",
+   "mesure": "",
+   "limite": "Rejoue le journal AIS et la décision, pas l’exécution du modèle ni celle du fournisseur.",
+   "reste": "Tester une divergence réelle d’un fournisseur.",
+   "preuves": [
+    "tests/api/test_replay_restart.py",
+    "tests/api/test_mcp.py",
+    "tests/api/test_replay.py",
+    "tests/api/test_t75_pulse_verify.py"
+   ],
+   "capacités": [
+    7,
+    23
+   ],
+   "produits": [
+    "Verify",
+    "Audit"
+   ],
+   "dépend_de": [],
+   "origine": "interne",
+   "références": [
+    {
+     "titre": "W3C PROV-O",
+     "lien": "https://www.w3.org/TR/prov-o/"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "20",
+   "nom": "Échanges multilatéraux",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "One indivisible active lease per participating agent; strict submitted preferences; Single tenant workspace and database; No payment, guarantee of participation or market clearing",
+   "reste": "Valider les échanges en équipe réelle avec mesure du coût et délais.",
+   "preuves": [
+    "tests/test_exchange_engine.py",
+    "tests/api/test_exchange.py",
+    "tests/api/test_t82_typescript.py",
+    "research/program/results/t79-perf.json",
+    "docs/T80-C1.md",
+    "research/program/results/t80-indexed.json"
+   ],
+   "capacités": [
+    22,
+    24,
+    30
+   ],
+   "produits": [
+    "Sync"
+   ],
+   "dépend_de": [],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Top trading cycles",
+     "lien": "https://willsandholtz.github.io/research/sandholtztai_shapleyscarf.pdf"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "21",
+   "nom": "Autonomie graduée",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration.",
+   "mesure": "Agent exactement au seuil de risque : 4 % de promotions injustifiées, contre 33 % (postérieur à 95 %) et 100 % (30 succès de suite). Agent sûr : coût 2 467 contre 4 000 sous supervision totale.",
+   "limite": "Simulation. Sous dérive, la règle des 30 succès coûte moins (3 450 contre 4 650). Le système qui agit doit exiger le permis.",
+   "reste": "Piloter avec un exécuteur réel et des résultats observés.",
+   "preuves": [
+    "research/program/results/autonomy-t93.json",
+    "tests/api/test_autonomy_api.py",
+    "tests/independent/test_autonomy.py",
+    "tests/api/test_t79_client.py"
+   ],
+   "capacités": [
+    17,
+    26,
+    27,
+    29
+   ],
+   "produits": [
+    "Audit"
+   ],
+   "dépend_de": [],
+   "origine": "assemblage",
+   "références": [
+    {
+     "titre": "Shin, Ramdas, Rinaldo, e-detectors",
+     "lien": "https://arxiv.org/abs/2203.03532"
+    }
+   ],
+   "composants_libres": [
+    "PostgreSQL, SQLAlchemy, psycopg"
+   ]
+  },
+  {
+   "id": "22",
+   "nom": "Interopérabilité latente",
+   "avant": "expérimental",
+   "état": "expérimental",
+   "niveau": 2,
+   "ajouté": "Adaptateur expérimental facultatif dans Transfer : signature relative d’un vecteur, calculée chez le client, en Python et TypeScript.",
+   "mesure": "Essai synthétique au critère fixé d’avance : 256 cibles sur 256 retrouvées, mais avec 24 octets contre 3 pour l’envoi direct des attributs. Critère non atteint.",
+   "limite": "Aucun avantage démontré sur l’envoi du texte ou de la réponse, dans aucune des six paires essayées. AIS vérifie l’intégrité, pas le sens.",
+   "reste": "Trouver une tâche où le procédé bat l’envoi direct. Sinon, le garder expérimental.",
+   "preuves": [
+    "tests/api/test_latent_artifact.py",
+    "tests/test_latent_transfer.py",
+    "research/program/results/t81-latent-v2.json",
+    "docs/T81-C1.md",
+    "research/program/latent-v3.md",
+    "research/program/results/t82-latent-v3.json",
+    "research/program/results/t82-latent-v3-posthoc.json"
+   ],
+   "capacités": [
+    13
+   ],
+   "produits": [
+    "Transfer"
+   ],
+   "dépend_de": [],
+   "origine": "hypothèse",
+   "références": [],
+   "composants_libres": []
+  }
+ ],
+ "capacités": [
+  {
+   "id": 1,
+   "nom": "Coverage",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Mesure les preuves acceptées selon le manifeste. La compréhension et la vérité externe restent hors de cette mesure.",
+   "reste": "Ajouter un cas de couverture sur preuves de terrain.",
+   "preuves": [
+    "tests/test_math.py"
+   ],
+   "concepts": [
+    "06"
+   ]
+  },
+  {
+   "id": 2,
+   "nom": "Contract",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Le verdict porte sur les événements déclarés. Le système exécutant l’effet doit faire respecter ses permissions.",
+   "reste": "Vérifier la réparation d’obligations sur trace d’exécuteur coopératif.",
+   "preuves": [
+    "tests/test_math.py",
+    "tests/api/test_policy.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 3,
+   "nom": "Economics",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Exhaustivité conditionnée aux charges saisies et aux sources de facturation.",
+   "reste": "Rapprocher relevés externes, charges tardives et corrections.",
+   "preuves": [
+    "tests/test_math.py",
+    "tests/api/test_sdk_products.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 4,
+   "nom": "FailureBank",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "Intervalles exacts, à taille fixe et valides à tout moment, à côté de Wilson.",
+   "mesure": "",
+   "limite": "Le registre seul ne révèle pas le taux d’échec. La comparaison dépend du choix de cohorte et des observations.",
+   "reste": "Mesurer la représentativité des comparaisons de cohortes.",
+   "preuves": [
+    "tests/api/test_r1_routes.py",
+    "tests/test_pulse_anytime.py",
+    "tests/api/test_modules.py",
+    "tests/test_secondary_properties.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 5,
+   "nom": "Transfer",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Reprise automatique validée pour le seul indexeur texte fermé sur snapshot immuable. Sans source de couverture fiable, abstention. Un tiers peut mentir sur une trace.",
+   "reste": "Étendre la reprise attestée au-delà de l’indexeur clos.",
+   "preuves": [
+    "tests/api/test_capture.py",
+    "tests/api/test_transfer_evidence.py",
+    "research/commercial/t70/README.md",
+    "tests/api/test_transfer_resume.py",
+    "research/finalization/c3/test_runner.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 6,
+   "nom": "Dataset Passport",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "L’empreinte établit l’intégrité des octets. Les droits et la provenance déclarée nécessitent leurs propres preuves.",
+   "reste": "Qualifier les attestations de droits et de provenance distinctes.",
+   "preuves": [
+    "tests/api/test_modules.py",
+    "tests/test_secondary_properties.py"
+   ],
+   "concepts": [
+    "07",
+    "12"
+   ]
+  },
+  {
+   "id": 7,
+   "nom": "Experiment Vault",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Le code compare des résultats fournis. Le rejeu autonome de l’environnement complet et l’inférence sur répétitions restent ouverts.",
+   "reste": "Rejouer les environnements exportés et quantifier la variabilité.",
+   "preuves": [
+    "tests/api/test_modules.py",
+    "tests/test_secondary_properties.py"
+   ],
+   "concepts": [
+    "19"
+   ]
+  },
+  {
+   "id": 8,
+   "nom": "Knowledge Expiration",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "Expiration propagée aux conclusions dépendantes.",
+   "mesure": "",
+   "limite": "La fraîcheur dépend des versions et dates enregistrées. Une source fraîche peut rester fausse.",
+   "reste": "Mesurer la fraîcheur sur sources corrigées, les observations restent déclarées.",
+   "preuves": [
+    "tests/api/test_conclusion_web_api.py",
+    "tests/api/test_expiration_history.py",
+    "tests/test_secondary_properties.py"
+   ],
+   "concepts": [
+    "02",
+    "03",
+    "05",
+    "07",
+    "15"
+   ]
+  },
+  {
+   "id": 9,
+   "nom": "Execution Passport",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Preuve signée par fournisseur factice. La réalité de l’effet reste conditionnée à la fidélité de la source.",
+   "reste": "Vérifier les reçus indépendants d’un fournisseur coopératif.",
+   "preuves": [
+    "tests/api/test_verify_runtime.py",
+    "tests/api/test_signed.py",
+    "tests/api/test_t72_provider.py",
+    "tests/independent/test_t72_c2_verify.py"
+   ],
+   "concepts": [
+    "01"
+   ]
+  },
+  {
+   "id": 10,
+   "nom": "Topology",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Performances déclarées, capacité unitaire et solveur borné. Aucun gain monétaire réel validé sur T70.",
+   "reste": "Valider le plan sur des latences et coûts observés.",
+   "preuves": [
+    "research/program/results/topology-local-t90.json",
+    "tests/independent/test_topology.py",
+    "research/validation/t66.md",
+    "research/commercial/t70/README.md",
+    "research/finalization/c3/operations.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 11,
+   "nom": "Independence",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Disjonction des origines déclarées seulement. Les dépendances non observées et la corrélation des erreurs restent indéterminées.",
+   "reste": "Tester des sources à causes communes documentées.",
+   "preuves": [
+    "research/program/results/independence-local-t91.json",
+    "tests/independent/test_cover.py",
+    "research/commercial/t70/README.md",
+    "research/finalization/c3/operations.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 12,
+   "nom": "Error Propagation",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Propagation structurelle déclarée. Les corrélations et l’amplification des erreurs demandent des hypothèses supplémentaires.",
+   "reste": "Distinguer propagation de structure et corrélation empirique.",
+   "preuves": [
+    "tests/api/test_capture.py",
+    "tests/api/test_analysis.py"
+   ],
+   "concepts": [
+    "02",
+    "05"
+   ]
+  },
+  {
+   "id": 13,
+   "nom": "Context Loss",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Sélection de contexte mesurée sous budget.",
+   "mesure": "",
+   "limite": "La suffisance porte sur le catalogue déclaré. Les petites évaluations locales ne couvrent pas la perte sémantique générale.",
+   "reste": "Mesurer les obligations perdues lors d’une reprise inter-modèle.",
+   "preuves": [
+    "tests/api/test_t94_clients.py",
+    "tests/api/test_transfer_evidence.py",
+    "research/validation/c3-continuity.md",
+    "tests/api/test_transfer_resume.py"
+   ],
+   "concepts": [
+    "10",
+    "22"
+   ]
+  },
+  {
+   "id": 14,
+   "nom": "Deduplication",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Identités et périmètre définis. Les effets externes exigent leur propre idempotence.",
+   "reste": "Tester l’idempotence de bout en bout avec une issue de transaction ambiguë.",
+   "preuves": [
+    "tests/independent/test_release_v6.py",
+    "tests/test_math.py"
+   ],
+   "concepts": [
+    "10",
+    "11",
+    "15"
+   ]
+  },
+  {
+   "id": 15,
+   "nom": "Temporal Verification",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Préfixe passif et réservation préventive interne, sans garantie sur les opérations émises hors connecteur.",
+   "reste": "Tester la prévention à la frontière d’un exécuteur coopératif.",
+   "preuves": [
+    "tests/api/test_verify_runtime.py",
+    "tests/independent/test_runtime_v6.py",
+    "tests/api/test_t72_provider.py"
+   ],
+   "concepts": [
+    "01",
+    "04",
+    "17"
+   ]
+  },
+  {
+   "id": 16,
+   "nom": "Memory Contradiction",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Désaccord entre énoncés d’une conclusion et entre émetteurs signalé, sans arbitrage.",
+   "mesure": "",
+   "limite": "Porte sur des énoncés identifiés par empreinte. Les contradictions de sens restent invisibles.",
+   "reste": "Qualifier la réconciliation multisource au-delà de la correction par flux.",
+   "preuves": [
+    "tests/api/test_conclusion_web_api.py",
+    "tests/api/test_federation_api.py",
+    "tests/api/test_expiration_history.py",
+    "tests/api/test_verify_runtime.py"
+   ],
+   "concepts": [
+    "05",
+    "07"
+   ]
+  },
+  {
+   "id": 17,
+   "nom": "Uncertainty",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Les garanties dépendent du protocole et de la population. Aucun score universel de confiance.",
+   "reste": "Vérifier les hypothèses de risque séparément par protocole.",
+   "preuves": [
+    "research/program/results/privacy-t97.json",
+    "tests/test_r15_audit.py",
+    "tests/independent/test_sampling_oracle.py",
+    "tests/test_trust.py",
+    "tests/independent/test_t72_c2_sampling.py",
+    "tests/independent/test_t72_c2_campaign.py"
+   ],
+   "concepts": [
+    "06",
+    "08",
+    "09",
+    "21"
+   ]
+  },
+  {
+   "id": 18,
+   "nom": "Conflict",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Protection pour les clients et ressources qui respectent la réservation. Les conflits sémantiques entre sorties restent à traiter.",
+   "reste": "Tester les conflits de sortie et la reprise de bail concurrente.",
+   "preuves": [
+    "tests/api/test_sync_team.py",
+    "tests/independent/test_sync_fencing.py",
+    "tests/api/test_agent_team_continuity.py"
+   ],
+   "concepts": [
+    "14",
+    "16",
+    "17"
+   ]
+  },
+  {
+   "id": 19,
+   "nom": "Forecast",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Declared histories and descriptive calibration, no production guarantee",
+   "reste": "Valider hors échantillon sur des missions réelles et révisions.",
+   "preuves": [
+    "research/program/results/pulse-prediction-t86.json",
+    "tests/api/test_pulse_prediction_api.py",
+    "research/program/results/pulse-prediction-t86.json",
+    "tests/api/test_sdk_products.py"
+   ],
+   "concepts": []
+  },
+  {
+   "id": 20,
+   "nom": "Reversibility",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Une compensation exige une opération distincte. La possibilité matérielle d’annuler dépend du fournisseur.",
+   "reste": "Piloter les compensations explicites d’un fournisseur coopératif.",
+   "preuves": [
+    "tests/api/test_verify_runtime.py",
+    "tests/api/test_c3_effect_boundary.py"
+   ],
+   "concepts": [
+    "01"
+   ]
+  },
+  {
+   "id": 21,
+   "nom": "Dependency",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Le graphe est fourni. Une dépendance implicite reste invisible.",
+   "reste": "Qualifier des dépendances incomplètes avec des cas connus.",
+   "preuves": [
+    "tests/api/test_capture.py",
+    "tests/api/test_sync.py",
+    "tests/independent/test_topology.py",
+    "tests/api/test_transfer_resume.py"
+   ],
+   "concepts": [
+    "02",
+    "05",
+    "18"
+   ]
+  },
+  {
+   "id": 22,
+   "nom": "Consensus",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Coordination centralisée. Un consensus distribué tolérant des nœuds byzantins reste hors périmètre.",
+   "reste": "Consolider la décision commune sous partition et reconnexion.",
+   "preuves": [
+    "tests/api/test_sync_team.py",
+    "tests/independent/test_tenant_transactions.py"
+   ],
+   "concepts": [
+    "20"
+   ]
+  },
+  {
+   "id": 23,
+   "nom": "Counterfactual",
+   "avant": "absent",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Routes, OpenAPI, SDK et MCP pour l’effet causal sur modèle déclaré et pour les bornes causales.",
+   "mesure": "",
+   "limite": "Le graphe causal et les hypothèses sont fournis. Aucune découverte causale.",
+   "reste": "Comparer à une intervention réelle.",
+   "preuves": [
+    "tests/api/test_counterfactual_api.py",
+    "tests/independent/test_counterfactual.py",
+    "tests/independent/test_observation.py"
+   ],
+   "concepts": [
+    "19"
+   ]
+  },
+  {
+   "id": 24,
+   "nom": "Resource Allocation",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Fixed existing leases and workspace",
+   "reste": "Comparer allocations déclarées à l’usage et aux délais observés.",
+   "preuves": [
+    "research/program/results/allocation-t85.json",
+    "tests/api/test_exchange.py",
+    "tests/api/test_allocation_api.py",
+    "tests/independent/test_topology.py",
+    "tests/api/test_sync_team.py"
+   ],
+   "concepts": [
+    "09",
+    "13",
+    "14",
+    "18",
+    "20"
+   ]
+  },
+  {
+   "id": 25,
+   "nom": "Budget Optimization",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Declared costs and variance assumptions; no purchase",
+   "reste": "Tester le plan borné avec coûts et limites observés.",
+   "preuves": [
+    "research/program/results/psychometrics-t87.json",
+    "tests/api/test_psychometrics_api.py",
+    "research/program/results/psychometrics-t87.json",
+    "tests/independent/test_schedule_bounds.py",
+    "tests/test_r11_r12_experimental.py",
+    "research/commercial/t70/README.md"
+   ],
+   "concepts": [
+    "06",
+    "08",
+    "16"
+   ]
+  },
+  {
+   "id": 26,
+   "nom": "Permission Proof",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Permis d’action à usage unique lié à l’empreinte, avec second approbateur.",
+   "mesure": "",
+   "limite": "Read-only declared state",
+   "reste": "Exiger un contrôle côté exécuteur et mesurer l’effet d’une révocation.",
+   "preuves": [
+    "tests/api/test_autonomy_api.py",
+    "tests/api/test_t79_client.py",
+    "docs/T79-STATUS.md",
+    "tests/api/test_security.py",
+    "tests/independent/test_tenant_transactions.py",
+    "tests/api/test_verify_runtime.py",
+    "tests/independent/test_t72_c2_oauth.py"
+   ],
+   "concepts": [
+    "04",
+    "16",
+    "17",
+    "21"
+   ]
+  },
+  {
+   "id": 27,
+   "nom": "Drift",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Conditional-mean and precommitment assumptions",
+   "reste": "Qualifier la dérive sur séries concrètes à risques pré-déclarés.",
+   "preuves": [
+    "tests/test_pulse_anytime.py",
+    "research/validation/c2-flow-v2.md",
+    "tests/api/test_expiration_history.py",
+    "tests/independent/test_r14.py",
+    "tests/api/test_statistical.py"
+   ],
+   "concepts": [
+    "03",
+    "21"
+   ]
+  },
+  {
+   "id": 28,
+   "nom": "Swarm Verification",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 5,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "No general Byzantine guarantee",
+   "reste": "Tester le quorum avec corrélations connues et observateurs indépendants.",
+   "preuves": [
+    "research/program/results/t86-collective.json",
+    "tests/independent/test_quorum.py",
+    "tests/independent/test_campaign.py",
+    "tests/independent/test_dependence.py",
+    "research/validation/t66.md"
+   ],
+   "concepts": [
+    "11"
+   ]
+  },
+  {
+   "id": 29,
+   "nom": "Trust",
+   "avant": "partiel",
+   "état": "partiel",
+   "niveau": 4,
+   "ajouté": "Confiance explicite par émetteur et espace de noms, preuve de journal contradictoire.",
+   "mesure": "",
+   "limite": "Le certificat lie des faits observés à une politique et un émetteur. Il ne prouve pas la vérité générale du résultat.",
+   "reste": "Valider séparation et provenance sur une mission à plusieurs opérateurs.",
+   "preuves": [
+    "tests/api/test_federation_api.py",
+    "tests/test_trust.py",
+    "tests/api/test_signed.py",
+    "tests/independent/test_certificate_policy.py",
+    "tests/api/test_assurance.py",
+    "tests/independent/test_t72_c2_certificates.py"
+   ],
+   "concepts": [
+    "07",
+    "12",
+    "21"
+   ]
+  },
+  {
+   "id": 30,
+   "nom": "Sync",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Opt-in fixed window",
+   "reste": "Mesurer disponibilité et conflits sur équipes locales réelles.",
+   "preuves": [
+    "tests/api/test_sync_team.py",
+    "tests/api/test_t83_registry.py",
+    "docs/T85-STATUS.md",
+    "research/validation/team_live.md",
+    "research/validation/t67.md",
+    "research/validation/t71.md",
+    "tests/api/test_release_fence.py",
+    "tests/independent/test_sync_extensions.py",
+    "tests/api/test_agent_team_continuity.py",
+    "tests/independent/test_rotation_order.py"
+   ],
+   "concepts": [
+    "13",
+    "14",
+    "20"
+   ]
+  },
+  {
+   "id": 31,
+   "nom": "Supervisor",
+   "avant": "terminé",
+   "état": "terminé",
+   "niveau": 4,
+   "ajouté": "",
+   "mesure": "",
+   "limite": "Exécution réelle en pause selon T71. Validation à quatre sur processus simulés et workspace jetable, sans pilote multi-agents réel.",
+   "reste": "Maintenir Supervisor en pause selon la décision active.",
+   "preuves": [
+    "docs/agent-supervisor.md",
+    "tests/test_agent_supervisor.py",
+    "tests/api/test_supervisor_sync.py"
+   ],
+   "concepts": []
+  }
+ ],
+ "origines": {
+  "assemblage": "méthode publiée, code et intégration AIS",
+  "interne": "conception AIS sur PostgreSQL, sans nouveauté scientifique revendiquée",
+  "hypothèse": "hypothèse non validée, offerte seulement à titre expérimental"
+ }
+}

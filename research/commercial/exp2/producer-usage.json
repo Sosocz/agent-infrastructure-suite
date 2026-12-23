@@ -1,0 +1,50 @@
+[
+  {
+    "batch": 0,
+    "model": "claude-haiku-5-5",
+    "observed_model_messages": 2,
+    "usage": {
+      "input_tokens": 4,
+      "output_tokens": 54248,
+      "cache_creation_input_tokens": 97862,
+      "cache_read_input_tokens": 92073
+    },
+    "outputs_matched": 10
+  },
+  {
+    "batch": 1,
+    "model": "claude-haiku-5-5",
+    "observed_model_messages": 2,
+    "usage": {
+      "input_tokens": 4,
+      "output_tokens": 59630,
+      "cache_creation_input_tokens": 97707,
+      "cache_read_input_tokens": 92073
+    },
+    "outputs_matched": 10
+  },
+  {
+    "batch": 2,
+    "model": "claude-haiku-5-5",
+    "observed_model_messages": 2,
+    "usage": {
+      "input_tokens": 4,
+      "output_tokens": 92718,
+      "cache_creation_input_tokens": 97776,
+      "cache_read_input_tokens": 92073
+    },
+    "outputs_matched": 10
+  },
+  {
+    "batch": 3,
+    "model": "claude-haiku-5-5",
+    "observed_model_messages": 2,
+    "usage": {
+      "input_tokens": 4,
+      "output_tokens": 53649,
+      "cache_creation_input_tokens": 97656,
+      "cache_read_input_tokens": 92073
+    },
+    "outputs_matched": 10
+  }
+]

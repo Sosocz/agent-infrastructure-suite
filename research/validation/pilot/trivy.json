@@ -1,0 +1,101 @@
+{
+ "ais_pilot_api_local": {
+  "severities": {},
+  "high_or_critical": []
+ },
+ "ais_pilot_backup_local": {
+  "severities": {},
+  "high_or_critical": []
+ },
+ "ais_pilot_db_local": {
+  "severities": {},
+  "high_or_critical": []
+ },
+ "ais_pilot_portal_local": {
+  "severities": {},
+  "high_or_critical": []
+ },
+ "ais_pilot_proxy_local": {
+  "severities": {
+   "HIGH": 1,
+   "MEDIUM": 5
+  },
+  "high_or_critical": [
+   "CVE-2026-116587 github.com/go-jose/go-jose/v3 v3.0.5 -> no fix"
+  ]
+ },
+ "prom_alertmanager_v0_35_1": {
+  "severities": {
+   "UNKNOWN": 2,
+   "HIGH": 14,
+   "MEDIUM": 6
+  },
+  "high_or_critical": [
+   "CVE-2026-78661 golang.org/x/net v0.61.0 -> 0.62.0",
+   "CVE-2026-97044 golang.org/x/net v0.61.0 -> 0.64.0",
+   "CVE-2026-97044 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97048 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97049 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97050 stdlib v1.27.4 -> 1.27.5",
+   "CVE-2026-97053 stdlib v1.27.4 -> 1.26.12, 1.27.5"
+  ]
+ },
+ "prom_blackbox_exporter_v0_30_0": {
+  "severities": {
+   "HIGH": 6,
+   "MEDIUM": 2
+  },
+  "high_or_critical": [
+   "CVE-2026-97044 golang.org/x/net v0.63.0 -> 0.64.0",
+   "CVE-2026-97044 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97048 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97049 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97050 stdlib v1.27.4 -> 1.27.5",
+   "CVE-2026-97053 stdlib v1.27.4 -> 1.26.12, 1.27.5"
+  ]
+ },
+ "prom_node_exporter_v1_13_1": {
+  "severities": {
+   "UNKNOWN": 1,
+   "HIGH": 6,
+   "MEDIUM": 2
+  },
+  "high_or_critical": [
+   "CVE-2026-97044 golang.org/x/net v0.62.0 -> 0.64.0",
+   "CVE-2026-97044 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97048 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97049 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97050 stdlib v1.27.4 -> 1.27.5",
+   "CVE-2026-97053 stdlib v1.27.4 -> 1.26.12, 1.27.5"
+  ]
+ },
+ "prom_prometheus_v3_17_0": {
+  "severities": {
+   "HIGH": 12,
+   "MEDIUM": 4
+  },
+  "high_or_critical": [
+   "CVE-2026-97044 golang.org/x/net v0.63.0 -> 0.64.0",
+   "CVE-2026-97044 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97048 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97049 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97050 stdlib v1.27.4 -> 1.27.5",
+   "CVE-2026-97053 stdlib v1.27.4 -> 1.26.12, 1.27.5"
+  ]
+ },
+ "quay_io_prometheuscommunity_postgres_exporter_v0_21_1": {
+  "severities": {
+   "UNKNOWN": 1,
+   "HIGH": 6,
+   "MEDIUM": 2
+  },
+  "high_or_critical": [
+   "CVE-2026-97044 golang.org/x/net v0.62.0 -> 0.64.0",
+   "CVE-2026-97044 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97048 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97049 stdlib v1.27.4 -> 1.26.12, 1.27.5",
+   "CVE-2026-97050 stdlib v1.27.4 -> 1.27.5",
+   "CVE-2026-97053 stdlib v1.27.4 -> 1.26.12, 1.27.5"
+  ]
+ }
+}

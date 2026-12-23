@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="0.870" timestamp="2026-12-17T18:19:27.789294+01:00" hostname="DESKTOP-3SMVE3K"><testcase classname="tests.api.test_c3_service_role" name="test_nonowner_login_cannot_mutate_or_reclassify_journal" time="0.376"><failure message="sqlalchemy.exc.ProgrammingError: (psycopg.errors.InsufficientPrivilege) permission denied for table api_keys&#10;[SQL: SELECT 1 FROM api_keys WHERE org=%(org)s AND id=%(source)s AND role=%(role)s&#10;        AND NOT revoked AND 'economics'=ANY(modules) FOR SHARE]&#10;[SQL parameters hidden due to hide_parameters=True]&#10;(Background on this error at: https://sqlalche.me/e/20/f405)">.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+.local\uv-codex2-v6b\Lib\site-packages\psycopg\cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.InsufficientPrivilege: permission denied for table api_keys
+
+The above exception was the direct cause of the following exception:
+tests\api\test_c3_service_role.py:73: in test_nonowner_login_cannot_mutate_or_reclassify_journal
+    e.reserve_credits(c, "budget", *signed("service-op"))
+backend\modules\agent_economics.py:231: in reserve_credits
+    _credit_principal(ctx, "agent", "manager")
+backend\modules\agent_economics.py:107: in _credit_principal
+    or not ctx.sql(
+backend\core.py:84: in sql
+    return self.conn.execute(text(statement), {**args, "org": self.org, "source": self.source})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1891: in _execute_context
+    return self._exec_single_context(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:2019: in _exec_single_context
+    self._handle_dbapi_exception(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:2000: in _exec_single_context
+    self.dialect.do_execute(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\default.py:964: in do_execute
+    cursor.execute(statement, parameters)
+.local\uv-codex2-v6b\Lib\site-packages\psycopg\cursor.py:117: in execute
+    raise ex.with_traceback(None)
+E   sqlalchemy.exc.ProgrammingError: (psycopg.errors.InsufficientPrivilege) permission denied for table api_keys
+E   [SQL: SELECT 1 FROM api_keys WHERE org=%(org)s AND id=%(source)s AND role=%(role)s
+E           AND NOT revoked AND 'economics'=ANY(modules) FOR SHARE]
+E   [SQL parameters hidden due to hide_parameters=True]
+E   (Background on this error at: https://sqlalche.me/e/20/f405)</failure></testcase></testsuite></testsuites>

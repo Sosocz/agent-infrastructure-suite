@@ -1,0 +1,10 @@
+{
+  "bound_threshold_cases": 4368,
+  "dp_vs_exhaustive": 500,
+  "invalidation_vs_fixed_point": 1000,
+  "exact_numeric_regression": true,
+  "anytime_example_5_of_100": [
+    0,
+    0.3088138339478868
+  ]
+}

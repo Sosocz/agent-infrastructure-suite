@@ -1,0 +1,609 @@
+{
+  "server-initialize": {
+    "passed": 3,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "server-initialize",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "server-session-id-visible-ascii",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "logging-set-level": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "logging-set-level",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "ping": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "ping",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "completion-complete": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "completion-complete",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-list": {
+    "passed": 3,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-list",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "tools-name-format",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-simple-text": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-simple-text",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-image": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-image",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-audio": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-audio",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-embedded-resource": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-embedded-resource",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-mixed-content": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-mixed-content",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-with-logging": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-with-logging",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-error": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-error",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-with-progress": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-with-progress",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-sampling": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-sampling",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "tools-call-elicitation": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "tools-call-elicitation",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "elicitation-sep1034-defaults": {
+    "passed": 6,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "elicitation-sep1034-string-default",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1034-integer-default",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1034-number-default",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1034-enum-default",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1034-boolean-default",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "server-sse-multiple-streams": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "server-accepts-multiple-post-streams",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "server-sse-streams-functional",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "elicitation-sep1330-enums": {
+    "passed": 6,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "elicitation-sep1330-untitled-single",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1330-titled-single",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1330-legacy-enumnames",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1330-untitled-multi",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "elicitation-sep1330-titled-multi",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "resources-list": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "resources-list",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "resources-read-text": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "resources-read-text",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "resources-read-binary": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "resources-read-binary",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "resources-templates-read": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "resources-templates-read",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "resources-subscribe": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "resources-subscribe",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "resources-unsubscribe": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "resources-unsubscribe",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "prompts-list": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "prompts-list",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "prompts-get-simple": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "prompts-get-simple",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "prompts-get-with-args": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "prompts-get-with-args",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "prompts-get-embedded-resource": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "prompts-get-embedded-resource",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "prompts-get-with-image": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "prompts-get-with-image",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "dns-rebinding-protection": {
+    "passed": 2,
+    "failed": 0,
+    "scored": true,
+    "checks": [
+      {
+        "id": "localhost-host-rebinding-rejected",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "localhost-host-valid-accepted",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "server-session-lifecycle": {
+    "passed": 3,
+    "failed": 0,
+    "scored": false,
+    "checks": [
+      {
+        "id": "server-session-initialized-accepted",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "server-session-delete-accepted",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "server-session-terminated-returns-404",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "json-schema-2020-12": {
+    "passed": 8,
+    "failed": 0,
+    "scored": false,
+    "checks": [
+      {
+        "id": "json-schema-2020-12-tool-found",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "json-schema-2020-12-$schema",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "json-schema-2020-12-$defs",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "json-schema-2020-12-additionalProperties",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "sep-2106-composition-keywords-preserved",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "sep-2106-conditional-keywords-preserved",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "sep-2106-anchor-keyword-preserved",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "wire-schema-valid",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "server-sse-polling": {
+    "passed": 3,
+    "failed": 0,
+    "scored": false,
+    "checks": [
+      {
+        "id": "outgoing-request",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-response",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-sse-event",
+        "status": "INFO"
+      },
+      {
+        "id": "stream-closed",
+        "status": "INFO"
+      },
+      {
+        "id": "server-sse-priming-event",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "server-sse-retry-field",
+        "status": "SUCCESS"
+      },
+      {
+        "id": "outgoing-request",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-response",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-sse-event",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-sse-event",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-sse-event",
+        "status": "INFO"
+      },
+      {
+        "id": "incoming-sse-event",
+        "status": "INFO"
+      },
+      {
+        "id": "server-sse-disconnect-resume",
+        "status": "SUCCESS"
+      }
+    ]
+  }
+}

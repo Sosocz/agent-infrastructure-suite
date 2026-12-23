@@ -1,0 +1,3430 @@
+{
+  "python": "3.13.14",
+  "os": "Windows-11-10.0.26300-SP0",
+  "scope": "single HTTP operation, synthetic inputs; CPU includes app/client, excludes PostgreSQL",
+  "notes": "Sync measures workspace creation with one member for every size label. Twenty samples support only a descriptive p95, no p99 or capacity claim.",
+  "summaries": [
+    {
+      "product": "verify",
+      "size": 1,
+      "samples": 20,
+      "p50_ms": 10.18115,
+      "p95_ms": 18.7762,
+      "mean_app_client_cpu_ms": 10.9375,
+      "mean_sql": 19,
+      "mean_bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "samples": 20,
+      "p50_ms": 10.64335,
+      "p95_ms": 11.6737,
+      "mean_app_client_cpu_ms": 10.9375,
+      "mean_sql": 19,
+      "mean_bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "samples": 20,
+      "p50_ms": 10.2948,
+      "p95_ms": 11.3785,
+      "mean_app_client_cpu_ms": 9.375,
+      "mean_sql": 19,
+      "mean_bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "samples": 20,
+      "p50_ms": 12.0511,
+      "p95_ms": 13.2436,
+      "mean_app_client_cpu_ms": 11.71875,
+      "mean_sql": 23,
+      "mean_bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "samples": 20,
+      "p50_ms": 12.32565,
+      "p95_ms": 13.8729,
+      "mean_app_client_cpu_ms": 12.5,
+      "mean_sql": 23,
+      "mean_bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "samples": 20,
+      "p50_ms": 13.96965,
+      "p95_ms": 14.4692,
+      "mean_app_client_cpu_ms": 10.9375,
+      "mean_sql": 23,
+      "mean_bytes": 354
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "samples": 20,
+      "p50_ms": 7.6831,
+      "p95_ms": 8.6941,
+      "mean_app_client_cpu_ms": 9.375,
+      "mean_sql": 10,
+      "mean_bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "samples": 20,
+      "p50_ms": 7.4931,
+      "p95_ms": 8.6499,
+      "mean_app_client_cpu_ms": 7.03125,
+      "mean_sql": 10,
+      "mean_bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "samples": 20,
+      "p50_ms": 6.666449999999999,
+      "p95_ms": 7.8712,
+      "mean_app_client_cpu_ms": 4.6875,
+      "mean_sql": 10,
+      "mean_bytes": 1227
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "samples": 20,
+      "p50_ms": 8.21635,
+      "p95_ms": 9.9007,
+      "mean_app_client_cpu_ms": 6.25,
+      "mean_sql": 12,
+      "mean_bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "samples": 20,
+      "p50_ms": 8.729099999999999,
+      "p95_ms": 9.8978,
+      "mean_app_client_cpu_ms": 7.8125,
+      "mean_sql": 12,
+      "mean_bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "samples": 20,
+      "p50_ms": 8.908750000000001,
+      "p95_ms": 9.9395,
+      "mean_app_client_cpu_ms": 7.03125,
+      "mean_sql": 12,
+      "mean_bytes": 2062
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "samples": 20,
+      "p50_ms": 8.7641,
+      "p95_ms": 9.6845,
+      "mean_app_client_cpu_ms": 8.59375,
+      "mean_sql": 14,
+      "mean_bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "samples": 20,
+      "p50_ms": 12.5672,
+      "p95_ms": 14.3747,
+      "mean_app_client_cpu_ms": 35.15625,
+      "mean_sql": 14,
+      "mean_bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "samples": 20,
+      "p50_ms": 24.79445,
+      "p95_ms": 34.0759,
+      "mean_app_client_cpu_ms": 25.78125,
+      "mean_sql": 14,
+      "mean_bytes": 5121
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "samples": 20,
+      "p50_ms": 8.872900000000001,
+      "p95_ms": 10.3841,
+      "mean_app_client_cpu_ms": 8.59375,
+      "mean_sql": 14,
+      "mean_bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "samples": 20,
+      "p50_ms": 8.41665,
+      "p95_ms": 9.2936,
+      "mean_app_client_cpu_ms": 7.8125,
+      "mean_sql": 14,
+      "mean_bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "samples": 20,
+      "p50_ms": 7.9425,
+      "p95_ms": 9.0327,
+      "mean_app_client_cpu_ms": 7.03125,
+      "mean_sql": 14,
+      "mean_bytes": 202
+    }
+  ],
+  "rows": [
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 0,
+      "ns": 72678500,
+      "app_client_cpu_ns": 62500000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 1,
+      "ns": 12148100,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 2,
+      "ns": 11790400,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 3,
+      "ns": 10837300,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 4,
+      "ns": 11712400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 5,
+      "ns": 18776200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 6,
+      "ns": 9429000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 7,
+      "ns": 14356400,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 8,
+      "ns": 10077600,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 9,
+      "ns": 10055500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 10,
+      "ns": 9839200,
+      "app_client_cpu_ns": 31250000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 11,
+      "ns": 9722800,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 12,
+      "ns": 9332600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 13,
+      "ns": 9874100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 14,
+      "ns": 10284700,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 15,
+      "ns": 10034400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 16,
+      "ns": 9642000,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 17,
+      "ns": 11270800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 18,
+      "ns": 10376800,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 1,
+      "repeat": 19,
+      "ns": 9673400,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 0,
+      "ns": 13536500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 1,
+      "ns": 11544500,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 2,
+      "ns": 12482100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 3,
+      "ns": 13243600,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 4,
+      "ns": 11353000,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 5,
+      "ns": 11036200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 6,
+      "ns": 12717500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 7,
+      "ns": 12574500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 8,
+      "ns": 12008000,
+      "app_client_cpu_ns": 31250000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 9,
+      "ns": 11557700,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 10,
+      "ns": 12007000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 11,
+      "ns": 11710700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 12,
+      "ns": 12094200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 13,
+      "ns": 11872900,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 14,
+      "ns": 11432400,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 15,
+      "ns": 12222300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 16,
+      "ns": 12203400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 17,
+      "ns": 12145500,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 18,
+      "ns": 12407600,
+      "app_client_cpu_ns": 31250000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 1,
+      "repeat": 19,
+      "ns": 11457300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 0,
+      "ns": 95449500,
+      "app_client_cpu_ns": 93750000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 1,
+      "ns": 8158600,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 2,
+      "ns": 8330200,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 3,
+      "ns": 7503700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 4,
+      "ns": 7367400,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 5,
+      "ns": 8384300,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 6,
+      "ns": 7966700,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 7,
+      "ns": 7740700,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 8,
+      "ns": 8694100,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 9,
+      "ns": 7625500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 10,
+      "ns": 8444100,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 11,
+      "ns": 7507200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 12,
+      "ns": 7550900,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 13,
+      "ns": 7440000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 14,
+      "ns": 8106500,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 15,
+      "ns": 6892100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 16,
+      "ns": 7057500,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 17,
+      "ns": 6641300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 18,
+      "ns": 7129100,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "transfers",
+      "size": 1,
+      "repeat": 19,
+      "ns": 8018300,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 57
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 0,
+      "ns": 9900700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 1,
+      "ns": 8573000,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 2,
+      "ns": 8203200,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 3,
+      "ns": 7454500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 4,
+      "ns": 7058100,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 5,
+      "ns": 7608100,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 6,
+      "ns": 8602900,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 7,
+      "ns": 7667200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 8,
+      "ns": 7570700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 9,
+      "ns": 7179000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 10,
+      "ns": 8565800,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 11,
+      "ns": 8229500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 12,
+      "ns": 8433000,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 13,
+      "ns": 8281500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 14,
+      "ns": 7801700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 15,
+      "ns": 7090500,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 16,
+      "ns": 10149400,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 17,
+      "ns": 8020300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 18,
+      "ns": 9267800,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "independence",
+      "size": 1,
+      "repeat": 19,
+      "ns": 8337100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 391
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 0,
+      "ns": 10760200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 1,
+      "ns": 8770400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 2,
+      "ns": 9232700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 3,
+      "ns": 9684500,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 4,
+      "ns": 7561600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 5,
+      "ns": 8754500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 6,
+      "ns": 8818000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 7,
+      "ns": 7725500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 8,
+      "ns": 8476400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 9,
+      "ns": 9281300,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 10,
+      "ns": 9643600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 11,
+      "ns": 9319800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 12,
+      "ns": 8348000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 13,
+      "ns": 9039400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 14,
+      "ns": 8757800,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 15,
+      "ns": 7768900,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 16,
+      "ns": 8550300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 17,
+      "ns": 8926000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 18,
+      "ns": 8618800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "topology",
+      "size": 1,
+      "repeat": 19,
+      "ns": 7219700,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 687
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 0,
+      "ns": 13211000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 1,
+      "ns": 8703900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 2,
+      "ns": 9176300,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 3,
+      "ns": 9826200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 4,
+      "ns": 9041900,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 5,
+      "ns": 10221900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 6,
+      "ns": 8474900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 7,
+      "ns": 8010600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 8,
+      "ns": 8237000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 9,
+      "ns": 9470200,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 10,
+      "ns": 9385400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 11,
+      "ns": 9388300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 12,
+      "ns": 8349700,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 13,
+      "ns": 10384100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 14,
+      "ns": 8586900,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 15,
+      "ns": 8455400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 16,
+      "ns": 8501400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 17,
+      "ns": 7945900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 18,
+      "ns": 9335600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 1,
+      "repeat": 19,
+      "ns": 8595300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 0,
+      "ns": 10518100,
+      "app_client_cpu_ns": 31250000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 1,
+      "ns": 10873500,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 2,
+      "ns": 9920900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 3,
+      "ns": 10116000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 4,
+      "ns": 10951300,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 5,
+      "ns": 10336300,
+      "app_client_cpu_ns": 31250000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 6,
+      "ns": 11673700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 7,
+      "ns": 10768600,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 8,
+      "ns": 10236300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 9,
+      "ns": 10913200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 10,
+      "ns": 9291100,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 11,
+      "ns": 9378200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 12,
+      "ns": 11587300,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 13,
+      "ns": 9535600,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 14,
+      "ns": 10867400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 15,
+      "ns": 9817200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 16,
+      "ns": 10881900,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 17,
+      "ns": 11978100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 18,
+      "ns": 10826600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 10,
+      "repeat": 19,
+      "ns": 9673000,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 0,
+      "ns": 15687500,
+      "app_client_cpu_ns": 31250000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 1,
+      "ns": 11813500,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 2,
+      "ns": 11675900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 3,
+      "ns": 13500800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 4,
+      "ns": 12225100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 5,
+      "ns": 12171200,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 6,
+      "ns": 11256100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 7,
+      "ns": 12840100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 8,
+      "ns": 12473100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 9,
+      "ns": 13207600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 10,
+      "ns": 13219200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 11,
+      "ns": 12475700,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 12,
+      "ns": 11492400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 13,
+      "ns": 11034400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 14,
+      "ns": 11818600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 15,
+      "ns": 12426200,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 16,
+      "ns": 10996100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 17,
+      "ns": 12452600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 18,
+      "ns": 11190900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 10,
+      "repeat": 19,
+      "ns": 13872900,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 0,
+      "ns": 6442800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 1,
+      "ns": 7446900,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 2,
+      "ns": 6953200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 3,
+      "ns": 7987600,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 4,
+      "ns": 7566400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 5,
+      "ns": 7483800,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 6,
+      "ns": 8150800,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 7,
+      "ns": 6858800,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 8,
+      "ns": 6392000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 9,
+      "ns": 8859300,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 10,
+      "ns": 7930200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 11,
+      "ns": 7711500,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 12,
+      "ns": 8649900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 13,
+      "ns": 7479400,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 14,
+      "ns": 7318900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 15,
+      "ns": 8148400,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 16,
+      "ns": 7419700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 17,
+      "ns": 7647700,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 18,
+      "ns": 6596100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "transfers",
+      "size": 10,
+      "repeat": 19,
+      "ns": 7502400,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 147
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 0,
+      "ns": 7963200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 1,
+      "ns": 8764800,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 2,
+      "ns": 7964600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 3,
+      "ns": 8831700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 4,
+      "ns": 7009500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 5,
+      "ns": 8033300,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 6,
+      "ns": 8076300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 7,
+      "ns": 8836500,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 8,
+      "ns": 8339400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 9,
+      "ns": 9586600,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 10,
+      "ns": 8659500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 11,
+      "ns": 8693400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 12,
+      "ns": 8375700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 13,
+      "ns": 8797800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 14,
+      "ns": 9899700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 15,
+      "ns": 9897800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 16,
+      "ns": 9525300,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 17,
+      "ns": 9213000,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 18,
+      "ns": 9832600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "independence",
+      "size": 10,
+      "repeat": 19,
+      "ns": 7106900,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 529
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 0,
+      "ns": 670329900,
+      "app_client_cpu_ns": 500000000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 1,
+      "ns": 12252500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 2,
+      "ns": 14374700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 3,
+      "ns": 12877900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 4,
+      "ns": 13551000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 5,
+      "ns": 12365600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 6,
+      "ns": 13945700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 7,
+      "ns": 11914000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 8,
+      "ns": 13242800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 9,
+      "ns": 14058200,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 10,
+      "ns": 13610300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 11,
+      "ns": 12638800,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 12,
+      "ns": 12495600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 13,
+      "ns": 12693400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 14,
+      "ns": 11977400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 15,
+      "ns": 11590300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 16,
+      "ns": 9877300,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 17,
+      "ns": 9806500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 18,
+      "ns": 10771100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "topology",
+      "size": 10,
+      "repeat": 19,
+      "ns": 11747200,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 1060
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 0,
+      "ns": 8947300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 1,
+      "ns": 8385500,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 2,
+      "ns": 8170500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 3,
+      "ns": 12539000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 4,
+      "ns": 9170300,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 5,
+      "ns": 9293600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 6,
+      "ns": 8567000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 7,
+      "ns": 8251000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 8,
+      "ns": 8447800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 9,
+      "ns": 7954300,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 10,
+      "ns": 9019300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 11,
+      "ns": 8589400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 12,
+      "ns": 7866900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 13,
+      "ns": 8022000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 14,
+      "ns": 7871600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 15,
+      "ns": 7633400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 16,
+      "ns": 7494500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 17,
+      "ns": 8524600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 18,
+      "ns": 8827800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 10,
+      "repeat": 19,
+      "ns": 7719700,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 0,
+      "ns": 10599400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 1,
+      "ns": 10067100,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 2,
+      "ns": 10896400,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 3,
+      "ns": 10035000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 4,
+      "ns": 11378500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 5,
+      "ns": 10640400,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 6,
+      "ns": 9861000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 7,
+      "ns": 9740600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 8,
+      "ns": 10477600,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 9,
+      "ns": 10716000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 10,
+      "ns": 10748700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 11,
+      "ns": 10123800,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 12,
+      "ns": 9725700,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 13,
+      "ns": 10278600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 14,
+      "ns": 9576700,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 15,
+      "ns": 9916600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 16,
+      "ns": 9688200,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 17,
+      "ns": 11805900,
+      "app_client_cpu_ns": 31250000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 18,
+      "ns": 10762000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "verify",
+      "size": 100,
+      "repeat": 19,
+      "ns": 10311000,
+      "app_client_cpu_ns": 0,
+      "sql": 19,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 0,
+      "ns": 12929900,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 1,
+      "ns": 13406100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 2,
+      "ns": 14119200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 3,
+      "ns": 12318700,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 4,
+      "ns": 13995200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 5,
+      "ns": 14103500,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 6,
+      "ns": 13950400,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 7,
+      "ns": 12569100,
+      "app_client_cpu_ns": 31250000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 8,
+      "ns": 13341000,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 9,
+      "ns": 12999000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 10,
+      "ns": 13495600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 11,
+      "ns": 14305300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 12,
+      "ns": 14293300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 13,
+      "ns": 14126300,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 14,
+      "ns": 13427600,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 15,
+      "ns": 14919000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 16,
+      "ns": 13826800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 17,
+      "ns": 13988900,
+      "app_client_cpu_ns": 0,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 18,
+      "ns": 14025800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "audit",
+      "size": 100,
+      "repeat": 19,
+      "ns": 14469200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 23,
+      "bytes": 354
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 0,
+      "ns": 7871200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 1,
+      "ns": 7299800,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 2,
+      "ns": 6642800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 3,
+      "ns": 7549700,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 4,
+      "ns": 7320400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 5,
+      "ns": 6899300,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 6,
+      "ns": 6343100,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 7,
+      "ns": 6357500,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 8,
+      "ns": 6530300,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 9,
+      "ns": 6642900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 10,
+      "ns": 7934700,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 11,
+      "ns": 6648000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 12,
+      "ns": 6658200,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 13,
+      "ns": 7313000,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 14,
+      "ns": 6509000,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 15,
+      "ns": 6672700,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 16,
+      "ns": 6992300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 17,
+      "ns": 6716100,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 18,
+      "ns": 6351000,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "transfers",
+      "size": 100,
+      "repeat": 19,
+      "ns": 6660200,
+      "app_client_cpu_ns": 0,
+      "sql": 10,
+      "bytes": 1227
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 0,
+      "ns": 8664300,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 1,
+      "ns": 8380700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 2,
+      "ns": 9293900,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 3,
+      "ns": 8875600,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 4,
+      "ns": 9482800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 5,
+      "ns": 10507400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 6,
+      "ns": 8319700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 7,
+      "ns": 8606100,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 8,
+      "ns": 8193700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 9,
+      "ns": 8868500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 10,
+      "ns": 9738200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 11,
+      "ns": 8941900,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 12,
+      "ns": 9657600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 13,
+      "ns": 9939500,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 14,
+      "ns": 8239000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 15,
+      "ns": 8860700,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 16,
+      "ns": 8495900,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 17,
+      "ns": 9404200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 18,
+      "ns": 9533100,
+      "app_client_cpu_ns": 0,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "independence",
+      "size": 100,
+      "repeat": 19,
+      "ns": 9029000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 12,
+      "bytes": 2062
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 0,
+      "ns": 34075900,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 1,
+      "ns": 28170700,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 2,
+      "ns": 26430700,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 3,
+      "ns": 22711000,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 4,
+      "ns": 22987700,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 5,
+      "ns": 25659600,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 6,
+      "ns": 33744900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 7,
+      "ns": 23262500,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 8,
+      "ns": 30320000,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 9,
+      "ns": 22824900,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 10,
+      "ns": 23929300,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 11,
+      "ns": 22943100,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 12,
+      "ns": 29774900,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 13,
+      "ns": 32735500,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 14,
+      "ns": 30878500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 15,
+      "ns": 34771800,
+      "app_client_cpu_ns": 46875000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 16,
+      "ns": 23593400,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 17,
+      "ns": 23012200,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 18,
+      "ns": 23739800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "topology",
+      "size": 100,
+      "repeat": 19,
+      "ns": 23064600,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 5121
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 0,
+      "ns": 7869300,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 1,
+      "ns": 8084500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 2,
+      "ns": 7715000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 3,
+      "ns": 7924200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 4,
+      "ns": 8536100,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 5,
+      "ns": 7775700,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 6,
+      "ns": 7856000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 7,
+      "ns": 8681800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 8,
+      "ns": 8057500,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 9,
+      "ns": 7713800,
+      "app_client_cpu_ns": 31250000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 10,
+      "ns": 8520400,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 11,
+      "ns": 8052900,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 12,
+      "ns": 9566600,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 13,
+      "ns": 7960800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 14,
+      "ns": 9032700,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 15,
+      "ns": 8329200,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 16,
+      "ns": 7396900,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 17,
+      "ns": 7640500,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 18,
+      "ns": 7760000,
+      "app_client_cpu_ns": 0,
+      "sql": 14,
+      "bytes": 202
+    },
+    {
+      "product": "sync",
+      "size": 100,
+      "repeat": 19,
+      "ns": 7557800,
+      "app_client_cpu_ns": 15625000,
+      "sql": 14,
+      "bytes": 202
+    }
+  ]
+}

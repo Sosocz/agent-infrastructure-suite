@@ -1,0 +1,20 @@
+{
+  "snapshot_utc": "2026-12-17T16:55:17.219925+00:00",
+  "capabilities": 31,
+  "states": {
+    "implémenté": 12,
+    "partiel": 9,
+    "fusionné": 9,
+    "absent": 1
+  },
+  "sha256": {
+    "pyproject.toml": "ba5e05bebabb2f46f1e515abaac96e1bba11b4d1f2526a60a37c9958d180812f",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac",
+    "research/finalization/CAPABILITY-MATRIX.json": "d8f0c8df28a4ea7da798a4893947a58ab3d35d22b7d2cfa0699dc6f542ffc352",
+    "backend/core.py": "abe8d312b2dfd6e61d0872e3c7180ed2e30d71555e4fb94448e5ef3561e21770",
+    "backend/billing.py": "6cb78458e91db80975806f9d6bac8a91922ffab9f5bd505801670e1b404196d1",
+    "backend/modules/runtime.py": "9f7e1669024e7a364d7cbe5e9f57aab8e4ef205fd5b9f775947c644e39c0bd6f",
+    "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf",
+    "integrations/remote.py": "13fc073d1f213e6bd8efa26ddd12b94953f86920b12eb5100fc3acd33d1a8e2b"
+  }
+}

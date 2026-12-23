@@ -1,0 +1,422 @@
+{
+  "ortools": "9.14.6206",
+  "cases": [
+    {
+      "n": 8,
+      "agents": 2,
+      "deadline": 70,
+      "budget": 192,
+      "best_single_cost_finish": {
+        "times_ns": [
+          16400,
+          7800,
+          6600
+        ],
+        "results": [
+          [
+            105,
+            41
+          ],
+          [
+            105,
+            41
+          ],
+          [
+            105,
+            41
+          ]
+        ]
+      },
+      "earliest_finish": {
+        "times_ns": [
+          85800,
+          52300,
+          53600
+        ],
+        "results": [
+          {
+            "total_cost": 101,
+            "makespan": 21,
+            "feasible": true
+          },
+          {
+            "total_cost": 101,
+            "makespan": 21,
+            "feasible": true
+          },
+          {
+            "total_cost": 101,
+            "makespan": 21,
+            "feasible": true
+          }
+        ]
+      },
+      "cp_sat": {
+        "times_ns": [
+          421934400,
+          7071500,
+          7051700
+        ],
+        "results": [
+          {
+            "status": "optimal",
+            "total_cost": 56,
+            "makespan": 22,
+            "objective": 3998,
+            "objective_bound": 3998,
+            "relative_gap": 0.0,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "optimal",
+            "total_cost": 56,
+            "makespan": 22,
+            "objective": 3998,
+            "objective_bound": 3998,
+            "relative_gap": 0.0,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "optimal",
+            "total_cost": 56,
+            "makespan": 22,
+            "objective": 3998,
+            "objective_bound": 3998,
+            "relative_gap": 0.0,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 20,
+      "agents": 4,
+      "deadline": 50,
+      "budget": 480,
+      "best_single_cost_finish": {
+        "times_ns": [
+          56000,
+          25600,
+          25400
+        ],
+        "results": [
+          null,
+          null,
+          null
+        ]
+      },
+      "earliest_finish": {
+        "times_ns": [
+          166100,
+          135700,
+          148100
+        ],
+        "results": [
+          {
+            "total_cost": 330,
+            "makespan": 20,
+            "feasible": true
+          },
+          {
+            "total_cost": 330,
+            "makespan": 20,
+            "feasible": true
+          },
+          {
+            "total_cost": 330,
+            "makespan": 20,
+            "feasible": true
+          }
+        ]
+      },
+      "cp_sat": {
+        "times_ns": [
+          61966400,
+          50804400,
+          49713800
+        ],
+        "results": [
+          {
+            "status": "optimal",
+            "total_cost": 137,
+            "makespan": 46,
+            "objective": 7033,
+            "objective_bound": 7033,
+            "relative_gap": 0.0,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "optimal",
+            "total_cost": 137,
+            "makespan": 46,
+            "objective": 7033,
+            "objective_bound": 7033,
+            "relative_gap": 0.0,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "optimal",
+            "total_cost": 137,
+            "makespan": 46,
+            "objective": 7033,
+            "objective_bound": 7033,
+            "relative_gap": 0.0,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 48,
+      "agents": 6,
+      "deadline": 38,
+      "budget": 1152,
+      "best_single_cost_finish": {
+        "times_ns": [
+          82200,
+          73500,
+          71700
+        ],
+        "results": [
+          null,
+          null,
+          null
+        ]
+      },
+      "earliest_finish": {
+        "times_ns": [
+          389000,
+          347400,
+          390900
+        ],
+        "results": [
+          {
+            "total_cost": 786,
+            "makespan": 22,
+            "feasible": true
+          },
+          {
+            "total_cost": 786,
+            "makespan": 22,
+            "feasible": true
+          },
+          {
+            "total_cost": 786,
+            "makespan": 22,
+            "feasible": true
+          }
+        ]
+      },
+      "cp_sat": {
+        "times_ns": [
+          1021559500,
+          1013942100,
+          1019384500
+        ],
+        "results": [
+          {
+            "status": "feasible",
+            "total_cost": 410,
+            "makespan": 38,
+            "objective": 16028,
+            "objective_bound": 9922,
+            "relative_gap": 0.380958322934864,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "feasible",
+            "total_cost": 410,
+            "makespan": 38,
+            "objective": 16028,
+            "objective_bound": 9922,
+            "relative_gap": 0.380958322934864,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "feasible",
+            "total_cost": 414,
+            "makespan": 38,
+            "objective": 16184,
+            "objective_bound": 9922,
+            "relative_gap": 0.38692535837864556,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "n": 96,
+      "agents": 8,
+      "deadline": 36,
+      "budget": 2304,
+      "best_single_cost_finish": {
+        "times_ns": [
+          208800,
+          193100,
+          194600
+        ],
+        "results": [
+          null,
+          null,
+          null
+        ]
+      },
+      "earliest_finish": {
+        "times_ns": [
+          769900,
+          696300,
+          648300
+        ],
+        "results": [
+          {
+            "total_cost": 1497,
+            "makespan": 32,
+            "feasible": true
+          },
+          {
+            "total_cost": 1497,
+            "makespan": 32,
+            "feasible": true
+          },
+          {
+            "total_cost": 1497,
+            "makespan": 32,
+            "feasible": true
+          }
+        ]
+      },
+      "cp_sat": {
+        "times_ns": [
+          1037464200,
+          1030257700,
+          1030733400
+        ],
+        "results": [
+          {
+            "status": "unknown",
+            "total_cost": null,
+            "makespan": null,
+            "objective": null,
+            "objective_bound": null,
+            "relative_gap": null,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "unknown",
+            "total_cost": null,
+            "makespan": null,
+            "objective": null,
+            "objective_bound": null,
+            "relative_gap": null,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          },
+          {
+            "status": "unknown",
+            "total_cost": null,
+            "makespan": null,
+            "objective": null,
+            "objective_bound": null,
+            "relative_gap": null,
+            "probabilities": null,
+            "assumptions": {
+              "durations": "declared",
+              "costs": "declared_estimates",
+              "constraints": "deterministic",
+              "objective": "min_cost_then_makespan",
+              "agent_capacity": 1,
+              "preemption": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

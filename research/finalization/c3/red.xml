@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="12" failures="2" skipped="0" tests="14" time="1.709" timestamp="2026-12-16T18:47:18.417079+01:00" hostname="DESKTOP-3SMVE3K"><testcase classname="tests.api.test_transfer_resume" name="test_only_consumed_bytes_reach_executor" time="0.425"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_independent_branch[unobserved]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_independent_branch[hidden]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_independent_branch[extra_input]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_independent_branch[external]" time="0.005"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_independent_branch[changed]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_independent_branch[unknown]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_revoked_at_handoff[revision]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_revoked_at_handoff[policy]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_revoked_at_handoff[allowed]" time="0.005"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_revoked_at_handoff[trace]" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_transfer_resume" name="test_unsupported_archive_and_missing_pin" time="0.006"><error message="failed on setup with &quot;ModuleNotFoundError: No module named 'integrations.transfer.resume'&quot;">tests\api\test_transfer_resume.py:16: in job
+    from integrations.transfer.resume import run_index, resume
+E   ModuleNotFoundError: No module named 'integrations.transfer.resume'</error></testcase><testcase classname="tests.api.test_agent_team_continuity" name="test_delayed_receipt_cannot_downgrade_local_epoch" time="0.541"><failure message="AssertionError: assert {'doc': 1} == {'doc': 2}&#10;  &#10;  Differing items:&#10;  {'doc': 1} != {'doc': 2}&#10;  Use -v to get more diff">tests\api\test_agent_team_continuity.py:19: in test_delayed_receipt_cannot_downgrade_local_epoch
+    assert worker._held=={"doc":2}
+E   AssertionError: assert {'doc': 1} == {'doc': 2}
+E     
+E     Differing items:
+E     {'doc': 1} != {'doc': 2}
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.api.test_agent_team_continuity" name="test_junction_alias_and_hook" time="0.382"><failure message="Failed: DID NOT RAISE TeamError">tests\api\test_agent_team_continuity.py:34: in test_junction_alias_and_hook
+    with pytest.raises(TeamError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE TeamError</failure></testcase></testsuite></testsuites>

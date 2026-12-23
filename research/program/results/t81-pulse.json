@@ -1,0 +1,317 @@
+{
+  "alpha": 0.05,
+  "seed": 78,
+  "grid_points": 512,
+  "coverage_n1000_2000_sequences_every_look": {
+    "0.5": {
+      "anytime_miss_rate": 0.019,
+      "clopper_pearson_peeking_miss_rate": 0.416
+    },
+    "0.9": {
+      "anytime_miss_rate": 0.013,
+      "clopper_pearson_peeking_miss_rate": 0.316
+    },
+    "0.99": {
+      "anytime_miss_rate": 0.016,
+      "clopper_pearson_peeking_miss_rate": 0.1805
+    }
+  },
+  "widths": [
+    {
+      "n": 10,
+      "successes": 5,
+      "anytime_ppm": [
+        100379,
+        899621
+      ],
+      "clopper_pearson_ppm": [
+        187086,
+        812914
+      ],
+      "ratio": 1.277
+    },
+    {
+      "n": 10,
+      "successes": 9,
+      "anytime_ppm": [
+        419087,
+        999768
+      ],
+      "clopper_pearson_ppm": [
+        554983,
+        997472
+      ],
+      "ratio": 1.312
+    },
+    {
+      "n": 10,
+      "successes": 10,
+      "anytime_ppm": [
+        581241,
+        1000000
+      ],
+      "clopper_pearson_ppm": [
+        691502,
+        1000000
+      ],
+      "ratio": 1.357
+    },
+    {
+      "n": 30,
+      "successes": 15,
+      "anytime_ppm": [
+        220418,
+        779582
+      ],
+      "clopper_pearson_ppm": [
+        312970,
+        687030
+      ],
+      "ratio": 1.495
+    },
+    {
+      "n": 30,
+      "successes": 27,
+      "anytime_ppm": [
+        632059,
+        993731
+      ],
+      "clopper_pearson_ppm": [
+        734711,
+        978883
+      ],
+      "ratio": 1.481
+    },
+    {
+      "n": 30,
+      "successes": 30,
+      "anytime_ppm": [
+        819644,
+        1000000
+      ],
+      "clopper_pearson_ppm": [
+        884296,
+        1000000
+      ],
+      "ratio": 1.559
+    },
+    {
+      "n": 100,
+      "successes": 50,
+      "anytime_ppm": [
+        328993,
+        671007
+      ],
+      "clopper_pearson_ppm": [
+        398321,
+        601679
+      ],
+      "ratio": 1.682
+    },
+    {
+      "n": 100,
+      "successes": 90,
+      "anytime_ppm": [
+        763138,
+        973528
+      ],
+      "clopper_pearson_ppm": [
+        823777,
+        950996
+      ],
+      "ratio": 1.654
+    },
+    {
+      "n": 100,
+      "successes": 99,
+      "anytime_ppm": [
+        908835,
+        999993
+      ],
+      "clopper_pearson_ppm": [
+        945540,
+        999747
+      ],
+      "ratio": 1.682
+    },
+    {
+      "n": 300,
+      "successes": 150,
+      "anytime_ppm": [
+        394983,
+        605017
+      ],
+      "clopper_pearson_ppm": [
+        441997,
+        558003
+      ],
+      "ratio": 1.811
+    },
+    {
+      "n": 300,
+      "successes": 270,
+      "anytime_ppm": [
+        824590,
+        951751
+      ],
+      "clopper_pearson_ppm": [
+        860326,
+        931509
+      ],
+      "ratio": 1.786
+    },
+    {
+      "n": 300,
+      "successes": 297,
+      "anytime_ppm": [
+        952553,
+        999599
+      ],
+      "clopper_pearson_ppm": [
+        971055,
+        997933
+      ],
+      "ratio": 1.75
+    },
+    {
+      "n": 1000,
+      "successes": 500,
+      "anytime_ppm": [
+        439523,
+        560477
+      ],
+      "clopper_pearson_ppm": [
+        468549,
+        531451
+      ],
+      "ratio": 1.923
+    },
+    {
+      "n": 1000,
+      "successes": 900,
+      "anytime_ppm": [
+        859699,
+        932485
+      ],
+      "clopper_pearson_ppm": [
+        879712,
+        917895
+      ],
+      "ratio": 1.906
+    },
+    {
+      "n": 1000,
+      "successes": 990,
+      "anytime_ppm": [
+        972756,
+        997801
+      ],
+      "clopper_pearson_ppm": [
+        981686,
+        995195
+      ],
+      "ratio": 1.854
+    },
+    {
+      "n": 3000,
+      "successes": 1500,
+      "anytime_ppm": [
+        463720,
+        536280
+      ],
+      "clopper_pearson_ppm": [
+        481948,
+        518052
+      ],
+      "ratio": 2.01
+    },
+    {
+      "n": 3000,
+      "successes": 2700,
+      "anytime_ppm": [
+        876804,
+        920386
+      ],
+      "clopper_pearson_ppm": [
+        888704,
+        910508
+      ],
+      "ratio": 1.999
+    },
+    {
+      "n": 3000,
+      "successes": 2970,
+      "anytime_ppm": [
+        980964,
+        995612
+      ],
+      "clopper_pearson_ppm": [
+        985754,
+        993244
+      ],
+      "ratio": 1.956
+    },
+    {
+      "n": 10000,
+      "successes": 5000,
+      "anytime_ppm": [
+        479369,
+        520631
+      ],
+      "clopper_pearson_ppm": [
+        490151,
+        509849
+      ],
+      "ratio": 2.095
+    },
+    {
+      "n": 10000,
+      "successes": 9000,
+      "anytime_ppm": [
+        887163,
+        911929
+      ],
+      "clopper_pearson_ppm": [
+        893953,
+        905813
+      ],
+      "ratio": 2.088
+    },
+    {
+      "n": 10000,
+      "successes": 9900,
+      "anytime_ppm": [
+        985320,
+        993570
+      ],
+      "clopper_pearson_ppm": [
+        987850,
+        991857
+      ],
+      "ratio": 2.059
+    }
+  ],
+  "drift": {
+    "sequences": 300,
+    "horizon": 2000,
+    "false_alarm_rate_stationary": 0.01,
+    "alarms_before_change": 4,
+    "detected_after_change": 296,
+    "median_delay": 111,
+    "p90_delay": 211
+  },
+  "drift_to_0.90_measured_only": {
+    "sequences": 100,
+    "horizon": 2000,
+    "false_alarm_rate_stationary": 0.01,
+    "alarms_before_change": 1,
+    "detected_after_change": 99,
+    "median_delay": 338,
+    "p90_delay": 601
+  },
+  "verdicts": {
+    "H1": true,
+    "H2": true,
+    "H3": true
+  }
+}

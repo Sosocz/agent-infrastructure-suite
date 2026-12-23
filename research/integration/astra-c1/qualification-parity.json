@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "qualification",
+    "case": "improves",
+    "decision": "QUALIFIED",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "a7b8a7c8d66635cd60f92c6719ed677726475468294f3d46ec1ddc5dd0b01c1d"
+  },
+  {
+    "mode": "qualification",
+    "case": "tradeoff",
+    "decision": "INSUFFICIENT",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "7eb53d2a45c2759c10df5049ee5f3b49479bd22c597d8e576d1a376ee5e8c7cb"
+  },
+  {
+    "mode": "qualification",
+    "case": "critical_fail",
+    "decision": "BLOCK_CRITICAL",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "d935d463cd1b97fccf7c889242413b24af2d0e66f7a45bb7c117995f6ac81440"
+  },
+  {
+    "mode": "qualification",
+    "case": "missing",
+    "decision": "HOLD_UNRESOLVED",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "d0e34dd0cf5c134d29145c5328d94a490bd3568d6c07691eee7910e89a315293"
+  },
+  {
+    "mode": "qualification",
+    "case": "same_quality",
+    "decision": "INSUFFICIENT",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "ed538c1d043d8c6e3eb667d93d66b8f4ec15597c158eb4b8f69a0cdbf7fd0c02"
+  },
+  {
+    "mode": "canary",
+    "case": "deteriorates",
+    "decision": "HALT_STATISTICAL",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "6b71d7bb57142d6c6f328d66f3163317018a7038b00645cbc28a977125341900"
+  },
+  {
+    "mode": "canary",
+    "case": "stable",
+    "decision": "MONITORING",
+    "pairs": 80,
+    "exact_reference_match": true,
+    "report_sha256": "93f63481a62995f5ed19759d1da1c1a23012721e32ffa4a8f048d26d0d98b517"
+  }
+]

@@ -1,0 +1,25 @@
+OK   landing offers the live mission
+OK   catalog lists 8 modules
+OK   public pages 200
+OK   anonymous console redirects to login
+OK   overview shows org and usage
+OK   missions list
+OK   missions badges
+OK   mission detail rejected
+OK   mission detail costs
+OK   mission exhaustive label
+OK   statistical panel
+OK   failures list
+OK   dataset detail
+OK   knowledge detail
+OK   keys listed without secrets
+OK   members
+OK   billing
+OK   unknown product 404
+OK   forged org cookie reads nothing
+OK   other org sees nothing
+OK   console write needs explicit header
+OK   console manager action allowed
+OK   console cannot forge agent/observer events
+OK   console write refused for non-member
+OK   no secret in HTML

@@ -1,0 +1,27 @@
+sha256:eed564fda5ad0aa44e6df637a170edf322bd16c12e7037777ee072e20d82a17d
+aarch64
+                        )
+                    )
+                    for _ in range(40)
+                ]
+                await asyncio.sleep(1)
+                held = engine.pool.checkedout()
+                other = await asyncio.wait_for(client.get("/v1/ready"), 5)
+                go.set()
+                return held, other, await asyncio.gather(*uploads)
+    
+        held, other, done = asyncio.run(scenario())
+>       assert held == 0 and other.status_code == 200
+E       assert (15 == 0)
+
+tests/api/test_hostile_input.py:129: AssertionError
+=============================== warnings summary ===============================
+tests/independent/test_analysis_v6.py::test_zero_cost_precedence_and_replay
+tests/independent/test_analysis_v6.py::test_zero_cost_precedence_and_replay
+  <frozen importlib._bootstrap>:488: DeprecationWarning: Bitwise inversion '~' on bool is deprecated and will be removed in Python 3.16. This returns the bitwise inversion of the underlying int object and is usually not what you expect from negating a bool. Use the 'not' operator for boolean negation or ~int(x) if you really want the bitwise inversion of the underlying int.
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/independent/test_account_interop.py::test_python_node_membership_and_session_revocation
+FAILED tests/api/test_hostile_input.py::test_slow_streams_hold_no_database_connection
+====== 2 failed, 481 passed, 19 skipped, 2 warnings in 932.02s (0:15:32) =======

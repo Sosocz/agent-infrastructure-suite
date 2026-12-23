@@ -1,0 +1,434 @@
+{
+  "phase": "T88 working tree, archived and qualified baseline T85",
+  "resume": {
+    "claude": [
+      "Flow v2 protocol and independent integration review",
+      "Latent interoperability v3 and transferable capability evidence"
+    ],
+    "codex2": [
+      "Concurrent Flow v2 linearizability and transaction review",
+      "Independent review of Pulse interval and drift assumptions"
+    ],
+    "codex3": [
+      "Attention isolation and runtime review",
+      "Flow v2 PostgreSQL capacity, queueing and partition measurements"
+    ],
+    "codex1": [
+      "Consolidate T79 and preserve T78 upgrade path",
+      "Publishable contracts for partial concepts and qualify clients on real server"
+    ]
+  },
+  "concepts": {
+    "14": {
+      "status": "prototype",
+      "scope": "Persisted attention budget, prioritized delivery, truthful Sync event origin and transactional batch drain",
+      "interfaces": [
+        "POST /v1/sync/attention/policy",
+        "POST /v1/sync/attention",
+        "POST /v1/sync/attention/drain",
+        "POST /v1/sync/attention/from-preview",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/api/test_attention.py"
+      ],
+      "evidence": [
+        "research/program/results/t78-perf.json"
+      ],
+      "limits": [
+        "Opt-in channel",
+        "Fixed-window boundaries and starvation under sustained higher-priority arrivals",
+        "No automatic approval or dependency grouping"
+      ]
+    },
+    "15": {
+      "status": "prototype",
+      "scope": "Tenant-local Signal-backed cache with batched revalidation of client-supplied digest against active publisher and facts",
+      "interfaces": [
+        "POST /v1/audit/cache",
+        "GET /v1/audit/cache/{id}",
+        "POST /v1/audit/cache/check",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/api/test_t82_cache.py"
+      ],
+      "evidence": [
+        "research/program/results/t82-cache.json",
+        "docs/T82-C1.md"
+      ],
+      "limits": [
+        "No geographic replication",
+        "Validates stored receipts and current Signal evidence, with local hashing by caller",
+        "256 KiB payload cap"
+      ]
+    },
+    "16": {
+      "status": "prototype",
+      "scope": "Flow v2 normalized per-flow state, epoch fencing, lazy v1 migration, budget conservation and parallel disjoint effects",
+      "interfaces": [
+        "POST /v1/sync/flows",
+        "POST /v1/sync/flows/{tree}/ops",
+        "GET /v1/sync/flows/{tree}",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/test_flow_kernel.py",
+        "tests/api/test_flow_api.py",
+        "tests/api/test_t82_typescript.py",
+        "tests/independent/test_flow_v2_history.py",
+        "tests/independent/test_flow_v2_migration.py"
+      ],
+      "evidence": [
+        "docs/flow-kernel.md",
+        "docs/T79-STATUS.md",
+        "research/validation/c2-flow-v2.md",
+        "research/program/results/t82-flow-v2-perf.json"
+      ],
+      "limits": [
+        "Logical control on one authoritative PostgreSQL database",
+        "No worker execution or OS sandbox",
+        "Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow"
+      ]
+    },
+    "17": {
+      "status": "prototype",
+      "scope": "Flow v2 normalized per-flow state, epoch fencing, lazy v1 migration, budget conservation and parallel disjoint effects",
+      "interfaces": [
+        "POST /v1/sync/flows",
+        "POST /v1/sync/flows/{tree}/ops",
+        "GET /v1/sync/flows/{tree}",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/test_flow_kernel.py",
+        "tests/api/test_flow_api.py",
+        "tests/api/test_t82_typescript.py",
+        "tests/independent/test_flow_v2_history.py",
+        "tests/independent/test_flow_v2_migration.py"
+      ],
+      "evidence": [
+        "docs/flow-kernel.md",
+        "docs/T79-STATUS.md",
+        "research/validation/c2-flow-v2.md",
+        "research/program/results/t82-flow-v2-perf.json"
+      ],
+      "limits": [
+        "Logical control on one authoritative PostgreSQL database",
+        "No worker execution or OS sandbox",
+        "Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow"
+      ]
+    },
+    "20": {
+      "status": "prototype",
+      "scope": "Consented top trading cycles atomically transfer live Sync leases with incremented epochs and unchanged expirations",
+      "interfaces": [
+        "POST /v1/sync/exchanges/{workspace}/offers",
+        "POST /v1/sync/exchanges/{workspace}/offers/{offer_id}/withdraw",
+        "GET /v1/sync/exchanges/{workspace}",
+        "POST /v1/sync/exchanges/{workspace}/{cycle}/accept",
+        "GET /v1/sync/exchanges/{workspace}/{cycle}",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/test_exchange_engine.py",
+        "tests/api/test_exchange.py",
+        "tests/api/test_t82_typescript.py"
+      ],
+      "evidence": [
+        "research/program/results/t79-perf.json",
+        "docs/T80-C1.md",
+        "research/program/results/t80-indexed.json"
+      ],
+      "limits": [
+        "One indivisible active lease per participating agent; strict submitted preferences",
+        "Single tenant workspace and database",
+        "No payment, guarantee of participation or market clearing"
+      ]
+    },
+    "21": {
+      "status": "prototype",
+      "scope": "Explicit manager grant for one Preview verdict under Flow holder, scope, epoch and expiry",
+      "interfaces": [
+        "POST /v1/sync/preview-grants",
+        "POST /v1/sync/preview-grants/{grant_id}/use",
+        "POST /v1/sync/preview-grants/{grant_id}/withdraw",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/api/test_t79_client.py"
+      ],
+      "evidence": [],
+      "limits": [
+        "One read-only verdict, no permission to execute",
+        "No general adaptive autonomy policy"
+      ]
+    },
+    "22": {
+      "status": "not_demonstrated",
+      "scope": "Frozen file-grouped MiniLM, Qwen3 and quantized Gemma experiments",
+      "interfaces": [
+        "research/program/latent_hetero_v2.py"
+      ],
+      "tests": [],
+      "evidence": [
+        "research/program/results/t81-latent-v2.json",
+        "docs/T81-C1.md",
+        "research/program/latent-v3.md",
+        "research/program/results/t82-latent-v3.json",
+        "research/program/results/t82-latent-v3-posthoc.json"
+      ],
+      "limits": [
+        "Latent message did not beat the stronger of text and sending the answer in any of six directed pairs",
+        "One frozen four-class task, quantized Gemma and no behavioral transfer evidence"
+      ]
+    },
+    "04": {
+      "status": "delivered",
+      "scope": "Persistent Preview, escalations and one-use read-only grants tied to Flow holder and epoch",
+      "interfaces": [
+        "POST /v1/audit/preview",
+        "GET /v1/audit/preview/{id}",
+        "POST /v1/sync/attention/from-preview",
+        "POST /v1/sync/preview-grants",
+        "POST /v1/sync/preview-grants/{grant_id}/use",
+        "POST /v1/sync/preview-grants/{grant_id}/withdraw",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/api/test_preview_api.py",
+        "tests/api/test_t79_client.py"
+      ],
+      "evidence": [
+        "research/program/results/t77-preview-perf.json"
+      ],
+      "limits": [
+        "Declared dependencies and scenarios only",
+        "Grants disclose a state and confer no authority to execute",
+        "External provider dry-run parity pending"
+      ]
+    },
+    "pulse": {
+      "status": "delivered",
+      "scope": "Prospective trials, revocable pooling and sequential read-only monitor for fixed cells, plus prequential forecasts, finite adaptive tests, stratified allocation and collective advice",
+      "interfaces": [
+        "POST /v1/audit/pulse/trials",
+        "GET /v1/audit/pulse/trials/{trial_id}/evaluation",
+        "GET /v1/audit/pulse/trials/{trial_id}/monitor",
+        "POST /v1/audit/pulse/trials/{trial_id}/pool",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK",
+        "POST /v1/audit/allocation",
+        "GET /v1/audit/allocation/{id}",
+        "POST /v1/audit/prediction",
+        "GET /v1/audit/prediction/{id}",
+        "POST /v1/audit/adaptive-test",
+        "GET /v1/audit/adaptive-test/{id}",
+        "POST /v1/audit/collective-advice",
+        "GET /v1/audit/collective-advice/{id}"
+      ],
+      "tests": [
+        "tests/api/test_t77_pulse_trial.py",
+        "tests/api/test_t77_pool.py",
+        "tests/api/test_t81_pulse.py",
+        "tests/test_pulse_anytime.py",
+        "tests/independent/test_allocation.py",
+        "tests/api/test_allocation_api.py",
+        "tests/api/test_pulse_prediction_api.py",
+        "tests/api/test_psychometrics_api.py",
+        "tests/api/test_pulse_collective_api.py",
+        "tests/api/test_t86_sdk.py"
+      ],
+      "evidence": [
+        "research/program/results/t81-pulse.json",
+        "docs/T81-C1.md",
+        "docs/T85-C1.md",
+        "research/program/results/t82-pulse-grid.json",
+        "research/program/results/allocation-t85.json",
+        "docs/T86-C1.md",
+        "research/program/results/pulse-prediction-t86.json",
+        "research/program/results/psychometrics-t87.json",
+        "research/program/results/t86-collective.json"
+      ],
+      "limits": [
+        "Sequential bounds require precommitted cells and conditional-mean assumptions",
+        "Synthetic calibration, no provider-wide reliability claim",
+        "Monitor recommends; it confers no authority",
+        "Stratified allocation uses declared costs, capacities and variance upper bounds; bounded results carry a gap",
+        "Forecasts, model-based plans, and collective point estimates never count as verified Pulse outcomes; group dependence can bias them"
+      ]
+    },
+    "13": {
+      "status": "prototype",
+      "scope": "Workspace-local identity and capability discovery over live, explicit Sync reservations",
+      "interfaces": [
+        "GET /v1/sync/{workspace}/resolve/{name}",
+        "POST /v1/sync/{workspace}/capabilities",
+        "GET /v1/sync/{workspace}/capabilities/{capability}",
+        "POST /v1/sync/{workspace}/reservation-flow",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "tests": [
+        "tests/api/test_discovery.py",
+        "tests/api/test_t83_registry.py",
+        "tests/api/test_reservation_flow.py",
+        "tests/api/test_t82_typescript.py"
+      ],
+      "evidence": [
+        "docs/T83-C1.md",
+        "research/program/results/t83-reservation-flow-perf.json"
+      ],
+      "limits": [
+        "Provider-declared capacity, exact-name and version matching",
+        "Workspace only; no federation or execution authority",
+        "Read-only reservation projection has no mutable Flow state"
+      ]
+    },
+    "08": {
+      "status": "prototype",
+      "scope": "A manager with Audit and Sync can explicitly request the initial observation in a stored joint-law or adaptive item plan",
+      "interfaces": [
+        "POST /v1/audit/observation-plan",
+        "GET /v1/audit/observation-plan/{id}",
+        "POST /v1/sync/observations",
+        "GET /v1/sync/observations/{id}",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK"
+      ],
+      "tests": [
+        "tests/api/test_observation_requests.py",
+        "tests/independent/test_observation.py"
+      ],
+      "evidence": [
+        "docs/T84-C1.md",
+        "research/program/results/t84-observation-plan-perf.json"
+      ],
+      "limits": [
+        "Declared finite model and first observation only",
+        "No dispatch, purchase or verification of a submitted value"
+      ]
+    },
+    "12": {
+      "scope": "One-bit local observation over Signal and cache, with durable replay after interrupted delivery",
+      "interfaces": [
+        "Python SDK ais_client.private_observation",
+        "Existing Signal and cache REST/MCP routes"
+      ],
+      "tests": [
+        "tests/api/test_private_observation.py"
+      ],
+      "evidence": [],
+      "status": "prototype",
+      "limits": [
+        "Trusted host and deliberate one-bit disclosure",
+        "No differential privacy or arbitrary secure computation"
+      ]
+    },
+    "10": {
+      "status": "prototype",
+      "scope": "Source and compact exact integer DAG receipts; compact packets and aliases replay on the existing endpoint",
+      "interfaces": [
+        "POST /v1/audit/computation",
+        "GET /v1/audit/computation/{id}",
+        "POST /v1/audit/compact-computation",
+        "GET /v1/audit/compact-computation/{id}",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "evidence": [
+        "research/program/results/computation-t77.json",
+        "docs/T86-C1.md",
+        "research/program/results/computation-t88.json"
+      ],
+      "limits": [
+        "Declared typed integer arithmetic",
+        "Compression depends on duplicate expressions",
+        "Outputs-only memoization is faster when proof and replay are unnecessary"
+      ],
+      "tests": [
+        "tests/independent/test_computation.py",
+        "tests/api/test_computation_compact_api.py",
+        "tests/api/test_t86_sdk.py"
+      ]
+    },
+    "11": {
+      "status": "prototype",
+      "scope": "Source and compact exact integer DAG receipts; compact packets and aliases replay on the existing endpoint",
+      "interfaces": [
+        "POST /v1/audit/computation",
+        "GET /v1/audit/computation/{id}",
+        "POST /v1/audit/compact-computation",
+        "GET /v1/audit/compact-computation/{id}",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "evidence": [
+        "research/program/results/computation-t77.json",
+        "docs/T86-C1.md",
+        "research/program/results/computation-t88.json"
+      ],
+      "limits": [
+        "Declared typed integer arithmetic",
+        "Compression depends on duplicate expressions",
+        "Outputs-only memoization is faster when proof and replay are unnecessary"
+      ],
+      "tests": [
+        "tests/independent/test_computation.py",
+        "tests/api/test_computation_compact_api.py",
+        "tests/api/test_t86_sdk.py"
+      ]
+    }
+  },
+  "capabilities": {
+    "24": {
+      "scope": "Consented atomic reassignment of Sync lease",
+      "limit": "Fixed existing leases and workspace",
+      "route": "/v1/sync/exchanges/{workspace}/{cycle}/accept"
+    },
+    "26": {
+      "scope": "Flow-fenced Preview read grant consumed once",
+      "limit": "Read-only declared state",
+      "route": "/v1/sync/preview-grants/{grant_id}/use"
+    },
+    "27": {
+      "scope": "Sequential Pulse monitor with unknowns and frozen attachment order",
+      "limit": "Conditional-mean and precommitment assumptions",
+      "route": "/v1/audit/pulse/trials/{trial_id}/monitor"
+    },
+    "30": {
+      "scope": "Atomic prioritized delivery into the durable Sync inbox",
+      "limit": "Opt-in fixed window",
+      "route": "/v1/sync/attention/drain"
+    },
+    "19": {
+      "scope": "Prequential KT prediction mixing global, contextual and rolling experts",
+      "limit": "Declared histories and descriptive calibration, no production guarantee",
+      "route": "/v1/audit/prediction"
+    },
+    "25": {
+      "scope": "Integer sample allocation and finite path-budget adaptive planning",
+      "limit": "Declared costs and variance assumptions; no purchase",
+      "route": "/v1/audit/adaptive-test"
+    }
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "cp_sat_first": [
+    {
+      "bound": 280,
+      "index": 0,
+      "objective": 287,
+      "status": "feasible",
+      "true_optimum": 284
+    },
+    {
+      "bound": 220,
+      "index": 1,
+      "objective": 227,
+      "status": "feasible",
+      "true_optimum": 224
+    },
+    {
+      "bound": 126,
+      "index": 2,
+      "objective": 131,
+      "status": "feasible",
+      "true_optimum": 131
+    },
+    {
+      "bound": 235,
+      "index": 3,
+      "objective": 236,
+      "status": "feasible",
+      "true_optimum": 236
+    },
+    {
+      "bound": 236,
+      "index": 4,
+      "objective": 239,
+      "status": "feasible",
+      "true_optimum": 239
+    },
+    {
+      "bound": 151,
+      "index": 5,
+      "objective": 154,
+      "status": "feasible",
+      "true_optimum": 153
+    },
+    {
+      "bound": 283,
+      "index": 6,
+      "objective": 286,
+      "status": "feasible",
+      "true_optimum": 284
+    },
+    {
+      "bound": 200,
+      "index": 7,
+      "objective": 202,
+      "status": "feasible",
+      "true_optimum": 202
+    },
+    {
+      "bound": 127,
+      "index": 8,
+      "objective": 129,
+      "status": "feasible",
+      "true_optimum": 129
+    },
+    {
+      "bound": 137,
+      "index": 9,
+      "objective": 139,
+      "status": "feasible",
+      "true_optimum": 139
+    },
+    {
+      "bound": 225,
+      "index": 10,
+      "objective": 226,
+      "status": "feasible",
+      "true_optimum": 226
+    },
+    {
+      "bound": 100,
+      "index": 11,
+      "objective": 104,
+      "status": "feasible",
+      "true_optimum": 104
+    },
+    {
+      "bound": 270,
+      "index": 12,
+      "objective": 274,
+      "status": "feasible",
+      "true_optimum": 274
+    },
+    {
+      "bound": 142,
+      "index": 13,
+      "objective": 155,
+      "status": "feasible",
+      "true_optimum": 155
+    },
+    {
+      "bound": 270,
+      "index": 14,
+      "objective": 274,
+      "status": "feasible",
+      "true_optimum": 273
+    },
+    {
+      "bound": 103,
+      "index": 15,
+      "objective": 105,
+      "status": "feasible",
+      "true_optimum": 105
+    },
+    {
+      "bound": 317,
+      "index": 16,
+      "objective": 323,
+      "status": "feasible",
+      "true_optimum": 323
+    },
+    {
+      "bound": 261,
+      "index": 17,
+      "objective": 323,
+      "status": "feasible",
+      "true_optimum": 274
+    },
+    {
+      "bound": 245,
+      "index": 18,
+      "objective": 296,
+      "status": "feasible",
+      "true_optimum": 273
+    },
+    {
+      "bound": 88,
+      "index": 19,
+      "objective": 91,
+      "status": "feasible",
+      "true_optimum": 91
+    },
+    {
+      "bound": 101,
+      "index": 20,
+      "objective": 143,
+      "status": "feasible",
+      "true_optimum": 142
+    },
+    {
+      "bound": 40,
+      "index": 21,
+      "objective": 45,
+      "status": "feasible",
+      "true_optimum": 42
+    },
+    {
+      "bound": 161,
+      "index": 22,
+      "objective": 165,
+      "status": "feasible",
+      "true_optimum": 165
+    },
+    {
+      "bound": 142,
+      "index": 23,
+      "objective": 142,
+      "status": "optimal",
+      "true_optimum": 142
+    },
+    {
+      "bound": 128,
+      "index": 24,
+      "objective": 128,
+      "status": "optimal",
+      "true_optimum": 128
+    },
+    {
+      "bound": 113,
+      "index": 25,
+      "objective": 115,
+      "status": "feasible",
+      "true_optimum": 115
+    },
+    {
+      "bound": 67,
+      "index": 26,
+      "objective": 119,
+      "status": "feasible",
+      "true_optimum": 94
+    },
+    {
+      "bound": 130,
+      "index": 27,
+      "objective": 130,
+      "status": "optimal",
+      "true_optimum": 130
+    },
+    {
+      "bound": 138,
+      "index": 28,
+      "objective": 143,
+      "status": "feasible",
+      "true_optimum": 143
+    },
+    {
+      "bound": 224,
+      "index": 29,
+      "objective": 225,
+      "status": "feasible",
+      "true_optimum": 225
+    },
+    {
+      "bound": 197,
+      "index": 30,
+      "objective": 202,
+      "status": "feasible",
+      "true_optimum": 200
+    },
+    {
+      "bound": 293,
+      "index": 31,
+      "objective": 295,
+      "status": "feasible",
+      "true_optimum": 294
+    },
+    {
+      "bound": 113,
+      "index": 32,
+      "objective": 117,
+      "status": "feasible",
+      "true_optimum": 117
+    },
+    {
+      "bound": 175,
+      "index": 33,
+      "objective": 179,
+      "status": "feasible",
+      "true_optimum": 179
+    },
+    {
+      "bound": 198,
+      "index": 34,
+      "objective": 198,
+      "status": "optimal",
+      "true_optimum": 198
+    },
+    {
+      "bound": 198,
+      "index": 35,
+      "objective": 202,
+      "status": "feasible",
+      "true_optimum": 202
+    },
+    {
+      "bound": 219,
+      "index": 36,
+      "objective": 224,
+      "status": "feasible",
+      "true_optimum": 224
+    },
+    {
+      "bound": 319,
+      "index": 37,
+      "objective": 322,
+      "status": "feasible",
+      "true_optimum": 322
+    },
+    {
+      "bound": 196,
+      "index": 38,
+      "objective": 202,
+      "status": "feasible",
+      "true_optimum": 202
+    },
+    {
+      "bound": 199,
+      "index": 39,
+      "objective": 203,
+      "status": "feasible",
+      "true_optimum": 203
+    }
+  ],
+  "dsse": {
+    "legacy_envelope_sha256": {
+      "1": "c192b287cf89d5fdc84ef740328c437a077b2190d45b2c2428bcde3745ae7194",
+      "2": "7b4dc31b5a34e4208cc9338d53718678448786a33bc5193741e7972e07333ae7",
+      "3": "7b6cbf6b81e3829b0f98d5e636c20f1744897a3557495e59aa44e99a5df98e07",
+      "4": "2b3a5da02bd2fed13a3c498513850e0ec40e71bb662ebdc6edbaf35981abf78b"
+    },
+    "signed_inconsistencies": 29,
+    "v5_states": {
+      "certified": 1,
+      "continue": 62,
+      "proved": 12,
+      "refuted": 153
+    }
+  },
+  "stratified": [
+    {
+      "groups": [
+        [
+          "abcd",
+          1,
+          "0.18"
+        ],
+        [
+          "ef",
+          0,
+          "0.02"
+        ]
+      ],
+      "minimum": "0.8",
+      "paths": 10800,
+      "prefixes": {
+        "certified": 480,
+        "continue": 33288,
+        "proved": 2040,
+        "refuted": 39792
+      },
+      "prior": [
+        1,
+        25
+      ],
+      "risk": {
+        "abcd": "1/6",
+        "ef": "0",
+        "joint": "1/15"
+      }
+    },
+    {
+      "groups": [
+        [
+          "ab",
+          0,
+          "0.1"
+        ],
+        [
+          "cd",
+          1,
+          "0.01"
+        ],
+        [
+          "e",
+          0,
+          "0.02"
+        ]
+      ],
+      "minimum": "0.6",
+      "paths": 2160,
+      "prefixes": {
+        "continue": 5568,
+        "proved": 312,
+        "refuted": 7080
+      },
+      "prior": [
+        1,
+        1
+      ],
+      "risk": {
+        "ab": "0",
+        "cd": "0",
+        "e": "0",
+        "joint": "0"
+      }
+    },
+    {
+      "groups": [
+        [
+          "a",
+          0,
+          "0.000000001"
+        ],
+        [
+          "bcd",
+          2,
+          "0.199999999"
+        ]
+      ],
+      "minimum": "0.5",
+      "paths": 192,
+      "prefixes": {
+        "continue": 540,
+        "proved": 144,
+        "refuted": 276
+      },
+      "prior": [
+        1000000,
+        1
+      ],
+      "risk": {
+        "a": "0",
+        "bcd": "0",
+        "joint": "0"
+      }
+    }
+  ],
+  "t65_fixture_only": {
+    "2025-11-25 scored": {
+      "failed_scenarios": [],
+      "failures": 0,
+      "scenarios": 30,
+      "successes": 70
+    },
+    "2025-11-25 unscored": {
+      "failed_scenarios": [],
+      "failures": 0,
+      "scenarios": 3,
+      "successes": 14
+    },
+    "2026-07-28 scored": {
+      "failed_scenarios": [],
+      "failures": 0,
+      "scenarios": 37,
+      "successes": 120
+    },
+    "2026-07-28 unscored": {
+      "failed_scenarios": [
+        "tasks-capability-negotiation",
+        "tasks-dispatch-and-envelope",
+        "tasks-lifecycle",
+        "tasks-mrtr-composition",
+        "tasks-mrtr-input",
+        "tasks-request-headers",
+        "tasks-request-state-removal",
+        "tasks-required-task-error",
+        "tasks-wire-fields"
+      ],
+      "failures": 25,
+      "scenarios": 13,
+      "successes": 49
+    }
+  }
+}

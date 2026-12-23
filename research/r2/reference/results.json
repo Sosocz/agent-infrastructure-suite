@@ -1,0 +1,10 @@
+{
+  "example_adaptive": "21/10",
+  "example_best_fixed": "5/2",
+  "example_saving_percent": 16.0,
+  "random_cases": 100,
+  "oracle_matches": 100,
+  "adaptive_no_worse_than_best_fixed": 100,
+  "strict_improvement_cases": 27,
+  "seed": 20261215
+}

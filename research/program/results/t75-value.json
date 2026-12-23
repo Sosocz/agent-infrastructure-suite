@@ -1,0 +1,118 @@
+{
+  "checkpoints": {
+    "after_correction": {
+      "consumer_calls_to_verify": {
+        "ais": 0,
+        "diligent_sql": 15,
+        "naive_sql": 0
+      },
+      "consumer_calls_total": {
+        "ais": 1,
+        "diligent_sql": 15,
+        "naive_sql": 0
+      },
+      "false_successes": {
+        "ais": 0,
+        "diligent_sql": 0,
+        "naive_sql": 3
+      },
+      "local_read_ms": {
+        "ais": 8.0,
+        "diligent_sql": 123.3
+      },
+      "missed_successes": {
+        "ais": 0,
+        "diligent_sql": 0,
+        "naive_sql": 0
+      },
+      "true_successes": 10
+    },
+    "after_ingest": {
+      "consumer_calls_to_verify": {
+        "ais": 0,
+        "diligent_sql": 15,
+        "naive_sql": 0
+      },
+      "consumer_calls_total": {
+        "ais": 1,
+        "diligent_sql": 15,
+        "naive_sql": 0
+      },
+      "false_successes": {
+        "ais": 0,
+        "diligent_sql": 0,
+        "naive_sql": 3
+      },
+      "local_read_ms": {
+        "ais": 8.4,
+        "diligent_sql": 131.2
+      },
+      "missed_successes": {
+        "ais": 0,
+        "diligent_sql": 0,
+        "naive_sql": 0
+      },
+      "true_successes": 11
+    },
+    "after_revocation": {
+      "consumer_calls_to_verify": {
+        "ais": 0,
+        "diligent_sql": 15,
+        "naive_sql": 0
+      },
+      "consumer_calls_total": {
+        "ais": 1,
+        "diligent_sql": 15,
+        "naive_sql": 0
+      },
+      "false_successes": {
+        "ais": 0,
+        "diligent_sql": 0,
+        "naive_sql": 4
+      },
+      "local_read_ms": {
+        "ais": 8.7,
+        "diligent_sql": 123.0
+      },
+      "missed_successes": {
+        "ais": 0,
+        "diligent_sql": 0,
+        "naive_sql": 0
+      },
+      "true_successes": 10
+    }
+  },
+  "correction_reflected_on_first_read_after_revocation": {
+    "ais": true,
+    "diligent_sql": true,
+    "naive_sql": false
+  },
+  "limits": [
+    "Local in-process ASGI transport; timings are not network latencies.",
+    "Diligent baseline reuses AIS's own Verify status API; a client without it would need its own verification service.",
+    "Pulse performs one Verify read per admission server-side; this cost is not shown as consumer calls."
+  ],
+  "pulse_rejections": {
+    "r12:u12": "outcome_mismatch",
+    "r13:u13": "revision_mismatch",
+    "r14:u14": "verify_open",
+    "r15:u00": "reused_evidence"
+  },
+  "scenario": {
+    "faulty_reports": 4,
+    "reports": 16,
+    "revocations": 1,
+    "units": 20
+  },
+  "second_consumer_code_lines": {
+    "ais": 3,
+    "diligent_sql": 33,
+    "naive_sql": 12
+  },
+  "second_consumer_needs_verify_key": {
+    "ais": false,
+    "diligent_sql": true,
+    "naive_sql": false
+  },
+  "sha256_of_benchmark_source": "eb53c287b0b9eba0ae2b05caa4c034e083cf5d84650553752b6810af326553a3"
+}

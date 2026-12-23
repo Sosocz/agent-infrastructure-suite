@@ -1,0 +1,140 @@
+{
+  "status": "submitted_for_independent_review",
+  "tests": {
+    "anchor.xml": {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.431"
+    },
+    "c1-qualification.xml": {
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.105"
+    },
+    "economics-red.xml": {
+      "tests": "4",
+      "failures": "0",
+      "errors": "4",
+      "skipped": "0",
+      "time": "0.517"
+    },
+    "economics.xml": {
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.488"
+    },
+    "final.xml": {
+      "tests": "72",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "14.460"
+    },
+    "integration.xml": {
+      "tests": "24",
+      "failures": "9",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.459"
+    },
+    "processes.xml": {
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.968"
+    },
+    "provider-final.xml": {
+      "tests": "24",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.209"
+    },
+    "provider-fixed.xml": {
+      "tests": "24",
+      "failures": "9",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.293"
+    },
+    "provider-green.xml": {
+      "tests": "28",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.482"
+    },
+    "rebuild.xml": {
+      "tests": "10",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.015"
+    },
+    "roles.xml": {
+      "tests": "46",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.240"
+    },
+    "service-final.xml": {
+      "tests": "17",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.680"
+    },
+    "service-green.xml": {
+      "tests": "17",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.367"
+    },
+    "service-only.xml": {
+      "tests": "1",
+      "failures": "1",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.870"
+    },
+    "service-validated.xml": {
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "2.274"
+    },
+    "validated-0009.xml": {
+      "tests": "108",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "16.998"
+    },
+    "validated.xml": {
+      "tests": "98",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "15.138"
+    }
+  },
+  "measured_tokens": null,
+  "financial_cost": null,
+  "gates": [
+    "No live external provider",
+    "Independent authority assumed external to PG-only restore",
+    "Economics/Verify coupling not yet exposed",
+    "SQL owner remains privileged"
+  ],
+  "report_sha256": "72b40b9bfc9267145e02eaa64ef1f1eee82a9cddf54b935b110917d821e12b3b"
+}

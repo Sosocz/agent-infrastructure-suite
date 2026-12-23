@@ -1,0 +1,4129 @@
+{
+  "counts": {
+    "files": 811,
+    "python_parsed": 347,
+    "operations": 131,
+    "tools": 69,
+    "t73": 31,
+    "by_area": {
+      ".": 21,
+      "apps": 48,
+      "backend": 50,
+      "demos": 6,
+      "docs": 30,
+      "infrastructure": 17,
+      "integrations": 34,
+      "quality": 29,
+      "research": 392,
+      "schemas": 9,
+      "scripts": 17,
+      "sdk": 15,
+      "tests": 140,
+      "third-party-licenses": 3
+    }
+  },
+  "skipped": [],
+  "historic": [
+    {
+      "id": 1,
+      "capability": "Coverage",
+      "existing_source": "backend/engines/coverage.py::coverage; backend/modules/agent_coverage.py::coverage_report",
+      "existing_validation": "tests/test_math.py::test_ten_thousand_obligations; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+      "limitation": "Mesure les preuves acceptées selon le manifeste. La compréhension et la vérité externe restent hors de cette mesure.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 2,
+      "capability": "Contract",
+      "existing_source": "backend/engines/contract.py::verdict; backend/modules/agent_contract.py::create_contract",
+      "existing_validation": "tests/test_math.py::test_contract_does_not_round_to_pass_or_accept_unsettled_budget; tests/api/test_policy.py",
+      "limitation": "Le verdict porte sur les événements déclarés. Le système exécutant l’effet doit faire respecter ses permissions.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 3,
+      "capability": "Economics",
+      "existing_source": "backend/engines/economics.py::ledger; backend/engines/economics.py::unit_cost; backend/modules/agent_economics.py::cost_report; backend/modules/agent_economics.py::reserve_credits; backend/modules/agent_economics.py::rebuild_reservations; backend/modules/agent_economics.py::mark_bound_attempt",
+      "existing_validation": "tests/test_math.py::test_billed_supersedes_estimate_in_either_order; tests/api/test_sdk_products.py",
+      "limitation": "Exhaustivité conditionnée aux charges saisies et aux sources de facturation.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 4,
+      "capability": "FailureBank",
+      "existing_source": "backend/modules/failure_bank.py::compatible; backend/modules/failure_bank.py::search; backend/engines/failures.py::rank; backend/engines/failures.py::risk",
+      "existing_validation": "tests/api/test_modules.py::test_failure_bank; tests/test_secondary_properties.py::test_p20_to_p22_wilson_contraction",
+      "limitation": "Le registre seul ne révèle pas le taux d’échec. La comparaison dépend du choix de cohorte et des observations.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 5,
+      "capability": "Transfer",
+      "existing_source": "integrations/transfer/capture.py::capture; backend/modules/transfer.py::recheck; backend/engines/transfers.py::revalidate; integrations/transfer/evidence.py::consume; integrations/transfer/resume.py::run_index; integrations/transfer/resume.py::resume; integrations/transfer/resume.py::resume_index",
+      "existing_validation": "tests/api/test_capture.py; tests/api/test_transfer_evidence.py; research/commercial/t70/README.md; tests/api/test_transfer_resume.py; research/finalization/c3/test_runner.py",
+      "limitation": "Reprise automatique validée pour le seul indexeur texte fermé sur snapshot immuable. Sans source de couverture fiable, abstention. Un tiers peut mentir sur une trace.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 6,
+      "capability": "Dataset Passport",
+      "existing_source": "backend/modules/passports.py::passport; backend/modules/passports.py::verify_block; backend/engines/datasets.py::Stream",
+      "existing_validation": "tests/api/test_modules.py::test_dataset_passport; tests/test_secondary_properties.py::test_p26_to_p30_merkle_boundaries",
+      "limitation": "L’empreinte établit l’intégrité des octets. Les droits et la provenance déclarée nécessitent leurs propres preuves.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 7,
+      "capability": "Experiment Vault",
+      "existing_source": "backend/modules/vault.py::manifest; backend/modules/vault.py::comparison; backend/engines/experiments.py::compare",
+      "existing_validation": "tests/api/test_modules.py::test_vault; tests/test_secondary_properties.py::test_p38_to_p40_symmetry",
+      "limitation": "Le code compare des résultats fournis. Le rejeu autonome de l’environnement complet et l’inférence sur répétitions restent ouverts.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 8,
+      "capability": "Knowledge Expiration",
+      "existing_source": "backend/modules/expiration.py::historical; backend/modules/expiration.py::evaluate; backend/engines/knowledge.py::as_of",
+      "existing_validation": "tests/api/test_expiration_history.py; tests/test_secondary_properties.py::test_p43_to_p47_timezones_and_decay",
+      "limitation": "La fraîcheur dépend des versions et dates enregistrées. Une source fraîche peut rester fausse.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 9,
+      "capability": "Execution Passport",
+      "existing_source": "backend/modules/runtime.py::observe; backend/modules/certification.py::export_certificate; backend/attestations.py::sign; backend/modules/runtime.py::dispatch_once; integrations/verify/cooperative.py::Connector; backend/modules/runtime.py::reconcile",
+      "existing_validation": "tests/api/test_verify_runtime.py; tests/api/test_signed.py; tests/api/test_t72_provider.py; tests/independent/test_t72_c2_verify.py",
+      "limitation": "Preuve signée par fournisseur factice. La réalité de l’effet reste conditionnée à la fidélité de la source.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 10,
+      "capability": "Topology",
+      "existing_source": "backend/modules/analysis.py::schedule; backend/engines/topology.py::solve; backend/modules/analysis.py::fixed_risk; backend/engines/topology.py::pareto",
+      "existing_validation": "tests/independent/test_topology.py; research/validation/t66.md; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+      "limitation": "Performances déclarées, capacité unitaire et solveur borné. Aucun gain monétaire réel validé sur T70.",
+      "changed_since_inventory": [
+        "backend/engines/topology.py",
+        "backend/modules/analysis.py"
+      ],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 11,
+      "capability": "Independence",
+      "existing_source": "backend/modules/analysis.py::analyze; backend/engines/independence.py::disjoint",
+      "existing_validation": "tests/independent/test_cover.py; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+      "limitation": "Disjonction des origines déclarées seulement. Les dépendances non observées et la corrélation des erreurs restent indéterminées.",
+      "changed_since_inventory": [
+        "backend/engines/independence.py",
+        "backend/modules/analysis.py"
+      ],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 12,
+      "capability": "Error Propagation",
+      "existing_source": "backend/engines/transfers.py::descendants; backend/engines/independence.py::analyze",
+      "existing_validation": "tests/api/test_capture.py::test_transitive_invalidation_preserves_independent_branch; tests/api/test_analysis.py::test_analysis_independence",
+      "limitation": "Propagation structurelle déclarée. Les corrélations et l’amplification des erreurs demandent des hypothèses supplémentaires.",
+      "changed_since_inventory": [
+        "backend/engines/independence.py"
+      ],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 13,
+      "capability": "Context Loss",
+      "existing_source": "integrations/transfer/evidence.py::prepare; integrations/transfer/evidence.py::Packet.check; backend/engines/coverage.py::coverage; integrations/transfer/resume.py::resume",
+      "existing_validation": "tests/api/test_transfer_evidence.py; research/validation/c3-continuity.md; tests/api/test_transfer_resume.py",
+      "limitation": "La suffisance porte sur le catalogue déclaré. Les petites évaluations locales ne couvrent pas la perte sémantique générale.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 14,
+      "capability": "Deduplication",
+      "existing_source": "backend/modules/sync.py::mutate; backend/engines/coverage.py::coverage; backend/engines/transfers.py::revalidate",
+      "existing_validation": "tests/independent/test_release_v6.py; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+      "limitation": "Identités et périmètre définis. Les effets externes exigent leur propre idempotence.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 15,
+      "capability": "Temporal Verification",
+      "existing_source": "backend/modules/runtime.py::advance; backend/modules/runtime.py::observe; backend/modules/runtime.py::reserve_send",
+      "existing_validation": "tests/api/test_verify_runtime.py; tests/independent/test_runtime_v6.py; tests/api/test_t72_provider.py",
+      "limitation": "Préfixe passif et réservation préventive interne, sans garantie sur les opérations émises hors connecteur.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 16,
+      "capability": "Memory Contradiction",
+      "existing_source": "backend/engines/knowledge.py::as_of; backend/engines/coverage.py::coverage; backend/modules/runtime.py::advance",
+      "existing_validation": "tests/api/test_expiration_history.py; tests/api/test_verify_runtime.py",
+      "limitation": "Les contrôles couvrent l’historique d’une source et des contradictions spécialisées. La réconciliation générique d’une mémoire multisource reste ouverte.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 17,
+      "capability": "Uncertainty",
+      "existing_source": "backend/sampling.py::state; backend/engines/audit.py::ppr_certifies; backend/engines/trust.py::assess",
+      "existing_validation": "tests/test_r15_audit.py; tests/independent/test_sampling_oracle.py; tests/test_trust.py; tests/independent/test_t72_c2_sampling.py; tests/independent/test_t72_c2_campaign.py",
+      "limitation": "Les garanties dépendent du protocole et de la population. Aucun score universel de confiance.",
+      "changed_since_inventory": [
+        "backend/engines/audit.py"
+      ],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 18,
+      "capability": "Conflict",
+      "existing_source": "backend/modules/sync.py::reserve; backend/modules/sync.py::release; backend/modules/sync.py::assert_live; backend/engines/transfers.py::revalidate",
+      "existing_validation": "tests/api/test_sync_team.py; tests/independent/test_sync_fencing.py; tests/api/test_agent_team_continuity.py",
+      "limitation": "Protection pour les clients et ressources qui respectent la réservation. Les conflits sémantiques entre sorties restent à traiter.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 19,
+      "capability": "Forecast",
+      "existing_source": "backend/modules/agent_economics.py::forecast",
+      "existing_validation": "tests/api/test_sdk_products.py; route contrôlée dans le code, aucune validation prédictive hors échantillon identifiée",
+      "limitation": "Pas d’intervalle prédictif ni correction du mélange de tâches ou de la dérive.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 20,
+      "capability": "Reversibility",
+      "existing_source": "backend/modules/runtime.py::advance; backend/engines/transfers.py::revalidate; backend/modules/runtime.py::approve",
+      "existing_validation": "tests/api/test_verify_runtime.py; tests/api/test_c3_effect_boundary.py",
+      "limitation": "Une compensation exige une opération distincte. La possibilité matérielle d’annuler dépend du fournisseur.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 21,
+      "capability": "Dependency",
+      "existing_source": "backend/engines/transfers.py::plan; backend/modules/sync.py::transition; backend/engines/topology.py::solve",
+      "existing_validation": "tests/api/test_capture.py; tests/api/test_sync.py; tests/independent/test_topology.py; tests/api/test_transfer_resume.py",
+      "limitation": "Le graphe est fourni. Une dépendance implicite reste invisible.",
+      "changed_since_inventory": [
+        "backend/engines/topology.py"
+      ],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 22,
+      "capability": "Consensus",
+      "existing_source": "backend/modules/sync.py::mutate; backend/modules/sync.py::transition",
+      "existing_validation": "tests/api/test_sync_team.py; tests/independent/test_tenant_transactions.py",
+      "limitation": "Coordination centralisée. Un consensus distribué tolérant des nœuds byzantins reste hors périmètre.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 23,
+      "capability": "Counterfactual",
+      "existing_source": "Aucun moteur causal trouvé dans le périmètre. backend/modules/vault.py::compare compare des observations fournies.",
+      "existing_validation": "Aucune validation causale identifiée. Revue fondatrice dans R5 §7.",
+      "limitation": "Sans intervention, hypothèses d’identification et données appropriées, un résultat alternatif reste indéterminé.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "absent"
+    },
+    {
+      "id": 24,
+      "capability": "Resource Allocation",
+      "existing_source": "backend/engines/topology.py::solve; backend/modules/sync.py::reserve",
+      "existing_validation": "tests/independent/test_topology.py; tests/api/test_sync_team.py",
+      "limitation": "Allocation déclarative et réservations coopératives. La contention et les durées réelles restent à mesurer.",
+      "changed_since_inventory": [
+        "backend/engines/topology.py"
+      ],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 25,
+      "capability": "Budget Optimization",
+      "existing_source": "backend/engines/economics.py::minimum_inspection; backend/engines/topology.py::solve; backend/engines/adaptive.py::adaptive_policy",
+      "existing_validation": "tests/independent/test_schedule_bounds.py; tests/test_r11_r12_experimental.py; research/commercial/t70/README.md",
+      "limitation": "Les coûts et probabilités d’inspection sont déclarés ou estimés. Les garanties restent propres aux hypothèses et profils de chaque solveur.",
+      "changed_since_inventory": [
+        "backend/engines/topology.py"
+      ],
+      "missing_files": [],
+      "state_t73": "fusionné"
+    },
+    {
+      "id": 26,
+      "capability": "Permission Proof",
+      "existing_source": "backend/core.py::authorize; backend/modules/runtime.py::observe; backend/attestations.py::verify; backend/modules/runtime.py::reconcile; integrations/remote.py::tenant_gateway; integrations/verify/recovery.py::RecoveryAuthority",
+      "existing_validation": "tests/api/test_security.py; tests/independent/test_tenant_transactions.py; tests/api/test_verify_runtime.py; tests/independent/test_t72_c2_oauth.py",
+      "limitation": "L’autorité locale contrôle la réservation. Le tiers peut déjà avoir reçu une requête.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 27,
+      "capability": "Drift",
+      "existing_source": "backend/modules/expiration.py::evaluate; backend/engines/failures.py::anytime_hoeffding; backend/sampling.py::state; backend/qualification.py::evaluate; backend/qualification.py::verify_report",
+      "existing_validation": "tests/api/test_expiration_history.py; tests/independent/test_r14.py; tests/api/test_statistical.py",
+      "limitation": "La dérive de distribution n’est pas détectée par un changement de version seul. Aucun détecteur multivarié général identifié.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 28,
+      "capability": "Swarm Verification",
+      "existing_source": "backend/modules/assurance.py::audit_prepare; backend/engines/independence.py::analyze; research/collective/dependence.py",
+      "existing_validation": "tests/independent/test_campaign.py; tests/independent/test_dependence.py; research/validation/t66.md",
+      "limitation": "Le contrat collectif et les mécanismes de preuve existent. L’attestation de quorum intégrée avec dépendances réelles reste ouverte.",
+      "changed_since_inventory": [
+        "backend/engines/independence.py",
+        "backend/modules/assurance.py"
+      ],
+      "missing_files": [],
+      "state_t73": "partiel"
+    },
+    {
+      "id": 29,
+      "capability": "Trust",
+      "existing_source": "backend/engines/trust.py::assess; backend/modules/certification.py::export_certificate; backend/attestations.py::verify; backend/attestations.py::ClaimsV5",
+      "existing_validation": "tests/test_trust.py; tests/api/test_signed.py; tests/independent/test_certificate_policy.py; tests/api/test_assurance.py; tests/independent/test_t72_c2_certificates.py",
+      "limitation": "Le certificat lie des faits observés à une politique et un émetteur. Il ne prouve pas la vérité générale du résultat.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 30,
+      "capability": "Sync",
+      "existing_source": "backend/modules/sync.py::mutate; backend/modules/sync.py::reserve; backend/modules/sync.py::inbox; integrations/agent_team/rotate.py; backend/modules/sync.py::lock_reservations; integrations/agent_team/team.py::_checkpoint; integrations/agent_team/team.py::reserve",
+      "existing_validation": "research/validation/team_live.md; research/validation/t67.md; research/validation/t71.md; tests/api/test_release_fence.py; tests/independent/test_sync_extensions.py; tests/api/test_agent_team_continuity.py; tests/independent/test_rotation_order.py",
+      "limitation": "Baux coopératifs. Le gain contre un registre de fichiers pour des agents réels reste à mesurer.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    },
+    {
+      "id": 31,
+      "capability": "Supervisor",
+      "existing_source": "integrations/agent_supervisor/__main__.py::Supervisor.tick; integrations/agent_supervisor/providers.py::run",
+      "existing_validation": "tests/test_agent_supervisor.py::test_four_processes_quota_and_recovery; tests/api/test_supervisor_sync.py; docs/agent-supervisor.md",
+      "limitation": "Exécution réelle en pause selon T71. Validation à quatre sur processus simulés et workspace jetable, sans pilote multi-agents réel.",
+      "changed_since_inventory": [],
+      "missing_files": [],
+      "state_t73": "implémenté"
+    }
+  ],
+  "openapi": {
+    "POST /v1/account/invitations/accept": "accept_invitation_v1_account_invitations_accept_post",
+    "POST /v1/account/login": "login_v1_account_login_post",
+    "POST /v1/account/logout": "logout_v1_account_logout_post",
+    "GET /v1/account/me": "me_v1_account_me_get",
+    "POST /v1/account/password": "change_password_v1_account_password_post",
+    "POST /v1/account/signup": "signup_v1_account_signup_post",
+    "POST /v1/account/verify-email": "verify_email_v1_account_verify_email_post",
+    "POST /v1/audit/observe": "observe_v1_audit_observe_post",
+    "POST /v1/audit/prepare": "audit_prepare_v1_audit_prepare_post",
+    "POST /v1/audit/pulse/sessions": "register_session_v1_audit_pulse_sessions_post",
+    "GET /v1/audit/pulse/{baseline}/compare/{candidate}": "compare_sessions_v1_audit_pulse__baseline__compare__candidate__get",
+    "GET /v1/audit/pulse/{session_id}/history": "capability_history_v1_audit_pulse__session_id__history_get",
+    "POST /v1/audit/pulse/{session_id}/observe": "record_verified_outcome_v1_audit_pulse__session_id__observe_post",
+    "GET /v1/audit/pulse/{session_id}/status": "capability_status_v1_audit_pulse__session_id__status_get",
+    "POST /v1/audit/recheck": "recheck_claims_v1_audit_recheck_post",
+    "POST /v1/audit/reevaluation-plan": "reevaluation_v1_audit_reevaluation_plan_post",
+    "GET /v1/audit/reevaluation-plan/{id}": "reevaluation_result_v1_audit_reevaluation_plan__id__get",
+    "POST /v1/audit/{id}/certificate": "export_v1_audit__id__certificate_post",
+    "POST /v1/audit/{id}/check": "check_v1_audit__id__check_post",
+    "POST /v1/audit/{id}/finalize": "finalize_v1_audit__id__finalize_post",
+    "POST /v1/audit/{id}/revoke": "revoke_v1_audit__id__revoke_post",
+    "POST /v1/audit/{id}/start": "start_v1_audit__id__start_post",
+    "GET /v1/audit/{id}/status": "status_v1_audit__id__status_get",
+    "GET /v1/capabilities": "capabilities_v1_capabilities_get",
+    "POST /v1/contracts": "create_contract_v1_contracts_post",
+    "POST /v1/contracts/missions": "create_mission_v1_contracts_missions_post",
+    "GET /v1/contracts/{id}/audit": "audit_status_v1_contracts__id__audit_get",
+    "POST /v1/contracts/{id}/audit/start": "start_audit_v1_contracts__id__audit_start_post",
+    "GET /v1/contracts/{id}/report": "report_v1_contracts__id__report_get",
+    "POST /v1/contracts/{id}/validate": "report_v1_contracts__id__validate_post",
+    "GET /v1/contracts/{id}/violations": "violations_v1_contracts__id__violations_get",
+    "POST /v1/coverage/events": "record_v1_coverage_events_post",
+    "POST /v1/coverage/jobs": "create_job_v1_coverage_jobs_post",
+    "GET /v1/coverage/jobs/{id}": "coverage_report_v1_coverage_jobs__id__get",
+    "POST /v1/coverage/jobs/{id}/close": "close_job_v1_coverage_jobs__id__close_post",
+    "GET /v1/coverage/jobs/{id}/discrepancies": "discrepancies_v1_coverage_jobs__id__discrepancies_get",
+    "GET /v1/coverage/jobs/{id}/missing": "missing_v1_coverage_jobs__id__missing_get",
+    "GET /v1/datasets": "list_datasets_v1_datasets_get",
+    "POST /v1/datasets/fingerprint-stream": "streamed_v1_datasets_fingerprint_stream_post",
+    "POST /v1/datasets/register": "register_v1_datasets_register_post",
+    "GET /v1/datasets/{id}/lineage": "lineage_v1_datasets__id__lineage_get",
+    "GET /v1/datasets/{id}/passport": "passport_v1_datasets__id__passport_get",
+    "POST /v1/datasets/{id}/verify": "verify_v1_datasets__id__verify_post",
+    "POST /v1/datasets/{id}/verify-block": "verify_block_v1_datasets__id__verify_block_post",
+    "POST /v1/datasets/{id}/versions": "append_v1_datasets__id__versions_post",
+    "POST /v1/economics/budgets": "budget_v1_economics_budgets_post",
+    "GET /v1/economics/compare": "compare_v1_economics_compare_get",
+    "POST /v1/economics/events": "record_v1_economics_events_post",
+    "GET /v1/economics/forecast": "forecast_v1_economics_forecast_get",
+    "GET /v1/economics/jobs/{id}": "cost_report_v1_economics_jobs__id__get",
+    "POST /v1/events": "record_v1_events_post",
+    "GET /v1/experiments": "list_experiments_v1_experiments_get",
+    "POST /v1/experiments": "create_v1_experiments_post",
+    "POST /v1/experiments/{id}/artifacts": "artifact_v1_experiments__id__artifacts_post",
+    "GET /v1/experiments/{id}/compare": "compare_v1_experiments__id__compare_get",
+    "GET /v1/experiments/{id}/manifest": "manifest_v1_experiments__id__manifest_get",
+    "POST /v1/experiments/{id}/metrics": "metrics_v1_experiments__id__metrics_post",
+    "GET /v1/failures": "list_failures_v1_failures_get",
+    "POST /v1/failures": "add_v1_failures_post",
+    "POST /v1/failures/attempts": "observe_v1_failures_attempts_post",
+    "GET /v1/failures/cohorts/{id}": "cohort_report_v1_failures_cohorts__id__get",
+    "POST /v1/failures/compatibility": "set_policy_v1_failures_compatibility_post",
+    "POST /v1/failures/search": "search_v1_failures_search_post",
+    "GET /v1/failures/statistics": "statistics_v1_failures_statistics_get",
+    "POST /v1/failures/{id}/resolution": "resolve_v1_failures__id__resolution_post",
+    "GET /v1/health": "health_v1_health_get",
+    "POST /v1/independence/analyze": "analyze_v1_independence_analyze_post",
+    "GET /v1/independence/{id}": "provenance_result_v1_independence__id__get",
+    "GET /v1/jobs": "list_jobs_v1_jobs_get",
+    "POST /v1/jobs": "create_job_v1_jobs_post",
+    "GET /v1/jobs/{id}/certificate": "certificate_v1_jobs__id__certificate_get",
+    "POST /v1/jobs/{id}/certificate/export": "export_certificate_v1_jobs__id__certificate_export_post",
+    "POST /v1/jobs/{id}/certificate/verify": "verify_certificate_v1_jobs__id__certificate_verify_post",
+    "POST /v1/jobs/{id}/close": "close_job_v1_jobs__id__close_post",
+    "POST /v1/jobs/{id}/inspection-plan": "plan_v1_jobs__id__inspection_plan_post",
+    "GET /v1/jobs/{id}/replay": "replay_v1_jobs__id__replay_get",
+    "POST /v1/jobs/{id}/revoke-certificate": "revoke_v1_jobs__id__revoke_certificate_post",
+    "GET /v1/knowledge": "list_knowledge_v1_knowledge_get",
+    "POST /v1/knowledge": "create_v1_knowledge_post",
+    "GET /v1/knowledge/expired": "expired_v1_knowledge_expired_get",
+    "GET /v1/knowledge/{id}/as-of": "historical_v1_knowledge__id__as_of_get",
+    "GET /v1/knowledge/{id}/history": "history_v1_knowledge__id__history_get",
+    "POST /v1/knowledge/{id}/invalidate": "invalidate_v1_knowledge__id__invalidate_post",
+    "POST /v1/knowledge/{id}/refresh": "refresh_v1_knowledge__id__refresh_post",
+    "GET /v1/knowledge/{id}/status": "status_v1_knowledge__id__status_get",
+    "POST /v1/orgs": "create_org_v1_orgs_post",
+    "GET /v1/orgs/{org}": "get_org_v1_orgs__org__get",
+    "GET /v1/orgs/{org}/api-keys": "list_keys_v1_orgs__org__api_keys_get",
+    "POST /v1/orgs/{org}/api-keys": "create_key_v1_orgs__org__api_keys_post",
+    "DELETE /v1/orgs/{org}/api-keys/{key_id}": "revoke_key_v1_orgs__org__api_keys__key_id__delete",
+    "GET /v1/orgs/{org}/billing/checkouts": "list_test_checkouts_v1_orgs__org__billing_checkouts_get",
+    "POST /v1/orgs/{org}/billing/checkouts": "create_test_checkout_v1_orgs__org__billing_checkouts_post",
+    "POST /v1/orgs/{org}/billing/checkouts/{checkout}/simulate": "simulate_payment_v1_orgs__org__billing_checkouts__checkout__simulate_post",
+    "GET /v1/orgs/{org}/billing/preview": "billing_preview_v1_orgs__org__billing_preview_get",
+    "GET /v1/orgs/{org}/billing/test-catalog": "payment_test_catalog_v1_orgs__org__billing_test_catalog_get",
+    "GET /v1/orgs/{org}/credits": "credit_balance_v1_orgs__org__credits_get",
+    "GET /v1/orgs/{org}/credits/history": "credit_history_v1_orgs__org__credits_history_get",
+    "POST /v1/orgs/{org}/invitations": "invite_v1_orgs__org__invitations_post",
+    "GET /v1/orgs/{org}/members": "members_v1_orgs__org__members_get",
+    "DELETE /v1/orgs/{org}/members/{user_id}": "remove_member_v1_orgs__org__members__user_id__delete",
+    "PATCH /v1/orgs/{org}/members/{user_id}": "change_role_v1_orgs__org__members__user_id__patch",
+    "POST /v1/orgs/{org}/subscription": "change_plan_v1_orgs__org__subscription_post",
+    "GET /v1/orgs/{org}/trust": "public_keys_v1_orgs__org__trust_get",
+    "GET /v1/orgs/{org}/usage": "org_usage_v1_orgs__org__usage_get",
+    "GET /v1/plans": "list_plans_v1_plans_get",
+    "GET /v1/ready": "ready_v1_ready_get",
+    "POST /v1/sync": "mutate_v1_sync_post",
+    "GET /v1/sync/{workspace}/inbox": "inbox_v1_sync__workspace__inbox_get",
+    "GET /v1/sync/{workspace}/members": "members_v1_sync__workspace__members_get",
+    "GET /v1/sync/{workspace}/messages": "messages_v1_sync__workspace__messages_get",
+    "GET /v1/sync/{workspace}/reservations": "reservations_v1_sync__workspace__reservations_get",
+    "GET /v1/sync/{workspace}/tasks": "tasks_v1_sync__workspace__tasks_get",
+    "GET /v1/sync/{workspace}/tasks/{task}": "status_v1_sync__workspace__tasks__task__get",
+    "POST /v1/topology/fixed-risk": "fixed_risk_v1_topology_fixed_risk_post",
+    "POST /v1/topology/solve": "schedule_v1_topology_solve_post",
+    "GET /v1/topology/{id}": "schedule_result_v1_topology__id__get",
+    "GET /v1/transfers": "list_transfers_v1_transfers_get",
+    "POST /v1/transfers/export": "store_v1_transfers_export_post",
+    "POST /v1/transfers/import": "restore_v1_transfers_import_post",
+    "POST /v1/transfers/validate": "validate_v1_transfers_validate_post",
+    "GET /v1/transfers/{id}": "retrieve_v1_transfers__id__get",
+    "POST /v1/transfers/{id}/revalidate": "recheck_v1_transfers__id__revalidate_post",
+    "POST /v1/verify/observe": "observe_v1_verify_observe_post",
+    "POST /v1/verify/prepare": "verify_prepare_v1_verify_prepare_post",
+    "POST /v1/verify/runtime/{job}/observe": "observe_v1_verify_runtime__job__observe_post",
+    "GET /v1/verify/runtime/{job}/status": "status_v1_verify_runtime__job__status_get",
+    "POST /v1/verify/{id}/certificate": "export_v1_verify__id__certificate_post",
+    "POST /v1/verify/{id}/check": "check_v1_verify__id__check_post",
+    "POST /v1/verify/{id}/finalize": "finalize_v1_verify__id__finalize_post",
+    "POST /v1/verify/{id}/revoke": "revoke_v1_verify__id__revoke_post",
+    "GET /v1/verify/{id}/status": "status_v1_verify__id__status_get"
+  },
+  "mcp": [
+    "ais_add_metrics",
+    "ais_audit_certificate",
+    "ais_audit_check",
+    "ais_audit_finalize",
+    "ais_audit_observe",
+    "ais_audit_prepare",
+    "ais_audit_progress",
+    "ais_audit_pulse_capability_history",
+    "ais_audit_pulse_capability_status",
+    "ais_audit_pulse_compare_sessions",
+    "ais_audit_pulse_record_verified_outcome",
+    "ais_audit_pulse_register_session",
+    "ais_audit_recheck",
+    "ais_audit_reevaluation_plan",
+    "ais_audit_reevaluation_result",
+    "ais_audit_start",
+    "ais_audit_status",
+    "ais_certificate",
+    "ais_close_job",
+    "ais_compare_experiment",
+    "ais_contract_report",
+    "ais_create_contract",
+    "ais_create_experiment",
+    "ais_create_job",
+    "ais_create_knowledge",
+    "ais_export_certificate",
+    "ais_export_transfer",
+    "ais_import_transfer",
+    "ais_independence_analyze",
+    "ais_independence_result",
+    "ais_job_costs",
+    "ais_job_receipt",
+    "ais_knowledge_status",
+    "ais_list",
+    "ais_missing_items",
+    "ais_prepare_audit",
+    "ais_record_event",
+    "ais_record_failure",
+    "ais_register_dataset",
+    "ais_revalidate_transfer",
+    "ais_search_failures",
+    "ais_set_budget",
+    "ais_start_audit",
+    "ais_sync_add_task",
+    "ais_sync_claim_task",
+    "ais_sync_create_workspace",
+    "ais_sync_heartbeat",
+    "ais_sync_read_messages",
+    "ais_sync_release",
+    "ais_sync_request_review",
+    "ais_sync_reserve",
+    "ais_sync_review",
+    "ais_sync_revise_task",
+    "ais_sync_send_message",
+    "ais_sync_submit_result",
+    "ais_sync_task_status",
+    "ais_topology_fixed_risk",
+    "ais_topology_result",
+    "ais_topology_solve",
+    "ais_validate_transfer",
+    "ais_verify_certificate",
+    "ais_verify_check",
+    "ais_verify_dataset",
+    "ais_verify_finalize",
+    "ais_verify_observe",
+    "ais_verify_prepare",
+    "ais_verify_runtime_observe",
+    "ais_verify_runtime_status",
+    "ais_verify_status"
+  ],
+  "single_module_tools": {
+    "coverage/manager": [
+      "ais_close_job",
+      "ais_create_job",
+      "ais_job_receipt",
+      "ais_missing_items"
+    ],
+    "coverage/observer": [
+      "ais_record_event"
+    ],
+    "coverage/reader": [
+      "ais_job_receipt",
+      "ais_missing_items"
+    ],
+    "coverage/agent": [
+      "ais_record_event"
+    ],
+    "contracts/manager": [
+      "ais_audit_status",
+      "ais_close_job",
+      "ais_contract_report",
+      "ais_create_contract",
+      "ais_create_job",
+      "ais_prepare_audit",
+      "ais_start_audit"
+    ],
+    "contracts/observer": [
+      "ais_record_event"
+    ],
+    "contracts/reader": [
+      "ais_audit_status",
+      "ais_contract_report"
+    ],
+    "contracts/agent": [
+      "ais_record_event"
+    ],
+    "contracts/reviewer": [
+      "ais_record_event"
+    ],
+    "economics/manager": [
+      "ais_close_job",
+      "ais_create_job",
+      "ais_job_costs",
+      "ais_set_budget"
+    ],
+    "economics/observer": [
+      "ais_record_event"
+    ],
+    "economics/reader": [
+      "ais_job_costs"
+    ],
+    "failures/manager": [
+      "ais_list",
+      "ais_record_failure",
+      "ais_search_failures"
+    ],
+    "failures/reader": [
+      "ais_list",
+      "ais_search_failures"
+    ],
+    "datasets/manager": [
+      "ais_list",
+      "ais_register_dataset",
+      "ais_verify_dataset"
+    ],
+    "datasets/reader": [
+      "ais_list",
+      "ais_verify_dataset"
+    ],
+    "transfers/manager": [
+      "ais_export_transfer",
+      "ais_import_transfer",
+      "ais_list",
+      "ais_revalidate_transfer",
+      "ais_validate_transfer"
+    ],
+    "transfers/reader": [
+      "ais_list",
+      "ais_validate_transfer"
+    ],
+    "experiments/manager": [
+      "ais_add_metrics",
+      "ais_compare_experiment",
+      "ais_create_experiment",
+      "ais_list"
+    ],
+    "experiments/reader": [
+      "ais_compare_experiment",
+      "ais_list"
+    ],
+    "knowledge/manager": [
+      "ais_create_knowledge",
+      "ais_knowledge_status",
+      "ais_list"
+    ],
+    "knowledge/reader": [
+      "ais_knowledge_status",
+      "ais_list"
+    ],
+    "sync/manager": [
+      "ais_sync_add_task",
+      "ais_sync_create_workspace",
+      "ais_sync_read_messages",
+      "ais_sync_release",
+      "ais_sync_reserve",
+      "ais_sync_revise_task",
+      "ais_sync_send_message",
+      "ais_sync_task_status"
+    ],
+    "sync/reader": [
+      "ais_sync_read_messages",
+      "ais_sync_task_status"
+    ],
+    "sync/agent": [
+      "ais_sync_claim_task",
+      "ais_sync_heartbeat",
+      "ais_sync_read_messages",
+      "ais_sync_release",
+      "ais_sync_request_review",
+      "ais_sync_reserve",
+      "ais_sync_send_message",
+      "ais_sync_submit_result",
+      "ais_sync_task_status"
+    ],
+    "sync/reviewer": [
+      "ais_sync_read_messages",
+      "ais_sync_review",
+      "ais_sync_send_message",
+      "ais_sync_task_status"
+    ],
+    "verify/manager": [
+      "ais_verify_certificate",
+      "ais_verify_check",
+      "ais_verify_finalize",
+      "ais_verify_prepare",
+      "ais_verify_runtime_status",
+      "ais_verify_status"
+    ],
+    "verify/observer": [
+      "ais_verify_observe",
+      "ais_verify_runtime_observe"
+    ],
+    "audit/manager": [
+      "ais_audit_certificate",
+      "ais_audit_check",
+      "ais_audit_finalize",
+      "ais_audit_prepare",
+      "ais_audit_progress",
+      "ais_audit_pulse_capability_history",
+      "ais_audit_pulse_capability_status",
+      "ais_audit_pulse_compare_sessions",
+      "ais_audit_pulse_register_session",
+      "ais_audit_recheck",
+      "ais_audit_reevaluation_plan",
+      "ais_audit_reevaluation_result",
+      "ais_audit_start"
+    ],
+    "audit/observer": [
+      "ais_audit_observe",
+      "ais_audit_pulse_record_verified_outcome"
+    ],
+    "independence/manager": [
+      "ais_independence_analyze",
+      "ais_independence_result"
+    ],
+    "independence/reader": [
+      "ais_independence_result"
+    ],
+    "topology/manager": [
+      "ais_topology_fixed_risk",
+      "ais_topology_result",
+      "ais_topology_solve"
+    ],
+    "topology/reader": [
+      "ais_topology_result"
+    ]
+  },
+  "test_definitions": {
+    "quality/test_api_schema.py": [
+      "test_schema"
+    ],
+    "quality/test_properties.py": [
+      "test_generated_exact_hypergeom",
+      "test_generated_uniform_ppr",
+      "test_economic_settlement_conservation_unbounded"
+    ],
+    "research/commercial/test_solo_evidence.py": [
+      "test_partial_review_never_scores_as_rejection",
+      "test_fixed_look_exact_cost_matches_full_enumeration"
+    ],
+    "research/finalization/c3/test_runner.py": [
+      "test_new_reader_and_git_index"
+    ],
+    "sdk/python/tests/test_client.py": [
+      "test_endpoint",
+      "test_transport",
+      "test_no_redirect_or_raw_error",
+      "test_certificate",
+      "test_mcp_checks_signed_decisions_against_current_state"
+    ],
+    "tests/api/test_accounts.py": [
+      "test_signup_to_first_api_call",
+      "test_login_lockout_logout_and_password_change",
+      "test_organizations_are_isolated",
+      "test_roles_invitations_and_last_owner",
+      "test_quota_plan_and_invoice_preview",
+      "test_console_session_reads_products_read_only"
+    ],
+    "tests/api/test_agent_team.py": [
+      "test_hook_cursor_tracks_only_visible_page",
+      "test_messages_hooks_and_journal",
+      "test_reservations_prevent_concurrent_edits",
+      "test_task_handoff_review_and_resume",
+      "test_mcp_server_tools_and_channel_push",
+      "test_keys_are_sealed_at_rest",
+      "test_windows_reservation_spelling",
+      "test_pre_tool_use_refuses_edits_of_a_teammates_paths"
+    ],
+    "tests/api/test_agent_team_continuity.py": [
+      "test_delayed_receipt_cannot_downgrade_local_epoch",
+      "test_junction_alias_and_hook",
+      "test_old_instance_cannot_submit_under_replacement_claim"
+    ],
+    "tests/api/test_analysis.py": [
+      "test_analysis_independence",
+      "test_analysis_mcp_concurrent_retry",
+      "test_topology"
+    ],
+    "tests/api/test_assurance.py": [
+      "test_scoped_assurance",
+      "test_missing_critical_prevents_acceptance"
+    ],
+    "tests/api/test_booking_demo.py": [
+      "test_funded_booking_handoff"
+    ],
+    "tests/api/test_c3_economic_reservations.py": [
+      "test_single_admission_and_no_unknown_release",
+      "test_competing_bounds_rollback_and_cancellation",
+      "test_bound_breach_retains_bill_and_freezes",
+      "test_current_permission_and_quote_binding",
+      "test_reconstruction_detects_projection_and_journal_damage",
+      "test_falsey_signed_identifiers_refused",
+      "test_unknown_projection_cannot_be_cancelled_after_partial_restore",
+      "test_cancel_and_possible_effect_serialize_without_releasing_unknown",
+      "test_two_processes_same_operation"
+    ],
+    "tests/api/test_c3_effect_boundary.py": [
+      "test_changed_revision_blocks_and_lost_ack_requires_reconciliation"
+    ],
+    "tests/api/test_c3_recovery.py": [
+      "test_closed_default_and_unknown_retained",
+      "test_one_independent_admission_even_after_pg_rollback",
+      "test_epoch_changed_before_destination_and_old_proof",
+      "test_authority_binding_and_unavailability",
+      "test_wrong_final_proof_does_not_clear_exposure",
+      "test_current_revocation_outside_restored_iam"
+    ],
+    "tests/api/test_c3_service_role.py": [
+      "test_nonowner_login_cannot_mutate_or_reclassify_journal"
+    ],
+    "tests/api/test_capture.py": [
+      "test_invalid_checkpoint_precedes_file_reads",
+      "test_transitive_invalidation_preserves_independent_branch",
+      "test_two_clients"
+    ],
+    "tests/api/test_capture_scope.py": [
+      "test_pending_authorization_cannot_expand_checkpoint"
+    ],
+    "tests/api/test_commercial_billing.py": [
+      "test_checkout_once_replays_and_credit_admission",
+      "test_decline_and_subscription_are_separate",
+      "test_concurrent_requests_cannot_overdraw",
+      "test_isolation_runtime_and_rollback"
+    ],
+    "tests/api/test_compute_policy.py": [
+      "test_solver_admission"
+    ],
+    "tests/api/test_criteria.py": [
+      "test_open_output"
+    ],
+    "tests/api/test_critical.py": [
+      "test_critical_overrides_threshold_and_does_not_leak",
+      "test_cost_per_obligation_is_exact_and_scoped"
+    ],
+    "tests/api/test_docs.py": [
+      "test_quickstart_runs_as_printed",
+      "test_mcp_guide_runs_as_printed",
+      "test_api_reference_is_current"
+    ],
+    "tests/api/test_expiration_history.py": [
+      "test_reads_cannot_extend_ttl"
+    ],
+    "tests/api/test_federation.py": [
+      "test_all_ternary_vectors",
+      "test_uncertainty_bounds",
+      "test_mixed_metric_precision"
+    ],
+    "tests/api/test_funded_connector.py": [
+      "test_selected_quote_rechecked_after_commit"
+    ],
+    "tests/api/test_issuer.py": [
+      "test_onboarding_rotation_and_statistical_export"
+    ],
+    "tests/api/test_listing.py": [
+      "test_lists_are_paginated_isolated_and_compact",
+      "test_jobs_offset_respects_postgresql_bigint"
+    ],
+    "tests/api/test_mail.py": [
+      "test_file_delivery",
+      "test_transport_stub_and_redaction"
+    ],
+    "tests/api/test_mcp.py": [
+      "test_mcp_session",
+      "test_scope_and_sync",
+      "test_assurance_tools",
+      "test_transport_failure_is_redacted_and_server_stays_available",
+      "test_mcp_requires_configuration"
+    ],
+    "tests/api/test_methods.py": [
+      "test_transfer_verifies_required_bytes_only",
+      "test_compatibility_keys_and_declarations"
+    ],
+    "tests/api/test_modules.py": [
+      "test_failure_bank",
+      "test_dataset_passport",
+      "test_portable_state",
+      "test_vault",
+      "test_expiration",
+      "test_products_are_independent"
+    ],
+    "tests/api/test_oauth.py": [
+      "test_offline_resource_server"
+    ],
+    "tests/api/test_oauth_tenants.py": [
+      "test_tenant_resolution_and_rollover",
+      "test_local_multiuser_jwks"
+    ],
+    "tests/api/test_policy.py": [
+      "test_event_key_is_local_to_a_job",
+      "test_review_changes_only_on_new_evidence",
+      "test_deadline_and_settled_cost_reject_without_closure",
+      "test_unit_cost_aggregates_only_closed_settled_jobs"
+    ],
+    "tests/api/test_preprod_docs.py": [
+      "test_documented_preprod_commands",
+      "test_separate_compose_storage"
+    ],
+    "tests/api/test_public_rate.py": [
+      "test_before_parse_and_password",
+      "test_concurrent_auth_attempts",
+      "test_invalid_public_limit"
+    ],
+    "tests/api/test_pulse_api.py": [
+      "test_recheck_keeps_legacy_openapi_references",
+      "test_measurement_contract",
+      "test_concurrent_revisions",
+      "test_recheck_api"
+    ],
+    "tests/api/test_r1_certification.py": [
+      "test_reproduction_example_and_revocation",
+      "test_scope_conflicts_and_mandatory_checks",
+      "test_impossible_is_not_a_failed_attempt",
+      "test_reconciled_sources_are_authenticated_and_sealed",
+      "test_vintage_replay_preserved",
+      "test_review_targets_current_outputs",
+      "test_partial_ledger_never_certifies_budget",
+      "test_independent_failure_dominates_conflict",
+      "test_f1_no_reversible_rejection"
+    ],
+    "tests/api/test_r1_routes.py": [
+      "test_stream",
+      "test_observations",
+      "test_two_clocks",
+      "test_reuse",
+      "test_decimal"
+    ],
+    "tests/api/test_reevaluation_plan.py": [
+      "test_bounded_planner_against_exhaustive_cost_oracle",
+      "test_reevaluation_without_optional_solver",
+      "test_audit_planner_api_and_mcp"
+    ],
+    "tests/api/test_release_fence.py": [
+      "test_same_identity_delayed_release_atomic_and_replay",
+      "test_process_renewal_fence"
+    ],
+    "tests/api/test_remote.py": [
+      "test_official_client"
+    ],
+    "tests/api/test_replay.py": [
+      "test_replay_is_stable_across_retries_and_late_evidence",
+      "test_close_and_record_are_serializable",
+      "test_replay_detects_different_rule_output_without_rewriting_history"
+    ],
+    "tests/api/test_risk_service.py": [
+      "test_risk_product"
+    ],
+    "tests/api/test_rotation.py": [
+      "test_stable_id_and_staged_recovery",
+      "test_cutover",
+      "test_staging_failure_and_replay"
+    ],
+    "tests/api/test_runtime_role.py": [
+      "test_runtime_grants_and_booking"
+    ],
+    "tests/api/test_scientific.py": [
+      "test_vault_checks_inputs_before_numbers",
+      "test_passport_distinguishes_claims_from_computed_evidence"
+    ],
+    "tests/api/test_sdk_products.py": [
+      "test_management_sdk",
+      "test_transfer_recheck_bytes",
+      "test_external_developer_journey"
+    ],
+    "tests/api/test_security.py": [
+      "test_console_action_boundary",
+      "test_bad_limit_fails_closed",
+      "test_key_and_org_rate_windows",
+      "test_keys_stop_on_loss_of_membership",
+      "test_login_cutoff_and_redaction",
+      "test_mixed_plan_filters_shared_mission_routes"
+    ],
+    "tests/api/test_signed.py": [
+      "test_standard_vectors",
+      "test_disabled_and_replay",
+      "test_binding_and_revocation",
+      "test_rotation",
+      "test_offline_python_and_typescript",
+      "test_schemas",
+      "test_signature_never_upgrades_a_pending_budget"
+    ],
+    "tests/api/test_six_profiles.py": [
+      "test_product_gateway"
+    ],
+    "tests/api/test_solo.py": [
+      "test_separation"
+    ],
+    "tests/api/test_statistical.py": [
+      "test_atomic_contract_creation",
+      "test_fixed_labels_atomic_batch_and_retry",
+      "test_policy_is_validated_and_fixed_before_execution",
+      "test_certified_mission_and_v2_certificate",
+      "test_refuted_and_incomplete_audits_reject_at_closure"
+    ],
+    "tests/api/test_supervisor_sync.py": [
+      "test_supervisor_workspace"
+    ],
+    "tests/api/test_sync.py": [
+      "test_fencing_and_review",
+      "test_tenant_acl_revision_and_messages",
+      "test_100_concurrent_claims",
+      "test_atomic_retry_and_rollback"
+    ],
+    "tests/api/test_sync_team.py": [
+      "test_direct_messages_inbox_and_durable_cursor",
+      "test_presence_is_stated_and_activity_observed",
+      "test_reservations_are_exclusive_atomic_and_fenced",
+      "test_concurrent_reservations_single_winner",
+      "test_release_task_hands_work_over_and_fences_the_old_owner"
+    ],
+    "tests/api/test_t72_billing.py": [
+      "test_meter_and_journal_share_database_month",
+      "test_product_preview_keeps_unconfigured_prices_and_separate_units"
+    ],
+    "tests/api/test_t72_cooperative.py": [
+      "test_registry_and_committed_dispatch",
+      "test_missing_recovery_authority_blocks_before_transaction",
+      "test_missing_optional_transport_blocks_before_transaction"
+    ],
+    "tests/api/test_t72_native.py": [
+      "test_official_client_without_origin_is_explicitly_refused"
+    ],
+    "tests/api/test_t72_provider.py": [
+      "test_provider_boundary"
+    ],
+    "tests/api/test_team_enrollment.py": [
+      "test_local_enrollment_preserves_sync_and_limits_grant"
+    ],
+    "tests/api/test_transfer_delta.py": [
+      "test_changed_effect_classification_and_topology",
+      "test_file_policy"
+    ],
+    "tests/api/test_transfer_evidence.py": [
+      "test_selection_known_reference",
+      "test_integrity_on_real_transfer"
+    ],
+    "tests/api/test_transfer_resume.py": [
+      "test_only_consumed_bytes_reach_executor",
+      "test_independent_branch",
+      "test_revoked_at_handoff",
+      "test_unsupported_archive_and_missing_pin",
+      "test_undeclared_file_is_not_opened"
+    ],
+    "tests/api/test_v2_profiles.py": [
+      "test_profiles"
+    ],
+    "tests/api/test_verify_runtime.py": [
+      "test_all_prefixes",
+      "test_runtime_observer",
+      "test_preventive_boundary"
+    ],
+    "tests/independent/test_account_interop.py": [
+      "test_python_node_membership_and_session_revocation",
+      "test_console_action_atomic_mission"
+    ],
+    "tests/independent/test_agent_prices.py": [
+      "test_single_bottleneck",
+      "test_per_agent_lower_bounds"
+    ],
+    "tests/independent/test_analysis_v6.py": [
+      "test_provenance_overlap_chain_and_incomplete_alias",
+      "test_zero_cost_precedence_and_replay"
+    ],
+    "tests/independent/test_assurance_v6.py": [
+      "test_scoped_replay_revocation_and_skipped_critical",
+      "test_draws_across_managers_do_not_overspend"
+    ],
+    "tests/independent/test_c3_observer_scope.py": [
+      "test_observer_rejects_signed_evidence_outside_current_scope",
+      "test_recovery_checkpoint_is_bound",
+      "test_child_process_does_not_inherit_credentials"
+    ],
+    "tests/independent/test_campaign.py": [
+      "test_separate_keys_single_campaign_across_concurrent_draws",
+      "test_manifest_and_risk_cannot_change",
+      "test_repeated_same_false_claim",
+      "test_strata_precommit_and_joint_verdict"
+    ],
+    "tests/independent/test_certificate_policy.py": [
+      "test_one_missing_critical_prevents_certification_even_with_successful_sample",
+      "test_v2_semantics_independent_of_valid_signature"
+    ],
+    "tests/independent/test_checkpoints.py": [
+      "test_budget_frontier"
+    ],
+    "tests/independent/test_collective.py": [
+      "test_thresholds_by_two_sets_and_withholding",
+      "test_same_pairwise_probabilities_different_majority",
+      "test_xor_and_frontier"
+    ],
+    "tests/independent/test_concurrency.py": [
+      "test_last_monthly_slot_atomic_across_requests",
+      "test_only_one_contract_and_one_random_draw_survive_concurrent_requests",
+      "test_closure_and_retries_have_a_single_replayable_snapshot",
+      "test_org_limit_is_shared_across_keys_not_tenants",
+      "test_issuer_rotation_and_initialization_are_atomic"
+    ],
+    "tests/independent/test_control_cut.py": [
+      "test_cut_against_all_subsets_and_paths",
+      "test_revision_and_uncovered_route",
+      "test_static_union_can_invent_a_dynamic_route"
+    ],
+    "tests/independent/test_cover.py": [
+      "test_hub_witness_and_missing_nodes",
+      "test_triangle_gap_and_deterministic_witness",
+      "test_witness_against_literal_greedy_and_oracle",
+      "test_disjoint_origin_components_close_large_global_gap"
+    ],
+    "tests/independent/test_demo.py": [
+      "test_observer_recomputes_amount_and_binds_proof_to_bytes",
+      "test_ollama_local_only"
+    ],
+    "tests/independent/test_dependence.py": [
+      "test_three_errors_and_infeasible_dependence",
+      "test_full_joint_law_against_moment_lp"
+    ],
+    "tests/independent/test_file_observer.py": [
+      "test_observer_rejects_replaced_policy_and_links",
+      "test_separate_observer_and_signed_rejection"
+    ],
+    "tests/independent/test_fixed_labels.py": [
+      "test_observed_failures_cannot_be_erased_after_the_draw"
+    ],
+    "tests/independent/test_fixed_risk.py": [
+      "test_architecture_witness",
+      "test_multiple_sources_and_effects"
+    ],
+    "tests/independent/test_fixed_risk_joint.py": [
+      "test_fixed_risk_against_all_joint_states",
+      "test_shared_gate_is_one_random_variable"
+    ],
+    "tests/independent/test_independence.py": [
+      "test_common_cause_with_incomplete_provenance",
+      "test_all_ancestry_against_recursive_sets",
+      "test_bad_provenance",
+      "test_witness_bounds_against_exhaustive_subsets"
+    ],
+    "tests/independent/test_native_evidence.py": [
+      "test_source_includes_declared_files_only_inside_license_tree",
+      "test_missing_declared_file_stops_inventory",
+      "test_image_recognizes_nested_names_without_matching_unrelated_files"
+    ],
+    "tests/independent/test_open_criteria_v6.py": [
+      "test_exact_limits"
+    ],
+    "tests/independent/test_preprod.py": [
+      "test_preprod_requires_both_credentials",
+      "test_preprod_merged_config",
+      "test_documented_project_overrides_developer_environment"
+    ],
+    "tests/independent/test_r14.py": [
+      "test_first_exit_exact",
+      "test_log_roots_against_ordered_counts"
+    ],
+    "tests/independent/test_relay_select.py": [
+      "test_selection_against_subsets"
+    ],
+    "tests/independent/test_release_v6.py": [
+      "test_first_delivery_after_same_identity_reacquisition",
+      "test_lost_release_response_and_renewal"
+    ],
+    "tests/independent/test_remote_v6.py": [
+      "test_separate_upstream_and_bridge_credentials"
+    ],
+    "tests/independent/test_rotation_order.py": [
+      "test_rotation_waits_for_admitted_mutation",
+      "test_interrupted_after_staging_before_commit"
+    ],
+    "tests/independent/test_runtime_v6.py": [
+      "test_dispatch_window_and_conflicting_outcome"
+    ],
+    "tests/independent/test_sampling_oracle.py": [
+      "test_exact_state_and_minimal_plan_against_ordered_paths",
+      "test_false_certification_risk_at_any_stopping_time",
+      "test_audit_counts_must_be_integers",
+      "test_validate_builds_critical_membership_once",
+      "test_plan_does_not_visit_every_prefix",
+      "test_large_prior_small_sample_never_expands_a_million_term_factorial"
+    ],
+    "tests/independent/test_schedule_bounds.py": [
+      "test_capacity_price_strictly_improves_minimum_cost",
+      "test_duration_bound_respects_shared_specialists_and_external_options",
+      "test_bounds_and_witness_against_small_optima"
+    ],
+    "tests/independent/test_source_archive.py": [
+      "test_source_archive_only_approved_files",
+      "test_tainted_manifest_fails_closed",
+      "test_sensitive_content_never_written",
+      "test_linked_source_refused",
+      "test_current_source_manifest",
+      "test_manifest_lists_every_runtime_source"
+    ],
+    "tests/independent/test_supervisor_v6.py": [
+      "test_probe",
+      "test_postgres_probe_uses_configured_host",
+      "test_migration_error_does_not_log_command_output",
+      "test_health_failures_restart_after_grace"
+    ],
+    "tests/independent/test_sync_extensions.py": [
+      "test_expiry_while_waiting_for_other_path",
+      "test_one_winner_for_reversed_resource_order",
+      "test_parallel_inbox_order_and_ack"
+    ],
+    "tests/independent/test_sync_fencing.py": [
+      "test_pre_expiry_submit_waits_past_expiration_then_cannot_publish"
+    ],
+    "tests/independent/test_sync_lifecycle_c3.py": [
+      "test_retired_key_history_and_orphan_lease"
+    ],
+    "tests/independent/test_t68_crosscheck.py": [
+      "test_virtual_whiteouts_and_link_resolution",
+      "test_name_ambiguity_missing_and_unsupported_paths_are_explicit",
+      "test_refuse_evidence_replacement"
+    ],
+    "tests/independent/test_t72_c2_billing.py": [
+      "test_replay_during_plan_change_after_rate_admission",
+      "test_meter_month_boundary_last_slot_replay_and_preview"
+    ],
+    "tests/independent/test_t72_c2_campaign.py": [
+      "test_gap_no_replacement_fixed_labels_and_critical",
+      "test_one_charge_rollback_concurrent_start_lost_reply",
+      "test_family_binding_alias_limit_and_real_new_batch"
+    ],
+    "tests/independent/test_t72_c2_certificates.py": [
+      "test_five_profiles_all_count_vectors_and_inconsistent_signed_claims",
+      "test_online_comparison_with_frozen_draw"
+    ],
+    "tests/independent/test_t72_c2_engines.py": [
+      "test_max_provenance_and_boundary_rejections",
+      "test_packing_cpsat_with_aliases_unknowns_failures_and_permutations",
+      "test_integer_frontiers_every_deadline_and_real_short_stops",
+      "test_max_schedule_and_actual_timeout_fallback",
+      "test_two_admitted_solves_reject_other_work_and_recover"
+    ],
+    "tests/independent/test_t72_c2_oauth.py": [
+      "test_two_members_same_request_id_replay_and_authority_change"
+    ],
+    "tests/independent/test_t72_c2_sampling.py": [
+      "test_all_stratified_prefixes"
+    ],
+    "tests/independent/test_t72_c2_sync.py": [
+      "test_max_batch_one_renewal_fences_old_release_and_replays",
+      "test_batch_sql_constant_and_sorted_including_nonlexical_hashes",
+      "test_concurrent_claim_checkpoints_preserve_other_tasks_and_fence_same_identity"
+    ],
+    "tests/independent/test_t72_c2_transfer.py": [
+      "test_all_permissions_over_diamond_and_disconnected_branch"
+    ],
+    "tests/independent/test_t72_c2_verify.py": [
+      "test_postgres_serializes_reservation_and_revocation",
+      "test_cut_points_do_not_authorize_another_send",
+      "test_reconcile_requires_exact_commitment_and_one_final_outcome"
+    ],
+    "tests/independent/test_t73_c2_coupling.py": [
+      "test_mismatched_valid_quote_rolls_back_verify",
+      "test_unavailable_reserve_prevents_dispatch",
+      "test_economic_permission_checked_inside_dispatch",
+      "test_precommit_exception_rolls_back_both_transitions",
+      "test_quote_for_another_active_actor_does_not_bind",
+      "test_signed_quote_from_another_provider_does_not_bind",
+      "test_deadlines_rechecked_after_pool_lock",
+      "test_helper_refuses_caller_modified_attempt",
+      "test_helper_checks_explicit_pool_and_demo_unit",
+      "test_connector_commits_both_before_guard_and_io",
+      "test_cancel_dispatch_race_has_one_linearization_point",
+      "test_effect_and_cost_proofs_are_not_interchangeable"
+    ],
+    "tests/independent/test_t73_c2_economics.py": [
+      "test_mixed_settlement_and_cancel_replay_matches_independent_ledger",
+      "test_quote_identity_collision_and_signature_tampering_roll_back",
+      "test_competing_final_receipts_and_expired_unknown_hold",
+      "test_usage_proof_is_not_transferable_between_operations",
+      "test_rebuild_detects_reservation_projection_divergence",
+      "test_rebuild_refuses_missing_projection_indexes"
+    ],
+    "tests/independent/test_t73_c2_execution.py": [
+      "test_removed_authority_prevents_any_send",
+      "test_operator_registry_change_requires_matching_committed_intent",
+      "test_context_role_string_cannot_impersonate_manager_or_other_tenant",
+      "test_reconcile_after_approval_revocation_never_grants_new_send",
+      "test_other_signed_operation_does_not_resolve_unknown"
+    ],
+    "tests/independent/test_t73_c2_journal.py": [
+      "test_economic_entry_cannot_be_mutated_through_sql",
+      "test_new_entry_kind_cannot_be_created_by_update_but_other_rows_still_work"
+    ],
+    "tests/independent/test_t73_c2_qualification.py": [
+      "test_selection_edge_cases_exact_solver",
+      "test_planning_success_is_not_realized_evidence",
+      "test_individual_coverage_cannot_replace_simultaneous_coverage",
+      "test_uncertain_mass_requires_worst_case_not_average",
+      "test_precommitted_bounded_mixture_exact_optional_stopping",
+      "test_real_qualification_matches_rational_oracle_all_paths",
+      "test_real_optional_stopping_with_dependent_axes_uses_union_budget",
+      "test_precommitted_context_and_critical_veto_after_crossing"
+    ],
+    "tests/independent/test_t73_c2_recovery.py": [
+      "test_lost_admission_reply_and_changed_intent_cannot_reauthorize",
+      "test_stale_incarnation_and_tombstone_survive_recovery_reopen",
+      "test_destination_race_has_one_consumer_and_stale_terminal_proof_is_rejected",
+      "test_connector_refuses_io_without_durable_valid_authority",
+      "test_postgres_rows_restored_before_dispatch_do_not_remove_external_tombstone",
+      "test_external_revocation_survives_stale_postgres_membership",
+      "test_empty_independent_membership_is_not_permission"
+    ],
+    "tests/independent/test_tenant_transactions.py": [
+      "test_rls_across_commit_rollback_and_savepoint",
+      "test_profile_reads_verify_contents_and_grants"
+    ],
+    "tests/independent/test_topology.py": [
+      "test_small_topologies_against_exhaustive_enumeration",
+      "test_constraints_reject_invalid_or_cyclic_input",
+      "test_unknown_preserves_only_validated_witness",
+      "test_pareto_contention_and_truncation",
+      "test_independent_tasks_use_exact_small_assignment_without_solver"
+    ],
+    "tests/independent/test_v2_math.py": [
+      "test_transitive_alias_missing_and_shared_observer",
+      "test_selected_certificate_and_bound_against_independent_enumeration",
+      "test_connected_components_and_greedy_are_not_exact",
+      "test_frechet_bounds_are_attainable_without_independence"
+    ],
+    "tests/independent/test_v2_stdio.py": [
+      "test_audit_stdio",
+      "test_transfer_stdio_rechecks_bytes_and_dependencies"
+    ],
+    "tests/test_agent_supervisor.py": [
+      "test_four_processes_quota_and_recovery",
+      "test_provider_detection_and_session_resume"
+    ],
+    "tests/test_ais_archives.py": [
+      "test_nested_corrupt_data_and_invalid_member_are_not_silently_accepted",
+      "test_refuse_ambiguous_names",
+      "test_full_coverage_does_not_hide_historical_disagreement",
+      "test_manifest_must_be_unambiguous_and_nonempty",
+      "test_json_and_sources_are_independent",
+      "test_openapi_compares_methods_and_inline_contracts"
+    ],
+    "tests/test_benchmarks.py": [
+      "test_reproducible_workloads_and_independent_oracles",
+      "test_benchmark_gates_measurement_on_correctness",
+      "test_acyclic_prefix_required_even_if_no_work_remains",
+      "test_comparison_preserves_mixed_integer_exactness"
+    ],
+    "tests/test_distribution.py": [
+      "test_clean_reproducible_archives",
+      "test_server_archive_contains_importable_local_contracts"
+    ],
+    "tests/test_invariants.py": [
+      "test_bad_weight_cannot_change_denominator",
+      "test_unknown_evidence_is_never_counted",
+      "test_exhaustive_small_manifests",
+      "test_invalid_bounds_fail_closed",
+      "test_exact_threshold_beyond_float_precision",
+      "test_missing_or_unrecognized_obligation_never_succeeds",
+      "test_costs_order_invariant_and_conserved",
+      "test_invalid_money_or_state_not_silently_counted",
+      "test_amount_conflicts_in_both_estimated_and_billed_rows",
+      "test_undecidable_critical_obligation_cannot_be_averaged_away"
+    ],
+    "tests/test_inventory.py": [
+      "test_inventory_accounts_for_every_locked_external_component",
+      "test_inventory_rejects_mismatching_package_versions",
+      "test_vendored_notices_are_preserved_with_relative_source_paths"
+    ],
+    "tests/test_math.py": [
+      "test_only_independent_success_with_artifact_counts_once",
+      "test_contract_does_not_round_to_pass_or_accept_unsettled_budget",
+      "test_billed_supersedes_estimate_in_either_order",
+      "test_ten_thousand_obligations"
+    ],
+    "tests/test_platform.py": [
+      "test_human_review_survives_invoice_but_not_new_work",
+      "test_no_implicit_fx_conversion",
+      "test_openapi_has_structured_success_responses",
+      "test_duplicate_manifest_keys_refused",
+      "test_observation_is_shared_and_reconciled",
+      "test_reader_does_not_get_other_products",
+      "test_cannot_close_mission_with_another_product_key",
+      "test_another_org_cannot_post_or_discover_cost",
+      "test_trace_contains_only_safe_metadata",
+      "test_http_duration_metrics_use_bounded_safe_dimensions",
+      "test_checked_in_schemas_follow_routes",
+      "test_keys_can_be_provisioned_via_cli",
+      "test_meter_reconciliation_on_replay_and_refusal",
+      "test_readiness_distinguishes_database_failure",
+      "test_readiness_refuses_previous_schema_revision"
+    ],
+    "tests/test_portability.py": [
+      "test_failure_bank_strict_compatibility_and_stable_ranking",
+      "test_risk_requires_known_denominator",
+      "test_merkle_against_recursive_reference_odd_and_empty",
+      "test_passport_all_single_bit_changes_detected",
+      "test_transfer_partial_mission_and_graph_failures",
+      "test_transfer_deep_chain_avoids_recursive_limit",
+      "test_knowledge_clock_and_revalidation",
+      "test_experiment_rebuilt_from_data_only_manifest",
+      "test_experiment_extremes_cannot_claim_equality"
+    ],
+    "tests/test_properties.py": [
+      "test_p1_p2_p3_p4_p5_weighted_evidence_and_permutation",
+      "test_overclaim_is_a_set_difference_not_a_difference_in_counts",
+      "test_p6_p7_p8_missing_critical_overrides_9999_of_10000",
+      "test_p9_p12_p13_violations_in_isolation",
+      "test_p14_p15_p16_exact_random_permutation_reconciliation",
+      "test_p17_p18_aggregate_above_js_integer_limit",
+      "test_p19_one_critical_failure_blocks_even_with_indeterminate_checks"
+    ],
+    "tests/test_pulse.py": [
+      "test_all_binary_completions",
+      "test_passive_example_and_expiry",
+      "test_comparison",
+      "test_missing_receipt_never_counts_as_failure"
+    ],
+    "tests/test_qualification.py": [
+      "test_qualified_insufficient_veto_missing_and_drift",
+      "test_order_scope_and_precommitment_cannot_be_substituted",
+      "test_orientation_is_exact_and_signed",
+      "test_grid_never_overstates_exact_wealth_on_all_short_paths",
+      "test_risk_allocation_and_unresolved_scope_are_not_skipped",
+      "test_rehashed_forged_decision_is_recomputed"
+    ],
+    "tests/test_r11_r12_experimental.py": [
+      "test_reference_example",
+      "test_k_of_n_rule_is_optimal_for_unit_weights",
+      "test_dp_is_optimal_for_weights_and_critical_obligations",
+      "test_verdict_never_depends_on_probabilities",
+      "test_limits_and_scale",
+      "test_hybrid_update_equals_full_recomputation"
+    ],
+    "tests/test_r13_verifiers.py": [
+      "test_python_and_typescript_verifiers_agree_on_adversarial_cases"
+    ],
+    "tests/test_r15_audit.py": [
+      "test_closed_form_equals_brute_force_bayes",
+      "test_exact_risk_never_exceeds_the_limit",
+      "test_repeated_fixed_size_test_breaks_the_limit",
+      "test_hypergeom_tail_matches_direct_integer_sum",
+      "test_monte_carlo_with_committed_order",
+      "test_states_and_plan",
+      "test_r3_alpha_spending_rule_is_valid_and_conservative",
+      "test_closed_mode_matches_enumeration_including_two_modes"
+    ],
+    "tests/test_r1_extensions.py": [
+      "test_streams",
+      "test_cohort_bound",
+      "test_decimal",
+      "test_retraction_and_cutoff"
+    ],
+    "tests/test_r1_oracles.py": [
+      "test_two_digests_are_not_a_retry",
+      "test_paid_is_not_complete",
+      "test_tolerance_rational_for_all_numeric_pairs",
+      "test_oracles",
+      "test_constraints",
+      "test_inspection_guard_and_scaling"
+    ],
+    "tests/test_recheck.py": [
+      "test_selective_recheck_preserves_alternative_but_checks_new_exception",
+      "test_clock_edges_version_change_and_withdrawal_are_not_negative_evidence",
+      "test_all_81_assignments_against_full_three_valued_truth_table",
+      "test_malformed_rule_sets_rejected",
+      "test_strict_data",
+      "test_deep_reverse_order_and_graph_budget",
+      "test_replay_expiry_without_notification_and_no_history_rewrite",
+      "test_product_region_corrections_against_full_oracle"
+    ],
+    "tests/test_secondary_properties.py": [
+      "test_p20_to_p22_wilson_contraction",
+      "test_p26_to_p30_merkle_boundaries",
+      "test_p32_to_p35_all_forward_edge_graphs",
+      "test_p38_to_p40_symmetry",
+      "test_p43_to_p47_timezones_and_decay",
+      "test_p48_to_p50_severity_and_grouping"
+    ],
+    "tests/test_trust.py": [
+      "test_auth_modules_and_isolation",
+      "test_revoke",
+      "test_ten_missing_despite_claim_repeat_and_close",
+      "test_bad_proof_and_unknown_obligation",
+      "test_contract_requires_evidence_and_cannot_be_retrofitted",
+      "test_standalone_contract_and_human_review",
+      "test_three_attempts_two_models_no_double_charge",
+      "test_concurrent_retries_are_atomic",
+      "test_no_free_pass_for_missing_costs"
+    ]
+  },
+  "python_symbols": {
+    "apps/dashboard/e2e/e2e_api.py": [
+      "NoRedirect",
+      "NoRedirect.redirect_request",
+      "call",
+      "ok",
+      "page",
+      "text",
+      "wait",
+      "developer",
+      "main"
+    ],
+    "backend/__init__.py": [],
+    "backend/accounts.py": [
+      "Strict",
+      "Signup",
+      "Login",
+      "TokenBody",
+      "PasswordChange",
+      "NewOrg",
+      "Invite",
+      "RoleChange",
+      "NewKey",
+      "PlanChange",
+      "PlanSpec",
+      "UserOut",
+      "OrgOut",
+      "Delivery",
+      "SessionOut",
+      "SignupOut",
+      "Me",
+      "Done",
+      "OrgDetail",
+      "Member",
+      "RoleOut",
+      "Removed",
+      "InviteOut",
+      "Joined",
+      "KeyInfo",
+      "NewKeyOut",
+      "KeyRevoked",
+      "Usage",
+      "Line",
+      "ProductLine",
+      "Preview",
+      "PlanChanged",
+      "dev_mode",
+      "normalize",
+      "hash_password",
+      "check_password",
+      "one_time_token",
+      "new_session",
+      "Account",
+      "Account.sql",
+      "Account.role_in",
+      "Account.mutation_role",
+      "Account.tenant",
+      "session_auth",
+      "list_plans",
+      "signup",
+      "login",
+      "logout",
+      "me",
+      "consume",
+      "verify_email",
+      "change_password",
+      "accept_invitation",
+      "create_org",
+      "get_org",
+      "public_keys",
+      "members",
+      "disable_personal_keys",
+      "owners",
+      "change_role",
+      "remove_member",
+      "invite",
+      "list_keys",
+      "create_key",
+      "revoke_key",
+      "TestCheckout",
+      "TestSettlement",
+      "CreditBalanceOut",
+      "CreditEntryOut",
+      "TestPriceOut",
+      "PaymentTestCatalogOut",
+      "CheckoutOut",
+      "credit_balance",
+      "credit_history",
+      "payment_test_catalog",
+      "create_test_checkout",
+      "list_test_checkouts",
+      "simulate_payment",
+      "org_usage",
+      "billing_preview",
+      "change_plan",
+      "set_plan",
+      "verify_email_by_operator",
+      "_cleanup"
+    ],
+    "backend/admin.py": [
+      "grant_runtime",
+      "run"
+    ],
+    "backend/attestations.py": [
+      "Strict",
+      "Signature",
+      "SignedCertificate",
+      "Authority",
+      "Authority.kid",
+      "Registry",
+      "Registry.lookup",
+      "CertificateScope",
+      "Ratio",
+      "Claims",
+      "Guarantee",
+      "ClaimsV2",
+      "ObservedScope",
+      "ClaimsV3",
+      "ClaimsV4",
+      "Group",
+      "Stratified",
+      "ClaimsV5",
+      "unique",
+      "parse",
+      "_product",
+      "audit_verdict",
+      "check_semantics",
+      "sign",
+      "verify",
+      "main"
+    ],
+    "backend/audit_family.py": [
+      "Campaign",
+      "units",
+      "display",
+      "bind",
+      "charge",
+      "status",
+      "check_evidence"
+    ],
+    "backend/billing.py": [
+      "plans",
+      "plan",
+      "period",
+      "_limits",
+      "window_second",
+      "admit",
+      "precheck",
+      "meter",
+      "usage",
+      "preview",
+      "reconcile"
+    ],
+    "backend/core.py": [
+      "digest",
+      "issue",
+      "revoke",
+      "Context",
+      "Context.sql",
+      "Context.allow",
+      "Context.get",
+      "Context.list",
+      "Context.page",
+      "Context.create",
+      "Context.save",
+      "console",
+      "authorize"
+    ],
+    "backend/credits.py": [
+      "cost",
+      "wallet",
+      "change",
+      "history",
+      "require_local_test",
+      "test_catalog",
+      "create_checkout",
+      "settle_test"
+    ],
+    "backend/engines/__init__.py": [],
+    "backend/engines/adaptive.py": [
+      "AdaptiveLimit",
+      "_fraction",
+      "required_weight",
+      "_validate",
+      "verdict",
+      "_k_of_n",
+      "_dp",
+      "next_inspection",
+      "policy_cost",
+      "adaptive_policy"
+    ],
+    "backend/engines/audit.py": [
+      "reevaluation_plan",
+      "_alpha",
+      "_check",
+      "_beta",
+      "_f",
+      "_argmax_f",
+      "ppr_certifies",
+      "hypergeom_cdf",
+      "planned_certifies",
+      "spending_certifies",
+      "peeking_certifies",
+      "operating_characteristics",
+      "checks_needed",
+      "plan",
+      "audit_order",
+      "audit_state"
+    ],
+    "backend/engines/contract.py": [
+      "verdict"
+    ],
+    "backend/engines/coverage.py": [
+      "coverage",
+      "ratio",
+      "bounds",
+      "threshold"
+    ],
+    "backend/engines/datasets.py": [
+      "fingerprint",
+      "verify",
+      "Stream",
+      "Stream.__init__",
+      "Stream._merge",
+      "Stream._push",
+      "Stream.update",
+      "Stream.finish",
+      "fingerprint_stream",
+      "verify_block"
+    ],
+    "backend/engines/economics.py": [
+      "unit_cost",
+      "ledger",
+      "costs",
+      "minimum_inspection",
+      "budget_state"
+    ],
+    "backend/engines/experiments.py": [
+      "number",
+      "compare"
+    ],
+    "backend/engines/failures.py": [
+      "tokens",
+      "search",
+      "rank",
+      "wilson",
+      "risk",
+      "anytime_hoeffding"
+    ],
+    "backend/engines/independence.py": [
+      "_identifier",
+      "_expand",
+      "trace",
+      "_cover",
+      "_pack_masks",
+      "_components",
+      "disjoint",
+      "analyze"
+    ],
+    "backend/engines/knowledge.py": [
+      "status",
+      "as_of"
+    ],
+    "backend/engines/pulse.py": [
+      "summarize",
+      "compare"
+    ],
+    "backend/engines/recheck.py": [
+      "_Record",
+      "RecheckFact",
+      "RecheckFact.timestamp",
+      "RecheckFact.normalize",
+      "RecheckFact.state",
+      "RecheckClaim",
+      "RecheckClaim.parents",
+      "RecheckClaim.consistent",
+      "RecheckInput",
+      "RecheckInput.graph",
+      "RecheckInput.validate_dependencies",
+      "_verdict",
+      "_propagate",
+      "evaluate",
+      "replay"
+    ],
+    "backend/engines/topology.py": [
+      "minimum_gate_cut",
+      "fixed_risk",
+      "_integer",
+      "_id",
+      "validate",
+      "earliest_finish",
+      "_tails",
+      "analytical_bounds",
+      "best_hint",
+      "solve",
+      "pareto"
+    ],
+    "backend/engines/transfers.py": [
+      "plan",
+      "order",
+      "descendants",
+      "revalidate"
+    ],
+    "backend/engines/trust.py": [
+      "assess_profile",
+      "assess",
+      "_combine",
+      "CheckGraph",
+      "CheckGraph.__init__",
+      "CheckGraph._validate",
+      "CheckGraph._compute",
+      "CheckGraph.full",
+      "CheckGraph.snapshot",
+      "CheckGraph.update",
+      "CheckGraph.update_hybrid",
+      "hybrid_budget"
+    ],
+    "backend/history.py": [
+      "State",
+      "state",
+      "require_open",
+      "Replay",
+      "version",
+      "fingerprint",
+      "review_target"
+    ],
+    "backend/issuers.py": [
+      "configured",
+      "ring",
+      "location",
+      "_save",
+      "private",
+      "_lock",
+      "registry",
+      "manage"
+    ],
+    "backend/mail.py": [
+      "message",
+      "send",
+      "delivery"
+    ],
+    "backend/main.py": [
+      "db_slots",
+      "unique_fields",
+      "validate_json",
+      "instrument",
+      "invalid",
+      "Capabilities",
+      "capabilities",
+      "Health",
+      "health",
+      "ready"
+    ],
+    "backend/math_engine.py": [],
+    "backend/missions.py": [
+      "require_grant",
+      "create_job",
+      "evidence",
+      "project",
+      "reconstruct",
+      "check_contract",
+      "evaluate",
+      "receipt",
+      "list_jobs",
+      "close_job",
+      "replay",
+      "guard_fixed_labels",
+      "record"
+    ],
+    "backend/modules/agent_contract.py": [
+      "Certification",
+      "Certification.check_policy",
+      "ContractRules",
+      "Contract",
+      "ContractMission",
+      "create_mission",
+      "create_contract",
+      "statistical_job",
+      "start_audit",
+      "audit_status",
+      "report",
+      "violations"
+    ],
+    "backend/modules/agent_coverage.py": [
+      "coverage_report",
+      "missing",
+      "discrepancies"
+    ],
+    "backend/modules/agent_economics.py": [
+      "Budget",
+      "budget",
+      "cost_report",
+      "compare",
+      "forecast",
+      "_credit_principal",
+      "_credit_id",
+      "_credit_digest",
+      "_credit_ms",
+      "_credit_amount",
+      "_credit_signature",
+      "open_reservations",
+      "_credit_pool",
+      "_credit_event",
+      "reserve_credits",
+      "_credit_owned",
+      "mark_possible_effect",
+      "mark_bound_attempt",
+      "cancel_reservation",
+      "settle_reservation",
+      "reservation_balance",
+      "rebuild_reservations",
+      "_credit_consistent"
+    ],
+    "backend/modules/analysis.py": [
+      "Provenance",
+      "Option",
+      "TaskOptions",
+      "Schedule",
+      "FixedRisk",
+      "ReevaluationStratum",
+      "ReevaluationPlan",
+      "fixed_risk",
+      "solve",
+      "admit_solver",
+      "compute",
+      "analyze",
+      "provenance_result",
+      "schedule",
+      "schedule_result",
+      "reevaluation",
+      "reevaluation_result"
+    ],
+    "backend/modules/assurance.py": [
+      "Observation",
+      "Preparation",
+      "Verify",
+      "Stratum",
+      "Audit",
+      "engine",
+      "observer_separation",
+      "prepare",
+      "verify_prepare",
+      "audit_prepare",
+      "start",
+      "product_for",
+      "observe",
+      "status",
+      "finalize",
+      "export",
+      "revoke",
+      "check"
+    ],
+    "backend/modules/certification.py": [
+      "digest",
+      "read_job",
+      "Inspection",
+      "plan",
+      "Revocation",
+      "revoke",
+      "certificate",
+      "trust_registry",
+      "public_registry",
+      "signing_key",
+      "export_facts",
+      "guarantee",
+      "export_certificate",
+      "verify_certificate"
+    ],
+    "backend/modules/expiration.py": [
+      "list_knowledge",
+      "Interval",
+      "Interval.bounds",
+      "Refresh",
+      "Source",
+      "clock",
+      "evaluate",
+      "create",
+      "update",
+      "history",
+      "timeline",
+      "status",
+      "refresh",
+      "invalidate",
+      "expired",
+      "historical"
+    ],
+    "backend/modules/failure_bank.py": [
+      "list_failures",
+      "Compatibility",
+      "set_policy",
+      "compatible",
+      "Failure",
+      "Search",
+      "Resolution",
+      "add",
+      "resolve",
+      "search",
+      "statistics",
+      "Cohort",
+      "Observation",
+      "observe",
+      "cohort_report"
+    ],
+    "backend/modules/passports.py": [
+      "list_datasets",
+      "Blob",
+      "Blob.content",
+      "Register",
+      "Register.spdx",
+      "Version",
+      "Verify",
+      "register",
+      "append",
+      "verify",
+      "lineage",
+      "passport",
+      "streamed",
+      "Block",
+      "verify_block"
+    ],
+    "backend/modules/pulse.py": [
+      "PulseSession",
+      "PulseOutcome",
+      "SessionReceipt",
+      "ObservationReceipt",
+      "RecordedSession",
+      "PulseHistory",
+      "PulseStatus",
+      "PulseComparison",
+      "RecheckReport",
+      "time_us",
+      "recheck_claims",
+      "register_session",
+      "record_verified_outcome",
+      "capability_status",
+      "capability_history",
+      "compare_sessions"
+    ],
+    "backend/modules/runtime.py": [
+      "Fact",
+      "Fact.expiry",
+      "initial",
+      "advance",
+      "observe",
+      "status",
+      "Intent",
+      "Intent.bounded",
+      "_principal",
+      "approve",
+      "revoke_approval",
+      "_approval",
+      "_live",
+      "consume",
+      "_ready",
+      "fence_worker",
+      "reserve_send",
+      "proof_bytes",
+      "verify_proof",
+      "reconcile",
+      "dispatch_once"
+    ],
+    "backend/modules/sync.py": [
+      "Command",
+      "Workspace",
+      "Member",
+      "Message",
+      "Ack",
+      "Presence",
+      "normalized",
+      "Reserve",
+      "Release",
+      "Task",
+      "Add",
+      "Versioned",
+      "Revise",
+      "Claim",
+      "Fenced",
+      "Heartbeat",
+      "Submit",
+      "RequestReview",
+      "Review",
+      "ReleaseTask",
+      "member",
+      "upsert",
+      "resource_id",
+      "lock_reservations",
+      "reserve",
+      "release",
+      "last_seq",
+      "create",
+      "task_row",
+      "assert_live",
+      "now",
+      "expiry",
+      "transition",
+      "mutate",
+      "status",
+      "messages",
+      "visible_messages",
+      "inbox",
+      "members",
+      "tasks",
+      "reservations"
+    ],
+    "backend/modules/transfer.py": [
+      "list_transfers",
+      "TaskVersion",
+      "Manifest",
+      "validate",
+      "store",
+      "Import",
+      "restore",
+      "retrieve",
+      "Recheck",
+      "recheck"
+    ],
+    "backend/modules/vault.py": [
+      "list_experiments",
+      "Experiment",
+      "Experiment.tolerances",
+      "Artifact",
+      "Metrics",
+      "create",
+      "artifact",
+      "comparison",
+      "metrics",
+      "manifest",
+      "compare"
+    ],
+    "backend/public_rate.py": [
+      "window",
+      "admit",
+      "check"
+    ],
+    "backend/qualification.py": [
+      "digest",
+      "Axis",
+      "Axis.bounded",
+      "Plan",
+      "Plan.committed_design",
+      "Pair",
+      "evaluate",
+      "verify_report"
+    ],
+    "backend/responses.py": [
+      "Created",
+      "Recorded",
+      "Bill",
+      "ExactRatio",
+      "Statement",
+      "Comparison",
+      "Forecast",
+      "SampleAudit",
+      "Report",
+      "Summary",
+      "Receipt",
+      "Entry",
+      "Page"
+    ],
+    "backend/sampling.py": [
+      "population",
+      "tolerance",
+      "validate",
+      "start",
+      "order",
+      "outcomes",
+      "state",
+      "plan"
+    ],
+    "backend/schemas.py": [
+      "Input",
+      "Scope",
+      "Job",
+      "Job.check_critical",
+      "Item",
+      "Charge",
+      "Payload",
+      "Payload.check_content",
+      "Event"
+    ],
+    "backend/serve.py": [
+      "configure"
+    ],
+    "demos/agent-sync-team/demo.py": [
+      "healthy",
+      "step",
+      "run_json",
+      "main",
+      "markdown"
+    ],
+    "demos/local_agent.py": [
+      "inspect_invoice",
+      "require_local",
+      "ollama",
+      "run"
+    ],
+    "demos/loopback.py": [
+      "test_database",
+      "local_server",
+      "local_suite"
+    ],
+    "demos/recover_booking.py": [
+      "child_env",
+      "require_identity",
+      "claim",
+      "observe",
+      "recovery_checkpoint",
+      "resume",
+      "run"
+    ],
+    "infrastructure/migrations/env.py": [],
+    "infrastructure/migrations/versions/0001.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0002_event_order.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0003_job_events.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0004_accounts.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0005_issuer_rate.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0006_console.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0007_public_rate.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0008_sync.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0009_economic_journal.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "infrastructure/migrations/versions/0010_credits.py": [
+      "upgrade",
+      "downgrade"
+    ],
+    "integrations/__init__.py": [],
+    "integrations/agent_supervisor/__main__.py": [
+      "atomic",
+      "load",
+      "singleton",
+      "controls",
+      "Sync",
+      "Sync.__init__",
+      "Sync.snapshot",
+      "Sync.claim",
+      "Sync.release",
+      "Supervisor",
+      "Supervisor.__init__",
+      "Supervisor.path",
+      "Supervisor.save",
+      "Supervisor.ready",
+      "Supervisor.choose",
+      "Supervisor.start_job",
+      "Supervisor.reap",
+      "Supervisor.tick",
+      "Supervisor.run",
+      "watch",
+      "main"
+    ],
+    "integrations/agent_supervisor/providers.py": [
+      "session_id",
+      "command",
+      "child_env",
+      "events",
+      "terminate",
+      "run"
+    ],
+    "integrations/agent_team/__init__.py": [],
+    "integrations/agent_team/bench.py": [
+      "_ms",
+      "_hook",
+      "hooks",
+      "_reserver",
+      "conflicts",
+      "_receiver",
+      "messages",
+      "handoffs",
+      "main"
+    ],
+    "integrations/agent_team/collab.py": [
+      "history",
+      "reply_delays",
+      "main"
+    ],
+    "integrations/agent_team/cost.py": [
+      "_instant",
+      "load",
+      "summarize",
+      "main"
+    ],
+    "integrations/agent_team/enroll.py": [
+      "enroll",
+      "main"
+    ],
+    "integrations/agent_team/hook.py": [
+      "render",
+      "throttled",
+      "_shown",
+      "edited_paths",
+      "repo_relative",
+      "guard",
+      "respond",
+      "main"
+    ],
+    "integrations/agent_team/provision.py": [
+      "provision",
+      "main"
+    ],
+    "integrations/agent_team/rotate.py": [
+      "read_config",
+      "rotate",
+      "_rotate"
+    ],
+    "integrations/agent_team/run.py": [],
+    "integrations/agent_team/secret.py": [
+      "_Blob",
+      "_blob",
+      "_call",
+      "protect",
+      "unprotect",
+      "_entropy",
+      "sealed_config",
+      "seal",
+      "unseal",
+      "main"
+    ],
+    "integrations/agent_team/server.py": [
+      "obj",
+      "tools",
+      "call",
+      "handle",
+      "measure",
+      "Writer",
+      "Writer.__init__",
+      "Writer.__call__",
+      "push_loop",
+      "serve",
+      "main"
+    ],
+    "integrations/agent_team/service/__init__.py": [],
+    "integrations/agent_team/service/check.py": [
+      "ps",
+      "healthy",
+      "teams",
+      "verify",
+      "main"
+    ],
+    "integrations/agent_team/service/supervisor.py": [
+      "now",
+      "log",
+      "rotate",
+      "write_status",
+      "settings",
+      "database_url",
+      "port_open",
+      "ensure_postgres",
+      "healthy",
+      "child_env",
+      "migrate",
+      "start_api",
+      "stop_api",
+      "main",
+      "start_agent_supervisor",
+      "serve"
+    ],
+    "integrations/agent_team/team.py": [
+      "TeamError",
+      "Team",
+      "Team.__init__",
+      "Team.client",
+      "Team._state",
+      "Team._checkpoint",
+      "Team._op",
+      "Team._id",
+      "Team.record",
+      "Team._who",
+      "Team._log",
+      "Team.inbox",
+      "Team.ack",
+      "Team.send",
+      "Team.presence",
+      "Team.members",
+      "Team.normalize",
+      "Team.reserve",
+      "Team.release",
+      "Team.reservations",
+      "Team.tasks",
+      "Team.add_task",
+      "Team._status",
+      "Team.claim",
+      "Team._fence",
+      "Team.heartbeat",
+      "Team.submit",
+      "Team.request_review",
+      "Team.review",
+      "Team.release_task",
+      "Team.handoff",
+      "Team.resume"
+    ],
+    "integrations/mcp_v2/conformance.py": [
+      "run"
+    ],
+    "integrations/mcp_v2/gateway.py": [
+      "gateway"
+    ],
+    "integrations/mcp_v2/smoke.py": [
+      "run"
+    ],
+    "integrations/oauth.py": [
+      "Resource",
+      "Resource.__post_init__",
+      "Resource.routes",
+      "Resource.challenge",
+      "Resource.status",
+      "verified_claims"
+    ],
+    "integrations/oauth_tenants.py": [
+      "Grant",
+      "TenantPolicy",
+      "TenantPolicy.authorize",
+      "public_keys"
+    ],
+    "integrations/remote.py": [
+      "gateway",
+      "tenant_gateway",
+      "main"
+    ],
+    "integrations/transfer/capture.py": [
+      "fingerprint",
+      "read_file",
+      "git_version",
+      "Capture",
+      "Capture.revalidate",
+      "capture",
+      "main"
+    ],
+    "integrations/transfer/evidence.py": [
+      "policy_digest",
+      "select",
+      "Packet",
+      "Packet.consume",
+      "Packet.check",
+      "prepare"
+    ],
+    "integrations/transfer/resume.py": [
+      "_root",
+      "_output",
+      "run_index",
+      "resume",
+      "resume_index"
+    ],
+    "integrations/verify/cooperative.py": [
+      "Provider",
+      "Connector",
+      "Connector.__init__",
+      "Connector.check",
+      "Connector.approve",
+      "Connector.dispatch"
+    ],
+    "integrations/verify/criteria.py": [
+      "digest",
+      "unique",
+      "number",
+      "decode",
+      "profile",
+      "prepare",
+      "evaluate",
+      "main"
+    ],
+    "integrations/verify/files.py": [
+      "_read",
+      "check"
+    ],
+    "integrations/verify/recovery.py": [
+      "_canonical",
+      "RecoveryRefused",
+      "RecoveryAuthority",
+      "RecoveryAuthority.__init__",
+      "RecoveryAuthority.provision",
+      "RecoveryAuthority.set_principal",
+      "RecoveryAuthority._transaction",
+      "RecoveryAuthority._head",
+      "RecoveryAuthority.open",
+      "RecoveryAuthority.freeze",
+      "RecoveryAuthority._binding",
+      "RecoveryAuthority.__call__",
+      "RecoveryAuthority.consume",
+      "RecoveryAuthority.finish",
+      "RecoveryAuthority.ticket_for"
+    ],
+    "quality/compare_solver.py": [
+      "main"
+    ],
+    "quality/probe_catopen.py": [
+      "probe"
+    ],
+    "quality/run_image_compliance.py": [
+      "run"
+    ],
+    "quality/run_inspector.py": [
+      "inspect_profile",
+      "main"
+    ],
+    "quality/run_osv.py": [
+      "main"
+    ],
+    "quality/run_schema.py": [
+      "main"
+    ],
+    "quality/wolfi_sources.py": [
+      "index_records",
+      "verify_source",
+      "collect"
+    ],
+    "research/benchmarks/api_local.py": [
+      "run"
+    ],
+    "research/benchmarks/r14.py": [
+      "interval",
+      "crossing",
+      "main"
+    ],
+    "research/benchmarks/run.py": [
+      "memory",
+      "measure",
+      "main"
+    ],
+    "research/collective/check.py": [
+      "quorum",
+      "vote_counts",
+      "information",
+      "context_cases",
+      "run"
+    ],
+    "research/collective/checkpoints.py": [
+      "cards",
+      "line",
+      "choose",
+      "fixture",
+      "benchmark",
+      "field_trial"
+    ],
+    "research/collective/control_cut.py": [
+      "Gate",
+      "placement"
+    ],
+    "research/collective/dependence.py": [
+      "extrema"
+    ],
+    "research/commercial/audit-cost/exact.py": [
+      "law",
+      "main"
+    ],
+    "research/commercial/audit-cost/matched.py": [
+      "main"
+    ],
+    "research/commercial/audit-cost/run.py": [
+      "cdf",
+      "design",
+      "observe",
+      "main"
+    ],
+    "research/commercial/exp1/gen.py": [
+      "make"
+    ],
+    "research/commercial/exp1/measure.py": [
+      "plan_for",
+      "verify_verdict",
+      "truly_correct",
+      "clopper_upper",
+      "main"
+    ],
+    "research/commercial/exp2/classical.py": [
+      "oracle",
+      "classical",
+      "measure"
+    ],
+    "research/commercial/exp2/gen.py": [
+      "eur",
+      "make"
+    ],
+    "research/commercial/exp2/measure.py": [
+      "plan_v1",
+      "plan_v2",
+      "shape",
+      "run",
+      "main"
+    ],
+    "research/commercial/t70/experiment.py": [
+      "manifest",
+      "reusable",
+      "cheapest_finish",
+      "timed",
+      "call",
+      "transfer",
+      "independence",
+      "topology",
+      "main"
+    ],
+    "research/commercial/t71/audit_trial.py": [
+      "run"
+    ],
+    "research/commercial/topology_amortization.py": [
+      "project"
+    ],
+    "research/datasets/workloads.py": [
+      "Case",
+      "case",
+      "recursive_tree",
+      "suite"
+    ],
+    "research/finalization/c3-infrastructure/economics_measure.py": [
+      "count",
+      "trial"
+    ],
+    "research/finalization/c3-infrastructure/http_measure.py": [
+      "server",
+      "memory",
+      "main"
+    ],
+    "research/finalization/c3-infrastructure/recovery.py": [
+      "admin",
+      "child",
+      "seed",
+      "verify",
+      "main"
+    ],
+    "research/finalization/c3/archives.py": [],
+    "research/finalization/c3/coordination.py": [
+      "tx",
+      "race",
+      "pair"
+    ],
+    "research/finalization/c3/handoffs.py": [
+      "timed",
+      "recipe",
+      "hash_dag",
+      "classic",
+      "trial",
+      "main"
+    ],
+    "research/finalization/c3/interruptions.py": [
+      "produce",
+      "reference",
+      "trial",
+      "main"
+    ],
+    "research/finalization/c3/matrix.py": [
+      "definitions",
+      "extend"
+    ],
+    "research/finalization/c3/operations.py": [
+      "compare",
+      "verification",
+      "inspection",
+      "provenance",
+      "verify_file",
+      "planning"
+    ],
+    "research/finalization/c3/paired_client.py": [],
+    "research/finalization/c3/summarize.py": [
+      "read",
+      "lines",
+      "stats",
+      "decisions"
+    ],
+    "research/finalization/contention.py": [
+      "execute",
+      "race"
+    ],
+    "research/finalization/measure.py": [
+      "count",
+      "measure",
+      "acquire"
+    ],
+    "research/finalization/pilot.py": [
+      "pair",
+      "verify",
+      "batch",
+      "transfer",
+      "packing",
+      "planning",
+      "leases"
+    ],
+    "research/finalization/witnesses.py": [
+      "decide",
+      "challenge"
+    ],
+    "research/independence/cover.py": [
+      "reference",
+      "cases",
+      "run",
+      "ceiling"
+    ],
+    "research/integration/decision.py": [
+      "assess_all",
+      "risk_check",
+      "exhaustive"
+    ],
+    "research/integration/field_verify.py": [
+      "exercise"
+    ],
+    "research/integration/portal_check.py": [
+      "ActionForm",
+      "ActionForm.__init__",
+      "ActionForm.handle_starttag",
+      "ActionForm.handle_endtag",
+      "check",
+      "upload_check",
+      "main"
+    ],
+    "research/integration/receipt_check.py": [
+      "main"
+    ],
+    "research/integration/sdk_check.py": [
+      "main"
+    ],
+    "research/integration/v6_check.py": [
+      "main"
+    ],
+    "research/program/measure_pulse.py": [
+      "score",
+      "measure",
+      "run"
+    ],
+    "research/r1/probe.py": [
+      "probe"
+    ],
+    "research/r1/reference/ais_rd_reference.py": [
+      "coverage_bounds",
+      "threshold_verdict",
+      "minimum_inspection",
+      "descendants",
+      "exact_within",
+      "anytime_hoeffding",
+      "check_bounds",
+      "check_dp",
+      "check_closure",
+      "snapshot_checks"
+    ],
+    "research/r1/verify.py": [
+      "summary",
+      "benchmark",
+      "simulate"
+    ],
+    "research/r2/bench_r11_r12.py": [
+      "quantiles",
+      "best_fixed",
+      "static_order",
+      "draw",
+      "r11_exact",
+      "simulate",
+      "r11_large",
+      "r11_scale",
+      "r11_miscalibration",
+      "graph",
+      "calibrate",
+      "r12",
+      "r12_worst_case",
+      "main"
+    ],
+    "research/r2/reference/adaptive_reference.py": [
+      "optimal",
+      "world_oracle",
+      "best_fixed",
+      "main"
+    ],
+    "research/r3/bench_r15.py": [
+      "risk_sweep",
+      "peeking",
+      "designs",
+      "large_tables",
+      "main"
+    ],
+    "research/r3/compare_reference.py": [
+      "main"
+    ],
+    "research/r3/verify_r3.py": [
+      "rejects",
+      "crossing_markov",
+      "crossing_brute",
+      "finite_population",
+      "bernoulli",
+      "zero_sample",
+      "binom_cdf",
+      "cp_upper",
+      "checks_table",
+      "expected_checks",
+      "boundary_risk",
+      "main"
+    ],
+    "research/t65/native_scan.py": [
+      "scan",
+      "main"
+    ],
+    "research/v2/agent_prices.py": [
+      "certify",
+      "priced"
+    ],
+    "research/v2/bounds.py": [
+      "valid",
+      "run"
+    ],
+    "research/v2/provenance.py": [
+      "joint_bounds"
+    ],
+    "research/v2/reference/r4_reference.py": [
+      "worst_clean_risk",
+      "brute",
+      "min_single",
+      "optimal_two",
+      "Task",
+      "transition",
+      "test_fencing",
+      "subset_oracle",
+      "main"
+    ],
+    "research/v2/reference/r5_reference.py": [
+      "State",
+      "step",
+      "test_action",
+      "packing",
+      "brute",
+      "test_provenance",
+      "main"
+    ],
+    "research/v2/reproduce.py": [
+      "reproduce"
+    ],
+    "research/v2/topology_bench.py": [
+      "instance",
+      "greedy",
+      "single",
+      "main"
+    ],
+    "research/validation/c1_followup.py": [
+      "run"
+    ],
+    "research/validation/c3_reference_bridge.py": [
+      "run"
+    ],
+    "research/validation/codex1_v6.py": [
+      "slots",
+      "check_schedule",
+      "check_sets"
+    ],
+    "research/validation/e2e_f1.py": [
+      "call",
+      "wait",
+      "state",
+      "main"
+    ],
+    "research/validation/engines_counter.py": [
+      "roots_dfs",
+      "max_packing",
+      "random_dag",
+      "check_independence",
+      "serial_sgs",
+      "reference",
+      "random_shop",
+      "valid",
+      "check_topology"
+    ],
+    "research/validation/hitting_bound_counter.py": [
+      "greedy_hitting",
+      "exact_packing",
+      "family",
+      "check",
+      "limit_cost"
+    ],
+    "research/validation/legacy_replay.py": [
+      "main"
+    ],
+    "research/validation/oracle_r15_engine.py": [
+      "rising",
+      "prior_pmf",
+      "oracle",
+      "main",
+      "plan_check"
+    ],
+    "research/validation/oracles.py": [
+      "record",
+      "frac",
+      "random_events",
+      "batches_of",
+      "oracle_states",
+      "worlds",
+      "check_coverage",
+      "check_economics",
+      "brute_plan",
+      "dict_dp",
+      "check_inspection",
+      "random_dag",
+      "closure",
+      "run_outputs",
+      "check_graphs",
+      "check_tolerance",
+      "binom_cdf",
+      "clopper_pearson",
+      "check_cohort",
+      "leaf",
+      "node",
+      "mth",
+      "rfc_path",
+      "rfc_verify",
+      "check_merkle",
+      "kleene",
+      "check_trust",
+      "kleene_graph",
+      "check_checkgraph",
+      "check_knowledge",
+      "check_failures",
+      "check_contract",
+      "main"
+    ],
+    "research/validation/oracles_r2.py": [
+      "determined",
+      "child",
+      "bellman",
+      "all_trees",
+      "evaluate",
+      "best_fixed",
+      "kofn_rule",
+      "instance",
+      "check_r11",
+      "shapes",
+      "full_eval",
+      "local_update",
+      "check_r12",
+      "check_r13",
+      "binom_cdf",
+      "cp_union",
+      "hoeffding_union",
+      "howard",
+      "check_r14",
+      "main"
+    ],
+    "research/validation/r13_adversarial.py": [
+      "pae",
+      "raw",
+      "kid",
+      "envelope",
+      "claims",
+      "claims_v2",
+      "body_of",
+      "registry",
+      "python_verdict",
+      "main"
+    ],
+    "research/validation/r14_counter.py": [
+      "beta_integral",
+      "check_integral",
+      "log_q",
+      "log_ratio",
+      "bound",
+      "mixture_width",
+      "check_widths",
+      "first_exit",
+      "monte_carlo",
+      "check_first_exit"
+    ],
+    "research/validation/t68.py": [
+      "check",
+      "digest",
+      "unpack",
+      "write_notices",
+      "inspect_elf",
+      "verify_wheel",
+      "read_image",
+      "source",
+      "review",
+      "main"
+    ],
+    "research/validation/t68_crosscheck.py": [
+      "elf_facts",
+      "apply_layer",
+      "resolve",
+      "docker_view",
+      "dynamic",
+      "live_inventory",
+      "sections",
+      "sources",
+      "wheel_sonames",
+      "artifacts",
+      "save",
+      "main"
+    ],
+    "research/validation/t72-c1/packaged_compose.py": [
+      "main"
+    ],
+    "research/validation/t72-c1/restore.py": [
+      "main"
+    ],
+    "research/validation/t72-c2/benchmark.py": [
+      "rss",
+      "summary",
+      "sample_audit",
+      "measure",
+      "control",
+      "main"
+    ],
+    "research/validation/t72-c2/oracles.py": [
+      "stratified",
+      "early",
+      "historical",
+      "receipts"
+    ],
+    "research/validation/t72-c3/provider.py": [
+      "canonical",
+      "main"
+    ],
+    "research/validation/t73-c2/v6_check.py": [
+      "load_reference",
+      "cp_reference",
+      "original_cases",
+      "replay",
+      "simultaneous_counterexample",
+      "main"
+    ],
+    "research/validation/team_crosscheck.py": [
+      "verify"
+    ],
+    "research/validation/team_live.py": [
+      "collect"
+    ],
+    "research/validation/v2_counter.py": [
+      "miss",
+      "worst_exhaustive",
+      "worst_greedy",
+      "check_greedy",
+      "single_group",
+      "two_groups",
+      "subset_scope",
+      "fencing_model",
+      "mis_size",
+      "brute_packing",
+      "components",
+      "packing",
+      "frechet",
+      "ppr_false_cert",
+      "repeated",
+      "main"
+    ],
+    "scripts/ais_archives.py": [
+      "digest",
+      "safe_name",
+      "entries",
+      "manifest",
+      "compare",
+      "operations",
+      "inspect_zip",
+      "inventory"
+    ],
+    "scripts/api_docs.py": [
+      "render"
+    ],
+    "scripts/compose_check.py": [
+      "check_products",
+      "main"
+    ],
+    "scripts/distribution.py": [
+      "sensitive",
+      "extra",
+      "bundle",
+      "write"
+    ],
+    "scripts/inventory.py": [
+      "checked_version",
+      "read_json",
+      "license_text",
+      "declared_licenses",
+      "python_info",
+      "npm_notices",
+      "inventory"
+    ],
+    "scripts/mcp_conformance.py": [
+      "fixture"
+    ],
+    "scripts/native_evidence.py": [
+      "fetch",
+      "evidence",
+      "require",
+      "wheels",
+      "portal"
+    ],
+    "scripts/pilot_isolation.py": [
+      "docker",
+      "run"
+    ],
+    "scripts/product_costs.py": [
+      "measure"
+    ],
+    "scripts/program_inventory.py": [
+      "inspect_checkout"
+    ],
+    "scripts/schemas.py": [],
+    "scripts/sdk_verifier.py": [
+      "generate"
+    ],
+    "scripts/smoke.py": [
+      "main"
+    ],
+    "scripts/source_archive.py": [
+      "read_source",
+      "package"
+    ],
+    "scripts/target_inventory.py": [
+      "source",
+      "is_notice",
+      "image_inventory"
+    ],
+    "sdk/python/ais_client/__init__.py": [
+      "APIError",
+      "APIError.__init__",
+      "_identifier",
+      "_http",
+      "Client",
+      "Client.__init__",
+      "Client.recheck",
+      "Client.runtime_observe",
+      "Client.runtime_status",
+      "Client.analyze_independence",
+      "Client.independence_result",
+      "Client.solve_topology",
+      "Client.fixed_risk",
+      "Client.topology_result",
+      "Client.capabilities",
+      "Client.sync",
+      "Client.sync_release",
+      "Client.sync_task_status",
+      "Client.sync_read_messages",
+      "Client.sync_inbox",
+      "Client.sync_members",
+      "Client.sync_tasks",
+      "Client.sync_reservations",
+      "Client.__enter__",
+      "Client.close",
+      "Client.__exit__",
+      "Client._call",
+      "Client.create_mission",
+      "Client.create_job",
+      "Client.inspection_plan",
+      "Client.certificate",
+      "Client.export_certificate",
+      "Client.verify_certificate",
+      "Client.revoke_certificate",
+      "Client.list_jobs",
+      "Client.record",
+      "Client.close_job",
+      "Client.replay",
+      "Client.coverage",
+      "Client.missing",
+      "Client.discrepancies",
+      "Client.create_contract",
+      "Client.validate",
+      "Client.report",
+      "Client.violations",
+      "Client.budget",
+      "Client.costs",
+      "Client.compare",
+      "Client.forecast",
+      "Client.start_audit",
+      "Client.audit",
+      "_b64",
+      "Pulse",
+      "Pulse.__init__",
+      "Pulse.register_session",
+      "Pulse.record_verified_outcome",
+      "Pulse.capability_status",
+      "Pulse.capability_history",
+      "Pulse.compare_sessions",
+      "Assurance",
+      "Assurance.__init__",
+      "Assurance.prepare",
+      "Assurance.start",
+      "Assurance.reevaluation_plan",
+      "Assurance.reevaluation_result",
+      "Assurance.observe",
+      "Assurance.status",
+      "Assurance.finalize",
+      "Assurance.certificate",
+      "Assurance.check",
+      "Assurance.revoke",
+      "_Product",
+      "_Product.__init__",
+      "_Product._call",
+      "_Product.list",
+      "FailureBank",
+      "FailureBank.record",
+      "FailureBank.resolve",
+      "FailureBank.search",
+      "FailureBank.statistics",
+      "FailureBank.set_compatibility",
+      "FailureBank.observe_attempt",
+      "FailureBank.cohort",
+      "DatasetPassport",
+      "DatasetPassport.register",
+      "DatasetPassport.add_version",
+      "DatasetPassport.verify",
+      "DatasetPassport.fingerprint_stream",
+      "DatasetPassport.verify_block",
+      "DatasetPassport.lineage",
+      "DatasetPassport.passport",
+      "AgentTransfer",
+      "AgentTransfer.validate",
+      "AgentTransfer.export",
+      "AgentTransfer.import_",
+      "AgentTransfer.get",
+      "AgentTransfer.revalidate",
+      "ExperimentVault",
+      "ExperimentVault.create",
+      "ExperimentVault.add_artifact",
+      "ExperimentVault.add_metrics",
+      "ExperimentVault.manifest",
+      "ExperimentVault.compare",
+      "KnowledgeExpiration",
+      "KnowledgeExpiration.create",
+      "KnowledgeExpiration.status",
+      "KnowledgeExpiration.refresh",
+      "KnowledgeExpiration.invalidate",
+      "KnowledgeExpiration.history",
+      "KnowledgeExpiration.expired",
+      "KnowledgeExpiration.as_of",
+      "AccountClient",
+      "AccountClient.__init__",
+      "AccountClient._authenticate",
+      "AccountClient.__enter__",
+      "AccountClient.close",
+      "AccountClient.__exit__",
+      "AccountClient.signup",
+      "AccountClient.login",
+      "AccountClient.logout",
+      "AccountClient.change_password",
+      "AccountClient.verify_email",
+      "AccountClient.me",
+      "AccountClient.plans",
+      "AccountClient.create_organization",
+      "AccountClient.organization",
+      "AccountClient.trust",
+      "AccountClient.change_role",
+      "AccountClient.remove_member",
+      "AccountClient.change_plan",
+      "AccountClient.members",
+      "AccountClient.invite",
+      "AccountClient.accept_invitation",
+      "AccountClient.api_keys",
+      "AccountClient.create_api_key",
+      "AccountClient.revoke_api_key",
+      "AccountClient.usage",
+      "AccountClient.billing_preview"
+    ],
+    "sdk/python/ais_client/mcp.py": [
+      "obj",
+      "_contents",
+      "_prepare_audit",
+      "_list_product",
+      "_register_sync",
+      "_register_assurance",
+      "_register_measurements",
+      "visible",
+      "describe",
+      "describe_grants",
+      "call_tool",
+      "handle",
+      "serve",
+      "main"
+    ],
+    "sdk/python/ais_client/verify.py": [
+      "Strict",
+      "Signature",
+      "SignedCertificate",
+      "Authority",
+      "Authority.kid",
+      "Registry",
+      "Registry.lookup",
+      "CertificateScope",
+      "Ratio",
+      "Claims",
+      "Guarantee",
+      "ClaimsV2",
+      "ObservedScope",
+      "ClaimsV3",
+      "ClaimsV4",
+      "Group",
+      "Stratified",
+      "ClaimsV5",
+      "unique",
+      "parse",
+      "_product",
+      "audit_verdict",
+      "check_semantics",
+      "verify",
+      "verify_certificate_offline"
+    ],
+    "sdk/python/examples/invoices.py": [
+      "run"
+    ],
+    "tests/api/conftest.py": [],
+    "tests/conftest.py": [
+      "db",
+      "api"
+    ]
+  },
+  "sha256": {
+    ".dockerignore": "ffa37fa88a788244871e9cf8bf63fc31c40fd5ef37b4903321cd01612029da9e",
+    ".gitignore": "29dde6cef88dbc3c8989d88af70805a2249a31c5dc95908bcf21ad30a3686dfb",
+    "AGENTS.md": "56ac319503d91e300d159f77b16ffab3063e42ab02d8a82b03e7d6646fe40fb4",
+    "AIS-CHATGPT-REVIEW.zip": "c458504fb18447439d76b214d85d12ec45e23d5aafafb2ed486ddc7eea36f392",
+    "AIS-HANDOFF.md": "64fbe851278cd34a726c67379fc5a9841683009bca5cb617f329c84dd7706fa2",
+    "CLAUDE.md": "1284561887c7597638a4fd4a12639b15bd9fd2f6fa92e61ecce5ffbce4ec69c0",
+    "COORDINATION.md": "09f40c5175d497050acb8f408ab4d3f61a2b05dd83bc08a60fb13422686df948",
+    "Dockerfile": "c54bb56c08c6b442730a3f477804477df7f6d31724800dec92568daf1986b294",
+    "Dockerfile.client": "05a85400744c3b33177e455459d455469113cc6d95e40e1c275551635cd52681",
+    "Dockerfile.client.dockerignore": "9b2d4a8af562ddd11b8d191a712ed5599e77add2f87ea688737f0c4bc8ae8a60",
+    "Dockerfile.pilot-db": "2cd82c4359d2d4fca6cc008cd963dec866780a3b3423056e9306342be25c0211",
+    "Dockerfile.pilot-db.dockerignore": "27f8eb8e845cec69706c9322b65654b2b1d0c8a226bfa711f99b8b7df24c217d",
+    "PROJET.md": "28655fab27d74119ed428372ce27d1c5b06ad90c10b25dfdc2a2dfac8d61b64b",
+    "README.md": "93c43eb09e13e17740dc816915efd67bd36a8b4bdc5857a30a242ddee810e6d9",
+    "alembic.ini": "22d1e426936a886c842d2d479dc8e98c38c99f50ce55d0b6ebefec01e98acf03",
+    "apps/dashboard/AGENTS.md": "a88ee6ff03e0224bf7fbd2c8047bddea8500b0f4bc8cd367bf7ba2378308cc75",
+    "apps/dashboard/Dockerfile": "6280263922bef1fff98d08ec1d3f175889319e16fd30149efb672607db6e82db",
+    "apps/dashboard/Dockerfile.dockerignore": "5d5422834c5cac5de7dc8aa866f7ca3cd6519d00ca221b5eb0a5d9ee13ec1bad",
+    "apps/dashboard/app/actions.ts": "7acf3d5ade2cb322533123134d27e232c0641b1b5cd97bd297c7f76e2299b326",
+    "apps/dashboard/app/app/[product]/[id]/page.tsx": "325e7793fcc294bd827523be59e47ba8ea58113a63afd5674772490dbbe4ac4c",
+    "apps/dashboard/app/app/[product]/page.tsx": "eae0e16b660ce2fde9223d1b2261f5273b0842cd2bd5f827c2a3e74c5711fbf2",
+    "apps/dashboard/app/app/account/page.tsx": "f0528fb63e0fb255cff7a9d06eb04486d992fe65a00499b9d506056c15875044",
+    "apps/dashboard/app/app/account/password.tsx": "55bb894f4141780d9222ac1688ab634925dcfcc0dc37be83337a17fa976db6ef",
+    "apps/dashboard/app/app/billing/page.tsx": "cf2363d2d90cface82a61ff084becf009f6c33fe40e1d9148ac9dc8895a24f15",
+    "apps/dashboard/app/app/billing/plan.tsx": "a09b6ea2f7ad554a6da027440f038883b264b9c7a1636e52fb24864788d94b0e",
+    "apps/dashboard/app/app/billing/purchases.tsx": "2a818cf2654f80b2929a78b6ae990256b114a7f1ddb57613bd4aba231792ad9b",
+    "apps/dashboard/app/app/keys/page.tsx": "acf25e5f2bbf9d7bc97b27cb2fc4ab5cdfc48a56eb9f623b0e788e5c98fc5eca",
+    "apps/dashboard/app/app/layout.tsx": "2dd886b153d397d845d22760be6ca8074236256daa271541ae454f730dc31590",
+    "apps/dashboard/app/app/members/page.tsx": "194e8940ad6ab119829933a47005ccfe78e191ab889a2a7165125600d21e248e",
+    "apps/dashboard/app/app/missions/[id]/page.tsx": "ae5efefc712e5d602bcb4ca9d77dce1c84ef92a94ffe23edc64d1adce78b0292",
+    "apps/dashboard/app/app/missions/new/page.tsx": "7cdf30be1a53fd143c88b8c50f60be3233454e059d2acf7f3730db948af7896c",
+    "apps/dashboard/app/app/missions/page.tsx": "d3ab7b2e21a3245563e642c7a5e85788a00490a4b6fab534374b39bc5168ee11",
+    "apps/dashboard/app/app/page.tsx": "aebad27f3c6b590a2b11df846d04a18a799beede66dbd1cdbe6975f1288e1bae",
+    "apps/dashboard/app/docs/mcp/page.tsx": "3016ef9722cf6e826f57b317be3a4e18de0f94a718f59f8679feeb59f9872e52",
+    "apps/dashboard/app/docs/page.tsx": "2e599115b1b34d0016f96b8ad1192fc30b8478e5f15473d290308d8984ddc764",
+    "apps/dashboard/app/docs/reference/operations.tsx": "abf848f211afdd9daafb65adcc0f4b1e922d1afc01303a3875fd00dd418679ff",
+    "apps/dashboard/app/docs/reference/page.tsx": "e6c10b2eb302d102eb92c8c7d04e0929de18415b83cb1da36e7b48c2ee292942",
+    "apps/dashboard/app/forms.tsx": "d4f44af88549dc52894c452013b4852ee2a965d9f26e2b5d09212dda32109dd6",
+    "apps/dashboard/app/globals.css": "373e7e702c2202429c2e5ba3f5640c261bc35f4d3271d4cc2d9a892dc3a17f6a",
+    "apps/dashboard/app/layout.tsx": "92dc13d46df662ce396ce4f3aa4a68b5572b44a7da973a51cf209c56eaa8d4f6",
+    "apps/dashboard/app/login/page.tsx": "0834af899510ceb4645d6fd7af15f843c6c9303a2f0b76f23432ebbea21b5cf7",
+    "apps/dashboard/app/page.tsx": "2394abd4e06e2d3feca474426f314bd37fdbef6e1bfe17563f1eb84d7db4f78a",
+    "apps/dashboard/app/playground/actions.ts": "9981f4ec422762b6b1ee1b6a34ed25261cde9ca2e8fd6ea0a38f1867a9f657a5",
+    "apps/dashboard/app/playground/page.tsx": "368fe8150f68845532627d400fb178118e6bdc90b374c4c601c7cb6ef499650b",
+    "apps/dashboard/app/playground/playground.tsx": "cb729e65c904c65b768cbdc1a60b2852a8808439e6bd4ef4436c5138bad90b81",
+    "apps/dashboard/app/pricing/estimate.tsx": "d3666b02baf83ea41152038bd744a5bd877cc143bafc2d99c07d4d8271dc6c5b",
+    "apps/dashboard/app/pricing/page.tsx": "13ea1e9223bb2f2124439226452f8bfdba0c01d78ef67fdd8b2570d561d5242d",
+    "apps/dashboard/app/signup/page.tsx": "69d3833b88d85e440bdb65381576f7f1604b7161a94511a1a8c85ff9a6dd38be",
+    "apps/dashboard/app/ui.tsx": "86c415c6cc20fb4575aff388ec03d4f9b1aa775146d42ac2471a03ecf7a59bb3",
+    "apps/dashboard/app/verify/page.tsx": "c0e177452d92eddad2e493113c8e2a648e33daec18721e86d40ae85204a3219e",
+    "apps/dashboard/e2e/commercial.mjs": "76f1ead3bed9e3656798c8e07081dbacaa1459bc0b0f1764cd6c25550096330a",
+    "apps/dashboard/e2e/e2e_api.py": "24228caccaa4be6de3fb8fa44d5e349a8fce43178e6c1fd7c0b0a0be997f6791",
+    "apps/dashboard/lib/api.ts": "8a6c6750b45563f948e0c4010b3690b28a9ebf49a8d0f1d21d91aeb44c932d06",
+    "apps/dashboard/lib/format.test.ts": "f999fc64c7dd1563f4285d98b9711ed9eb0f7016eacb623f3bf7180082bf3df8",
+    "apps/dashboard/lib/format.ts": "23a7603bcf9650774d4ca01e967b045009320d2c7af1f198d6004b0b3a8888f9",
+    "apps/dashboard/lib/playground.test.ts": "31996df7ffc08a0534321892e0c5837922e189b03c0f8b13ecf7bcee0fba0d27",
+    "apps/dashboard/lib/playground.ts": "cd582ea9629cc5af4bffbc5c6ce28c88c28813308bb57572aa86e692e4dd8fc3",
+    "apps/dashboard/lib/products.ts": "eecfb698d51288da26932a81852dffc3be8892503e36711ae3a07f7a2a27fc9f",
+    "apps/dashboard/lib/titles.ts": "b5e20ca24672948ad9c74c714ffcec75b69b5bd65fba38cc9e11433cef1990cf",
+    "apps/dashboard/next-env.d.ts": "1b59d4c6b83807db275d43f3cf2cc8e9323f465fab764eea091cc5becd5bad37",
+    "apps/dashboard/next.config.ts": "561770907e03214585966c89c1cb709427ec5aa084af3e72420d0168a0199571",
+    "apps/dashboard/package.json": "8997ecca47c7afa709c656b5ed7f9f82cf974df3a6ca389194be5348d1efa611",
+    "apps/dashboard/tsconfig.json": "125c4086d8c8ef7c443efc8a157e8b201ad342ca456c8c196644718bbda5ee10",
+    "backend/__init__.py": "e4bdc242173c46f8b5eed0616c3cdfd46302797362b4ba2648019b722a9d4d92",
+    "backend/accounts.py": "0bb1421b906d503cae28578a4374a8fa7781a181a38393d7c150b1bb0dad90f8",
+    "backend/admin.py": "e13ae84a0cd2c15f4db0439fe704ac226c645dfdc3837537a9d165de6e70380e",
+    "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+    "backend/audit_family.py": "bde864743b11b457eb89ae8b90f8f03a2867d4700bbda80ae45c90cc51f3d116",
+    "backend/billing.py": "82f2fea8defc1611d11bd6e4d238eb889206a99b7dbb1b47cc6765088a622155",
+    "backend/core.py": "abe8d312b2dfd6e61d0872e3c7180ed2e30d71555e4fb94448e5ef3561e21770",
+    "backend/credits.py": "71638f87006762a7084610f9f7ee8d12714d49e2fa944ee73beca876aadc676a",
+    "backend/engines/__init__.py": "6e69653c1c318f23d2805d722827f84552b277670cbe19cb4abfdade567bf3d3",
+    "backend/engines/adaptive.py": "bf2f475114832f37a04eb56e5130b443bf3bb8b9a3b32c64e80e62cf62df7a3a",
+    "backend/engines/audit.py": "4c7631b660ca382de27727dd3ecb9b7e0a45fbbafe4cbdeab40df259ff03c563",
+    "backend/engines/contract.py": "f20c6c38d6445756b87859f15a5ce536d4819f1ea8214e0f1f1ca9a13ca4ea7f",
+    "backend/engines/coverage.py": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+    "backend/engines/datasets.py": "7df98f858289c2d12f522cf614b55fd4f14ed7e90999cd19b7da4bb8ba6300b6",
+    "backend/engines/economics.py": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59",
+    "backend/engines/experiments.py": "650ee65c296e55a943e9b8a19a31aa42c06394b629df31cfb83e35b1aff47b67",
+    "backend/engines/failures.py": "25bf612dcfc9e31e87c2452b032210c37f2efe1b3cf5034ce770f252e8bce32e",
+    "backend/engines/independence.py": "725b5d6a2fab1ca7293e41323eeb456e9fd7cc0c99d3c651982d9bea64daed9a",
+    "backend/engines/knowledge.py": "68a8ea846d6f46e366a0fd62f61a49aeb686be34d7a5fe7c094f25f45186f823",
+    "backend/engines/pulse.py": "b756533d268697427eeab79b3cde75dbe748aa26eb80cccbdac943d0ad24f089",
+    "backend/engines/recheck.py": "b41129ca07cb7a94c783686696cbc62316f5ea9a475d45b0f4b5d18a0e0a20cf",
+    "backend/engines/topology.py": "cdf6b29890ae8dbffd1846c174c7a3bbf70162ea18c70f0ff487a3a65530f0f9",
+    "backend/engines/transfers.py": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8",
+    "backend/engines/trust.py": "ffa4578abeaeafc41d1fc9194681b316b27e3fceedc24fc9fd20efb34b027768",
+    "backend/history.py": "9af7f9d6e8876b5aebd7068b1adb00a103aa45ff54ad39149c5520cec560047a",
+    "backend/issuers.py": "b071c32ccc270bc97acdcd436a3eab0bed39cee006f2dc2003f3bb4285946ca3",
+    "backend/mail.py": "5b4fb0cb583fa6c40e626e264c4d830155cef46910e203eb7c82d43864fd4786",
+    "backend/main.py": "e86e0a89f1df661fcf7f7f31e4cfb24e94da03fc4b5cca2f327cb64e6ac4273a",
+    "backend/math_engine.py": "feac662d77f0b32fd286b8eabd4e2d3ff3087ef412d3dbca60bbd2d8b73ed3c0",
+    "backend/missions.py": "00df45a45652fde9b9e48e5199c199525d6fcb9d74d282ce67754016acb9c6d5",
+    "backend/modules/agent_contract.py": "cc212f57988181bfae7200d49492777b2a691799b02cc49e34e1a3da9d8b54a4",
+    "backend/modules/agent_coverage.py": "e4e1c5fac9724a4c38f99bbec75d205ec8649535e987aa004fa510d0bf2eea65",
+    "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf",
+    "backend/modules/analysis.py": "9805c1249722f01288dab82ccc0363d96727f7b85946b8828ff406bf4b901076",
+    "backend/modules/assurance.py": "64cf80c89141b3aa50b2104e62b28cdb201d8bd0e36818efb155d4e143f95e08",
+    "backend/modules/certification.py": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79",
+    "backend/modules/expiration.py": "c167ddffb7ce50df4ab01843be89e9577e806c66c9aeeaf12e8ce981febb46a6",
+    "backend/modules/failure_bank.py": "fa07ee1344a8564470bada0c20e15109fa92a1be50f8ffffa381e1207f419a81",
+    "backend/modules/passports.py": "acfe96ce463d2adb314eb6bbd88df2abd6094e1f532d03e937badd8d93db03ff",
+    "backend/modules/pulse.py": "2d456557c99738bc81b297073e973aca9d5ffef738e98898d78edb94cc557fd7",
+    "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+    "backend/modules/sync.py": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1",
+    "backend/modules/transfer.py": "fc5371cb3c4daf7cb0da2f9fbb83ec7af09dd5ec912fb81a282e35a62a8d11fe",
+    "backend/modules/vault.py": "b2ffa7aaf5ffb7cc47379932f74d6862536907abe02737b3a1b2e0a0898b74d7",
+    "backend/public_rate.py": "49a6040f8c735dcdc59feadbb51a7cbbda6353de5eddfc99b630dcaccbc3b1e4",
+    "backend/qualification.py": "756c294d7a7ab7947299e26f1b9c9b65307c1c7f56154d4ef6191a51250c1f6a",
+    "backend/responses.py": "00038c8bdfebdd6383b21b7a6818d6bcaf2d7630adc8a2bffffa149291c3230d",
+    "backend/sampling.py": "cbfde9c8ba2e813571d9856cc34e6b5deb49f8ebd48bcc084ae36324a46940bf",
+    "backend/schemas.py": "ebcfd18c2136276b4bdf821c2b22612a25e60ebadd018bf52f1245fff3302db1",
+    "backend/serve.py": "54ea216a7c99ac480965f457c9208440e09bbc76e8a3497f2b86c1ec40bb97ee",
+    "demos/README.md": "da716f3743e06f612425e119f0925ba2b63f7d1ce11c9339dd059724242b015d",
+    "demos/agent-sync-team/README.md": "27b6e92774a8d9f054542c0207274cefa431a7928be7fc1c2f4620761d17749d",
+    "demos/agent-sync-team/demo.py": "24d7ed55cc8429478d2cf5a60f207b045f3909676899b35bea95a1c48c9a8a8d",
+    "demos/local_agent.py": "e7ed8772c1534e576f26041738f46192c9ac3b626c91c6c2b2e16e317d2c8073",
+    "demos/loopback.py": "94399325220ec891e098528c31a5d2ae08727cbfe3c4d3a9a478efd5ef097bb3",
+    "demos/recover_booking.py": "cb38ae5b9edb37014ffd4a12b4e054dbf0be5b13ff4c1c55a61c4f1b15f398eb",
+    "docker-compose.pilot.yml": "67e2a7a554d26096f7c3607e89f98bbbd4f9aa17947075cd062f39dfb666fc9d",
+    "docker-compose.yml": "ec506feb195ec697052322d524b6b32ebec8af93a1555a4721fc1bfb103c15b9",
+    "docs/AIS-PULSE.md": "36c5e88ff8c60e1a271dc55de71f9f8f422d5b0a5e8de03152cd5203d277ad2b",
+    "docs/CAPABILITY-MATRIX.md": "23fb8f1d0ff035449c0d1e2b5a776de7a35a29a9bdf4333a67b7377f0428cc1a",
+    "docs/CONCEPTS-22.md": "4143748de5cf0e805132381fe9061c57f9976baaefa7d052f55671094bb48cd0",
+    "docs/EXISTING-PRODUCTS.md": "4ecb1f5a15276ec1ce2f808636da1e693acfba4826aefe8623dd90709f235df2",
+    "docs/IMPLEMENTATION-STATUS.md": "861155385377072be4312abe1afbae7216651ac37d444961fce4594ec9ffe105",
+    "docs/MASTER-PLAN.md": "8c520c38f0cf0f422168e92710fc088479dcb13575c4bb51a5bcef176d1cb904",
+    "docs/README.md": "7a9e61cba8d8d2f5d4ce3663892a49e57aae8785bdb1cf6f410a659c14c96c68",
+    "docs/SCIENTIFIC-REFERENCES.md": "3439ac841d31a3de5ec82d2f4fe75f6f80640bb8d1806ea2a58684b27bb2fc9b",
+    "docs/accounts.md": "1dc2d9cf8149391a203fe88bf6732c00ccd7b2270a07bcf3e3cdb8ad9aa7fb72",
+    "docs/agent-supervisor.md": "55bef61b38d3f13e6331c6201cadddb6394f0a29940b4fe7d2d8709729164c1e",
+    "docs/agent-team.md": "6a1e0856b978ab7591cfb2b5ef0a82b366299e6b9ea759da08a79c932e54bf8a",
+    "docs/analysis-capabilities.md": "c80ffbbb5168d663eab3a6d5b833b8c22668388448688d1f7a2755c5dcf20d98",
+    "docs/api-reference.md": "1385a413fd2e4473793820bb11619cd48cd96cd80c1fa80faf9c951a16aea52c",
+    "docs/billing-test.md": "1ca4dce7b5aca46c3da8a52dfde58ea479d93550a9ece841fd699019e7b16b57",
+    "docs/certification.md": "844b0b760d05f2ae2cd59cfdaff145e6667592278f1a3ca11342f384fd6eca35",
+    "docs/concepts.md": "ad345833c8b129aaab2579f852b2c6a7a114c29fc86b288cc6d5542f53dd8458",
+    "docs/distribution.md": "66f2b94858772fdc88c91706e2edfea8c9fc8036cc70c6cdd849a01f371ec0d5",
+    "docs/finalization.md": "eae96f31f69439908d35ad306226ef0a1acf6f627e88bca8860323ce47f1584b",
+    "docs/internal/audit-produit.md": "da7a3205123fd203280da315d663de45a120482dc3ca1adfeaf63c282ea34a94",
+    "docs/mcp.md": "a6b27b1a8c8fd69191a7172c900b3448ba03b807538033bc618c3405609737dc",
+    "docs/oauth-tenants.md": "95a8b154e723cb3396fcfbe4f5fb13eaef89c5996b3693b0eeb898234f889f0b",
+    "docs/observer-separation.md": "9d5174faa4664bb139079689483abca41f6bde0e8fae960ab89985c76b1f189d",
+    "docs/pricing-cost-model.md": "841633c36fd0ddc1c12b21c60ef885778ae4b11c9484843089add8e63a0c0019",
+    "docs/products.md": "649c5a724a73f656b76fe3b4857d40a5cbd98f4939594107b71dee8ddca8f060",
+    "docs/qualification.md": "d1977eba1e41e72f98ff5ac6bbfafdbc6da3798e8b0f26d46e69964fc4af987e",
+    "docs/quickstart.md": "02a3d1b082d3010b56c169b19dde583e5b0add10dc5167182fac08c1135d08a7",
+    "docs/references.md": "341cb38b17482235b4b1cb8d2b4f27339eaa85b95e36e08c4564f79003968100",
+    "docs/sdks.md": "b2240f101c6726c78cf9533c40cccba3e69d020ae6295baaa242e26ca371baf2",
+    "docs/self-hosting.md": "e11e0e27f522fe7ea0d62b488e5f000c0f3d8d678732ba584ff9cd9b36d53f18",
+    "docs/t72-execution.md": "58794dc3b77dfa40edd6c62c6f919ddf1b3c66d0ffbdf9f1c630ade8a54521a9",
+    "infrastructure/migrations/env.py": "6d70aec1425aafa0ce80d5079153994e2bb0fb7e75ef37aab20dc8a15042a60b",
+    "infrastructure/migrations/versions/0001.py": "647e5f7ac4d53017f0113bcd3d5c4cde9193d4daaa139f8ab1e391796c11db1b",
+    "infrastructure/migrations/versions/0002_event_order.py": "8f15d77f5965f9626da5341ab8ffe07f0cb06733c4f123c06556bc3ea5e0cd41",
+    "infrastructure/migrations/versions/0003_job_events.py": "a28029e768cc797201b9c3c2f37275213aac03850552766908ebccb983d89e4b",
+    "infrastructure/migrations/versions/0004_accounts.py": "2d50407b218da433056cd86608c8feae75b8b848a4f97059e65a637744fadf0f",
+    "infrastructure/migrations/versions/0005_issuer_rate.py": "ee7653d80cc465cf8807caaf87e1b64381240fa064e22288cb9397d82a5cc1b1",
+    "infrastructure/migrations/versions/0006_console.py": "a43b0d414c6ecbd247ea8b9044bc6f0b54f63e82e3f1cea4077f81ce992a7146",
+    "infrastructure/migrations/versions/0007_public_rate.py": "3663643b5d2882645dafe4ea63ae0e1c32633466449fa72e84cba973f5a97cfa",
+    "infrastructure/migrations/versions/0008_sync.py": "d327b4eb587f78306582e860080daca4e3aa54c3395da57c9776f98243db9d9c",
+    "infrastructure/migrations/versions/0009_economic_journal.py": "179b885afc50548bdd12dfa6e8f3b33e9620ee941f4a5cd12513149450bad495",
+    "infrastructure/migrations/versions/0010_credits.py": "9823b7b9f4b3913ca3639ee7844d2ad0a933b5b18d22c0b3d997ea03ee9ec213",
+    "infrastructure/postgres/01-suite.sql": "03253401518d716bf8634a836a3716aedac6494c815ca6e61c12423bbbea1c2b",
+    "infrastructure/preprod/Caddyfile": "8297fd9667e514f1d4f5e2db198423cd22d742df10833c122387c7f4b207303a",
+    "infrastructure/preprod/README.md": "b7bcaaeab86cd81ca65221399005105287411da7711effd4651111c62a809564",
+    "infrastructure/preprod/compose.preprod.yml": "18fffac0fbf60155d8395ab047c12a662f16e59e0a6ad44ddf6db671e5ed8a45",
+    "infrastructure/preprod/env.example": "f8236f049fcf5a3efdaeb45d4276586d4c1cb26bdaf33e9d7ca9d38d9b8d567e",
+    "infrastructure/preprod/plans.json": "0d8fb14a893e04c6d2356a5d8ad908e0e84bc6f7196bdb5d9b8a68740328471c",
+    "integrations/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "integrations/agent_supervisor/__main__.py": "54f2f588db9ae67302622dd5b3b694b69c39dc68c49d50ed84fa9caa15193bde",
+    "integrations/agent_supervisor/providers.py": "733ca7985ea81a30d157be99713ade4579fd6d3902b961ca5fa80bd5560f4bef",
+    "integrations/agent_team/__init__.py": "294333df33fadf53d4b8518b835f072579844f48779118642fcd16f4cc910e54",
+    "integrations/agent_team/bench.py": "df3b09736e37cf9dd6f21b466dafcc916dda119ebb66b67551468ca1a3dd3819",
+    "integrations/agent_team/collab.py": "9bd5baf4b11c065ef67eff8584c6b29ff97f7b0dcaedd04028005a6617dae35a",
+    "integrations/agent_team/cost.py": "6baf8c0c285ec3485b802aca4ab20bc9aec45a08787664cc13eb15fcc0c09342",
+    "integrations/agent_team/enroll.py": "065816cb93d6a866f517bdb065599bb37b2815b066282c6a439a6d65b2f3414a",
+    "integrations/agent_team/hook.py": "858006f0f54c44566d9e0e4daa95f87749b98eaed40bea2569a672e34008c2cd",
+    "integrations/agent_team/provision.py": "45df0cc68142b3c67e5e810dc30c17f33ff0e0bab65f54e8a890089a18badb9f",
+    "integrations/agent_team/rotate.py": "eca9bbb0658dca5d39d2b24f4920f6339a9cf352689617879017f0dae670fc74",
+    "integrations/agent_team/run.py": "3821b45c18fc8cf56a6ad19fd76c1d24d97676024108d70e5b12a38ad929b034",
+    "integrations/agent_team/secret.py": "fb5f57148737805d38fa01975a9db62647c80bcec69f7a1c551c8611a09936ca",
+    "integrations/agent_team/server.py": "cea367f789f3317176442cf508fe8a89acac88d6a5b7ed2e0606f4ab21629fa5",
+    "integrations/agent_team/service/__init__.py": "a925e07da3de931e11d9a986d647ef0ec7aa4458bcb780ce4ab8c3598d3bcf7b",
+    "integrations/agent_team/service/agent-sync.ps1": "3f3ef12d455c3fc5264be407fff5eb4188eb9c8a5a65984f87418a733090337a",
+    "integrations/agent_team/service/check.py": "fd552057a626089fa558a7c978651759320bad1673dae268c6b704314bff153a",
+    "integrations/agent_team/service/supervisor.py": "6b5639221bcd81c31b99265ff9e463c04003620da0f04fbf149104df87b41f9b",
+    "integrations/agent_team/team.py": "cc3f6ad6160d4a350485c59614a3a71c57bca0bfe32935d361e56dc250b4eb13",
+    "integrations/mcp_v2/conformance.py": "64e60cd68655ae85424ab7ed4f10fd5519a6bc76f561c074a470bf22fd6537f1",
+    "integrations/mcp_v2/gateway.py": "884e5ee3edb04db3c0788a39c3b56282e09a41bc28d652dfbeeda812c6644a9f",
+    "integrations/mcp_v2/pyproject.toml": "0f45196299eefc103197201081bacf9b81598006ecc1ed510741765a3c48c3c7",
+    "integrations/mcp_v2/smoke.py": "0f159824d88d1c0b76152124b0c00d51f5c87244656c609585e788b33ffdebc3",
+    "integrations/mcp_v2/uv.lock": "38b49017aefe48b878ba54c44719691377513a6510e9953348fee56478289d67",
+    "integrations/oauth.py": "e5d6586a020fd64ddc508cd0e8173e966904a151335138438bfcd31b272ffb3c",
+    "integrations/oauth_tenants.py": "f05137ca38f08081f03921cb959263658a0222de82759e60503a89e87eb4f9ca",
+    "integrations/remote.py": "13fc073d1f213e6bd8efa26ddd12b94953f86920b12eb5100fc3acd33d1a8e2b",
+    "integrations/transfer/capture.py": "0dac5b3d6c53ab25309b4edacddb3f9e2c4056aad89be61344523cc5c8758167",
+    "integrations/transfer/evidence.py": "9e964acd99d3a3eb80f63398e7cafbbfd52bcce750d1d254f22940638b157fed",
+    "integrations/transfer/resume.py": "e27d2ab470a694450b5d1764ad868d4c53dbbb366f589af4a0166068d564b39b",
+    "integrations/verify/cooperative.py": "3fb1a5fbf1058a6f3ed73c4c6236d51988b825aa43a8e5d231053fcd15640e9f",
+    "integrations/verify/criteria.py": "bc288d91bc5f5ea9d4ef320bb5d88197a3a3c1ed3a211a6061f0d237b95c6281",
+    "integrations/verify/files.py": "05f2f5f7118507e6350c96da1680a5a2e2fe1c48235033a30aad35524d0c4d36",
+    "integrations/verify/recovery.py": "f999fb81344a9a017419412f642cc4c70d588cb7c90f7b0010a351f0950f071a",
+    "package-lock.json": "b7ced20a6f49d11dc37ce71318f388e8d57bc83c0552cda3b1687a7111a18f2f",
+    "package.json": "5cedf7fd918e005251f3211fbc355b4d9c38a47f90584e27dac185de799b7b4a",
+    "pyproject.toml": "9878b40a94f5ac6fd256317a0cc5d1b33ae01ddc1e15b5834e2d853d2767abd8",
+    "quality/README.md": "417cb212dd1f61ccf0de2d35da6abccf881cb368604f471bf787edfd9667f22c",
+    "quality/compare_solver.py": "efa1397d61d2c09bed57c844a1174cf1f7bb33b9f70f4cdf15259ea709e30573",
+    "quality/evidence/c3-consolidated.json": "5dd171ecc285fa0b38629dc25d34f5fb97f8691517adbc4068a3732f48b5254b",
+    "quality/evidence/c3-delta-v2-manifest.json": "403f24442472d2470663e9e2669e6207e652dbf2e87754dd3280da289f7a31de",
+    "quality/evidence/commercial-final.json": "e0162d8cccd3eab6555b7b28951a17d5afa95cb9e1ead344c60237696f7c2c93",
+    "quality/evidence/inspector-result.json": "d752f801ded73a83552a0921eb11afe5e2d42b521377f359fd42d10fc25629c1",
+    "quality/evidence/inspector-six.json": "850dcc756f01b3ac19080edbf74e915d92e195339fa14cd553e03ac87b021e5d",
+    "quality/evidence/otel-metrics.json": "a0aaea8279b52af49fdfedce9c14e0d3fa157b233220931c0ea64ea6034a3afb",
+    "quality/evidence/pilot-final.json": "6e7bc5457a1ca0c17e4802bc4ffaeaa5fe23b4750a150d55e25e4a97e6fa07bc",
+    "quality/evidence/results.json": "714b37d04ff127981fda3a106d105bcf22559c7602fb9df42d79a10573ecaceb",
+    "quality/evidence/semgrep-evaluated.toml": "bf530a889e6e96dfd89c0bf91b0dfef5d8ff1406c6b95d995e6f84162442d8d0",
+    "quality/evidence/semgrep-evaluated.uv.lock": "ba54f5514d32e34e12f35c31acddda984962cdd921f5eea53f4be6146822e4f5",
+    "quality/evidence/solver-after.json": "319830f8b54b2fa3899cadcad93e594f29422701be08202dbce4b68b915bd9c8",
+    "quality/evidence/solver-before.json": "af77ff4d387d0a582d437a3b1d19c6228bfa99ee18863f1ca1c673fc357d62d8",
+    "quality/evidence/solver-native.json": "9fc0a1dbe3e3ddf79b4eba0aee68c99435e01f08fbbb5436cc15a4f93bcb0c3d",
+    "quality/evidence/tool-licenses.json": "a731b85e3767097bd81da84b59d59c2d9cb4c3973d64f143f01799205bf60901",
+    "quality/inspector/package-lock.json": "73816e990689c21dadbf32b013dbc16ce7f6189345dda5576571258d57742088",
+    "quality/inspector/package.json": "b768205995bfee5c3b40b5355eb02aef7647fa83b4eb2d685b95aa476a0da006",
+    "quality/probe_catopen.py": "610d0ddfdff40e5f8c5bf0e2cd842a402c730ba64450f2ee62794550345ac20e",
+    "quality/pyproject.toml": "8cfe88bf1a06cae2f61859514acb6b74d09ecd5c581a078a5e53d02996892270",
+    "quality/run_image_compliance.py": "9e5c7a25d64d72ef2a238661811c3d7ca1f5e235e4b7754352abc1b259eaebe7",
+    "quality/run_inspector.py": "88d497debf4ddbe8b9da4e7a659f7a97836e6cdae3ec81bf9890f434be331d07",
+    "quality/run_osv.py": "c0360e2106d23391074b26c11362c5d7353c7c7c5c0ae2458d8fae597cd351a7",
+    "quality/run_schema.py": "5793fad7b161287161f83a7e0257f940ed84bdc03ac0b62a6a62405cd56ae7be",
+    "quality/semgrep/rules.yml": "0cac622973487bf13d852e75a9bd942f04e691a1a0eb9d67c6ed180b94f5cf31",
+    "quality/test_api_schema.py": "4b28872c1b93ea1b8cd6367500ebb88e1bb33578e4b7ca27b33605c8daff22b4",
+    "quality/test_properties.py": "8f65faa55ed4fc058d2dfafff6a930d6250f409268f045a5f868c8bc5a8c5f59",
+    "quality/uv.lock": "aa3ec03de1e3ac5bb062028d33d0af97f07f7e51ead2477783aa53ca7b9b9a43",
+    "quality/wolfi_sources.py": "9d58acb6834fe788844db9fc14f28f818c864dc910869a9c699be5d9c90bc71b",
+    "research/AIS-MASTER-INVENTORY.json": "633df92e93ece0f3f796298ffa7b03737a10872f287d9e2722fd2c29cfd0be14",
+    "research/AIS-MASTER-INVENTORY.md": "1ed5b957abcb3e3f10eb86b7efdfe7e4d363dab17b32eea8a7fa6ecb0af5a5c9",
+    "research/README.md": "16c12ee5cc9c8abc7e712ef75e586c651f4f600e9aed158f8c18f1749f0c4d50",
+    "research/algorithms/selection-api.md": "de6a2b31d3926113df81aeddfacee85db7e17d03e3198fa11dce158eb5c6e11f",
+    "research/architecture/independent-observers.md": "f8099134f16e2a72d406bbfa6c3b38a0ee412c86d7cf1b05425c69facdecab44",
+    "research/benchmarks/api-local.json": "33cfd03635dc1a3ab63ae3293fa756b86766caf8f8e8d68b1ff3748d628138e4",
+    "research/benchmarks/api_local.py": "8ae8d6e67a6e38db9d2aaef3c402ae65d62ec7de2cc88344f1af4943758a42e4",
+    "research/benchmarks/integration-v1.json": "8e3a829dcba8b4d6c8eec6fd5e4d473a5c32cd2d9c7422d38c02660b07261ca8",
+    "research/benchmarks/r14.json": "8f52af40bf5fcee9a2afab92ea1903735106336e07fd304862f58c4d1868593f",
+    "research/benchmarks/r14.md": "6b50c4c22dd7601df91d500c93e1dd2cafdd578d4ce97d31f372870a1274810e",
+    "research/benchmarks/r14.py": "efeb343a1f1e3831151c338af9740b1890c158cd09bd05694891e07acbe6b956",
+    "research/benchmarks/r15.md": "cdd9be4259db0010b980bb1a80326305ad628fb904f947d9a702043cb064b459",
+    "research/benchmarks/results.json": "601d45975e3bbca98afee2f95fb18657d8c433255c0e2642f036ebdb65507836",
+    "research/benchmarks/run.py": "c043e1d5a534a5bb2a488c22599f680828df32df054db5053f81b7c03ffbda89",
+    "research/collective/README.md": "92c68ebc3d38213932ca84d7cb226c735c9a666d6e11cb9c83245b02466fc5ec",
+    "research/collective/check.py": "2a7a38b85e94a0af085e9776e0b90f3cead9be941bf93bf24069d96bec71d645",
+    "research/collective/checkpoints.py": "0fe467b0e1854a8593746e6cb5e02584066deb369b40b2acc6c1da6453829cb8",
+    "research/collective/control_cut.py": "7dd538fd224c6610e1b64255080e2de89b2dbc3f7ab1c26ca9f6993c0c01c700",
+    "research/collective/dependence.md": "95152b838e908640f2ab8e0bf12981a252ce81bb80a7606b9476c364d00af9c6",
+    "research/collective/dependence.py": "e6b719d80c0f1693d4ffdaf1e5ffcf170cd8cbaf6abc91e8a1dc8e5220a75c9a",
+    "research/collective/results.json": "600f8b116281d27873058f2b11ea0f46096ef683de9addf09a7ac07bacda5f81",
+    "research/commercial/SOLO-VALUE.md": "80bdcdffc2578bb3f911d1b58fde5c8757f3a2b34cf825ecb1cf86405d8f4267",
+    "research/commercial/TOPOLOGY-AMORTIZATION.md": "c595367f5344fb19b9167d0ffb544648f590b7e1dd7c7538f27049f9577fcacd",
+    "research/commercial/audit-cost/PROTOCOL.md": "02f298f19db30efd6a601b52d09a8528f148878ccbb2c7bfda05c293ef0db235",
+    "research/commercial/audit-cost/REPORT.md": "9ea5a88af9c292d82c164a92b52fe8d0964f701891952158a098f38239b552b2",
+    "research/commercial/audit-cost/exact-result.json": "033456062f80e9449f19164b864fb2ab84cea6c295377c80bdc6257123a73e86",
+    "research/commercial/audit-cost/exact.py": "335ff179648f5dde39b1d32ee52ca97d581cee255a5ea8f54fef27d5f720fedb",
+    "research/commercial/audit-cost/matched-result.json": "990d8b83508aef4394abf73adc1c2e1c2d649cbc0d5c1e6f9c34c16814a848f9",
+    "research/commercial/audit-cost/matched.py": "c842be868d1905e27856d050975634e614d69f16fe6baa18a29a3dfd7679a9d5",
+    "research/commercial/audit-cost/results.json": "a6ac25ee237cd6dfc1cec45fa18873575b5dc96c08e6be6c50384fa224327af7",
+    "research/commercial/audit-cost/run.py": "28f87cc709dced33a0ef4fb317fc38fc606e105d8c39b784127ec38bad3c7ddb",
+    "research/commercial/exp1/PREREGISTRATION.md": "ab19dc54023efc6ac32b08c3bf48662ffb1a97cfdf30342e2512622a4037efdc",
+    "research/commercial/exp1/gen.py": "b0d7ccb69e9b3e07ee78745c8dbacd5d41d0135c9479646f777dd1d3b07872f0",
+    "research/commercial/exp1/measure.py": "fe2bdaeae2781c33b346c8df3d74458fef864505e4d133257c66ee26d895600b",
+    "research/commercial/exp1/report.md": "7f0c15af34a9e3088fd9fb249abe0cd8730dad7c1d39bb4e56146553017b266f",
+    "research/commercial/exp1/results-round2.json": "49a29a59f0f24353be98cdca3c8fd136310857e88c4ec1da9c96d354739be923",
+    "research/commercial/exp1/results.json": "9709589b4908c3dfac8b7fb3183c1bc942bd2bd5b96b4aa2675729a487b9bc4a",
+    "research/commercial/exp2/CLASSICAL-PROTOCOL.md": "461fca44b567c770d2aabae1659f6098721e6e5a19e50cd2f6740f96aec1421a",
+    "research/commercial/exp2/PREREGISTRATION.md": "5ca4f8f47b8d244b505e161695d471dccdaaee74881f64f35798fa5ab4355f18",
+    "research/commercial/exp2/REPORT.md": "92a07cc9c78321d3ce36a748c2152e2f3b87469654e917ddc3c49b544956a924",
+    "research/commercial/exp2/classical-result.json": "8d3f4d36963e42c227a55ecb8dea0dab65352b3f6c43edcc3f8c979d7b7cae4b",
+    "research/commercial/exp2/classical.py": "182ea4f7eea4d369cb1866a30a90ed7a522c03f5d322553e94ab16704302d79a",
+    "research/commercial/exp2/gen.py": "800df0a921dfb7a0e7401d2640d484fdfd0c3f117dc664852d20f5e4165405eb",
+    "research/commercial/exp2/measure.py": "c81492b1d57ada7806ae494dcc438bf34011cda15feebf71cc1ab898215a3a3b",
+    "research/commercial/exp2/producer-usage.json": "332ee8036163926b7d816bd8d61ca2a6fb322a2749b8d88b48b6482f30eb7dfe",
+    "research/commercial/exp2/recovered-inputs.zip": "049c3eebfa95a847a63d2beb55bf647035a173ed73a2b8a4c46b857b53b7e313",
+    "research/commercial/exp2/results-partial.json": "684d0c9cb156fcc1a42a258e5275912a1cf14112cd0cbbbef50bc070f535ce3f",
+    "research/commercial/product-costs-20261219.json": "c3b16eb883184e4d9a57ecb322aa162d25dcc2d6b550b9c1ef87ba16b7d1a644",
+    "research/commercial/product-costs-credits-20261219.json": "5d144de25da8360c666044f8a85b2e687f01a5ebee6e7716e09f822e53eb694e",
+    "research/commercial/solo-reference-index.json": "fcb468988595bdcbd281aa3e51fc00bc20acb976269821fcd738246cf83aafc6",
+    "research/commercial/solo-tests.xml": "cb4c74635b9061d36c358d441190be64e4bab7774616c4ff39c6c0a135612e4d",
+    "research/commercial/t70/README.md": "2182217d9cc524d9e11f26227e809cd0c2f608069d87d3d055aa3122936fcc20",
+    "research/commercial/t70/experiment.py": "6bfa884853a5795bf0f8427b1062a4119089d4bab67bd3341db5571de357442c",
+    "research/commercial/t70/results.json": "309d2fb8878960209d76200c0329b61b1a019ae72dcb2333c37952c43b3be631",
+    "research/commercial/t71/audit-result.json": "2e464a7840dec3a5014504b6de82400df44ef8dcd62af5ad57ab2fa6206c6ca4",
+    "research/commercial/t71/audit_trial.py": "4727edd08514417bdadcc518008a9716b490efabface49077b5c43e03ec52a53",
+    "research/commercial/t71/native-review.json": "4a93b45280a3101dd78b22ef70da7b0080a78a849ba4aa8f158b359188ada892",
+    "research/commercial/test_solo_evidence.py": "eb03848a49aeae2de42fb1e5e44aa823a61bd137f11a54620525b876996db054",
+    "research/commercial/topology-amortization.json": "48931f3f8e5ad8e25b18eeabb6c92de691a8df9dd857135a0d52433cfd196c2c",
+    "research/commercial/topology_amortization.py": "314fdd26e9e52b42f7aed3411d22d1ceaafbdb9dd47f9c60187f20632a8b9382",
+    "research/commercial/value-experiments.md": "c26554f12c50e169fe60e27eb900a0849b8fd0540dc4b763c0ce65d7d82bec2e",
+    "research/consolidation/INTEGRATION-PLAN.md": "02c0c1ef93935974fae078e3ee2c03d2961e369d43ae84974f218838194038b7",
+    "research/datasets/workloads.py": "a30bcaabfa88b085735e26d8da5b19d48deed7c4d5ef84f4f0e3e7ab79b210e6",
+    "research/finalization/CAPABILITY-MATRIX.json": "929dce21b04276d86d49b752fc25329f50a8415002c0ccea9f8291fb4145da23",
+    "research/finalization/COMMERCIAL-READINESS.md": "4e18f52f640175b0e75027eba34d927e500ad1c30fb54923e2faffce6dcba411",
+    "research/finalization/DISTRIBUTION-REPORT.md": "6969728153d726385be3444c701d77457fbb223c8eda67d0e0b117c4279184e8",
+    "research/finalization/FINAL-REPORT.md": "75ecaa83ddf09830b50274efc19e737dc5b6b619f401cf6eab56e17e6b3ee525",
+    "research/finalization/FINALIZATION-PLAN.md": "c81e92d6a2e18c52ae23943aa62eb2a56e0f8840262ebf57ccd4a9f4baf3bc85",
+    "research/finalization/KNOWN-LIMITATIONS.md": "cd9a3379ee2c539f4c0da85e951121419895330c0842fdfb1961e606d469b1e9",
+    "research/finalization/MASTER-REQUIREMENTS.md": "b5182b5cc49c25685b075b4bd6b7f4faafc5b0a0135de025a12d400a70843609",
+    "research/finalization/MATHEMATICAL-GUARANTEES.md": "39e6f525836e5558d00052e6efb32bb735fb9142f70ee7c31413664bf20973b6",
+    "research/finalization/PERFORMANCE-REPORT.md": "65c085b6d2c86e071fe9b1107bfd5b15ff7642086f2d9ccae62939f2228924df",
+    "research/finalization/PROGRESS.md": "b8910bfc573db43e8f5fc1977cb370211e0847b0b99a3753760a360ac5526ace",
+    "research/finalization/RESUME.md": "3d4560f48da4481f1b12f1004472f123186261f5e574f65924b01554ceee6afb",
+    "research/finalization/SECURITY-REPORT.md": "65715dc4478e6cc80b2f186a51174e4b13d39dbce2af9537cdacba73654328db",
+    "research/finalization/VALIDATION-REPORT.md": "3b310bab3625c917c3529ed9d18fcd9097d490fc99ec77f0b9737b8fb6e4df3f",
+    "research/finalization/after.json": "30129f0ed3010e0aaa8e29b64505acab8c9359037752bbfcccb4e9d9d7f6c291",
+    "research/finalization/audit.xml": "e3d4c60d3721a4be11e8cb1451da56c238d43ecdb127a0eda7cc94768fa27f7b",
+    "research/finalization/base.cdx.json": "4fb9fdfc5e96e53ff759395c17b888e9f3148d800285178cd9cbcb7ba92d7682",
+    "research/finalization/base.evidence.json": "316e9f86eb41358bcba8dd76e9fabc5937e9f0e0b1431fe8aca2977b832af1ae",
+    "research/finalization/base.notices.zip": "831ab363acbaff87d1eca021d1d7797e306ef7f15c60410a1824db2240d44804",
+    "research/finalization/before.json": "1fcdfab4c9d29bf924e00b03d5249db0812660457b0d9cf051111e1ca4d0d8c8",
+    "research/finalization/c3-after.json": "3fb7db1b128538c393f3e924fc1b5edd0699d5b948d1e4c823cf0a29891a5498",
+    "research/finalization/c3-before.json": "a10b550d609da77cf55215472a3b79e9dd71631738f3041150341258cc6932a9",
+    "research/finalization/c3-infrastructure/README.md": "8495371d52bf0a0d959c2731ae3cdb968db3840139baefc0994e5a718e086c14",
+    "research/finalization/c3-infrastructure/REPORT.md": "72b40b9bfc9267145e02eaa64ef1f1eee82a9cddf54b935b110917d821e12b3b",
+    "research/finalization/c3-infrastructure/RESUME.md": "a9f9e0272e1f6218a78bb25900fb918cda721c358f6d09130e41baeaf73031ee",
+    "research/finalization/c3-infrastructure/SHA256SUMS": "73daf6bdc31ccee6f53264a9a9bb3778da947f6306e008fb12e07278dcbc7884",
+    "research/finalization/c3-infrastructure/anchor.xml": "3e95cbddca3c263323b5ef2771b972f503829841761cab8482d54bbbf213bdb6",
+    "research/finalization/c3-infrastructure/baseline.json": "fae43c3264c1fa5da86d55b8289be70b6a942ede451956d11b7b23be5df25efa",
+    "research/finalization/c3-infrastructure/c1-qualification.xml": "e581f4981fa9f0bb317d7ea171d40a581d2b0fbb7f47b08e37f3dd01af0af91b",
+    "research/finalization/c3-infrastructure/economics-performance.json": "49fcfdb3c6c7a35a2330ed2a1e74658993702962b659b0c53d7d0a58dd275da7",
+    "research/finalization/c3-infrastructure/economics-red.xml": "4e8fd511363bcab59441294acba858baba1ecfd02e25e9225c4263d8b90b41c6",
+    "research/finalization/c3-infrastructure/economics.xml": "ea4e2a62ce91085be753d8ae623f9704d753932b32f6ed79f1f6bd68df4590dc",
+    "research/finalization/c3-infrastructure/economics_measure.py": "c2ca48f65fda104d6594297e64d04ca553efd3fbb7af30d09eaaa3a00af2cc8e",
+    "research/finalization/c3-infrastructure/final-state.json": "c3a17f2a5d5cf441f0f75e754361eb17bfac78f60565f469ccb79dbef2244db0",
+    "research/finalization/c3-infrastructure/final.xml": "3826f6f73f00500990e826f97aa4a56f5464eba8f17bc3abc484aebf26fca381",
+    "research/finalization/c3-infrastructure/http-current.json": "894d29c8c65cd226abad920f7ced40eb5c9aad3a5fab344e612ae772503caa15",
+    "research/finalization/c3-infrastructure/http-repeat.json": "b3e07281058ece2d0dec1b39c98a58e1cff07e8ab410d6e610cf7c6a4820b1f9",
+    "research/finalization/c3-infrastructure/http.json": "95a1633cbcf74d5f5043fd70bf08c2cd4614d6aa78596f95ab30fc477319bc06",
+    "research/finalization/c3-infrastructure/http_measure.py": "56287afdb293934dd66454d2c7ea256e24d5e3483a4c3708712681047736a5b0",
+    "research/finalization/c3-infrastructure/integration.xml": "2034966fa7409bfd72762636e02f135d97a2a3f6add716f9b1e870c84725d5a5",
+    "research/finalization/c3-infrastructure/processes.xml": "7c07331cc8124ab7547e49148934b93c95baa0cf9c30aa2b7d2bc60c987b4055",
+    "research/finalization/c3-infrastructure/provider-final.xml": "9d0f3f4c2be7ff7d98c1335b5338f257a26f8eed822119b077db93383353cc41",
+    "research/finalization/c3-infrastructure/provider-fixed.xml": "df0253e79e3d94043d940bbb08c2302b196011e147dffc3213ca3279fcd3bda7",
+    "research/finalization/c3-infrastructure/provider-green.xml": "14b638aa4e667b5f0eed8222f6eb5c75d620be31707aa727b594307241cd42f2",
+    "research/finalization/c3-infrastructure/rebuild.xml": "efe51c09bf2275555112dad2e621cc8df272a7feb0571e3e6c34144ad11aa1e7",
+    "research/finalization/c3-infrastructure/recovery-prepared-0009.json": "39a890fc3696d521654813281f37d502e54082eba118847e6b21a68732819f26",
+    "research/finalization/c3-infrastructure/recovery-prepared-current.json": "fec3b01a17624625200b6d0658303a0157f3cd9b0eb718edad6822eb175afc76",
+    "research/finalization/c3-infrastructure/recovery-prepared.json": "b63359e114cb80046d002c5ca648720eb9d05f527a870ffdc20daeb5bcaa5899",
+    "research/finalization/c3-infrastructure/recovery-unknown-current.json": "36e7d117e3cb9f8a81b2643eb05c48f20e2c1452dd9969d5e648a10447671e97",
+    "research/finalization/c3-infrastructure/recovery.json": "1d5c0448a42c321f9811f5551cda51503e16c7abd5d69cb1ec43d36fc355c8f0",
+    "research/finalization/c3-infrastructure/recovery.py": "b5fd8f73f92d888c459e3de1cce55c87add2a67a4ea6276872c020b3082f0943",
+    "research/finalization/c3-infrastructure/references.json": "e8a20f57d251030265a38c7a25b2a462be9e32f05a19d8df7620937719c99354",
+    "research/finalization/c3-infrastructure/results.json": "aad8b07663255c6f876dcf49d7bcc6cc3b056f1a48adb9aa41dae2660ab428c3",
+    "research/finalization/c3-infrastructure/roles.xml": "048cac6fdf444baf07338677f9789450d819a0a2ae0154b0700c8492186c9faa",
+    "research/finalization/c3-infrastructure/service-final.xml": "d62223cc3caa569788e9e596ec0385d18060926e1644a344bbf5d1b04df29b08",
+    "research/finalization/c3-infrastructure/service-green.xml": "74d26deeddcdf01025c1017fb79396b0a5c8a7f9ddd445fed947d439f275615d",
+    "research/finalization/c3-infrastructure/service-only.xml": "f8fc2070ab73d1bba93b82da958abb8faa8ad856bede48621b304d858d8e57e8",
+    "research/finalization/c3-infrastructure/service-validated.xml": "4d24976e93bf13359ac553a969d746b3e348aa54069be1d6fcad7111693601f2",
+    "research/finalization/c3-infrastructure/validated-0009.xml": "ed470bef8b7523c453d4c8e3fa708de4f6b9c1b92d92aab91d0d22a9e4ce04a9",
+    "research/finalization/c3-infrastructure/validated.xml": "04b781165420117c8997ed23d5245fda958ec1f0cff41a550aa15129994a695d",
+    "research/finalization/c3-repeat2.json": "e33855a9dda2ab1f2fbe10509ebce988adc4a3975affdcf53d798070346d7ae9",
+    "research/finalization/c3-repeat3.json": "141d622a107656e0b66c2b677bf20bd85c42f4b42aff2d63ec9c59c34bb8cf91",
+    "research/finalization/c3/README.md": "fcc72f7acb72f21a0d881322057604453389d6b5d4340a13522b2fcf2a1acca5",
+    "research/finalization/c3/SHA256SUMS": "0853e55aabdcaa255abb023c0d9bcbd0f916eb2dab66059a511c7fb7f6f6a958",
+    "research/finalization/c3/archives.json": "cb7e1d9ee227b8687731f82a3add3c1a12a9ba31cf5829ca2a2a041c7e2a02d2",
+    "research/finalization/c3/archives.py": "3fff94a4ebd19c5efb35e74caf00f41785ce44c69834325410002979f7c766d5",
+    "research/finalization/c3/baseline.json": "668fdd42bfdd82a41f35a2e6471d4cdcc3c96fb99f2695982b293a33081a7303",
+    "research/finalization/c3/bounds.xml": "76cb7cd52b60cffb0e1c81a68efdd7921fa5471a4dfaab6f5044f56a2f03bc1e",
+    "research/finalization/c3/certificates.xml": "91725c5da4efabe1599ddc68f1552b42acb14155fda21ef373ba915e11ab70e8",
+    "research/finalization/c3/client-repeat.json": "b9df31ed3a18a8b1bef83e598ebabff2b4cb77499291948bcdba729965e8bcc3",
+    "research/finalization/c3/client.json": "2eade6774b988be047b43091796abbe53cb86c4cab60b5fceedaa06a2465a152",
+    "research/finalization/c3/control.json": "1c1ab5840850efb95eeb4d8c563ec0e6ad540e7c501483e1208c7586637b006b",
+    "research/finalization/c3/coordination.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/finalization/c3/coordination.py": "52c76cdc41bb6cf2eed993d9c60ed63084d731427092c158ac084ffc9a31f09c",
+    "research/finalization/c3/cross.xml": "960026a1437e99b1438c4b3602280a2ab7eea79e8c8997b1152b5625c0f4520f",
+    "research/finalization/c3/focused.xml": "334fdf2ef56b1a634c4171200efab9c20a7c9acdcc4290d5e3658839ee2b5a60",
+    "research/finalization/c3/git.xml": "d4839bd8eb871b2cf31e6c93e606b71d9550bdb14af4d51946acefcd0fde270c",
+    "research/finalization/c3/handoffs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/finalization/c3/handoffs.py": "fea13189678ebafbda912ea41815d92fede8d9f4808c4abec586d836e7a1013a",
+    "research/finalization/c3/interruptions.py": "e8f1d235f7925b4f473879e837b571bba35bd9e03bfbc4f5c3087a0a296e71a6",
+    "research/finalization/c3/matrix.py": "a6ec56763ad4769b24c806d6437e9d5b4bafc60370379e77d6d13e5a0b404d9f",
+    "research/finalization/c3/native.xml": "4f1043847a319541a554e39882634361509b9724d6f7b4656f2e32dbb2314583",
+    "research/finalization/c3/operations.json": "882b2e46227249b19674edc0cc12ba92c4a9191041eddf228b00f11c6b1e763d",
+    "research/finalization/c3/operations.py": "0340ce2f2d7f1d5d8ae8ea9826ae66e04cc547331a081ad22659c461198a5009",
+    "research/finalization/c3/paired.jsonl": "e54b08a4a22e85191aa389575a6e79dfbdfbafea3cee27b64b121f53c9e6e0b7",
+    "research/finalization/c3/paired_client.py": "b088d6462f5e8ddea4568c9f793e8e2d0cb8408e344716d5078f286840942c5c",
+    "research/finalization/c3/provider.xml": "527a722fab4a69e0181e3fde2ddd3ef8f9d12876428fc91f6fcef8852bdadd5b",
+    "research/finalization/c3/races.jsonl": "2d9e600a8fb8f85a2758cba9a37bdd053a3971d8648f89acd7da73b8b2716f56",
+    "research/finalization/c3/red.xml": "17378e33d2a30c5b791b17f627443b6b620301967c3a2fecb8a8f43bf4ff9ebc",
+    "research/finalization/c3/regression.xml": "81419e1647c4bb9ccd840e9c5336b551ad4b6b4a53834d5f77e370bebb03f8c2",
+    "research/finalization/c3/scope-red.xml": "3bafb0d867c92aa80d24854440b0e6e4aa3deeed0c0e7bf251c032d50c954559",
+    "research/finalization/c3/scope.xml": "c4fc89ff2676b2e95c1f1ab1f07e611e8abd4dba61d4af23e0ed29fdcda3379e",
+    "research/finalization/c3/secondary.xml": "e5403f71b767595d25399085bebbd0c760648d9e2ce2e4855f91bd68ba81e984",
+    "research/finalization/c3/stale-red.xml": "d3c0eef9602b337c129f2a8fa1e8643599c45d2673bef6d60368aba5c6675ad0",
+    "research/finalization/c3/stops.jsonl": "6986d952911de53410d62e93c1af455f966b367c0c036edf5f4089c4c777292a",
+    "research/finalization/c3/summarize.py": "281db893953f577b0e877ca6e003be4b998e9bb7898df6f3f512cbc048e4b562",
+    "research/finalization/c3/summary.json": "6cc343eeb37f7dd116c3e55970472e2343a5f7fa329a6c61ca963d221e724d85",
+    "research/finalization/c3/test_runner.py": "3beaabb6d1cb125e4c9bcd557c2a31d09daf5177726495fe3522afafa40eca1a",
+    "research/finalization/consumer.xml": "540252e91dbbd6c0cbf5764d63c8b0abf328263a00d7aca4eb4b66103dcb1ff5",
+    "research/finalization/contention.json": "d7d56659a6d984a060b31ae26ff298691e7c944d35e40af60ec325ee5499565f",
+    "research/finalization/contention.py": "9be4b9379c1d9bee414d448d584e36adb4d8fe007fea1f9c2f4f9da0c4b331f2",
+    "research/finalization/engines.xml": "e9474d888ec26631431c54b7c289558823040417be441c23bca6482f650b14f5",
+    "research/finalization/final.xml": "82521253e5bf110e3bb7088c1708341092d0c4fc81da9cc0a7ced5af83a77901",
+    "research/finalization/full.xml": "109d2b2a2f85ec75bee8e4293e8e51e82d012f3252e52621762e522ff784c23a",
+    "research/finalization/local.xml": "8d5c8e2726c3a192ba4ed8472c1d05bfa26a02a87f19054aa70555d7b6675c02",
+    "research/finalization/local/ais-v6-client.zip": "0970a940263059e97f1ba0f9ddd55c005aa19897fe7d707a779ae7b399d4067d",
+    "research/finalization/local/ais-v6-server.zip": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+    "research/finalization/local/offline.json": "5c657780474c21f086c90b352f80ccc892d40985a6ba059a55c4401f45dba6fc",
+    "research/finalization/measure.py": "71512380aaee5b82a97fd5b908165a96969919c5bc20de576af0b8bf06a14a54",
+    "research/finalization/oauth.xml": "90645df63075e51ecdac323fb1889c9f7d7b546d3b7e3fede87654f0d8d59ae3",
+    "research/finalization/pairs.json": "97074933888f04013c38717bace5728415059d03b19a5f6f4f3ca64c85e95291",
+    "research/finalization/pilot.py": "ead178e3ce52986fcb81337628c13105f15d35504b9aa2cb7b2280f8147fbcd4",
+    "research/finalization/references.json": "9ae5fddefa303c48d788f1829eb5a6258fcb72ffbd6fa1fb3c1810a8c7a33be5",
+    "research/finalization/restore.json": "31dc38e32e1841bdbe862e8ccddf755b4c252c3f526a49ede8bac8b8c4badbc5",
+    "research/finalization/review-pairs.json": "9dc5a0046e4ba6e709f9ec8c96461b4f3be39a6e9feb464cd276926204b425e5",
+    "research/finalization/review-performance.json": "7e92ccae5019bbc4fb5f65742c947248dcc8a075d7df7b5d29e29ac54c6b51e2",
+    "research/finalization/review.xml": "c054504d2d8092e8b915eb36d7055c913150d02cfe41e2a2f6eaf3e8046c478f",
+    "research/finalization/review/ais-v6-client.zip": "16c95a73479e4fbba5f0871d307127b2cebb2da91c45978b702aa3e5ccd86fad",
+    "research/finalization/review/ais-v6-server.zip": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+    "research/finalization/review/base.cdx.json": "4fb9fdfc5e96e53ff759395c17b888e9f3148d800285178cd9cbcb7ba92d7682",
+    "research/finalization/review/base.evidence.json": "bf61af91ea7b90fd77037bf192cc317da159232efbeb3e4968436e62896e6f1f",
+    "research/finalization/review/base.notices.zip": "0fcc681abdac214ccb1ed353ed142fcd675680d2f956d71dbde5f9769edf89db",
+    "research/finalization/review/offline.json": "acf09467b377050d9b1d9cdb7add4cfc80c487d5c0003a3150fc4cf1b1e42b6b",
+    "research/finalization/review/topology.cdx.json": "2e1a2a1586c25e643709cd6072da8cf3e70cafcb6c148bc0e4d4ff43f5d59419",
+    "research/finalization/review/topology.evidence.json": "1784991e831b208401c61e34d681e626812151cd54001898ebb1b2145f4b98ff",
+    "research/finalization/review/topology.notices.zip": "b7102b2ee9bb511959af5a50981d8ca8d5198162c2b4bf10fc912ac548def943",
+    "research/finalization/signed.xml": "0c8ecad02fb054d4fdff007fd94936c834de666d866b01aaee318e02156ed336",
+    "research/finalization/sources.json": "997f7272652c99c52057f6bcd452f1440363541f520cfb146031856d79ea6df7",
+    "research/finalization/sync.xml": "faeb5f371751eb57d99a839b41bd5dbc7fbf24586637c892db16d11d45de2aa8",
+    "research/finalization/sync2.xml": "81a81a4e5fcd86888e7a72b6ae1728916336b85e60db9e5316d8b2a1baf68c7f",
+    "research/finalization/t68-notices.zip": "1bce0d3fbd03daf44609f986b17e16f8172d4d3db1feb272582ad5eaac1fb736",
+    "research/finalization/t68.json": "4a93b45280a3101dd78b22ef70da7b0080a78a849ba4aa8f158b359188ada892",
+    "research/finalization/tasks.json": "d1375a25b60b5d20a978f74c299e5804e32dffd018c11c6989a12f8821f77dec",
+    "research/finalization/topology.cdx.json": "2e1a2a1586c25e643709cd6072da8cf3e70cafcb6c148bc0e4d4ff43f5d59419",
+    "research/finalization/topology.evidence.json": "d52c9877bc9f4f80559e7c8ead2aafbff1a5d44e65065778b178bfbfef56b28d",
+    "research/finalization/topology.notices.zip": "2fd7d4469e7d71abc177e892df9143dd44b3f1aec0d8da1a229d937314ee3ee3",
+    "research/finalization/validated.xml": "329ca2635b3ef08413f183e68fd22e9fec2c6d36b8122bc9c7898d1a44032eab",
+    "research/finalization/verify.xml": "7e67b18fac70ff2adeaaba845eac1964a9e6b461b1b5b4ea0a27a4e80fdd0726",
+    "research/finalization/witnesses.json": "94a001463624b0f44388f35e7990cc3325ca18368a64dbeab5cc3ab708f4266a",
+    "research/finalization/witnesses.py": "0e92f4b0113a97ec75cc52d04d4c080201f75a042cb0521b9af72741a479214f",
+    "research/future-agents/README.md": "a9f381b37703610d421159c7c92c6efa99ddd2b768e2db0560e1638b1dc08523",
+    "research/future-agents/persistent-problems.md": "7c706f786e764760aab11bcb1c76c97dec3c364aea7d9df963578ffabc8b5dcc",
+    "research/future-agents/sources.md": "5c2b9146b98957532641a38604fe38096ebaa10f4ea7503cfeca2ee445a99ea5",
+    "research/independence/README.md": "b333e96b6ab4308da588f36d15ff97b30d1fb8908eb586df91c60803ca11d4bb",
+    "research/independence/cover.json": "ccdb303a813b486c7b26069090e8d31bf1c383035b381cf37bacf4a68a663fb9",
+    "research/independence/cover.md": "e451a9e78fbe85801528ecf379020a8e2b6b61b0e70122e33ad517aa739ac12b",
+    "research/independence/cover.py": "92fd1f19ff2f084c4656da4938b2d6eda28398bcf937f736ab0fb5eed3d83664",
+    "research/integration/README.md": "e606873f9d824accca482bce3c6d09f6e911190b0f4bbd2407758b891852c877",
+    "research/integration/analysis.mjs": "c913320597a2251ec46b7a01e81af5207c3466f9536942435df84145edeaefd0",
+    "research/integration/astra-c1/REPORT.md": "c655f8e62512c1b13b4f539c022ed7745870376c5afd19103f11221a7478f793",
+    "research/integration/astra-c1/baseline.json": "02cadb57174d47d0daae93a5d10168858494cdb24925cee7e264e630ae05b4b1",
+    "research/integration/astra-c1/gap-comparison.md": "7f8dffc62e3d0d10c9ad338f98480be2a80190490163b2f29b8cf5589b2cc32e",
+    "research/integration/astra-c1/inventory.json": "1297dd7fd38d0ae416f7d5c1d6a8683daaa02cf0e6973be9181c3e0deb62ce6f",
+    "research/integration/astra-c1/previous-references.json": "4d3d46efeb07fb6cd03f6bf1b1c470880044304e38742def6a587c24e4c6c9fe",
+    "research/integration/astra-c1/qualification-parity.json": "79f04c12138df50353e8d9f7ec09073f528965f2045bdc149bf1e2eab2482d0d",
+    "research/integration/astra-c1/review.json": "97956865d25443c5b5706a7c1200ae202032cf7b61d8e91bb40478f95adeac2e",
+    "research/integration/blocks.mjs": "b39abc2bd99e6dc68c53fc0575b763b51387ac7e1b302ca8d664312c6e22d463",
+    "research/integration/decision.py": "9712e929d55c58f8081a2f3308c2d42ee900b61507a543fe4e0aaede9a8c50da",
+    "research/integration/field_verify.py": "e00724d0cc9a530111ac614a1112f3322fb07b550b5837011109e66f31e48215",
+    "research/integration/invoices.json": "eef9b3b4246b91f80b0e8c6a7acce5f9508b43b3fac3d009fafe387342231d96",
+    "research/integration/portal_check.py": "68973e6c37eef943bbc8b2dc1d7c17822664fedc0316459ca2ab351ad9420103",
+    "research/integration/receipt_check.py": "e9f48b5a1621d783aa5f1f1c1f2299c810c05c3be75bff4d0d0aaeae1a9f2069",
+    "research/integration/saas-validation.md": "3c1af05ef1c885a4b517452910494a57d1aec4d4555bd958113699191789d3f7",
+    "research/integration/sdk_check.py": "4e9536ac8604f1eaa965c706e6546809f3044eede1dde9ee20490d09df50ad42",
+    "research/integration/solo.mjs": "2424fa75db8b68d036c8af35fb39a7e6e217e122743be2b007ddb1914a90e562",
+    "research/integration/v6_check.py": "e8a370adec863f7673d05b04652a1dcc02bdaf556654ce4e0fec111097d50c5b",
+    "research/limitations/v1-limites.md": "29d2eb836c7e343b3edee670ab32cd3199b14a69d2c43af81d972650b7a204bd",
+    "research/mathematics/v1-priority-engines.md": "81b1423de4c389cd04afa7e56b462159d2c48d98cf7dec9ffc58bd6e9d72824b",
+    "research/mathematics/v1-secondary-engines.md": "0efe5514bfcf3e2267c84ad6aae334d422e14dc0eac9cd599b0313a921729feb",
+    "research/papers/etat-de-l-art.md": "fc5d664e946e28d5c42a4a200ae8dbfd3537580323f90170b074b78d5b79c7a6",
+    "research/program/ARCHIVES.md": "db91c98bf18e50bfcbc35e8b8c32f79fc17160075609915287229e05efc9a121",
+    "research/program/archives.json": "1e774220f1fcdebce7e85001fd5adaf6d55c74aa65aba8fd6f1a307d1b83af4d",
+    "research/program/measure_pulse.py": "a92be6c7fc9f2fb814082cb54759b7b4bcd7d6547b3a3e52f9b45121684d6a5c",
+    "research/program/pulse.json": "93040dc0374813915eb006a22ee21a9a346a26b64c97294c8364d19abf005191",
+    "research/proofs/v1-preuves.md": "c99648ba0d199a2706193403eb47016d437262870408f97b001663020381a11e",
+    "research/r1/README.md": "0f4b90c8055db75c4652cf1c24d97a0dc7abb6edb757487ebc1b26c14638e52e",
+    "research/r1/after.json": "f4e38d3a4baf2e7e2dc5ba5189565f66bc88f61f5682939a83d3df089b9d3d7f",
+    "research/r1/before.json": "51ab7966747944a93559cb59979c386be922149cea857b2bd220e0f85c93e97f",
+    "research/r1/mandat.md": "ad31dbbf72f3a37c65a7ac1d15b54031d2ccbf764abbc761216d370913dea484",
+    "research/r1/probe.py": "dc5c1f1b88891870727a6f70921b45a58f8a08380a2ac8dc31ee130ffbff1a1f",
+    "research/r1/reference/ais_rd_reference.py": "d62dc9177b34918f1d068b149705ad38d8e51133e4f0b91fbc30314f1cfff166",
+    "research/r1/reference/ais_rd_results.json": "332ab3fcc7d64dda7c4bc5fa7e28e181ff53bcc5cc162333522277caf516d923",
+    "research/r1/reference/ais_rd_specification.md": "331f56dd2c8170212ee13e22d5f3e29e2f58c4c279ead702a97584c6a658c492",
+    "research/r1/reproduction.json": "6bc65669baa88174f0b8c3c4381aee7ac0c62f90d869366d28ba46a17612bded",
+    "research/r1/verification.json": "bf02438f755a6b08a04e44e7e3f68a843e0ccf1247e100a266fd6da44e96c595",
+    "research/r1/verify.py": "ba99e49f4d8f7fc28f255111a536d15f25e80a1275ddda84629d7b57cb6a9fbd",
+    "research/r2/bench_r11_r12.json": "bd552a111a6043d4055cc08da73f883f35162c6445ce40e0fe8989da2fca7964",
+    "research/r2/bench_r11_r12.py": "817316506edb5de26c09d48c90116187d65704c71406b470c52d6756b88f1250",
+    "research/r2/experimental-r11-r12.md": "3f0556f1f0ae55670d47351a8bd6faedd53c8b855ff83e78a3f143a174740fd5",
+    "research/r2/r1-validation.json": "eac1d9b3a8679d20405045011419ed5d0f61fa1db5c1d0031a0f98ec14971e4d",
+    "research/r2/reference/R2.md": "7fa21a388ce6167a1c2544eeb4b7449a9e75cbdde5c640ccf188903e2e6000eb",
+    "research/r2/reference/adaptive_reference.py": "01773688c3d5c94cb4ceac6de13f18fab734a40378d9881de1634e7eb5474ea5",
+    "research/r2/reference/results.json": "d265f8575c3ef974daa140bc4ade27bdf51c667a7989680822ada78ed5bbcacc",
+    "research/r2/reproduction.json": "1ff25fd3aaa86111b44c1337dc80bf42f0c913d7202d6b98db005250e0a011a2",
+    "research/r3/README.md": "c5d1d7daa1c7883416fc17c0f60341d17221104ef753d8c2e2858d3454f8a6d0",
+    "research/r3/bench_r15.json": "9e652c7eaebd577301d779cce817ccaac650de7097269a7fef9435078c3522b4",
+    "research/r3/bench_r15.py": "fe20b68eb38b89038d0e1457d2d9575fc80564d79cbf9e0a1345781c205fb8ae",
+    "research/r3/compare_reference.py": "6df2eea5d637a753541b0f316bb63a74f1a02b40af54d4ad1aebfcf75b90ef10",
+    "research/r3/r3_crossings.json": "a4d4ada8081e3859b0f3d87740f10f6758c778601c91b43a11688c0965c7cf5e",
+    "research/r3/verify_r3.json": "36cec227c01e39e80fe3313b3dab80bfc6df0b6790099a938ad65162b35dd5e1",
+    "research/r3/verify_r3.py": "6fdc2ac3eab8d2bf3d8e7fea19539dafd78929c893d0d253f286adf2c79112e0",
+    "research/requests-for-chatgpt.md": "67505e7bfacd94ab7f50d16c43f4bfa78ec72a994320d85ee688f37c2951f78b",
+    "research/state-of-the-art/agents.md": "deb5316ad39172cabd7eca723632bf9530a273400667602908133275bf65a5f2",
+    "research/state-of-the-art/v6-followup.md": "c8ddc598ca50344e581899ef44c5a8227e29b399305a8b484f7eba0ab40a636b",
+    "research/t65/2025-11-25.json": "e354d7c67f37eaa41582bc56d7d7bbe026c4dbf47861be4c2851823e2f24fa17",
+    "research/t65/2026-07-28.json": "8df70f0fd5bafe8ec8750ca0e0a88c3455408819edadfeb948d65c801c071ac0",
+    "research/t65/AIS-T65-native.zip": "beeebff89c702dd309f1e432d221adb7683d692424620bd1962eb728be26f80c",
+    "research/t65/SHA256SUMS": "b5658192f37597afd1df1df2f6ce14599ac741ed827017f03e5a5dcd9637d6ad",
+    "research/t65/image-ids.json": "debc43d14189d1cc651d55b731b9c64c9350d873c3e08d5b2cf7395b77ed3c49",
+    "research/t65/native-scan.json": "1893c48640b5dfe4c5ae4a14f3543d2552a6e1c23b5c7e9bd0bb15364dfd7071",
+    "research/t65/native.json": "0978192ac3d17d73699ddea5679007353838a283e3e07b3cea0caee497c01f31",
+    "research/t65/native_scan.py": "000f74201591819894964aed4487fc16ae28992d5c70f9f366ef7c87b33344bb",
+    "research/t65/package-lock.json": "2081186a4874f52033e2db70e62ed4ee2d7bdb8f9875be3da5d8cdc6ba4c3b7c",
+    "research/t65/package.json": "1bdf4991153e60e4ce540e1d782ad9eaf5c477fb5f3083d1a62d43c6131912fc",
+    "research/t65/wheel-targets.json": "389f94d45e51032545856b00578c3dc497ddd8ff56efd21dc792bbc53de02ee8",
+    "research/v2/README.md": "3c6c68dbf1442730da4e1fc2fdb2ae1a1876152f7e3d046acf8bd17aa0884afa",
+    "research/v2/agent-prices.json": "000c876b5b37b085899a3aeaa7e728e0c7ce2bebddb19b5a505e4c8a0c56a3fa",
+    "research/v2/agent_prices.py": "6c1310826811613dd56a247e3beedbf81e16f4107bcf61ed82ebd18c457d7e44",
+    "research/v2/bounds.json": "5661ac9845c30077283ba54d56ac07346981eedcab89f77c4b20caa141072090",
+    "research/v2/bounds.md": "185bc6f64add8b121e0328ff16a4f6a0fe73dd0aa9dc19e6b8acb685f95035ee",
+    "research/v2/bounds.py": "7f9051fd5ea3d0c13a7c45f182a4324d3312304112e9cab80dffd714b25af240",
+    "research/v2/provenance.py": "b6d06c73ee78b2b1fe39308641e6dc70cb54e2b789841b244660fd2ad635a177",
+    "research/v2/reference/DIRECTIVE.md": "161838c86aa08ed382277b6d819f09245ed7c291ed20129aba8f174357a8074b",
+    "research/v2/reference/R4-MCP.md": "f4e67d36d02a16634c9935d391cbccf9b7852e97ee026d2f7be90dbcc5cd3ab1",
+    "research/v2/reference/R5-future-agents.md": "f3d48d4026e0aeb2fabac478cae4e85b3c64212249072635022874e1911ef9da",
+    "research/v2/reference/README.md": "45761d4757b2b94df8812ceff89de0b402d43bbd5b93ebe6c54166583c8a604f",
+    "research/v2/reference/r4_reference.py": "347104fdb6258b81d77febc77760bd4f91d6982c450b46dbc283fcfac26bbfe6",
+    "research/v2/reference/r4_results_previous.json": "d594b2cb4dee0a865397e0af5ce0bef2535a6a3bb88e69bdfa75444acf68ec27",
+    "research/v2/reference/r5_reference.py": "ce283f2b26230cba1e0b36b6f26b687b946eec69c5e8e53e0e37eb1851e61e70",
+    "research/v2/reference/r5_results.json": "e2eaed42d62c00d76448d265e6d8692dfd3e02a29da009d90f1b5187f906002c",
+    "research/v2/reference/revue-lancement.md": "ff1e64d9ffc180a9ff864373e222345d86cfa0c446aba5504ae2211caf7faf1e",
+    "research/v2/reproduce.py": "c01902daecaee247d502fa8d5aff31faa22803b2d3238a8ad7fc8f6c09778ac2",
+    "research/v2/reproduced.json": "71045dda5bb356394e1280c0ca683692ec35ecb97d4cbec785ce99d4dfb657ed",
+    "research/v2/topology-hinted.json": "c478af528f82ba458618978211091e2bfbf5c4cf8158476dea8da759c34694b4",
+    "research/v2/topology-requirements.txt": "5ac12bd0818bcb8d874044500b3bce68fb590644727166fbe84f0dbe4ed882b4",
+    "research/v2/topology-results.json": "2b4a4ff1bfb1af3a7e85cd4c3d5fdb05aa0bd08f9c0b8334241708de4cc97d49",
+    "research/v2/topology.md": "f5ee55e6a2d2dd41e94c1f23ca1cb58236a6a050296b57fdda10696579b824a5",
+    "research/v2/topology_bench.py": "ca97469abf207e75059c60269aa86b59d2c277156fe920ff96661e24d4116c20",
+    "research/validation/assurance-v6.md": "a8fedcd8dcb3b841ce05a770aa526beecb0a56110ba541dafcefa9e796030331",
+    "research/validation/c1-c3-review.md": "cacd62c251c427601128a3f0a2ee4162774eb53036df069f9993587af5d53f9e",
+    "research/validation/c1_followup.json": "5e538f541bee230b9a954c21061aeb3ed4cd264dd8718077298dae2d8b22d9f8",
+    "research/validation/c1_followup.py": "de714b88814d7586277fce5dfa31515a4fed86712e81616ed619cd592bcf5a56",
+    "research/validation/c3-context-trial.jsonl": "2b10c6f922c5bcf16cf082d060d17b912eebe105d06622673b59072cd0184622",
+    "research/validation/c3-continuity.md": "cac9c580a0053513ec1446ae58a238153aeb44306a3b1b2881349695f0dc1679",
+    "research/validation/c3-field-trial.jsonl": "05ecf9d25ed934cff75e596ec9a7e3196d1660d4f6170b37ce8032eac379ba28",
+    "research/validation/c3_reference_bridge.py": "1c7db44df092c8231bef958c9febf027278f70997dd6e6f912ead8bb813b39e6",
+    "research/validation/codex1_v6.json": "af072e8b63265dd120817ef9aa97c660fbe4f9020e19095eb22e725065e0bb8c",
+    "research/validation/codex1_v6.py": "40c920aefe4d7886d2d8c05f73f1b11c3859ad53d6449cd8fb4235c339ee340f",
+    "research/validation/e2e_f1.json": "f2e99665e1a8621259f982911f9ecc5d1f97bb6aa35cc4a85990e6f4862e30e9",
+    "research/validation/e2e_f1.py": "fb0c7f8b0df0d7fd420d8296d60fdc1b5bf6a5d03ac6fba43cca564281f76876",
+    "research/validation/engines_counter.json": "01c0e8211d8bb89d0bfb9753d24b11ab47bfc5c74c1a1abf9fea75190f2a847b",
+    "research/validation/engines_counter.md": "b03edbb6d707f3d0596e953c5c71f4fc63f7fcb1748741598940023ad802eba0",
+    "research/validation/engines_counter.py": "29695ba6ebb8fbfb0cd6c75d3be193228333ff8eb2f80ef61baad5a629e2c1fc",
+    "research/validation/hitting_bound_counter.json": "a092d28f616c650450e1e5ff7f2316c2a70ed680ef7b6c225179c86d035ce95c",
+    "research/validation/hitting_bound_counter.py": "800123e0b17856c38c582e237547e07dabe6aeced3447455debc9830b055b83c",
+    "research/validation/legacy_replay.json": "bfa3109fe579f219a429a54ee6f9048a66cd0363ce97cc73a3a315c459e25ed2",
+    "research/validation/legacy_replay.py": "ef49a82023c273c40d1b4cc4227afa60c339a84dafa95effc481db02e48b2189",
+    "research/validation/mcp-security.md": "a0da1f65c970cf6dfaf3c72556ad2dde8a1cba74c002090734cbfaf3cbc36aa9",
+    "research/validation/oracle_r15_engine.py": "0cde7568e236810b0f32c53a526505abe46ba66402dc3dade8f96e62660ee0e2",
+    "research/validation/oracles.py": "fe24192d8caa5ea2ea6f376715d54d0f9b0f3e55d735ec5937ab2966f7f5ffc5",
+    "research/validation/oracles_r2.py": "da6076249b97997c1c897bc24e3faf64c284c431c7f79ab3538f171bb7782a6e",
+    "research/validation/r13_adversarial.py": "9fefe562223d95f1e9244e4ec9038d2ba2a5decf13196020b648c1e61b49f31f",
+    "research/validation/r13_results.json": "ca78fc9200a6d3a80062c6a45ce71570e49374c419da7989fefb67d04d383f34",
+    "research/validation/r13_verify.mjs": "2f445d143f067a3b1f327631640b427c3998a1474c33756e399f3ac0a2e65f68",
+    "research/validation/r14_counter.json": "f4b50e075a1924a2a92c249cc5e75519b430ee38396022c21188837faec92900",
+    "research/validation/r14_counter.md": "b2ffea7ee7b90c14aee157b0e779827e92aca327794318b654f3fc86662abfc7",
+    "research/validation/r14_counter.py": "f970b62e9cd69a2fa9c007c3c9141ec8d83b34882c96f6189448e04f786caf32",
+    "research/validation/rapport-r1.md": "5e76fac1078b47a4d3aff93938e2ef5155b605c09a536c6c6afc597ce8370d8c",
+    "research/validation/rapport-r2.md": "9dfa4fadde6ad3cc6ace2ece3516cb40dcc07ac1ae7da5976ccec0b32f4ee248",
+    "research/validation/release-v6.md": "aff5668493eee1b6f3a6ac6ff5f4b1182c493f67fcd1e397c1e24207ecfca834",
+    "research/validation/results.json": "8f92555472dff3e6602705dab1f7ee3a19fd0af57be9cddb7511a9c925b9e068",
+    "research/validation/results_r2.json": "a4740b7990ce9f016b4ce9eca7680b768e02c4dc985f7689baf644f47cb634f3",
+    "research/validation/security-v6.md": "481b7fbabddd7a0ad11473e8791cf4ad63cbe21c1a02149b291583ceca19b8bf",
+    "research/validation/t63-compose.md": "296c7cd4aa8a81d33275db589584c61ff581c8537167f3eb505e8b4b597fa356",
+    "research/validation/t64.md": "6acb01e5e22b5bdef15aa03d0bcb4efbe890b1dab17dcd7c5ea96c1421459041",
+    "research/validation/t65.md": "c2455c68aae961f61eba0bb4ae5c48d93a93216110dda258ebd106ade0089583",
+    "research/validation/t66.md": "3d4efdaa72fd565e190af3ca69590c896c98d9a3571d4042956e7848f342d5ba",
+    "research/validation/t67.md": "e16bd5af5662150aef03ef88d44b698acd05c5266bb015aa584b444f2d66af39",
+    "research/validation/t68-c2/T68.md": "1d3ac354c0564b555bc462b9b802fa588a39cdb85a1fd752668cf2e6f1d8e7bf",
+    "research/validation/t68-c2/aliases.json": "281e0389cc1afc9fb99b01e199618783d22f79d5ef02dfb14a1372aa9bf17445",
+    "research/validation/t68-c2/results.json": "7cb59a4e624f9fee1c4a2b17684ac9eacb5ba860e6948aab9ed927483c9d8b17",
+    "research/validation/t68-c2/wheel-checks.json": "718295b76f6b76c2d2357cdcc15e4ef660d737091d5c7a7fb177e32086200254",
+    "research/validation/t68.py": "cb094c90271375a49e824ad80e42b64db62b5a0921f5a964e85b4bf55d3424ec",
+    "research/validation/t68_crosscheck.py": "bc110962e76ef64c2ff44c97c64ec7eb1b69ec8942fcbadf3094f70fe7694945",
+    "research/validation/t71.md": "9307bc2f17e8db4bde429ac93446515ebb3c7d1773c613d988f95f6963ab2529",
+    "research/validation/t72-acceptance.md": "e0f6c91b613e6ff5ef0c78022fcccd4a524f0c703a54c02592d014d320aff320",
+    "research/validation/t72-c1/current-snapshot.json": "899ed65b88f9ffba80afe72c55f129a9bfedc6218ed321467570a10ee8d1b648",
+    "research/validation/t72-c1/environment.json": "87a3340e30147df253f9012dc4d9ae4c12f3038d65ac3b933b2909b6da7159f5",
+    "research/validation/t72-c1/packaged_compose.py": "b551767c58fca6a9b42b52d9ea84863e874c87b07cabdef3a27416337e4a22bc",
+    "research/validation/t72-c1/report.md": "20c64ce803d81d31a7cb2c34133247bfeb8930cac58bf1e17ee8f5ce7a81e241",
+    "research/validation/t72-c1/restore.py": "8e88fec416f3a76ceb07121458fe373188aff5edf2e9fa74a4c2d2c90d532dc6",
+    "research/validation/t72-c1/review-snapshot.json": "0eb05be024510a5647bfc9881abf415cf7adabf3b7079683112e10f89d0ec296",
+    "research/validation/t72-c2/after.json": "5d491ca72aade6cf5c2b4fc139629fbe77020bb85bf6dcd1d91b5109d5bb2ebf",
+    "research/validation/t72-c2/baseline.json": "9bf1ddc7d9e2dc84e5a0ea5295f076a7286809848855cbd35a25b251895ae49d",
+    "research/validation/t72-c2/before.json": "b1b393b04a5179ea2514d406c99be64791161bb262c2bfe8ebb542919e62872b",
+    "research/validation/t72-c2/benchmark.py": "be1460991001350c1389cdac6fc8ae894ab186d7fb1ca4faad288c51046054d7",
+    "research/validation/t72-c2/measurements.json": "776edb17e47751613ac9d9ab2b0f54867d9a9763e19030254ef5f37b1e8c4363",
+    "research/validation/t72-c2/oracles.json": "32b117419721833acb8c61035ee1f75e3868454da087f1dd7209f951a1db2c2a",
+    "research/validation/t72-c2/oracles.py": "505263e92a2c351abb4db9a2f0e8eeaf10eef5bfadc4e8386a17c21befdc0ca6",
+    "research/validation/t72-c2/report.md": "7c54a97256c547c2f882cb622d5d75d23ac3d098ee922f41e31e6a37409f0b99",
+    "research/validation/t72-c2/verification.json": "2aa03769e0b2f26729af60dfa33bb65953860a84a8cea0ee682654d7124c4702",
+    "research/validation/t72-c3/provider.py": "400dbe86e22b5c4a9c007d9b675eafbce783f967ae26b20a106587a29b29002f",
+    "research/validation/t72-status.json": "f94e37eeaf1c5893146b038d008047a88a9d0f5215b9354b84c3c9114ee53895",
+    "research/validation/t73-c2/SHA256SUMS": "428921eeb331180dbdf42712f8656928fe0a6df1f464b04a8465846e2afa0bb6",
+    "research/validation/t73-c2/baseline.json": "8f9714d4c9979d4bbf97cbbd3723f4f8c031835d680d75d6de795f211172c77b",
+    "research/validation/t73-c2/coupling-addendum.md": "7bc440d2cc634b26267ac52bbe3650049ff8bdcaab264f32a2d86240af1ee838",
+    "research/validation/t73-c2/coupling-review.json": "7cea7d545fed2728d7d5bdb7d1c8a0090a708b858de250c4d48022f97884c791",
+    "research/validation/t73-c2/coupling-tests.xml": "82891bcdd19d84bc09fd992e95007eeadc4e89cb20b217684376b5562e63d634",
+    "research/validation/t73-c2/red-rebuild.txt": "d71ec9ce21ea90277c0a24a8a1c1e2bd912d99964fdd2d9ee7bc7c813aaa914f",
+    "research/validation/t73-c2/report.md": "c2531bf6e207d91b6482927441890aa30c03173a223dc26dae5ee8f528b66aec",
+    "research/validation/t73-c2/results.json": "67d6b586c7b9bed97fe5f2fe350aa8c80fdaece3f4f91178652957986fdd906b",
+    "research/validation/t73-c2/review.json": "cee40a5479a8bad4fa48344e9e0cd39254e8fb1c70fb0510f7e9dbe45df7d598",
+    "research/validation/t73-c2/sql-addendum.md": "36d68774b274f0a6e0413eca8896f7e066df5fb810ae19c3f99d5671df56be1e",
+    "research/validation/t73-c2/sql-review.json": "b2bb74e080dc40b1de1b2672fff7d9ecb993a38c4e401cf5d85ec9230781cb81",
+    "research/validation/t73-c2/sql-tests.xml": "c5898f90d9eff8b9a45aa5602fb53f5f204b50e2c5c97c8725b29edb4b6dc0d1",
+    "research/validation/t73-c2/tests.xml": "cc4034687613e5c574e3b4729af9faea5ca428f919b716ac52cc8106a929ff6c",
+    "research/validation/t73-c2/v6_check.py": "567e5c2e378f378574602758b9b82c8460e2c077f44510d1b20fe5833c6d3bf5",
+    "research/validation/team_crosscheck.py": "36bc34c8d6ddbd9605a345a73d49870a5532f204c2d0f848e92005a529463fc2",
+    "research/validation/team_live.json": "6e6e6f511a17ed406f39aa3785c172b0e760fe7601e111c7dce04bd2825911e7",
+    "research/validation/team_live.md": "5d2b8826ef969a330c88089edcefd02c67299105bd22876f8caa6f6341a87831",
+    "research/validation/team_live.py": "79049203a292742bc61e48c46d173b02f90ef65b6ee5bcff7e5fce90f5c55e25",
+    "research/validation/v2_counter.json": "43f78c4a974b3078d7ce2438b0603d22bfa1691da090ae57434d4aa8587e3e34",
+    "research/validation/v2_counter.md": "76dbc75fb16c2113bcf9e59b826ff2da86a3582f7c0e6c3b47bd14ae6fbe4164",
+    "research/validation/v2_counter.py": "171648b60c56c406191101652ad7917e64cb22148884b2581ee4405c05c60f48",
+    "research/validation/v6-codex2.md": "f9768fdb2b2e3a0240ca70506f11d0d1138db2b85d18572b873f43439d2a2b73",
+    "research/validation/v6-codex3.md": "4ee266582c5201208925ac8caf0aa84e84aef688ac07bac985ced2fd684f3706",
+    "research/validation/v6-field.md": "b06b21e241eb064f2b1757ba3e995a838b9567352ebbb4618527155c385f4947",
+    "research/validation/v6-review.md": "0e86dd82643ea03720982a765346c7ff296ee7a360a69c65195e25704c8283d9",
+    "research/validation/verify-field.json": "c107edbafdd8d298581717c323869be2e02d418c32fb3e45c2459a92fceb39ab",
+    "research/verify-runtime/README.md": "76d93c413987d28e48e3edd0da588d8d56d918b918e9c0da1a2c0815f41dfc62",
+    "schemas/certificate-v1.json": "055c3f5ef1f07e65c6f30f7297f1ce76c32dec92429993fe8a19b30c8e27ae46",
+    "schemas/certificate-v2.json": "51f741d6e5d40986aa094bd1b634b43df8fb712a3294d83f6d8345b9ac32fb3a",
+    "schemas/certificate-v3.json": "4216c95db12bf3c09ff1ad6b679ce8d485585efed76fc4e51957c6e61b8cdbe0",
+    "schemas/certificate-v4.json": "32bc2d6d72a54cacef0bcdaf110e42df8f10295cc0ef7f30734c8a3bcecd3b92",
+    "schemas/certificate-v5.json": "494bf44131b6c283aa45cb8150d428377fb6be9c0fb39ca6cb3924edb1ed5223",
+    "schemas/dsse-v1.json": "2198f8f71f91afc783974debca1af8a76f2a645d9df51ee469d78e265dcd489f",
+    "schemas/event-v1.json": "6d5c3f9c093a0cd55d608d8b38c11ee3ba6a62d8babf12b1b1271d64f0c3cb65",
+    "schemas/openapi.json": "db87ea6201258027fb2e9f6daa1d108334406357aff22319928132bd17ea10ce",
+    "schemas/trust-v1.json": "342442d8e07f282cfdd679109ac53c1410a7fe5218e0da458cb601206433fa05",
+    "scripts/agent-supervisor.ps1": "361e3c4d52375051c769b5bd5b47714e307ebe93ff4ce280f14b889ac9b678d3",
+    "scripts/ais_archives.py": "5115f1ff9d93499cfd54686ae895920f2900dd985f9e73acf41e7e81b8d9c130",
+    "scripts/api_docs.py": "b47b20cb9fcb60aed52bc7fb822a30acd1a6b7ac2dec80a6f1689e0501ff8b02",
+    "scripts/compose_check.py": "a2c693fc898fe7c21c65fa2f9414885f2639be0d9cfe4b5fb3284cee1daf5d5f",
+    "scripts/distribution.py": "78449f78a3b120541db9e9981f9da440362b89a188f3406005947f8b04f21e9e",
+    "scripts/inventory.py": "c6cfc060678a5a8cc987f4338c9c78cfef89c431bc7aab457cf1273c4233c20e",
+    "scripts/mcp_conformance.py": "a10c4944349ff67b9e2c055eefb15c0230f2d285a168c26325b117db0ea3efda",
+    "scripts/native_evidence.py": "52bc1eaa5b23362e64c7311506132d5dad9b7bb941ef3a9b33827364181a43aa",
+    "scripts/pilot_isolation.py": "42ec1e18d9a9394e070855dab029c7938a08f5e247b9b19ae812de382742ebad",
+    "scripts/product_costs.py": "a6cd9b1e780dfc297edf29ee395f8c2fc6d6e08b00bed6f5bc9809423364af74",
+    "scripts/program_inventory.py": "4b8455930e907126e403b6c5cdd05e06280db9457570ce596fafead70519603d",
+    "scripts/schemas.py": "69245d8b5bb86b7763d338f27561a911306cd3687a914d3157bba968edc26f5f",
+    "scripts/sdk_verifier.py": "ede95a9b683bf3e81a5c99cd9eed60e72620b0d016828772cadbcf48cc7a2202",
+    "scripts/smoke.py": "4e45e0cd521d2970309dc5d828749587aabf57d06baa68c7844ed5a05ce1df78",
+    "scripts/source-files.json": "72cd667f31024a1c5ccc187e639b39989ceefce39ac8f3acf0b0da429dc70bcc",
+    "scripts/source_archive.py": "cf9f12ee5cf95b76b56577ebf0b28e43427f0c6560a53277ef830e64bfe2f521",
+    "scripts/target_inventory.py": "3a17fc18502b899d44c3c12b7aeec6e13936b4b9b930d7a32a2108ac39e7eef5",
+    "sdk/README.md": "f14f2b8a38755513ac4e23e04bc0fb0ef723f1a207a3d102829607f91285217a",
+    "sdk/python/ais_client/__init__.py": "cf76692151dfa05001e188ff8afd6cb59504183aa41e14ea592fde2e99287d80",
+    "sdk/python/ais_client/mcp.py": "e6e3761de2457eea64615d5634f0bef4b5dd4700aeb7a64a16cf63964f5f8e9f",
+    "sdk/python/ais_client/verify.py": "889694d772bd0d986d4ba08e79fb538d7dc7cf201ba73382b2b7501178c52a92",
+    "sdk/python/examples/invoices.py": "f253caaee5f9b96b821750312b0470477d39e901af0cade13dee1417883cb22e",
+    "sdk/python/pyproject.toml": "a2ba83046de26b8e98310e2da8191f21a2e435250b693d4815c6bde882ffa225",
+    "sdk/python/tests/test_client.py": "00e42d417014602141a71416d0409dc91a9d4ce602e991195057ff93bd4c6228",
+    "sdk/typescript/examples/invoices.mjs": "5e6435cac253072ba60b15c086643fa1f010965ef2c611a538d2f4613ae4f3ea",
+    "sdk/typescript/package.json": "70b1e19bc3cd33b1822627ed286de989d65ca95bc33dc42d3bfd30840225bd92",
+    "sdk/typescript/src/index.ts": "636e5bd1ab9676740720d558427937fdd1735ce44b8597ba6a2dc580fe96ca2c",
+    "sdk/typescript/src/verify.ts": "03b02292e83b1aeb6216c191daadc8a4e78a47b9e9d5a90c142a108e97044c81",
+    "sdk/typescript/test/client.test.mjs": "41edee08837b9df44a153117319ddc788f21cbcb0fe889b316425d16d49bd762",
+    "sdk/typescript/test/interop.mjs": "a5783f9425a3e54538c4ad6233389198f6781be2e124c60777193183313ca720",
+    "sdk/typescript/test/transfer.test.mjs": "55ab48bc1e8c2f7cd693d11b80eec02556cf017ef59c3260c006d9c1fefb8ae3",
+    "sdk/typescript/tsconfig.json": "46cff926375aed945e0c7086a5ffca654a9fc4be91827b8ef7756457353e9a22",
+    "tests/api/conftest.py": "874740148cf9a4d00c2afd7bd88c794919022c74abc8d29f077993324a2a2fb7",
+    "tests/api/test_accounts.py": "1d425b1eadd8aafeca0192239e8ae5447ad20421db1fb574144636e8a4e17fa5",
+    "tests/api/test_agent_team.py": "3e64618322b4508b6e7f1095fe8ea908d6bfb2e2478686e68468b0763ffe0d2b",
+    "tests/api/test_agent_team_continuity.py": "08f9860b9c1e43d848c3af24d45e067e618a6a47caf87303f2146e24f8ab8783",
+    "tests/api/test_analysis.py": "4122e027d43c60c9c9d5c3b25db6a79463d5f1755872b7f5abf59c279084f3e5",
+    "tests/api/test_assurance.py": "0ee8b4d6b1f6d623d6d1471a55f66ee236938666f7b42272b094b1ad97366b29",
+    "tests/api/test_booking_demo.py": "230291f986a9dc19a536dff82a904605ea8797d4f7d99718d717ba405242b3d9",
+    "tests/api/test_c3_economic_reservations.py": "29b389da2d933309f4100fa91934118dc83a21a930baa4ccf444eb792a3d4ff9",
+    "tests/api/test_c3_effect_boundary.py": "6ad9ab2ba7b54b62a0577f5f70636cdbf5afaaacb821d69f2ef0528bc8f5be6b",
+    "tests/api/test_c3_recovery.py": "62db100e1bd6dc0b023c323e09195f8ca4e068eb918e45a2bdb8fac86e4e9f2d",
+    "tests/api/test_c3_service_role.py": "ce91de1c11a5343671fba668c99aafb4f72d06267ee512fa5343ab6867881a26",
+    "tests/api/test_capture.py": "237354467d94620931557081d30ef4a928e9177add0a213cb2f784ecf777b37d",
+    "tests/api/test_capture_scope.py": "4c29789fe4298b4b7e870c50bf923abb0637385e3bf899ab6369e6bd774ccc5f",
+    "tests/api/test_commercial_billing.py": "633752c88edb87627749359986441883fa89f462f3240497d2b7daf75eee1663",
+    "tests/api/test_compute_policy.py": "cd73f8213e9b2d6265fa3cf289c34ed3dc035e0e03d0b5c1dd5e951cc76babd2",
+    "tests/api/test_criteria.py": "d7470a442398a5996e288df2105df68f38cf9f68a84e05c0a6f5ce338fac24f7",
+    "tests/api/test_critical.py": "583d3984c672a6e9a6106e69f7dc0f1e56436bab73643273ee1f800740ae7f10",
+    "tests/api/test_docs.py": "e65875a1cdfc2fa2def74550a8362c382dc4a11d288bef204e5b2e14eb2cc28d",
+    "tests/api/test_expiration_history.py": "df6d9bee42545cc1ed19ec3002572e634ad1211e93a2bcc6604edc98255cfaf8",
+    "tests/api/test_federation.py": "47569d91c06365d67984b4cc266a433786c39b3692daf772a72395cad4606a61",
+    "tests/api/test_funded_connector.py": "029fa3a9f586711a364aa90c2a7b7023d78ab32354b0461877448dfeb17457dc",
+    "tests/api/test_issuer.py": "4b55f905d2d2a585a2da215fc1a8328b394821984c96cf25254050bf164e2915",
+    "tests/api/test_listing.py": "f8916ba38671c015b85ee3c780f71670dd13f537d6f5e7cef74906f2fe59a34d",
+    "tests/api/test_mail.py": "2eb44169f4eb8850c3904dcdfad20a74be3f0c1b54f608954748b81ecb724bc1",
+    "tests/api/test_mcp.py": "82b2abf22339348a508bd5b1a31e6a10d2c93f07a96c4c7e7477f836131893b7",
+    "tests/api/test_methods.py": "f104035600f5085f44efd7908e45b5063f105e27538308e6fd300282f034cbc7",
+    "tests/api/test_modules.py": "ea510831d27084fc7b943ba245986611a196eea1254493f45c71d41fcaabaeb5",
+    "tests/api/test_oauth.py": "2ad33b2215394a09da384ee6fca87f3191e52a9977d93b6f27cca2e5241a906a",
+    "tests/api/test_oauth_tenants.py": "8aec17c8acf6fba012038347f217b656e641f530874cbbda6e46fa861099e0fd",
+    "tests/api/test_policy.py": "ca34260dbd069d5556c67750730647a30e475db4af290dba8a99377ae3eb8d96",
+    "tests/api/test_preprod_docs.py": "6d665cd9cf5d9ce38040addee3155ca81e341851f5c20297ba32d1b3a2c7ede4",
+    "tests/api/test_public_rate.py": "24857653a9b90c30350adc884c10a8480cf52bdc53b1e277fa27e42a5abbff97",
+    "tests/api/test_pulse_api.py": "1f635d807d6ee512873b52e7269734f926e8fcd34ef3c7dbaa8cd752577f4aec",
+    "tests/api/test_r1_certification.py": "a44fc5f186976c91d32bf37d82be450ce22c7bacf0a123d3deed47a443b5b8de",
+    "tests/api/test_r1_routes.py": "b22a541a7e6c2ffdc23240afbec3cc1bc53987f3c5cd8820b67c6a2e1b486c2a",
+    "tests/api/test_reevaluation_plan.py": "e5e99cf5ce81ec491caa9bb38d26b19cfb57c4be791bc08c074377c27fe56a20",
+    "tests/api/test_release_fence.py": "12792ab22cf188f4f3197fc7d1b7748e3a851e1fb0821d4eb9d668cc17ce7bfd",
+    "tests/api/test_remote.py": "589eb3d730dc99866ad57e6ed34c41acc2d7682e0bb115d8f037dcda07f610aa",
+    "tests/api/test_replay.py": "3bc7858b84bda97a724650abff5f157bcf518812d3c04a0f74842ef7e58114c1",
+    "tests/api/test_risk_service.py": "85178df1b39979cb7d7ca268f52b4e97d3923df9130b59a897e8df92f365d320",
+    "tests/api/test_rotation.py": "199e7ad4292462320f06c2c18d9b4795660d62ba6cfde32042c36b06ae64e942",
+    "tests/api/test_runtime_role.py": "e5f8313f38fe845273b1393e7e7d5100ddf0b8b693803d3f4359e2c72300409d",
+    "tests/api/test_scientific.py": "9e6da1d72b62e9a3a844ca0e549aa49e84af09f7d51cc9314f81072aa0e6e1e4",
+    "tests/api/test_sdk_products.py": "55f50ccb673bd309aa94b02e902a0c2b81cc26c9e9a7c625a936f97334236b9f",
+    "tests/api/test_security.py": "affbf3b86a073708d02c08c81929a4f753c04d056bb6ae5d5e3e2b4ddf01b06c",
+    "tests/api/test_signed.py": "250aa328a816e4f71da571217368c91396ba021106146c71e22a5bf2f7780025",
+    "tests/api/test_six_profiles.py": "8398856460a3cf3c278baa9f77e743aac40b1e939131eb2a36fbba289d8c716d",
+    "tests/api/test_solo.py": "6f05a32eb19f359bd1f1db0e4b9daa177eb3e9f6d480ea63f45141c142cbd39f",
+    "tests/api/test_statistical.py": "9fb25701277e03e9b2f770d089d9e904fb1733a954fafeb54891b2ea858b24ba",
+    "tests/api/test_supervisor_sync.py": "871dfd70a6afdcc1d3ab13e31b5c33d33bf5c8d97d3b62387164a8ffe9e02773",
+    "tests/api/test_sync.py": "129dc19e633eaddf63e9b01ac98d609db13e3781175fac6c13fe9738b007841b",
+    "tests/api/test_sync_team.py": "1963544109ef4c2935f80f6528e1a923b30972db9274fd2b7c6d6a3ee7dbfe18",
+    "tests/api/test_t72_billing.py": "bcf1103b60f34237241f29a3803ef30aa223098e3675f261f21161521b42ceb1",
+    "tests/api/test_t72_cooperative.py": "2537f054bd47cd2e5e57a588287dd8f4354408e1cf28be21300495d7f705c4b6",
+    "tests/api/test_t72_native.py": "1ae1fdb0afac0c0f1520d04d0f5498039bb2fce32eb3da3913b428141912b3a8",
+    "tests/api/test_t72_provider.py": "8cc693e11b7aecca0a48a9df4a483008d7f408ee7f8c6feb7c3e8a4d280a0b5c",
+    "tests/api/test_team_enrollment.py": "84506a0d2540157a9b6d8fffc47a7b1da6120e98d0ddd974a39524070e3712fe",
+    "tests/api/test_transfer_delta.py": "99e41116f4e2130f5fcb45cac0b602d20c3b2e32b0a66be6d3bf4a76b0c9e12a",
+    "tests/api/test_transfer_evidence.py": "200845a66388ac4d3432496f4ae619c5ec4c9ab8279c553bd4f4f636a9065631",
+    "tests/api/test_transfer_resume.py": "e816482a94922bb75a91f6aa9ee266edc557a3b09d5325f76edeb14f906e9767",
+    "tests/api/test_v2_profiles.py": "8344d1d415c6badab35e45e8148f8a64b4b30fca290e13d586922f652f7b3589",
+    "tests/api/test_verify_runtime.py": "7a6eee030f31642e8b40dd2243db1eee2180c43bd8760ec420f14da3606ba178",
+    "tests/conftest.py": "9909e0954f0520894b8d987301850086eedc008ae45ee7c4e31536d920a0188e",
+    "tests/independent/account.mjs": "6bc70189ffdc8557ef0ecee109a1bac794657f321f85626242a291a03cec45ad",
+    "tests/independent/mission.mjs": "77b0bf568a10f2aa60e8d193614c8e6764cb52662ae2a844fbc7642d9eae9fd2",
+    "tests/independent/test_account_interop.py": "f8e48fc36f522c35b8dc8c8fc8f2e15929d917eade76c8bb767590db1d3517db",
+    "tests/independent/test_agent_prices.py": "1eca37af067c1e1fb83c243afcedbc6a3e21570c639c06121085c1ea06cf72df",
+    "tests/independent/test_analysis_v6.py": "b2c1d6894777162cc7912838fb8ee178de1e0cf36b15a317038c6a4aba36da19",
+    "tests/independent/test_assurance_v6.py": "07c17b811df4a2086dd16399926ed9ed2f1b67e20ae3ef34db3dccc7d769a5b9",
+    "tests/independent/test_c3_observer_scope.py": "2d956a82f4271d37f1d4ddb2955480a1a930619ab0ab768b0df83e32d8e9babb",
+    "tests/independent/test_campaign.py": "8a50cfdf8178615db377e8da49ad2344ab931b7c4c661d263c9dfb76443d6700",
+    "tests/independent/test_certificate_policy.py": "171fd4f0c4377861b006312dcee92870ca6f76b574cb0ea2d2ecc06e63aa9af5",
+    "tests/independent/test_checkpoints.py": "efe81761773c451787afac69d2521d28159732dae5bf4f89e005cf738ceb4136",
+    "tests/independent/test_collective.py": "74df6705e4867c6b79dbb18aebb4dc10b4b8d4aa08c84af47510c92a609f272e",
+    "tests/independent/test_concurrency.py": "af1c7bc4cdde20754079c9663ac6b323da8c9e5caa454f749f796cace74b42b5",
+    "tests/independent/test_control_cut.py": "3a9389d7b2e98f49f2abf4dabf8b08ede0994bd042ade5549822100e9f163efe",
+    "tests/independent/test_cover.py": "47a6f8ed3dfa34a8f4fdc0e4e80e6e819465ce13e70f29254a14ec883fc2b885",
+    "tests/independent/test_demo.py": "b68f5d2cf6893a00e89ea0ad95eeec640f637811e45b01bc4dcc465389215a0a",
+    "tests/independent/test_dependence.py": "ab5c9b57a768aff8397308d37bdece9ebefe8d299821e59678271bdb5cf79e20",
+    "tests/independent/test_file_observer.py": "86a34495ad317016c7bdff5e5e01cfe6255459a839ce55356b5949bb4e3a1565",
+    "tests/independent/test_fixed_labels.py": "6f599c7dedf9f5e0fd4b14ae5b64f2eede28069ec30645246e61b2a089483a4f",
+    "tests/independent/test_fixed_risk.py": "0eb4351744e6f5c1e1b24e57a335f0d094eb6e82fc85c169ab8b3bd8779bc600",
+    "tests/independent/test_fixed_risk_joint.py": "85cc9c0bfe9d6fd7839bfdb4ec35cd8b4934c808a1924bca34682c1b90d017c2",
+    "tests/independent/test_independence.py": "6f3b920c74188f7889f554fa1b2cb6e44521c82f6245c0cfdf3450d6cc371750",
+    "tests/independent/test_native_evidence.py": "d0fd756ea5a5ff854ecdfb7cc64aeb4ed2768f93225091b97701c072a81394e2",
+    "tests/independent/test_open_criteria_v6.py": "40c534b6cc68a0450ee3024a602bfce4e6f06d39298d9df56291cca63e8bdf84",
+    "tests/independent/test_preprod.py": "5869fa74bf66294e10f473b781bb1047c80dd21dfbecb74d3afdd44d37e1cc87",
+    "tests/independent/test_r14.py": "694b5a4837054f3332c06ddd419f85959919f47af90cb624c407abccae0e557e",
+    "tests/independent/test_relay_select.py": "c31e4d19de39411ad25d3e7779bb893e7560679cc096da3c7e2522bba9910ee3",
+    "tests/independent/test_release_v6.py": "c9565e081160562b4da3d42c4c4b205ea510954eac9187e66041bb113ebd5f82",
+    "tests/independent/test_remote_v6.py": "ccdb2499f83441b8bb835f933b1b41fb5761372151447d11588cc2434a51b0d6",
+    "tests/independent/test_rotation_order.py": "e14da421294e42e561d2ca1c3d6bd6cccc4c4c73e4bac93d10aceb7679674d4e",
+    "tests/independent/test_runtime_v6.py": "ddaffb4b103a82377a6a9a7a5b5dd11c3c48c90644192a38753b86c0a3cc2ddd",
+    "tests/independent/test_sampling_oracle.py": "e1c29021fc4d05364c53f639719485febfc6cad3895448fead16b519a41bf7f8",
+    "tests/independent/test_schedule_bounds.py": "158fb8c8b51cb1dc942511716a44a232d3ff3df103233820b1b519bedd40f6b9",
+    "tests/independent/test_source_archive.py": "f2d94671c1172d414a5b3d7986e89bf6c33394a05c442d3e93bf0ac62721dd53",
+    "tests/independent/test_supervisor_v6.py": "0519ab3d08bcbd9f6cb2f1b6a6e37cc82fae6c37c6faf13b84dd16b67577fecb",
+    "tests/independent/test_sync_extensions.py": "b8d456a22c3e3e8f3aeab243c4dbd79e890d88fd06b27aae193850b07b5a1e9d",
+    "tests/independent/test_sync_fencing.py": "5bd4dd3136ed0d6191451e33b8af9c176b74f542da1f68e874b74ee721f275c1",
+    "tests/independent/test_sync_lifecycle_c3.py": "904acf16cc8bda0bacee9e5b225ab56488f87773e39ffd1e8c4c086892364fbc",
+    "tests/independent/test_t68_crosscheck.py": "36ab851d0ab52ff4d232d1d5a1af7beed3e8bef721eb229c0fbaff50793bde24",
+    "tests/independent/test_t72_c2_billing.py": "8f349519a51ac339b6026bbf0245e7c8a368d1f2dcfecd182ad916544cd241db",
+    "tests/independent/test_t72_c2_campaign.py": "7839bfcd89e14791e5b378b920da2751db440bb701e0b6ff97cd67bb20925f38",
+    "tests/independent/test_t72_c2_certificates.py": "5594299fdbe810796d76b9fc25c73e3bfa0fc3f6978a51aa606f8264a4cdc395",
+    "tests/independent/test_t72_c2_engines.py": "38b2efe02757044e0f522629c8853ba86fe6da1dbe4e6ee6726a7aefa30a6d18",
+    "tests/independent/test_t72_c2_oauth.py": "24e07651b893aca33aff110905f7d606269111969272e4035451efc018ae0d99",
+    "tests/independent/test_t72_c2_sampling.py": "4dc0000b02d849fa4acd33165898217a6e566f6d33da8f3579ead7cbfffd771a",
+    "tests/independent/test_t72_c2_sync.py": "07dab3450ed97aba50b38bce7caeec044d08bc974aa018dc9da9062746cd9a7f",
+    "tests/independent/test_t72_c2_transfer.py": "e8fb6d2f4489e07cd4045868f2b98a0e3fe8b0baf3ce3452e72e03ad2d79ade2",
+    "tests/independent/test_t72_c2_verify.py": "7cd45f0a3b1965a0ed64cdeeaa641c3f8a4e383cd6e86349ed190b312720b379",
+    "tests/independent/test_t73_c2_coupling.py": "6918225022a3c5ef0c9a68b64d16949f032ad2878101adfb459601cddec8209a",
+    "tests/independent/test_t73_c2_economics.py": "f54c234f7f6ab18f1ba86f8da0ec4fdcc51655acfaa9e4568c843c365f98d6e8",
+    "tests/independent/test_t73_c2_execution.py": "4ff888aa2cd5355bb2c68bb084e7efc1c49947b3488f758bc382054a2acd5d5e",
+    "tests/independent/test_t73_c2_journal.py": "a1a17eb94929ac0c924bd25105acd7c1f4418b1784629d873eed186443843208",
+    "tests/independent/test_t73_c2_qualification.py": "e6cb59a30f1421ff6e75302adbfab6016e08cde51c604a8a2a8ad1e383b18e42",
+    "tests/independent/test_t73_c2_recovery.py": "bb1b9bb20b2cfe2d680b658307b3f24bb9f97d6309e6d0fa62613152d66558f1",
+    "tests/independent/test_tenant_transactions.py": "af02560b3513499109c77f703fc4bb431850808844cbb21c0461c24a0c11bcf3",
+    "tests/independent/test_topology.py": "506943f7bc9bd0122f8e6d9ba6f7c7fd275d299d34060fd0b5296ef798fc3a1c",
+    "tests/independent/test_v2_math.py": "b3ab137ba0c805fc32ad7282419fa5e5f5db3e26c19a19b4478849c481bf647e",
+    "tests/independent/test_v2_stdio.py": "7516cc45c324b0fe783343bc482af89b37710124111ef9db5bf15d66c3a8823f",
+    "tests/test_agent_supervisor.py": "6b1bae2afeb25014a53c526d696d642f3bb8321dfa75fdaffd005d7764003682",
+    "tests/test_ais_archives.py": "e2b72991d878a042041b3f2d6f649b9dbac7b9c4643c7eb0cfdbf32dd5e1d344",
+    "tests/test_benchmarks.py": "bc04aa7e96b7a60235eab64f682e8a37b488841783667e10e953b836f23af4c7",
+    "tests/test_distribution.py": "68e8f3c489abf8666dad81b7ae71d31fde77020a84aa868d83ff092a0567c318",
+    "tests/test_invariants.py": "c8c72e7b5d84f00edde1f8358397c2b50fc06775abf0ec7766a0a0a6a9f9bd8f",
+    "tests/test_inventory.py": "7b60a0ba0aa52fda173b2925035c7f501bd6965fcd8f7c04736b82374c4a6347",
+    "tests/test_math.py": "ec522d1d35e721dab3fa0a830646e573a4db640a265b0fe004af18b4ac56d578",
+    "tests/test_platform.py": "a8646a04fec4fcd6fa4a9dac21a2b60f5641a5b0fca573981848851bd7a423f4",
+    "tests/test_portability.py": "ba1ff72be2f820209e4cd8b79e075d28c19788b5615f8715f2baf658c42be1f4",
+    "tests/test_properties.py": "7c955ad5825a6c1632a5d7da61785331f57565ec247cd08936520ec7087f016c",
+    "tests/test_pulse.py": "46e2770a3c1485bb97456222407c957ff55402d81fe3bea123f3f2e3d3ad13bf",
+    "tests/test_qualification.py": "b09482ef54f4b1ee30c4ca5c0b9dfbbfe5a518e22ff4ce8dd36743b28c9a365c",
+    "tests/test_r11_r12_experimental.py": "be7e4388d9a96bd94c5162cb1e8224bb08f49d19dd129e5434ce04a5dd2108ae",
+    "tests/test_r13_verifiers.py": "5b5af0405bf602b169030f9fc079f075f7de4ec6078ca52164f004bcb7e44150",
+    "tests/test_r15_audit.py": "6a6fb4e8b603c7ff9a6edf606bc655028f2598df3a06652050dfdd8ea0c26b48",
+    "tests/test_r1_extensions.py": "c82d24b7c062d30188a85472296ab016cf73e09f268afc0e144c982e419394e4",
+    "tests/test_r1_oracles.py": "3ab9c64785f634a632dba918162f7052817bcdee68c5c58c46c856a4cb104c75",
+    "tests/test_recheck.py": "bd1f007746e8e707be1ffbf8441f95c44a6defbe88c456c2ef049eee25914f89",
+    "tests/test_secondary_properties.py": "10d624eed4b72a3d941d8a8a4402c1ae6e4ddae41837cfb3152782c8248b53ef",
+    "tests/test_trust.py": "be7caf37c5254bcb0fb24711a3f7e4e6a7d9d1923946d4308cccf50957e15cb4",
+    "third-party-licenses/NOTICES.txt": "8982c54d280e59041f6226a8bfd882c0b0e8344b97ef55028905b636748f7922",
+    "third-party-licenses/sbom.cdx.json": "91d146e353fb96fe2ed8084041faf549451ed97ff646cb114af75c21d91d6c04",
+    "third-party-licenses/supplement/httpx2-jsfetch-1.0.txt": "7e7d6dbaf7fe160d39fd6e84fd02c33cab96bcbea34d36998d545bceb4a19c30",
+    "uv.lock": "8f8c7f64f2cdc49adb356d5ab45f322ee3d15adf3ac9bee4daba9ebf0bbdf2ed"
+  }
+}

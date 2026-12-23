@@ -1,0 +1,11 @@
+{
+  "profile": "ais.relative-cosine.v1",
+  "population": "synthetic 24 independent binary attributes; receiver has 16 candidate records, sender knows target record",
+  "seed": 2277,
+  "trials": 256,
+  "anchors": "24 coordinate axes in each view; receiver view reverses coordinates",
+  "endpoint": "exact target retrieval, earliest index on tie",
+  "comparators": ["first attribute only", "packed binary attributes"],
+  "success": "experimental utility only if more accurate than packed attributes or equally accurate in fewer payload bytes",
+  "limits": "sender does not know candidate order; paired axes are supplied and noiseless; counts exclude envelope and pre-shared anchors"
+}

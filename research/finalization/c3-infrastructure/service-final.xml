@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="17" time="2.680" timestamp="2026-12-17T18:19:59.827827+01:00" hostname="DESKTOP-3SMVE3K"><testcase classname="tests.api.test_c3_service_role" name="test_nonowner_login_cannot_mutate_or_reclassify_journal" time="0.310"><failure message="sqlalchemy.exc.StatementError: (sqlalchemy.exc.InvalidRequestError) A value is required for bind parameter 'true'&#10;[SQL: UPDATE resources SET body=body||'{&quot;changed&quot;%(true)s}' WHERE org=%(org)s AND kind='economic_entry']&#10;[SQL parameters hidden due to hide_parameters=True]&#10;(Background on this error at: https://sqlalche.me/e/20/cd3x)">.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1860: in _execute_context
+    context = constructor(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\default.py:1429: in _init_compiled
+    compiled.construct_params(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\sql\compiler.py:2002: in construct_params
+    raise exc.InvalidRequestError(
+E   sqlalchemy.exc.InvalidRequestError: A value is required for bind parameter 'true' (Background on this error at: https://sqlalche.me/e/20/cd3x)
+
+The above exception was the direct cause of the following exception:
+tests\api\test_c3_service_role.py:95: in test_nonowner_login_cannot_mutate_or_reclassify_journal
+    c.sql(statement)
+backend\core.py:84: in sql
+    return self.conn.execute(text(statement), {**args, "org": self.org, "source": self.source})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1464: in execute
+    return meth(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\sql\elements.py:526: in _execute_on_connection
+    return connection._execute_clauseelement(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1686: in _execute_clauseelement
+    ret = self._execute_context(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1866: in _execute_context
+    self._handle_dbapi_exception(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:2381: in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\base.py:1860: in _execute_context
+    context = constructor(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\engine\default.py:1429: in _init_compiled
+    compiled.construct_params(
+.local\uv-codex2-v6b\Lib\site-packages\sqlalchemy\sql\compiler.py:2002: in construct_params
+    raise exc.InvalidRequestError(
+E   sqlalchemy.exc.StatementError: (sqlalchemy.exc.InvalidRequestError) A value is required for bind parameter 'true'
+E   [SQL: UPDATE resources SET body=body||'{"changed"%(true)s}' WHERE org=%(org)s AND kind='economic_entry']
+E   [SQL parameters hidden due to hide_parameters=True]
+E   (Background on this error at: https://sqlalche.me/e/20/cd3x)</failure></testcase><testcase classname="tests.api.test_c3_economic_reservations" name="test_single_admission_and_no_unknown_release" time="0.170" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_competing_bounds_rollback_and_cancellation" time="0.029" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_bound_breach_retains_bill_and_freezes" time="0.026" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_current_permission_and_quote_binding" time="0.027" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_reconstruction_detects_projection_and_journal_damage" time="0.033" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[operation-None]" time="0.007" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[operation-False]" time="0.007" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[operation-0]" time="0.008" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[operation-]" time="0.008" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[quote_id-None]" time="0.007" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[quote_id-False]" time="0.007" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[quote_id-0]" time="0.008" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_falsey_signed_identifiers_refused[quote_id-]" time="0.007" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_unknown_projection_cannot_be_cancelled_after_partial_restore" time="0.025" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_cancel_and_possible_effect_serialize_without_releasing_unknown" time="0.204" /><testcase classname="tests.api.test_c3_economic_reservations" name="test_two_processes_same_operation" time="1.361" /></testsuite></testsuites>

@@ -1,0 +1,35 @@
+{
+  "name": "latent-v3",
+  "frozen_before_measurement": "2026-12-21, before any v3 score; v2 results (t81-latent-v2.json, without Gemma) were known",
+  "seed": 82,
+  "corpus": {
+    "snapshot": "research/program/data/latent-corpus-v2.jsonl",
+    "snapshot_sha256": "218e69689518504a (prefix; the run checks the full digest recorded in t81-latent-v2.json)",
+    "classes": ["docs", "research", "coord", "backend"]
+  },
+  "models": {
+    "minilm": "all-MiniLM-L6-v2 (BERT encoder, 22M), mean pooled, normalized",
+    "qwen14": "Qwen3-0.6B-Base layer 14 mean pooled",
+    "gemma": "Gemma 4 12B GGUF Q5_K_M, llama.cpp b13171 --embeddings --pooling mean; GGUF sha256 recorded"
+  },
+  "pairs": "all six directed pairs among the three models",
+  "maps": ["ridge (grouped CV by file)", "standardized orthogonal Procrustes", "kNN anchor average (k=10, cosine, classical nonparametric)", "CCA via whitened SVD (classical), ridge-regularized"],
+  "classical_alternatives": {
+    "text": "the receiver re-encodes the sentence itself; bytes = UTF-8 length and raw DEFLATE length",
+    "answer": "the sender sends its own predicted class (1 byte); valid only when the task is known to the sender",
+    "few_shot": "the receiver trains its own head on N labeled examples"
+  },
+  "rate_distortion": "source vector -> PCA k in {8, 16, 32, 64, 128} fitted on train -> int8 symmetric per dimension -> receiver ridge map from the dequantized space; bytes = k",
+  "hypotheses": {
+    "H1": "Byte efficiency: at the byte budget of the median raw-DEFLATE sentence of the test set, the best latent message (PCA-k + int8 + ridge, k <= budget) reaches at least 0.95 x the accuracy of text re-encoding by the receiver, in at least 4 of 6 directed pairs",
+    "H2": "Capability transfer without labels: a head trained in the source space, applied to receiver vectors mapped back by ridge fitted on N = 256 unlabeled paired anchors, reaches at least the accuracy of a receiver head trained on the same 256 sentences WITH labels, in at least 4 of 6 directed pairs",
+    "H3": "Predictive measurement: Spearman correlation over the 6 directed pairs between mutual k-NN alignment (k=10, 256 anchors) and the all-anchor probe transfer ratio is at least 0.6, with exact permutation p-value reported (720 permutations; with 6 pairs, rho >= 0.6 alone is not significant at 0.05 unless rho >= 0.829)",
+    "H4": "Retrieval: the best directed pair and map, all anchors, reaches top-1 retrieval >= 0.5 over a pool of 2000 test sentences"
+  },
+  "statistics": "cluster bootstrap over files, 2000 resamples, 95 percent percentile intervals; point estimates decide the verdicts, intervals are reported",
+  "non_claims": [
+    "topic classification of project documentation only",
+    "a quantized GGUF model, not the full-precision Gemma",
+    "no claim about behaviour, policy or safety transfer"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "source": "ais_c3_astra_test",
+  "target": "ais_c3_astra_restore_11947721_test",
+  "version": "PG17 binary COPY fixture",
+  "tables": 17,
+  "bytes": 355518,
+  "export_ms": 140.4026,
+  "sha256": {
+    "organizations": "3e6f2abf13e892db00a8b22e750a6ed2f9813fe764b631d92b1886bf5fc096dc",
+    "users": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "login_failures": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "issuer_keys": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "public_rate": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "resources": "ef85ade90a218884091c67e09b59d54668b6f4a420b718a7c6e13225ef200469",
+    "api_keys": "b1603c5f9899ca2a05306cff54e1c1836e38aad8233d3247ef483435fa6b6adb",
+    "usage_counters": "6c9472da971898ca251d3905393a731e4443cb73472059e5409705ae86a4372c",
+    "plan_changes": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "request_rate": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "memberships": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "sessions": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "account_tokens": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "console_log": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "usage_log": "9960a974269f0435e250e6eca23d03145dcf8603ea817e2d3640dbc5cc62b499",
+    "events": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "sync_events": "d330c8ee808be54626538b1e06fee86526dfdfb4c39588533fc4333e1b5515d0"
+  },
+  "checks": {
+    "unknown_retained": true,
+    "no_resend": true,
+    "signed_reconcile": true,
+    "revocation_retained": true,
+    "unread_preserved": true,
+    "stale_rejected": true,
+    "sequence_advanced": true,
+    "transfer_resumed": true,
+    "foreign_tenant_empty": true
+  },
+  "backup_point": "prepared",
+  "rollback_tombstone_blocked": true
+}

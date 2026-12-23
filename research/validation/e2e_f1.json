@@ -1,0 +1,68 @@
+{
+ "org_prefix": "validation-f1-",
+ "steps": {
+  "0_created": {
+   "report_http": 200,
+   "decision": "unknown",
+   "threshold_state": "unknown",
+   "violations": [
+    "critical_missing",
+    "coverage",
+    "job_open"
+   ],
+   "certificate_http": 200,
+   "certificate_decision": "pending",
+   "coverage_upper": {
+    "num": "1",
+    "den": "1"
+   },
+   "impossible_items": [],
+   "conflicts": []
+  },
+  "1_impossible_a": {
+   "event_http": 200,
+   "report_http": 200,
+   "decision": "unknown",
+   "threshold_state": "fail",
+   "violations": [
+    "critical_missing",
+    "coverage",
+    "job_open"
+   ],
+   "certificate_http": 200,
+   "certificate_decision": "pending",
+   "coverage_upper": {
+    "num": "1",
+    "den": "2"
+   },
+   "impossible_items": [
+    "a"
+   ],
+   "conflicts": []
+  },
+  "2_proof_a": {
+   "event_http": 200,
+   "event_body": null,
+   "report_http": 200,
+   "decision": "unknown",
+   "threshold_state": "unknown",
+   "violations": [
+    "critical_missing",
+    "coverage",
+    "evidence_conflict",
+    "job_open"
+   ],
+   "certificate_http": 200,
+   "certificate_decision": "pending",
+   "coverage_upper": {
+    "num": "1",
+    "den": "1"
+   },
+   "impossible_items": [],
+   "conflicts": [
+    "a"
+   ]
+  }
+ },
+ "reject_then_not_reject": false
+}

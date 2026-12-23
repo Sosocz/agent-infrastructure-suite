@@ -1,0 +1,558 @@
+{
+ "post_hoc": true,
+ "corpus_sha256": "218e69689518504a118a454d9bf804b7d0f52fea7d7dfbb69ac67597b49820ef",
+ "pairs": {
+  "minilm->qwen14": {
+   "256": {
+    "borrowed_head_via_map": {
+     "rate": 0.6287284144427001,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.50926102693798,
+      0.7228082706766917
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.6161695447409733,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4961633477600446,
+      0.7085140605399409
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.5820251177394035,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.45957605271949803,
+      0.6976737754858665
+     ]
+    },
+    "pseudo_label_agreement": 0.7421875
+   },
+   "1024": {
+    "borrowed_head_via_map": {
+     "rate": 0.6063579277864992,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5108903474617125,
+      0.6868304000966857
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.6071428571428571,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5159740856283531,
+      0.6822995205221408
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.6259811616954474,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5163356014047411,
+      0.724506623530546
+     ]
+    },
+    "pseudo_label_agreement": 0.7294921875
+   },
+   "3848": {
+    "borrowed_head_via_map": {
+     "rate": 0.6385400313971743,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.542096685012881,
+      0.7197725787177507
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.640894819466248,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5459743360584645,
+      0.7200238886919912
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.6616954474097331,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5555451907131012,
+      0.7539485488024622
+     ]
+    },
+    "pseudo_label_agreement": 0.7167359590530396
+   }
+  },
+  "minilm->gemma": {
+   "256": {
+    "borrowed_head_via_map": {
+     "rate": 0.49725274725274726,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.43149077084467635,
+      0.576140201109025
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5298273155416012,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.456046023925679,
+      0.595789892301252
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.4662480376766091,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.38181747288968115,
+      0.5665082924535787
+     ]
+    },
+    "pseudo_label_agreement": 0.7421875
+   },
+   "1024": {
+    "borrowed_head_via_map": {
+     "rate": 0.5824175824175825,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5090805723301235,
+      0.6414955922846814
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5690737833594977,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4901799278081901,
+      0.639097639386424
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.5569073783359497,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4720315970816239,
+      0.6400816395494887
+     ]
+    },
+    "pseudo_label_agreement": 0.7294921875
+   },
+   "3848": {
+    "borrowed_head_via_map": {
+     "rate": 0.597331240188383,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5218606583593647,
+      0.6572872333237452
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.6004709576138147,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5171809163597758,
+      0.6696530799895395
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.6067503924646782,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5133922847618437,
+      0.6870814812981961
+     ]
+    },
+    "pseudo_label_agreement": 0.7167359590530396
+   }
+  },
+  "qwen14->minilm": {
+   "256": {
+    "borrowed_head_via_map": {
+     "rate": 0.5255102040816326,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4581123084415993,
+      0.5972524941531041
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5188383045525903,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.45339547530400326,
+      0.5970202681741408
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.445447409733124,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.3678656021154471,
+      0.5552133979399394
+     ]
+    },
+    "pseudo_label_agreement": 0.8203125
+   },
+   "1024": {
+    "borrowed_head_via_map": {
+     "rate": 0.5572998430141287,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4712367628341772,
+      0.6328133999339156
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5521978021978022,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.47407842955296114,
+      0.6254594332298136
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.45015698587127156,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.3656839841983248,
+      0.582582932049224
+     ]
+    },
+    "pseudo_label_agreement": 0.8466796875
+   },
+   "3848": {
+    "borrowed_head_via_map": {
+     "rate": 0.5930141287284144,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5057633576736432,
+      0.6660066681912832
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5902668759811617,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5048493206009108,
+      0.662670900885025
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.5706436420722135,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.48904662760726897,
+      0.6404991398011229
+     ]
+    },
+    "pseudo_label_agreement": 0.8360186815261841
+   }
+  },
+  "qwen14->gemma": {
+   "256": {
+    "borrowed_head_via_map": {
+     "rate": 0.5341444270015698,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4616586824889065,
+      0.597636239875219
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5208006279434851,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.44369869658750577,
+      0.5942454115494658
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.4662480376766091,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.38181747288968115,
+      0.5665082924535787
+     ]
+    },
+    "pseudo_label_agreement": 0.8203125
+   },
+   "1024": {
+    "borrowed_head_via_map": {
+     "rate": 0.6110675039246468,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.524787682109177,
+      0.6841503847518005
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5883045525902669,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5032996128617242,
+      0.6613767847238361
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.5569073783359497,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4720315970816239,
+      0.6400816395494887
+     ]
+    },
+    "pseudo_label_agreement": 0.8466796875
+   },
+   "3848": {
+    "borrowed_head_via_map": {
+     "rate": 0.6342229199372057,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5312673367619555,
+      0.7121684789879029
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.6200941915227629,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.520469251191575,
+      0.7000911586592842
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.6067503924646782,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5133922847618437,
+      0.6870814812981961
+     ]
+    },
+    "pseudo_label_agreement": 0.8360186815261841
+   }
+  },
+  "gemma->minilm": {
+   "256": {
+    "borrowed_head_via_map": {
+     "rate": 0.5023547880690737,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.4370849362906178,
+      0.5826343158715922
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.49175824175824173,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.42008073158954673,
+      0.5749991923932378
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.445447409733124,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.3678656021154471,
+      0.5552133979399394
+     ]
+    },
+    "pseudo_label_agreement": 0.890625
+   },
+   "1024": {
+    "borrowed_head_via_map": {
+     "rate": 0.5231554160125589,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.44929087679792695,
+      0.6333610261434673
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.532967032967033,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.45459572602252696,
+      0.6100518808608935
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.45015698587127156,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.3656839841983248,
+      0.582582932049224
+     ]
+    },
+    "pseudo_label_agreement": 0.9072265625
+   },
+   "3848": {
+    "borrowed_head_via_map": {
+     "rate": 0.5875196232339089,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5085235510562327,
+      0.6605834630682828
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.5816326530612245,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.49934641541623304,
+      0.653739589409099
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.5706436420722135,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.48904662760726897,
+      0.6404991398011229
+     ]
+    },
+    "pseudo_label_agreement": 0.8937110304832458
+   }
+  },
+  "gemma->qwen14": {
+   "256": {
+    "borrowed_head_via_map": {
+     "rate": 0.6424646781789639,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5357183913052256,
+      0.736899920879979
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.6181318681318682,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5142146193449271,
+      0.7069622978901721
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.5820251177394035,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.45957605271949803,
+      0.6976737754858665
+     ]
+    },
+    "pseudo_label_agreement": 0.890625
+   },
+   "1024": {
+    "borrowed_head_via_map": {
+     "rate": 0.6487441130298273,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5512160094223644,
+      0.7347568003332664
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.640502354788069,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5359588232504238,
+      0.7345447015014129
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.6259811616954474,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5163356014047411,
+      0.724506623530546
+     ]
+    },
+    "pseudo_label_agreement": 0.9072265625
+   },
+   "3848": {
+    "borrowed_head_via_map": {
+     "rate": 0.6558084772370487,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5508835005574136,
+      0.7464491136890659
+     ]
+    },
+    "distilled_head_sender_labels": {
+     "rate": 0.6605180533751962,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5532839759097723,
+      0.7487202862048155
+     ]
+    },
+    "own_head_true_labels": {
+     "rate": 0.6616954474097331,
+     "n": 2548,
+     "files": 66,
+     "ci95_cluster_bootstrap": [
+      0.5555451907131012,
+      0.7539485488024622
+     ]
+    },
+    "pseudo_label_agreement": 0.8937110304832458
+   }
+  }
+ }
+}

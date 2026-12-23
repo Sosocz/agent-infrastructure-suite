@@ -1,0 +1,116 @@
+{
+  "start": "2026-12-15T17:01:00+00:00",
+  "direct_first_logged_delivery_seconds": [
+    297.461,
+    35.933,
+    123.359,
+    26.499,
+    15.659,
+    14.179,
+    7.537,
+    20.668,
+    20.65,
+    20.644,
+    66.122,
+    35.542,
+    13.74
+  ],
+  "recorded_reservation_conflicts": 0,
+  "end": "2026-12-15T18:19:38.277790+01:00",
+  "committed": {
+    "send_message": 82,
+    "presence": 4,
+    "ack": 39,
+    "add_task": 10,
+    "claim_task": 10,
+    "reserve": 21,
+    "submit_result": 9,
+    "request_review": 9,
+    "review": 9
+  },
+  "messages_by_sender": {
+    "claude": 8,
+    "codex2": 38,
+    "codex1": 36
+  },
+  "direct_messages": 37,
+  "direct_acked": 37,
+  "direct_ack_median_seconds": 20.649,
+  "direct_ack_delays_seconds": [
+    110.583,
+    108.97,
+    110.564,
+    20.509,
+    26.812,
+    20.485,
+    6.925,
+    10.812,
+    11.737,
+    29.719,
+    2.572,
+    21.798,
+    88.951,
+    33.681,
+    6.942,
+    13.728,
+    24.544,
+    13.647,
+    12.133,
+    339.471,
+    9.111,
+    9.091,
+    12.7,
+    2.298,
+    37.824,
+    35.938,
+    165.369,
+    26.506,
+    15.664,
+    14.184,
+    7.542,
+    20.673,
+    20.655,
+    20.649,
+    66.127,
+    35.547,
+    13.745
+  ],
+  "handoff_messages": 3,
+  "recorded_denied_paths": 0,
+  "channel_estimates": {
+    "claude": {
+      "buckets": {
+        "hook": {
+          "calls": 5,
+          "chars": 7353
+        },
+        "api": {
+          "calls": 5,
+          "chars": 13353
+        }
+      },
+      "total_chars": 20706,
+      "approx_tokens": 5176
+    },
+    "codex1": {
+      "buckets": {
+        "api": {
+          "calls": 55,
+          "chars": 12782
+        }
+      },
+      "total_chars": 12782,
+      "approx_tokens": 3196
+    },
+    "codex2": {
+      "buckets": {
+        "api": {
+          "calls": 48,
+          "chars": 10570
+        }
+      },
+      "total_chars": 10570,
+      "approx_tokens": 2642
+    }
+  }
+}

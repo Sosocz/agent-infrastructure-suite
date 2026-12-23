@@ -1,0 +1,1078 @@
+{
+  "versions": {
+    "baseline": "T78",
+    "candidate": "T98"
+  },
+  "artifacts": {
+    "dist\\AIS-QUALIF-20261223\\ais-v6-server.zip": "47e6a238a0124c5cdfe65873cd1e2d5578189b64f3898a1a3ea6eb57f30f23f2",
+    "dist\\AIS-QUALIF-20261223\\ais-v6-client.zip": "d05dbe17fd9232bf1de72515b7b3c50901e3a06f1acdf86da369ea46c358741a",
+    ".local\\releases\\t78\\ais-v6-server.zip": "89f89f2b64915ef849b1f276b35ed9426817c74d331052c46abfcb1d1e4ef0db",
+    ".local\\releases\\t78\\ais-v6-client.zip": "7b295eed4b6d1e61ddc47d9abc111ad9f95fcba3e58be2e0c692305f64d23450"
+  },
+  "tools": {
+    "python": "3.13.14",
+    "uv": "uv 0.13.1 (62faed335 2026-10-13 x86_64-pc-windows-msvc)",
+    "node": "v24.19.0",
+    "postgres": "postgres (PostgreSQL) 17.12",
+    "tsc": "Version 6.0.3"
+  },
+  "fresh": {
+    "typescript": {
+      "sid": "efcf381485223f00d125d6d2be4fbee02a4a4f431446ff80ad4535c104925ebe",
+      "receipt": {
+        "event_id": "p-u0",
+        "item": "u0",
+        "previous_revision": 0,
+        "outcome": "success",
+        "evidence_sha256": "2910f82136a5e4ef29b50d20e15e89a0e29f1787e8cbd4b7c444ff5b4447714e",
+        "verify_job": "15ed25818e9b4339b0555c5a86f5e727",
+        "seq": 1,
+        "revision": 1,
+        "received_at_us": 1798023383103656,
+        "expires_at_us": 1798109783103656,
+        "kind": "arrival",
+        "verified_at_us": 1798023383103656
+      },
+      "snaps": [
+        {
+          "success_min": 3,
+          "success_max": 4,
+          "counts": {
+            "success": 3,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "met"
+        },
+        {
+          "success_min": 2,
+          "success_max": 4,
+          "counts": {
+            "revoked": 1,
+            "success": 2,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        },
+        {
+          "success_min": 2,
+          "success_max": 3,
+          "counts": {
+            "failure": 2,
+            "success": 2,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        }
+      ],
+      "kinds": [
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "revocation",
+        "correction"
+      ]
+    },
+    "mcp": {
+      "sid": "79bb3d7e9cb592c2177304a35830a1966ecc7318f4338034c7791197e36d1d83",
+      "receipt": {
+        "event_id": "p-u0",
+        "item": "u0",
+        "previous_revision": 0,
+        "outcome": "success",
+        "evidence_sha256": "a013c582fb6fc07bf809d94eb91516354a4fe58dce309d596a81284da545895d",
+        "verify_job": "c12fddd2e56f452ca6506979f24330fb",
+        "seq": 1,
+        "revision": 1,
+        "received_at_us": 1798023388180809,
+        "expires_at_us": 1798109788180809,
+        "kind": "arrival",
+        "verified_at_us": 1798023388180809
+      },
+      "snaps": [
+        {
+          "success_min": 3,
+          "success_max": 4,
+          "counts": {
+            "success": 3,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "met"
+        },
+        {
+          "success_min": 2,
+          "success_max": 4,
+          "counts": {
+            "revoked": 1,
+            "success": 2,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        },
+        {
+          "success_min": 2,
+          "success_max": 3,
+          "counts": {
+            "failure": 2,
+            "success": 2,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        }
+      ],
+      "kinds": [
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "revocation",
+        "correction"
+      ]
+    }
+  },
+  "fresh_signal": {
+    "typescript": {
+      "cursor": 2,
+      "resumed": {
+        "delivered": 1,
+        "seq": 3,
+        "buy": "contradicted"
+      },
+      "idle": {
+        "delivered": 0,
+        "seq": 3,
+        "buy": "contradicted"
+      }
+    },
+    "mcp": {
+      "cursor": 2,
+      "resumed": {
+        "delivered": 1,
+        "seq": 3,
+        "buy": "contradicted"
+      },
+      "idle": {
+        "delivered": 0,
+        "seq": 3,
+        "buy": "contradicted"
+      }
+    }
+  },
+  "fresh_extension": {
+    "T85": {
+      "T79": {
+        "valid_digest": 200,
+        "invalid_digest": 422,
+        "effects": 1,
+        "exchanged": 2,
+        "attention_delivered": 1,
+        "legacy_verified": false
+      },
+      "T85": {
+        "imports": 2,
+        "advertisements": 1,
+        "allocations": 1,
+        "contract_linked": true
+      }
+    },
+    "T88": {
+      "tools": [
+        "adaptive",
+        "collective",
+        "compact",
+        "forecast"
+      ],
+      "observation_linked": true,
+      "compact_outputs": [
+        "a",
+        "b"
+      ]
+    },
+    "web_journey": {
+      "requests": 16,
+      "request_bytes": 2814,
+      "response_bytes": 4869,
+      "latency_ms": 922.0041,
+      "process_cpu_ms": 796.875,
+      "source_body_bytes": 69,
+      "external_cost_micros_eur": 0,
+      "contract_valid": true,
+      "stale_cache_rejected": true
+    },
+    "T98": {
+      "before": "supported",
+      "after": "contradicted",
+      "federation": "agreed",
+      "secure_sum": 404.0
+    }
+  },
+  "upgrade": {
+    "before": {
+      "session": {
+        "id": "54a5cbb931eb70855b5d2140821a3da045e16e6b8a4dbb9700d43bd0258e4d7e",
+        "plan_sha256": "b92a5ee81f6c0832e9f8308f1e0afebf76ef6080630092db84599e8649341c2d",
+        "registered_at_us": 1798023428872330,
+        "separation": "operator_issued"
+      },
+      "receipt": {
+        "event_id": "e1",
+        "item": "x",
+        "previous_revision": 0,
+        "outcome": "success",
+        "evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "seq": 1,
+        "revision": 1,
+        "received_at_us": 1798023428893772,
+        "expires_at_us": 1798109828893772
+      },
+      "status": {
+        "success_min": 1,
+        "success_max": 2,
+        "counts": {
+          "success": 1,
+          "overdue": 1
+        },
+        "cohort_target": "met",
+        "seq": 1
+      },
+      "history": [
+        {
+          "event_id": "e1",
+          "item": "x",
+          "previous_revision": 0,
+          "outcome": "success",
+          "evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "seq": 1,
+          "revision": 1,
+          "received_at_us": 1798023428893772,
+          "expires_at_us": 1798109828893772
+        }
+      ]
+    },
+    "after": {
+      "session": {
+        "id": "54a5cbb931eb70855b5d2140821a3da045e16e6b8a4dbb9700d43bd0258e4d7e",
+        "plan_sha256": "b92a5ee81f6c0832e9f8308f1e0afebf76ef6080630092db84599e8649341c2d",
+        "registered_at_us": 1798023428872330,
+        "separation": "operator_issued"
+      },
+      "status": {
+        "success_min": 1,
+        "success_max": 2,
+        "counts": {
+          "success": 1,
+          "overdue": 1
+        },
+        "cohort_target": "met",
+        "seq": 1
+      },
+      "history": [
+        {
+          "event_id": "e1",
+          "item": "x",
+          "previous_revision": 0,
+          "outcome": "success",
+          "evidence_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "seq": 1,
+          "revision": 1,
+          "received_at_us": 1798023428893772,
+          "expires_at_us": 1798109828893772
+        }
+      ]
+    },
+    "verify_pulse": {
+      "typescript": {
+        "sid": "9c27793b7fadf1d77388c01af31d1f98a7464fda23bc78e55dc5bc63295cd3e0",
+        "receipt": {
+          "event_id": "p-u0",
+          "item": "u0",
+          "previous_revision": 0,
+          "outcome": "success",
+          "evidence_sha256": "2910f82136a5e4ef29b50d20e15e89a0e29f1787e8cbd4b7c444ff5b4447714e",
+          "verify_job": "b4fcdf6c00b24d4fa16b939160698fde",
+          "seq": 1,
+          "revision": 1,
+          "received_at_us": 1798023441605690,
+          "expires_at_us": 1798109841605690,
+          "kind": "arrival",
+          "verified_at_us": 1798023441605690
+        },
+        "snaps": [
+          {
+            "success_min": 3,
+            "success_max": 4,
+            "counts": {
+              "success": 3,
+              "failure": 1,
+              "overdue": 1
+            },
+            "cohort_target": "met"
+          },
+          {
+            "success_min": 2,
+            "success_max": 4,
+            "counts": {
+              "revoked": 1,
+              "success": 2,
+              "failure": 1,
+              "overdue": 1
+            },
+            "cohort_target": "indeterminate"
+          },
+          {
+            "success_min": 2,
+            "success_max": 3,
+            "counts": {
+              "failure": 2,
+              "success": 2,
+              "overdue": 1
+            },
+            "cohort_target": "indeterminate"
+          }
+        ],
+        "kinds": [
+          "arrival",
+          "arrival",
+          "arrival",
+          "arrival",
+          "revocation",
+          "correction"
+        ]
+      },
+      "mcp": {
+        "sid": "5830148d29e825cbbb9a0d5cad76dc8c51b06db3c7bb00079c5b1eb942b6ff13",
+        "receipt": {
+          "event_id": "p-u0",
+          "item": "u0",
+          "previous_revision": 0,
+          "outcome": "success",
+          "evidence_sha256": "a013c582fb6fc07bf809d94eb91516354a4fe58dce309d596a81284da545895d",
+          "verify_job": "b067d17f86f44af1825beb91d329c1dc",
+          "seq": 1,
+          "revision": 1,
+          "received_at_us": 1798023445495818,
+          "expires_at_us": 1798109845495818,
+          "kind": "arrival",
+          "verified_at_us": 1798023445495818
+        },
+        "snaps": [
+          {
+            "success_min": 3,
+            "success_max": 4,
+            "counts": {
+              "success": 3,
+              "failure": 1,
+              "overdue": 1
+            },
+            "cohort_target": "met"
+          },
+          {
+            "success_min": 2,
+            "success_max": 4,
+            "counts": {
+              "revoked": 1,
+              "success": 2,
+              "failure": 1,
+              "overdue": 1
+            },
+            "cohort_target": "indeterminate"
+          },
+          {
+            "success_min": 2,
+            "success_max": 3,
+            "counts": {
+              "failure": 2,
+              "success": 2,
+              "overdue": 1
+            },
+            "cohort_target": "indeterminate"
+          }
+        ],
+        "kinds": [
+          "arrival",
+          "arrival",
+          "arrival",
+          "arrival",
+          "revocation",
+          "correction"
+        ]
+      }
+    },
+    "extension": {
+      "T85": {
+        "T79": {
+          "valid_digest": 200,
+          "invalid_digest": 422,
+          "effects": 1,
+          "exchanged": 2,
+          "attention_delivered": 1,
+          "legacy_verified": true
+        },
+        "T85": {
+          "imports": 2,
+          "advertisements": 1,
+          "allocations": 1,
+          "contract_linked": true
+        }
+      },
+      "T88": {
+        "tools": [
+          "adaptive",
+          "collective",
+          "compact",
+          "forecast"
+        ],
+        "observation_linked": true,
+        "compact_outputs": [
+          "a",
+          "b"
+        ]
+      },
+      "web_journey": {
+        "requests": 16,
+        "request_bytes": 2814,
+        "response_bytes": 4869,
+        "latency_ms": 973.5027,
+        "process_cpu_ms": 796.875,
+        "source_body_bytes": 69,
+        "external_cost_micros_eur": 0,
+        "contract_valid": true,
+        "stale_cache_rejected": true
+      },
+      "T98": {
+        "before": "supported",
+        "after": "contradicted",
+        "federation": "agreed",
+        "secure_sum": 399.0
+      }
+    }
+  },
+  "bom": {
+    "t75_server": [
+      "alembic==1.20.1",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "cffi==2.1.1",
+      "click==8.5.1",
+      "cryptography==51.0.1",
+      "fastapi==0.168.1",
+      "greenlet==3.5.6",
+      "h11==0.16.0",
+      "idna==3.22",
+      "mako==1.4.3",
+      "markupsafe==3.0.4",
+      "opentelemetry-api==1.46.1",
+      "opentelemetry-sdk==1.46.1",
+      "opentelemetry-semantic-conventions==0.67b1",
+      "packaging==26.4",
+      "psycopg==3.3.10",
+      "psycopg-binary==3.3.10",
+      "pycparser==3.12",
+      "pydantic==2.14.4",
+      "pydantic-core==2.50.5",
+      "securesystemslib==1.6.0",
+      "sqlalchemy==2.0.59",
+      "starlette==1.10.0",
+      "typing-extensions==4.16.0",
+      "typing-inspection==0.4.5",
+      "tzdata==2026.6",
+      "uvicorn==0.57.0"
+    ],
+    "t75_client": [
+      "anyio==4.16.0",
+      "certifi==2026.11.20",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx==0.29.0",
+      "idna==3.22",
+      "typing-extensions==4.16.0"
+    ],
+    "t74_server": [
+      "alembic==1.20.1",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "cffi==2.1.1",
+      "click==8.5.1",
+      "cryptography==51.0.1",
+      "fastapi==0.168.1",
+      "greenlet==3.5.6",
+      "h11==0.16.0",
+      "idna==3.22",
+      "mako==1.4.3",
+      "markupsafe==3.0.4",
+      "opentelemetry-api==1.46.1",
+      "opentelemetry-sdk==1.46.1",
+      "opentelemetry-semantic-conventions==0.67b1",
+      "packaging==26.4",
+      "psycopg==3.3.10",
+      "psycopg-binary==3.3.10",
+      "pycparser==3.12",
+      "pydantic==2.14.4",
+      "pydantic-core==2.50.5",
+      "securesystemslib==1.6.0",
+      "sqlalchemy==2.0.59",
+      "starlette==1.10.0",
+      "typing-extensions==4.16.0",
+      "typing-inspection==0.4.5",
+      "tzdata==2026.6",
+      "uvicorn==0.57.0"
+    ],
+    "t74_client": [
+      "anyio==4.16.0",
+      "certifi==2026.11.20",
+      "h11==0.16.0",
+      "httpcore==1.0.9",
+      "httpx==0.29.0",
+      "idna==3.22",
+      "typing-extensions==4.16.0"
+    ]
+  },
+  "checks": [
+    {
+      "check": "fresh: migration and runtime grants",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: server and client imported from extracted ZIPs, not the checkout",
+      "ok": true,
+      "detail": [
+        "E:\\Temp\\claude\\s\\930347899805\\scratchpad\\q\\pilot2\\t98-fresh\\server\\backend\\__init__.py",
+        "E:\\Temp\\claude\\s\\930347899805\\scratchpad\\q\\pilot2\\t98-fresh\\client\\sdk\\python\\ais_client\\__init__.py"
+      ]
+    },
+    {
+      "check": "fresh: typescript Verify->Pulse counts",
+      "ok": true,
+      "detail": [
+        {
+          "success_min": 3,
+          "success_max": 4,
+          "counts": {
+            "success": 3,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "met"
+        },
+        {
+          "success_min": 2,
+          "success_max": 4,
+          "counts": {
+            "revoked": 1,
+            "success": 2,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        },
+        {
+          "success_min": 2,
+          "success_max": 3,
+          "counts": {
+            "failure": 2,
+            "success": 2,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        }
+      ]
+    },
+    {
+      "check": "fresh: typescript journal kinds",
+      "ok": true,
+      "detail": [
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "revocation",
+        "correction"
+      ]
+    },
+    {
+      "check": "fresh: mcp Verify->Pulse counts",
+      "ok": true,
+      "detail": [
+        {
+          "success_min": 3,
+          "success_max": 4,
+          "counts": {
+            "success": 3,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "met"
+        },
+        {
+          "success_min": 2,
+          "success_max": 4,
+          "counts": {
+            "revoked": 1,
+            "success": 2,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        },
+        {
+          "success_min": 2,
+          "success_max": 3,
+          "counts": {
+            "failure": 2,
+            "success": 2,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        }
+      ]
+    },
+    {
+      "check": "fresh: mcp journal kinds",
+      "ok": true,
+      "detail": [
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "revocation",
+        "correction"
+      ]
+    },
+    {
+      "check": "fresh: HTTP/MCP parity",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: typescript replay after restart returns original receipt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: typescript no re-credit after restart",
+      "ok": true,
+      "detail": {
+        "success_min": 2,
+        "success_max": 3,
+        "counts": {
+          "failure": 2,
+          "success": 2,
+          "overdue": 1
+        },
+        "cohort_target": "indeterminate"
+      }
+    },
+    {
+      "check": "fresh: typescript journal unchanged by replays",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: mcp replay after restart returns original receipt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: mcp no re-credit after restart",
+      "ok": true,
+      "detail": {
+        "success_min": 2,
+        "success_max": 3,
+        "counts": {
+          "failure": 2,
+          "success": 2,
+          "overdue": 1
+        },
+        "cohort_target": "indeterminate"
+      }
+    },
+    {
+      "check": "fresh: mcp journal unchanged by replays",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: typescript Signal first conclusion",
+      "ok": true,
+      "detail": {
+        "delivered": 2,
+        "seq": 2,
+        "buy": "supported"
+      }
+    },
+    {
+      "check": "fresh: mcp Signal first conclusion",
+      "ok": true,
+      "detail": {
+        "delivered": 2,
+        "seq": 2,
+        "buy": "supported"
+      }
+    },
+    {
+      "check": "fresh: typescript Signal resumes on persistent cursor and revises",
+      "ok": true,
+      "detail": {
+        "cursor": 2,
+        "resumed": {
+          "delivered": 1,
+          "seq": 3,
+          "buy": "contradicted"
+        },
+        "idle": {
+          "delivered": 0,
+          "seq": 3,
+          "buy": "contradicted"
+        }
+      }
+    },
+    {
+      "check": "fresh: mcp Signal resumes on persistent cursor and revises",
+      "ok": true,
+      "detail": {
+        "cursor": 2,
+        "resumed": {
+          "delivered": 1,
+          "seq": 3,
+          "buy": "contradicted"
+        },
+        "idle": {
+          "delivered": 0,
+          "seq": 3,
+          "buy": "contradicted"
+        }
+      }
+    },
+    {
+      "check": "fresh: Signal HTTP/MCP parity",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "fresh: TypeScript, REST, MCP and Python Sync and Audit roundtrip",
+      "ok": true,
+      "detail": {
+        "valid_digest": 200,
+        "invalid_digest": 422,
+        "effects": 1,
+        "exchanged": 2,
+        "attention_delivered": 1,
+        "legacy_verified": false
+      }
+    },
+    {
+      "check": "fresh: shipped registry, Audit allocation, plan binding and SDK imports",
+      "ok": true,
+      "detail": {
+        "imports": 2,
+        "advertisements": 1,
+        "allocations": 1,
+        "contract_linked": true
+      }
+    },
+    {
+      "check": "fresh: shipped Pulse advice and compact computation roundtrip",
+      "ok": true,
+      "detail": {
+        "tools": [
+          "adaptive",
+          "collective",
+          "compact",
+          "forecast"
+        ],
+        "observation_linked": true,
+        "compact_outputs": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "check": "fresh: WebMonitor through Contract with stale cache rejection",
+      "ok": true,
+      "detail": {
+        "requests": 16,
+        "request_bytes": 2814,
+        "response_bytes": 4869,
+        "latency_ms": 922.0041,
+        "process_cpu_ms": 796.875,
+        "source_body_bytes": 69,
+        "external_cost_micros_eur": 0,
+        "contract_valid": true,
+        "stale_cache_rejected": true
+      }
+    },
+    {
+      "check": "fresh: shipped guide runs, conclusions, autonomy, federation and secure sum",
+      "ok": true,
+      "detail": {
+        "before": "supported",
+        "after": "contradicted",
+        "federation": "agreed",
+        "secure_sum": 404.0
+      }
+    },
+    {
+      "check": "upgrade: T78 migration",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: T98 migration on T78 data",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: T78 session replay keeps identity",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: T78 status preserved",
+      "ok": true,
+      "detail": {
+        "success_min": 1,
+        "success_max": 2,
+        "counts": {
+          "success": 1,
+          "overdue": 1
+        },
+        "cohort_target": "met",
+        "seq": 1
+      }
+    },
+    {
+      "check": "upgrade: T78 journal preserved",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: typescript Verify->Pulse counts",
+      "ok": true,
+      "detail": [
+        {
+          "success_min": 3,
+          "success_max": 4,
+          "counts": {
+            "success": 3,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "met"
+        },
+        {
+          "success_min": 2,
+          "success_max": 4,
+          "counts": {
+            "revoked": 1,
+            "success": 2,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        },
+        {
+          "success_min": 2,
+          "success_max": 3,
+          "counts": {
+            "failure": 2,
+            "success": 2,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        }
+      ]
+    },
+    {
+      "check": "upgrade: typescript journal kinds",
+      "ok": true,
+      "detail": [
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "revocation",
+        "correction"
+      ]
+    },
+    {
+      "check": "upgrade: mcp Verify->Pulse counts",
+      "ok": true,
+      "detail": [
+        {
+          "success_min": 3,
+          "success_max": 4,
+          "counts": {
+            "success": 3,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "met"
+        },
+        {
+          "success_min": 2,
+          "success_max": 4,
+          "counts": {
+            "revoked": 1,
+            "success": 2,
+            "failure": 1,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        },
+        {
+          "success_min": 2,
+          "success_max": 3,
+          "counts": {
+            "failure": 2,
+            "success": 2,
+            "overdue": 1
+          },
+          "cohort_target": "indeterminate"
+        }
+      ]
+    },
+    {
+      "check": "upgrade: mcp journal kinds",
+      "ok": true,
+      "detail": [
+        "arrival",
+        "arrival",
+        "arrival",
+        "arrival",
+        "revocation",
+        "correction"
+      ]
+    },
+    {
+      "check": "upgrade: HTTP/MCP parity",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: typescript replay after restart returns original receipt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: typescript no re-credit after restart",
+      "ok": true,
+      "detail": {
+        "success_min": 2,
+        "success_max": 3,
+        "counts": {
+          "failure": 2,
+          "success": 2,
+          "overdue": 1
+        },
+        "cohort_target": "indeterminate"
+      }
+    },
+    {
+      "check": "upgrade: typescript journal unchanged by replays",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: mcp replay after restart returns original receipt",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: mcp no re-credit after restart",
+      "ok": true,
+      "detail": {
+        "success_min": 2,
+        "success_max": 3,
+        "counts": {
+          "failure": 2,
+          "success": 2,
+          "overdue": 1
+        },
+        "cohort_target": "indeterminate"
+      }
+    },
+    {
+      "check": "upgrade: mcp journal unchanged by replays",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: TypeScript, REST, MCP and Python Sync and Audit roundtrip",
+      "ok": true,
+      "detail": {
+        "valid_digest": 200,
+        "invalid_digest": 422,
+        "effects": 1,
+        "exchanged": 2,
+        "attention_delivered": 1,
+        "legacy_verified": true
+      }
+    },
+    {
+      "check": "upgrade: T78 Flow retained and its prior effect replayed",
+      "ok": true,
+      "detail": null
+    },
+    {
+      "check": "upgrade: shipped registry, Audit allocation, plan binding and SDK imports",
+      "ok": true,
+      "detail": {
+        "imports": 2,
+        "advertisements": 1,
+        "allocations": 1,
+        "contract_linked": true
+      }
+    },
+    {
+      "check": "upgrade: shipped Pulse advice and compact computation roundtrip",
+      "ok": true,
+      "detail": {
+        "tools": [
+          "adaptive",
+          "collective",
+          "compact",
+          "forecast"
+        ],
+        "observation_linked": true,
+        "compact_outputs": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "check": "upgrade: WebMonitor through Contract with stale cache rejection",
+      "ok": true,
+      "detail": {
+        "requests": 16,
+        "request_bytes": 2814,
+        "response_bytes": 4869,
+        "latency_ms": 973.5027,
+        "process_cpu_ms": 796.875,
+        "source_body_bytes": 69,
+        "external_cost_micros_eur": 0,
+        "contract_valid": true,
+        "stale_cache_rejected": true
+      }
+    },
+    {
+      "check": "upgrade: shipped guide runs, conclusions, autonomy, federation and secure sum",
+      "ok": true,
+      "detail": {
+        "before": "supported",
+        "after": "contradicted",
+        "federation": "agreed",
+        "secure_sum": 399.0
+      }
+    }
+  ],
+  "blocked": false
+}

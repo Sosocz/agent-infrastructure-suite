@@ -1,0 +1,298 @@
+{
+ "tasks": 40,
+ "truly_wrong": 4,
+ "verify_seconds_for_80_runs": 0.3,
+ "V1_reference": {
+  "false_accepts": 0,
+  "false_rejects": 0,
+  "false_accept_rate_95_upper": 0.5271
+ },
+ "V2_bounds_only": {
+  "false_accepts": 4,
+  "false_rejects": 0,
+  "false_accept_rate_95_upper": 1.0
+ },
+ "V2_recall": 0.0,
+ "rows": [
+  {
+   "task": "t00",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t01",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t02",
+   "correct": false,
+   "v1": "failed",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t03",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t04",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t05",
+   "correct": false,
+   "v1": "failed",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t06",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t07",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t08",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t09",
+   "correct": false,
+   "v1": "failed",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t10",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t11",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t12",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t13",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t14",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t15",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t16",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t17",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t18",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t19",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t20",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t21",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t22",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t23",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t24",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t25",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t26",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t27",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t28",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t29",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t30",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t31",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t32",
+   "correct": false,
+   "v1": "failed",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t33",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t34",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t35",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t36",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t37",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t38",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  },
+  {
+   "task": "t39",
+   "correct": true,
+   "v1": "success",
+   "v2": "success",
+   "review": null
+  }
+ ]
+}

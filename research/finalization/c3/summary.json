@@ -1,0 +1,304 @@
+{
+  "local": {
+    "transfer": {
+      "exact": 12,
+      "wrong": 0,
+      "missed": 0,
+      "consume_ms": {
+        "n": 12,
+        "sum": 1882.7854,
+        "median": 86.1349,
+        "max": 923.134
+      },
+      "prompt": 1026,
+      "completion": 118,
+      "correct": 12,
+      "pre_model_ms": {
+        "n": 12,
+        "sum": 2492.0911,
+        "median": 124.8317,
+        "max": 1103.1238
+      },
+      "end_to_end_ms": {
+        "n": 12,
+        "sum": 18319.7364,
+        "median": 607.9441,
+        "max": 11421.2557
+      }
+    },
+    "classic": {
+      "exact": 12,
+      "wrong": 0,
+      "missed": 0,
+      "consume_ms": {
+        "n": 12,
+        "sum": 109.76859999999999,
+        "median": 9.22035,
+        "max": 10.4407
+      },
+      "prompt": 1026,
+      "completion": 118,
+      "correct": 12,
+      "pre_model_ms": {
+        "n": 12,
+        "sum": 229.5462,
+        "median": 18.185299999999998,
+        "max": 23.2389
+      },
+      "end_to_end_ms": {
+        "n": 12,
+        "sum": 6292.0661,
+        "median": 518.8611999999999,
+        "max": 640.1703
+      }
+    }
+  },
+  "fixtures": {
+    "transfer": {
+      "exact": 30,
+      "wrong": 0,
+      "missed": 0,
+      "consume_ms": {
+        "n": 30,
+        "sum": 2437.5482,
+        "median": 80.1087,
+        "max": 107.5002
+      }
+    },
+    "classic": {
+      "exact": 20,
+      "wrong": 10,
+      "missed": 0,
+      "consume_ms": {
+        "n": 30,
+        "sum": 210.2338,
+        "median": 7.1885,
+        "max": 11.4053
+      }
+    }
+  },
+  "stops": {
+    "transfer": {
+      "exact": 21,
+      "wrong": 0,
+      "missed": 0,
+      "consume_ms": {
+        "n": 21,
+        "sum": 1470.7138,
+        "median": 64.3222,
+        "max": 369.1076
+      }
+    },
+    "classic": {
+      "exact": 15,
+      "wrong": 12,
+      "missed": 0,
+      "consume_ms": {
+        "n": 21,
+        "sum": 109.7317,
+        "median": 5.0424,
+        "max": 6.8582
+      }
+    },
+    "trace_classic": {
+      "exact": 21,
+      "wrong": 0,
+      "missed": 0,
+      "consume_ms": {
+        "n": 21,
+        "sum": 88.5763,
+        "median": 4.8104,
+        "max": 6.8108
+      }
+    }
+  },
+  "tasks": {
+    "sync": {
+      "timing_ms": {
+        "n": 20,
+        "sum": 1036.1809,
+        "median": 51.44945,
+        "max": 55.5643
+      },
+      "tasks_s": 19.30164896882388,
+      "delivered": 20,
+      "duplicates": 0
+    },
+    "registry": {
+      "timing_ms": {
+        "n": 20,
+        "sum": 91.0042,
+        "median": 4.590249999999999,
+        "max": 5.409
+      },
+      "tasks_s": 219.77007654591768,
+      "delivered": 20,
+      "duplicates": 0
+    },
+    "coord": {
+      "timing_ms": {
+        "n": 20,
+        "sum": 24.247799999999998,
+        "median": 1.14385,
+        "max": 2.0624
+      },
+      "tasks_s": 824.8170968087827,
+      "delivered": 20,
+      "duplicates": 0
+    }
+  },
+  "races": {
+    "2": {
+      "timing_ms": {
+        "n": 5,
+        "sum": 18.098300000000002,
+        "median": 3.4587,
+        "max": 4.0856
+      },
+      "attempts_s": 552.5380836874181
+    },
+    "8": {
+      "timing_ms": {
+        "n": 5,
+        "sum": 365.5146,
+        "median": 36.1367,
+        "max": 132.6875
+      },
+      "attempts_s": 109.43475308510249
+    },
+    "16": {
+      "timing_ms": {
+        "n": 5,
+        "sum": 459.04359999999997,
+        "median": 66.4377,
+        "max": 137.5827
+      },
+      "attempts_s": 174.27538473469625
+    },
+    "32": {
+      "timing_ms": {
+        "n": 5,
+        "sum": 498.5352,
+        "median": 62.4947,
+        "max": 158.0888
+      },
+      "attempts_s": 320.94022648751786
+    }
+  },
+  "operations": {
+    "verify": {
+      "ais": {
+        "exact": 20,
+        "ms": {
+          "n": 20,
+          "sum": 80.7995,
+          "median": 3.83965,
+          "max": 6.7744
+        }
+      },
+      "classic": {
+        "exact": 20,
+        "ms": {
+          "n": 20,
+          "sum": 78.4209,
+          "median": 3.67455,
+          "max": 6.5984
+        }
+      }
+    },
+    "audit": {
+      "ais": {
+        "exact": 19,
+        "ms": {
+          "n": 20,
+          "sum": 759.8806999999999,
+          "median": 39.3197,
+          "max": 63.7584
+        },
+        "reads": 1532,
+        "false_accepts": [
+          8
+        ]
+      },
+      "classic": {
+        "exact": 19,
+        "ms": {
+          "n": 20,
+          "sum": 844.4073,
+          "median": 40.406549999999996,
+          "max": 61.6691
+        },
+        "reads": 1730,
+        "false_accepts": [
+          8
+        ]
+      }
+    },
+    "independence": {
+      "ais": {
+        "exact": 20,
+        "ms": {
+          "n": 20,
+          "sum": 0.6027,
+          "median": 0.0276,
+          "max": 0.0463
+        }
+      },
+      "classic": {
+        "exact": 20,
+        "ms": {
+          "n": 20,
+          "sum": 0.1149,
+          "median": 0.00515,
+          "max": 0.0155
+        }
+      }
+    },
+    "topology": {
+      "ais": {
+        "exact": 20,
+        "ms": {
+          "n": 20,
+          "sum": 399.0136,
+          "median": 4.3848,
+          "max": 314.0398
+        },
+        "missed_deadlines": 20,
+        "planning_ms": {
+          "n": 20,
+          "sum": 357.50890000000004,
+          "median": 2.4334,
+          "max": 310.6084
+        }
+      },
+      "classic": {
+        "exact": 16,
+        "ms": {
+          "n": 20,
+          "sum": 42.457,
+          "median": 2.11015,
+          "max": 2.5823
+        },
+        "missed_deadlines": 20,
+        "planning_ms": {
+          "n": 20,
+          "sum": 2.2816,
+          "median": 0.1127,
+          "max": 0.1556
+        }
+      }
+    }
+  },
+  "tests": {
+    "bounds.xml": 5,
+    "certificates.xml": 1,
+    "cross.xml": 23,
+    "focused.xml": 33,
+    "git.xml": 7,
+    "native.xml": 1,
+    "provider.xml": 15,
+    "regression.xml": 74,
+    "scope.xml": 21,
+    "secondary.xml": 4
+  }
+}

@@ -1,0 +1,1032 @@
+{
+  "numpy.libs/libscipy_openblas64_-4b78795a.so": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libscipy_openblas64_-4b78795a.so"
+  },
+  "numpy/_core/_multiarray_tests.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "numpy/_core/_multiarray_umath.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 6,
+    "soname": null
+  },
+  "numpy/_core/_operand_flag_tests.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 0,
+    "soname": null
+  },
+  "numpy/_core/_rational_tests.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/_core/_simd.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "numpy/_core/_struct_ufunc_tests.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 0,
+    "soname": null
+  },
+  "numpy/_core/_umath_tests.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "numpy/fft/_pocketfft_umath.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 4,
+    "soname": null
+  },
+  "numpy/linalg/_umath_linalg.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 3,
+    "soname": null
+  },
+  "numpy/linalg/lapack_lite.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/_bounded_integers.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "numpy/random/_common.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/_generator.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "numpy/random/_mt19937.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/_pcg64.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/_philox.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/_sfc64.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/bit_generator.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "numpy/random/mtrand.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "ortools.libs/libabsl_base-e81d3485.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_base-e81d3485.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_int128-1820c686.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_int128-1820c686.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_log_severity-cba41c33.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_log_severity-cba41c33.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_raw_logging_internal-a610beb9.so.2505.0.0": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libabsl_raw_logging_internal-a610beb9.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_spinlock_wait-d922e4c9.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_spinlock_wait-d922e4c9.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_string_view-4553b79a.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_string_view-4553b79a.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_strings-6e6fd8ef.so.2505.0.0": {
+    "build_id": true,
+    "needed": 13,
+    "soname": "libabsl_strings-6e6fd8ef.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_strings_internal-ab2693ac.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_strings_internal-ab2693ac.so.2505.0.0"
+  },
+  "ortools.libs/libabsl_throw_delegate-02c15694.so.2505.0.0": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libabsl_throw_delegate-02c15694.so.2505.0.0"
+  },
+  "ortools/.libs/libCbc.so.2": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libCbc.so.2"
+  },
+  "ortools/.libs/libCbcSolver.so.2": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libCbcSolver.so.2"
+  },
+  "ortools/.libs/libCgl.so.0": {
+    "build_id": true,
+    "needed": 8,
+    "soname": "libCgl.so.0"
+  },
+  "ortools/.libs/libClp.so.1": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libClp.so.1"
+  },
+  "ortools/.libs/libClpSolver.so.1": {
+    "build_id": true,
+    "needed": 7,
+    "soname": "libClpSolver.so.1"
+  },
+  "ortools/.libs/libCoinUtils.so.2": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libCoinUtils.so.2"
+  },
+  "ortools/.libs/libOsi.so.0": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libOsi.so.0"
+  },
+  "ortools/.libs/libOsiCbc.so.2": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libOsiCbc.so.2"
+  },
+  "ortools/.libs/libOsiClp.so.1": {
+    "build_id": true,
+    "needed": 7,
+    "soname": "libOsiClp.so.1"
+  },
+  "ortools/.libs/libabsl_base.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_base.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_city.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_city.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_civil_time.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_civil_time.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_cord.so.2505.0.0": {
+    "build_id": true,
+    "needed": 40,
+    "soname": "libabsl_cord.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_cord_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 20,
+    "soname": "libabsl_cord_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_cordz_functions.so.2505.0.0": {
+    "build_id": true,
+    "needed": 8,
+    "soname": "libabsl_cordz_functions.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_cordz_handle.so.2505.0.0": {
+    "build_id": true,
+    "needed": 29,
+    "soname": "libabsl_cordz_handle.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_cordz_info.so.2505.0.0": {
+    "build_id": true,
+    "needed": 38,
+    "soname": "libabsl_cordz_info.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_crc32c.so.2505.0.0": {
+    "build_id": true,
+    "needed": 17,
+    "soname": "libabsl_crc32c.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_crc_cord_state.so.2505.0.0": {
+    "build_id": true,
+    "needed": 18,
+    "soname": "libabsl_crc_cord_state.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_crc_cpu_detect.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_crc_cpu_detect.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_crc_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_crc_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_debugging_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libabsl_debugging_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_decode_rust_punycode.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_decode_rust_punycode.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_demangle_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 12,
+    "soname": "libabsl_demangle_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_demangle_rust.so.2505.0.0": {
+    "build_id": true,
+    "needed": 11,
+    "soname": "libabsl_demangle_rust.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_die_if_null.so.2505.0.0": {
+    "build_id": true,
+    "needed": 47,
+    "soname": "libabsl_die_if_null.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_examine_stack.so.2505.0.0": {
+    "build_id": true,
+    "needed": 22,
+    "soname": "libabsl_examine_stack.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_exponential_biased.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_exponential_biased.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_commandlineflag.so.2505.0.0": {
+    "build_id": true,
+    "needed": 15,
+    "soname": "libabsl_flags_commandlineflag.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_commandlineflag_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_flags_commandlineflag_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_config.so.2505.0.0": {
+    "build_id": true,
+    "needed": 30,
+    "soname": "libabsl_flags_config.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 35,
+    "soname": "libabsl_flags_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_marshalling.so.2505.0.0": {
+    "build_id": true,
+    "needed": 15,
+    "soname": "libabsl_flags_marshalling.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_parse.so.2505.0.0": {
+    "build_id": true,
+    "needed": 55,
+    "soname": "libabsl_flags_parse.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_private_handle_accessor.so.2505.0.0": {
+    "build_id": true,
+    "needed": 16,
+    "soname": "libabsl_flags_private_handle_accessor.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_program_name.so.2505.0.0": {
+    "build_id": true,
+    "needed": 29,
+    "soname": "libabsl_flags_program_name.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_reflection.so.2505.0.0": {
+    "build_id": true,
+    "needed": 50,
+    "soname": "libabsl_flags_reflection.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_usage.so.2505.0.0": {
+    "build_id": true,
+    "needed": 54,
+    "soname": "libabsl_flags_usage.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_flags_usage_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 53,
+    "soname": "libabsl_flags_usage_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_graphcycles_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_graphcycles_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_hash.so.2505.0.0": {
+    "build_id": true,
+    "needed": 16,
+    "soname": "libabsl_hash.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_hashtablez_sampler.so.2505.0.0": {
+    "build_id": true,
+    "needed": 30,
+    "soname": "libabsl_hashtablez_sampler.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_int128.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_int128.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_kernel_timeout_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 17,
+    "soname": "libabsl_kernel_timeout_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_leak_check.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_leak_check.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_flags.so.2505.0.0": {
+    "build_id": true,
+    "needed": 56,
+    "soname": "libabsl_log_flags.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_globals.so.2505.0.0": {
+    "build_id": true,
+    "needed": 34,
+    "soname": "libabsl_log_globals.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_initialize.so.2505.0.0": {
+    "build_id": true,
+    "needed": 36,
+    "soname": "libabsl_log_initialize.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_check_op.so.2505.0.0": {
+    "build_id": true,
+    "needed": 47,
+    "soname": "libabsl_log_internal_check_op.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_conditions.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_log_internal_conditions.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_fnmatch.so.2505.0.0": {
+    "build_id": true,
+    "needed": 14,
+    "soname": "libabsl_log_internal_fnmatch.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_format.so.2505.0.0": {
+    "build_id": true,
+    "needed": 19,
+    "soname": "libabsl_log_internal_format.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_globals.so.2505.0.0": {
+    "build_id": true,
+    "needed": 17,
+    "soname": "libabsl_log_internal_globals.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_log_sink_set.so.2505.0.0": {
+    "build_id": true,
+    "needed": 38,
+    "soname": "libabsl_log_internal_log_sink_set.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_message.so.2505.0.0": {
+    "build_id": true,
+    "needed": 45,
+    "soname": "libabsl_log_internal_message.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_nullguard.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_log_internal_nullguard.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_proto.so.2505.0.0": {
+    "build_id": true,
+    "needed": 14,
+    "soname": "libabsl_log_internal_proto.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_internal_structured_proto.so.2505.0.0": {
+    "build_id": true,
+    "needed": 15,
+    "soname": "libabsl_log_internal_structured_proto.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_severity.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_log_severity.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_log_sink.so.2505.0.0": {
+    "build_id": true,
+    "needed": 17,
+    "soname": "libabsl_log_sink.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_low_level_hash.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_low_level_hash.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_malloc_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_malloc_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_distributions.so.2505.0.0": {
+    "build_id": true,
+    "needed": 14,
+    "soname": "libabsl_random_distributions.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_entropy_pool.so.2505.0.0": {
+    "build_id": true,
+    "needed": 37,
+    "soname": "libabsl_random_internal_entropy_pool.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_platform.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_random_internal_platform.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_randen.so.2505.0.0": {
+    "build_id": true,
+    "needed": 8,
+    "soname": "libabsl_random_internal_randen.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_randen_hwaes.so.2505.0.0": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libabsl_random_internal_randen_hwaes.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_randen_hwaes_impl.so.2505.0.0": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libabsl_random_internal_randen_hwaes_impl.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_randen_slow.so.2505.0.0": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libabsl_random_internal_randen_slow.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_internal_seed_material.so.2505.0.0": {
+    "build_id": true,
+    "needed": 14,
+    "soname": "libabsl_random_internal_seed_material.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_seed_gen_exception.so.2505.0.0": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libabsl_random_seed_gen_exception.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_random_seed_sequences.so.2505.0.0": {
+    "build_id": true,
+    "needed": 37,
+    "soname": "libabsl_random_seed_sequences.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_raw_hash_set.so.2505.0.0": {
+    "build_id": true,
+    "needed": 45,
+    "soname": "libabsl_raw_hash_set.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_raw_logging_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libabsl_raw_logging_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_spinlock_wait.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_spinlock_wait.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_stacktrace.so.2505.0.0": {
+    "build_id": true,
+    "needed": 7,
+    "soname": "libabsl_stacktrace.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_status.so.2505.0.0": {
+    "build_id": true,
+    "needed": 42,
+    "soname": "libabsl_status.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_statusor.so.2505.0.0": {
+    "build_id": true,
+    "needed": 43,
+    "soname": "libabsl_statusor.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_str_format_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 14,
+    "soname": "libabsl_str_format_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_strerror.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_strerror.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_string_view.so.2505.0.0": {
+    "build_id": true,
+    "needed": 10,
+    "soname": "libabsl_string_view.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_strings.so.2505.0.0": {
+    "build_id": true,
+    "needed": 13,
+    "soname": "libabsl_strings.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_strings_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_strings_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_symbolize.so.2505.0.0": {
+    "build_id": true,
+    "needed": 20,
+    "soname": "libabsl_symbolize.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_synchronization.so.2505.0.0": {
+    "build_id": true,
+    "needed": 28,
+    "soname": "libabsl_synchronization.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_throw_delegate.so.2505.0.0": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libabsl_throw_delegate.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_time.so.2505.0.0": {
+    "build_id": true,
+    "needed": 16,
+    "soname": "libabsl_time.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_time_zone.so.2505.0.0": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libabsl_time_zone.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_tracing_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libabsl_tracing_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_utf8_for_code_point.so.2505.0.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libabsl_utf8_for_code_point.so.2505.0.0"
+  },
+  "ortools/.libs/libabsl_vlog_config_internal.so.2505.0.0": {
+    "build_id": true,
+    "needed": 30,
+    "soname": "libabsl_vlog_config_internal.so.2505.0.0"
+  },
+  "ortools/.libs/libbz2.so.1": {
+    "build_id": true,
+    "needed": 1,
+    "soname": "libbz2.so.1"
+  },
+  "ortools/.libs/libhighs.so.1": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libhighs.so.1"
+  },
+  "ortools/.libs/libortools.so.9": {
+    "build_id": true,
+    "needed": 104,
+    "soname": "libortools.so.9"
+  },
+  "ortools/.libs/libprotobuf.so.31.1.0": {
+    "build_id": true,
+    "needed": 86,
+    "soname": "libprotobuf.so.31.1.0"
+  },
+  "ortools/.libs/libre2.so.11": {
+    "build_id": true,
+    "needed": 70,
+    "soname": "libre2.so.11"
+  },
+  "ortools/.libs/libscip.so.9.2": {
+    "build_id": true,
+    "needed": 7,
+    "soname": "libscip.so.9.2"
+  },
+  "ortools/.libs/libutf8_validity.so.31.1.0": {
+    "build_id": true,
+    "needed": 11,
+    "soname": "libutf8_validity.so.31.1.0"
+  },
+  "ortools/.libs/libz.so.1": {
+    "build_id": true,
+    "needed": 1,
+    "soname": "libz.so.1"
+  },
+  "ortools/algorithms/python/knapsack_solver.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/constraint_solver/_pywrapcp.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/graph/python/linear_sum_assignment.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 105,
+    "soname": null
+  },
+  "ortools/graph/python/max_flow.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 105,
+    "soname": null
+  },
+  "ortools/graph/python/min_cost_flow.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 105,
+    "soname": null
+  },
+  "ortools/init/python/init.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/linear_solver/_pywraplp.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/linear_solver/python/model_builder_helper.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 105,
+    "soname": null
+  },
+  "ortools/math_opt/core/python/solver.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/math_opt/elemental/python/cpp_elemental.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 105,
+    "soname": null
+  },
+  "ortools/math_opt/io/python/mps_converter.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/pdlp/python/pdlp.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 105,
+    "soname": null
+  },
+  "ortools/sat/python/cp_model_helper.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/scheduling/python/rcpsp.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/set_cover/python/set_cover.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "ortools/util/python/sorted_interval_list.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 104,
+    "soname": null
+  },
+  "pandas/_libs/_cyutility.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/_ujson.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "pandas/_libs/algos.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "pandas/_libs/arrays.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/byteswap.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/groupby.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "pandas/_libs/hashing.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/hashtable.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/index.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/indexing.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/internals.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/interval.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/join.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/lib.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/missing.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/ops.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/ops_dispatch.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/pandas_datetime.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/pandas_parser.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/parsers.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/properties.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/reshape.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/sas.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/sparse.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "pandas/_libs/testing.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslib.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/base.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/ccalendar.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/conversion.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 2,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/dtypes.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/fields.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/nattype.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/np_datetime.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/offsets.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/parsing.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/period.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/strptime.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/timedeltas.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/timestamps.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/timezones.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/tzconversion.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/tslibs/vectorized.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/window/aggregations.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 4,
+    "soname": null
+  },
+  "pandas/_libs/window/indexers.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "pandas/_libs/writers.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 1,
+    "soname": null
+  },
+  "psycopg_binary.libs/libcom_err-2abe824b.so.2.1": {
+    "build_id": true,
+    "needed": 3,
+    "soname": "libcom_err-2abe824b.so.2.1"
+  },
+  "psycopg_binary.libs/libcom_err-55c5739a.so.3.0": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libcom_err-55c5739a.so.3.0"
+  },
+  "psycopg_binary.libs/libcrypt-bc2db45e.so.1": {
+    "build_id": false,
+    "needed": 1,
+    "soname": "libcrypt-bc2db45e.so.1"
+  },
+  "psycopg_binary.libs/libcrypto-68d0580c.so.3": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libcrypto-68d0580c.so.3"
+  },
+  "psycopg_binary.libs/libgssapi_krb5-923083ce.so.2.2": {
+    "build_id": true,
+    "needed": 8,
+    "soname": "libgssapi_krb5-923083ce.so.2.2"
+  },
+  "psycopg_binary.libs/libk5crypto-459efceb.so.3.1": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libk5crypto-459efceb.so.3.1"
+  },
+  "psycopg_binary.libs/libkeyutils-dfe70bd6.so.1.5": {
+    "build_id": true,
+    "needed": 2,
+    "soname": "libkeyutils-dfe70bd6.so.1.5"
+  },
+  "psycopg_binary.libs/libkrb5-f18b4d11.so.3.3": {
+    "build_id": true,
+    "needed": 6,
+    "soname": "libkrb5-f18b4d11.so.3.3"
+  },
+  "psycopg_binary.libs/libkrb5support-93fbab13.so.0.1": {
+    "build_id": true,
+    "needed": 4,
+    "soname": "libkrb5support-93fbab13.so.0.1"
+  },
+  "psycopg_binary.libs/liblber-7b3e3cc5.so.2.0.200": {
+    "build_id": true,
+    "needed": 2,
+    "soname": "liblber-7b3e3cc5.so.2.0.200"
+  },
+  "psycopg_binary.libs/libldap-fb847fea.so.2.0.200": {
+    "build_id": true,
+    "needed": 7,
+    "soname": "libldap-fb847fea.so.2.0.200"
+  },
+  "psycopg_binary.libs/libpq-2d6290c1.so.5.18": {
+    "build_id": true,
+    "needed": 7,
+    "soname": "libpq-2d6290c1.so.5.18"
+  },
+  "psycopg_binary.libs/libsasl2-84219a89.so.3.0.0": {
+    "build_id": true,
+    "needed": 9,
+    "soname": "libsasl2-84219a89.so.3.0.0"
+  },
+  "psycopg_binary.libs/libssl-aac218c3.so.3": {
+    "build_id": true,
+    "needed": 5,
+    "soname": "libssl-aac218c3.so.3"
+  },
+  "psycopg_binary/_psycopg.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 3,
+    "soname": null
+  },
+  "psycopg_binary/pq.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 3,
+    "soname": null
+  },
+  "pybind11_abseil/status.cpython-313-x86_64-linux-gnu.so": {
+    "build_id": true,
+    "needed": 49,
+    "soname": null
+  }
+}

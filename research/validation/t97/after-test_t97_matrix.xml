@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.069" timestamp="2026-12-22T10:05:35.020412+01:00" hostname="DESKTOP-3SMVE3K"><testcase classname="tests.test_t97_matrix" name="test_matrix_is_current_complete_and_backed_by_files" time="0.020" /></testsuite></testsuites>

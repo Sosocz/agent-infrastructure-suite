@@ -1,0 +1,48 @@
+{
+ "lot": "T92",
+ "kind": "loopback_synthetic_graph",
+ "rounds": 12,
+ "verdicts": {
+  "H1_equal_to_full_recomputation": true,
+  "H2_only_dependents_evaluated": true,
+  "H3_faster_than_reading_everything": false
+ },
+ "sizes": [
+  {
+   "conclusions": 200,
+   "refresh_http_ms_p50": 34.3,
+   "full_recomputation_ms_p50": 10.8,
+   "evaluated_after_a_change": [
+    5
+   ],
+   "evaluated_after_a_renewal": [
+    1
+   ],
+   "equal_to_reference": true
+  },
+  {
+   "conclusions": 600,
+   "refresh_http_ms_p50": 31.5,
+   "full_recomputation_ms_p50": 20.7,
+   "evaluated_after_a_change": [
+    15
+   ],
+   "evaluated_after_a_renewal": [
+    3
+   ],
+   "equal_to_reference": true
+  },
+  {
+   "conclusions": 1200,
+   "refresh_http_ms_p50": 39.2,
+   "full_recomputation_ms_p50": 35.0,
+   "evaluated_after_a_change": [
+    30
+   ],
+   "evaluated_after_a_renewal": [
+    6
+   ],
+   "equal_to_reference": true
+  }
+ ]
+}

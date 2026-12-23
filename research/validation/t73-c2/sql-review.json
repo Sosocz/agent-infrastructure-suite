@@ -1,0 +1,21 @@
+{
+  "db": "ais_c2_t72_test",
+  "deployment_roles_updated": false,
+  "existing_report_sha256": "c2531bf6e207d91b6482927441890aa30c03173a223dc26dae5ee8f528b66aec",
+  "hashes": {
+    "infrastructure/migrations/versions/0009_economic_journal.py": "179b885afc50548bdd12dfa6e8f3b33e9620ee941f4a5cd12513149450bad495",
+    "research/validation/t73-c2/sql-addendum.md": "36d68774b274f0a6e0413eca8896f7e066df5fb810ae19c3f99d5671df56be1e",
+    "research/validation/t73-c2/sql-tests.xml": "c5898f90d9eff8b9a45aa5602fb53f5f204b50e2c5c97c8725b29edb4b6dc0d1",
+    "tests/api/test_c3_service_role.py": "ce91de1c11a5343671fba668c99aafb4f72d06267ee512fa5343ab6867881a26",
+    "tests/independent/test_t73_c2_journal.py": "a1a17eb94929ac0c924bd25105acd7c1f4418b1784629d873eed186443843208"
+  },
+  "runtime_roles_tested": "C2 migrator owner and a fresh separate nonowner LOGIN",
+  "schema": "0009",
+  "tests": {
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "8",
+    "time": "0.432"
+  }
+}

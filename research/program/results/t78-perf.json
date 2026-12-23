@@ -1,0 +1,135 @@
+{
+  "order": [
+    "reference0",
+    "batch1",
+    "batch2",
+    "reference3"
+  ],
+  "measurement": "scripts/bench_t78.py",
+  "scope": "T78 Flow v1 held fixed, comparative run on an isolated local database, no network beyond loopback. CPU (15.625 ms ticks) and max sampled RSS cover client + ASGI only, not PostgreSQL. Active rate excludes pauses. Each HTTP process warmed up 4 times.",
+  "external_spend": 0,
+  "reference": {
+    "flow_effect": {
+      "n": 40,
+      "median_ms": 9.3587,
+      "p95_ms": 10.4634,
+      "calls_per_active_s": 107.23,
+      "cpu_mean_ms": 7.422,
+      "max_sampled_rss": 107794432,
+      "sql_mean": 12,
+      "tx_mean_bytes": 160.7,
+      "rx_mean_bytes": 212.5,
+      "last_response_tokens_o200k": [
+        70,
+        71
+      ]
+    },
+    "enqueue": {
+      "n": 320,
+      "median_ms": 10.3816,
+      "p95_ms": 12.0487,
+      "calls_per_active_s": 95.55,
+      "cpu_mean_ms": 9.375,
+      "max_sampled_rss": 107806720,
+      "sql_mean": 17,
+      "tx_mean_bytes": 218.7,
+      "rx_mean_bytes": 91,
+      "last_response_tokens_o200k": [
+        44,
+        47
+      ]
+    },
+    "drain_8": {
+      "n": 40,
+      "median_ms": 26.764,
+      "p95_ms": 30.9717,
+      "calls_per_active_s": 34.91,
+      "cpu_mean_ms": 23.047,
+      "max_sampled_rss": 107806720,
+      "sql_mean": 63,
+      "tx_mean_bytes": 48,
+      "rx_mean_bytes": 613,
+      "last_response_tokens_o200k": [
+        314,
+        324
+      ]
+    },
+    "drain_empty": {
+      "n": 40,
+      "median_ms": 9.8145,
+      "p95_ms": 11.3363,
+      "calls_per_active_s": 86.56,
+      "cpu_mean_ms": 10.547,
+      "max_sampled_rss": 107806720,
+      "sql_mean": 15,
+      "tx_mean_bytes": 48,
+      "rx_mean_bytes": 78,
+      "last_response_tokens_o200k": [
+        20,
+        20
+      ]
+    }
+  },
+  "batch": {
+    "flow_effect": {
+      "n": 40,
+      "median_ms": 10.1555,
+      "p95_ms": 11.9461,
+      "calls_per_active_s": 97.48,
+      "cpu_mean_ms": 11.719,
+      "max_sampled_rss": 107413504,
+      "sql_mean": 12,
+      "tx_mean_bytes": 160.7,
+      "rx_mean_bytes": 212.5,
+      "last_response_tokens_o200k": [
+        70,
+        72
+      ]
+    },
+    "enqueue": {
+      "n": 320,
+      "median_ms": 11.1756,
+      "p95_ms": 14.3674,
+      "calls_per_active_s": 84.16,
+      "cpu_mean_ms": 10.205,
+      "max_sampled_rss": 107421696,
+      "sql_mean": 17,
+      "tx_mean_bytes": 218.7,
+      "rx_mean_bytes": 91,
+      "last_response_tokens_o200k": [
+        48,
+        39
+      ]
+    },
+    "drain_8": {
+      "n": 40,
+      "median_ms": 13.3176,
+      "p95_ms": 16.2876,
+      "calls_per_active_s": 73.54,
+      "cpu_mean_ms": 10.156,
+      "max_sampled_rss": 107421696,
+      "sql_mean": 18,
+      "tx_mean_bytes": 48,
+      "rx_mean_bytes": 613,
+      "last_response_tokens_o200k": [
+        316,
+        318
+      ]
+    },
+    "drain_empty": {
+      "n": 40,
+      "median_ms": 10.2415,
+      "p95_ms": 12.0002,
+      "calls_per_active_s": 96.4,
+      "cpu_mean_ms": 9.766,
+      "max_sampled_rss": 107421696,
+      "sql_mean": 14,
+      "tx_mean_bytes": 48,
+      "rx_mean_bytes": 78,
+      "last_response_tokens_o200k": [
+        20,
+        20
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "ortools": "9.14.6206",
+  "cases": {
+    "shared10": {
+      "n": 500,
+      "strict": 500,
+      "old_slack": 2141,
+      "cover_slack": 192,
+      "final_slack": 0,
+      "certified": 500,
+      "mean_elapsed_us_engine_cp_sat": [
+        218.6,
+        962.2
+      ]
+    },
+    "disjoint": {
+      "n": 48,
+      "strict": 0,
+      "old_slack": 0,
+      "cover_slack": 0,
+      "final_slack": 0,
+      "certified": 48,
+      "mean_elapsed_us_engine_cp_sat": [
+        72.4,
+        865.2
+      ]
+    },
+    "hub": {
+      "n": 48,
+      "strict": 48,
+      "old_slack": 936,
+      "cover_slack": 0,
+      "final_slack": 0,
+      "certified": 48,
+      "mean_elapsed_us_engine_cp_sat": [
+        58.0,
+        1051.5
+      ]
+    },
+    "cycle": {
+      "n": 48,
+      "strict": 0,
+      "old_slack": 0,
+      "cover_slack": 0,
+      "final_slack": 0,
+      "certified": 48,
+      "mean_elapsed_us_engine_cp_sat": [
+        83.8,
+        1698.6
+      ]
+    },
+    "sparse": {
+      "n": 48,
+      "strict": 48,
+      "old_slack": 476,
+      "cover_slack": 31,
+      "final_slack": 31,
+      "certified": 4,
+      "mean_elapsed_us_engine_cp_sat": [
+        118.9,
+        1416.4
+      ]
+    }
+  },
+  "api_limits": {
+    "runs": 15,
+    "median_cpu_ms": 31.25,
+    "sum_cpu_ms": 453.125,
+    "optimum": 112
+  }
+}

@@ -1,0 +1,46 @@
+{
+ "lot": "T97",
+ "kind": "simulation_of_a_worst_case_attacker",
+ "trials": 1500,
+ "total_rho": 0.1,
+ "bound_on_success": 0.6118,
+ "hoeffding_margin_99": 0.0392,
+ "verdicts": {
+  "H1_ledger_holds": true,
+  "H2_no_ledger_fails": true,
+  "H3_replay_gains_nothing": true
+ },
+ "attacker_success": {
+  "ledger_one_question": 0.5713333333333334,
+  "ledger_split_in_ten": 0.5826666666666667,
+  "ledger_same_request_ten_times": 0.5953333333333334,
+  "no_ledger_200_fresh_answers": 1.0,
+  "rounding_to_tens": 0.554
+ },
+ "accuracy_of_a_count": {
+  "0.001": {
+   "mean_absolute_error": 17.53,
+   "half_width_95": 61,
+   "epsilon_at_delta_1e-6": 0.24,
+   "ms_per_draw": 0.053
+  },
+  "0.01": {
+   "mean_absolute_error": 5.77,
+   "half_width_95": 20,
+   "epsilon_at_delta_1e-6": 0.75,
+   "ms_per_draw": 0.054
+  },
+  "0.1": {
+   "mean_absolute_error": 1.71,
+   "half_width_95": 7,
+   "epsilon_at_delta_1e-6": 2.45,
+   "ms_per_draw": 0.056
+  },
+  "1.0": {
+   "mean_absolute_error": 0.44,
+   "half_width_95": 2,
+   "epsilon_at_delta_1e-6": 8.43,
+   "ms_per_draw": 0.059
+  }
+ }
+}

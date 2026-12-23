@@ -1,0 +1,5 @@
+aarch64
+15.16s call     tests/independent/test_account_interop.py::test_python_node_membership_and_session_revocation
+6.29s call     tests/independent/test_account_interop.py::test_console_action_atomic_mission
+2.20s call     tests/api/test_hostile_input.py::test_slow_streams_hold_no_database_connection
+20 passed in 35.43s

@@ -1,0 +1,37 @@
+{
+  "MASTER-HANDOFF": {
+    "sha256": "71083b5c36c2cf57c0ea6fe3e440092464c8c94435f3d0653ff655b34f1a358e",
+    "files": 61,
+    "crc_ok": true
+  },
+  "INTEGRATION": {
+    "sha256": "c75960eedf7de16d412fa6914c9f1ee19a59c96ee75c7603732a8ed9fecc6f04",
+    "files": 61,
+    "crc_ok": true
+  },
+  "INDUSTRIALIZATION": {
+    "sha256": "54d5cf3d35f2116a31ef2c74e46f395b307c2f717160236b737062e593b967dd",
+    "files": 63,
+    "crc_ok": true
+  },
+  "RESEARCH-V3": {
+    "sha256": "52a0e37ac6b3051a1685016e53990e215e6b50a4194f29cf56da8fd6163f43cd",
+    "files": 52,
+    "crc_ok": true
+  },
+  "RESEARCH-V4": {
+    "sha256": "b6e608f2ecbc0035a62a3fe53e6d34a88f0a19579f6d1215a7cf885f30ee2bb6",
+    "files": 70,
+    "crc_ok": true
+  },
+  "RESEARCH-V5": {
+    "sha256": "cdb671fbed2ba2322984ca7177a9900abb2473a49200a17047b0c2c3059929c5",
+    "files": 87,
+    "crc_ok": true
+  },
+  "RESEARCH-V6-PROVISOIRE": {
+    "sha256": "a52ff04136b52e765db9e35c207ff66adeb04a5fd34d108f86df6d232fcba06f",
+    "files": 5,
+    "crc_ok": true
+  }
+}

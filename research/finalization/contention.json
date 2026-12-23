@@ -1,0 +1,4552 @@
+[
+  {
+    "workers": 2,
+    "trial": 0,
+    "sync": [
+      [
+        "conflict",
+        16133100
+      ],
+      [
+        "held",
+        13553100
+      ]
+    ]
+  },
+  {
+    "workers": 2,
+    "trial": 1,
+    "sync": [
+      [
+        "held",
+        8789900
+      ],
+      [
+        "conflict",
+        11439900
+      ]
+    ]
+  },
+  {
+    "workers": 2,
+    "trial": 2,
+    "sync": [
+      [
+        "held",
+        8579600
+      ],
+      [
+        "conflict",
+        10830500
+      ]
+    ]
+  },
+  {
+    "workers": 2,
+    "trial": 3,
+    "sync": [
+      [
+        "conflict",
+        12920500
+      ],
+      [
+        "held",
+        10653100
+      ]
+    ]
+  },
+  {
+    "workers": 2,
+    "trial": 4,
+    "sync": [
+      [
+        "held",
+        7543800
+      ],
+      [
+        "conflict",
+        9903400
+      ]
+    ]
+  },
+  {
+    "workers": 8,
+    "trial": 0,
+    "sync": [
+      [
+        "held",
+        12558800
+      ],
+      [
+        "conflict",
+        24964400
+      ],
+      [
+        "conflict",
+        21392200
+      ],
+      [
+        "conflict",
+        19090800
+      ],
+      [
+        "conflict",
+        19217100
+      ],
+      [
+        "conflict",
+        23378800
+      ],
+      [
+        "conflict",
+        25848900
+      ],
+      [
+        "conflict",
+        16215000
+      ]
+    ]
+  },
+  {
+    "workers": 8,
+    "trial": 1,
+    "sync": [
+      [
+        "conflict",
+        15456600
+      ],
+      [
+        "held",
+        11772400
+      ],
+      [
+        "conflict",
+        17655300
+      ],
+      [
+        "conflict",
+        21046100
+      ],
+      [
+        "conflict",
+        20565100
+      ],
+      [
+        "conflict",
+        19115200
+      ],
+      [
+        "conflict",
+        21848300
+      ],
+      [
+        "conflict",
+        16557100
+      ]
+    ]
+  },
+  {
+    "workers": 8,
+    "trial": 2,
+    "sync": [
+      [
+        "held",
+        11448600
+      ],
+      [
+        "conflict",
+        18371000
+      ],
+      [
+        "conflict",
+        15837100
+      ],
+      [
+        "conflict",
+        19740600
+      ],
+      [
+        "conflict",
+        21864900
+      ],
+      [
+        "conflict",
+        13831400
+      ],
+      [
+        "conflict",
+        19895800
+      ],
+      [
+        "conflict",
+        17208900
+      ]
+    ]
+  },
+  {
+    "workers": 8,
+    "trial": 3,
+    "sync": [
+      [
+        "conflict",
+        14397800
+      ],
+      [
+        "held",
+        11458500
+      ],
+      [
+        "conflict",
+        18343900
+      ],
+      [
+        "conflict",
+        15341200
+      ],
+      [
+        "conflict",
+        21866000
+      ],
+      [
+        "conflict",
+        19796100
+      ],
+      [
+        "conflict",
+        19827700
+      ],
+      [
+        "conflict",
+        17189200
+      ]
+    ]
+  },
+  {
+    "workers": 8,
+    "trial": 4,
+    "sync": [
+      [
+        "conflict",
+        15188600
+      ],
+      [
+        "conflict",
+        17893900
+      ],
+      [
+        "conflict",
+        16471800
+      ],
+      [
+        "conflict",
+        19191700
+      ],
+      [
+        "held",
+        10581000
+      ],
+      [
+        "conflict",
+        19825400
+      ],
+      [
+        "conflict",
+        20716900
+      ],
+      [
+        "conflict",
+        13728300
+      ]
+    ]
+  },
+  {
+    "workers": 16,
+    "trial": 0,
+    "sync": [
+      [
+        "conflict",
+        44508100
+      ],
+      [
+        "conflict",
+        39935900
+      ],
+      [
+        "held",
+        19611500
+      ],
+      [
+        "conflict",
+        42998800
+      ],
+      [
+        "conflict",
+        38034900
+      ],
+      [
+        "conflict",
+        35308700
+      ],
+      [
+        "conflict",
+        45863700
+      ],
+      [
+        "conflict",
+        45054200
+      ],
+      [
+        "conflict",
+        39878100
+      ],
+      [
+        "conflict",
+        44059200
+      ],
+      [
+        "conflict",
+        45961400
+      ],
+      [
+        "conflict",
+        46071700
+      ],
+      [
+        "conflict",
+        49993400
+      ],
+      [
+        "conflict",
+        50069400
+      ],
+      [
+        "conflict",
+        50979000
+      ],
+      [
+        "conflict",
+        34239400
+      ]
+    ]
+  },
+  {
+    "workers": 16,
+    "trial": 1,
+    "sync": [
+      [
+        "conflict",
+        31285400
+      ],
+      [
+        "held",
+        18970400
+      ],
+      [
+        "conflict",
+        32592200
+      ],
+      [
+        "conflict",
+        29582500
+      ],
+      [
+        "conflict",
+        35432200
+      ],
+      [
+        "conflict",
+        32517500
+      ],
+      [
+        "conflict",
+        35981900
+      ],
+      [
+        "conflict",
+        40400000
+      ],
+      [
+        "conflict",
+        36391300
+      ],
+      [
+        "conflict",
+        41394800
+      ],
+      [
+        "conflict",
+        40579000
+      ],
+      [
+        "conflict",
+        36633600
+      ],
+      [
+        "conflict",
+        42209100
+      ],
+      [
+        "conflict",
+        34210100
+      ],
+      [
+        "conflict",
+        43328500
+      ],
+      [
+        "conflict",
+        28025100
+      ]
+    ]
+  },
+  {
+    "workers": 16,
+    "trial": 2,
+    "sync": [
+      [
+        "conflict",
+        24303700
+      ],
+      [
+        "conflict",
+        27548500
+      ],
+      [
+        "conflict",
+        30199500
+      ],
+      [
+        "conflict",
+        32247200
+      ],
+      [
+        "conflict",
+        34718300
+      ],
+      [
+        "conflict",
+        31510700
+      ],
+      [
+        "conflict",
+        35894300
+      ],
+      [
+        "conflict",
+        38118800
+      ],
+      [
+        "conflict",
+        33545600
+      ],
+      [
+        "conflict",
+        39458700
+      ],
+      [
+        "conflict",
+        42864000
+      ],
+      [
+        "conflict",
+        37146700
+      ],
+      [
+        "conflict",
+        38748000
+      ],
+      [
+        "conflict",
+        39420000
+      ],
+      [
+        "conflict",
+        21030000
+      ],
+      [
+        "held",
+        18401600
+      ]
+    ]
+  },
+  {
+    "workers": 16,
+    "trial": 3,
+    "sync": [
+      [
+        "held",
+        19543300
+      ],
+      [
+        "conflict",
+        28824300
+      ],
+      [
+        "conflict",
+        24266000
+      ],
+      [
+        "conflict",
+        30288100
+      ],
+      [
+        "conflict",
+        33401800
+      ],
+      [
+        "conflict",
+        26736600
+      ],
+      [
+        "conflict",
+        37127600
+      ],
+      [
+        "conflict",
+        35286900
+      ],
+      [
+        "conflict",
+        36164500
+      ],
+      [
+        "conflict",
+        31692800
+      ],
+      [
+        "conflict",
+        39774000
+      ],
+      [
+        "conflict",
+        43758900
+      ],
+      [
+        "conflict",
+        33288600
+      ],
+      [
+        "conflict",
+        40681500
+      ],
+      [
+        "conflict",
+        36469400
+      ],
+      [
+        "conflict",
+        32096800
+      ]
+    ]
+  },
+  {
+    "workers": 16,
+    "trial": 4,
+    "sync": [
+      [
+        "held",
+        19288000
+      ],
+      [
+        "conflict",
+        26633400
+      ],
+      [
+        "conflict",
+        31172900
+      ],
+      [
+        "conflict",
+        28138900
+      ],
+      [
+        "conflict",
+        24297300
+      ],
+      [
+        "conflict",
+        28045900
+      ],
+      [
+        "conflict",
+        33089900
+      ],
+      [
+        "conflict",
+        33568300
+      ],
+      [
+        "conflict",
+        35389000
+      ],
+      [
+        "conflict",
+        34417000
+      ],
+      [
+        "conflict",
+        36048300
+      ],
+      [
+        "conflict",
+        39774100
+      ],
+      [
+        "conflict",
+        39773400
+      ],
+      [
+        "conflict",
+        34556500
+      ],
+      [
+        "conflict",
+        35839500
+      ],
+      [
+        "conflict",
+        32867000
+      ]
+    ]
+  },
+  {
+    "trial": 0,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 258756300,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 0,
+        "end": 9
+      },
+      "1": {
+        "agent": "b",
+        "start": 4,
+        "end": 7
+      },
+      "2": {
+        "agent": "a",
+        "start": 9,
+        "end": 16
+      },
+      "3": {
+        "agent": "a",
+        "start": 21,
+        "end": 26
+      },
+      "4": {
+        "agent": "b",
+        "start": 7,
+        "end": 10
+      },
+      "5": {
+        "agent": "a",
+        "start": 26,
+        "end": 34
+      },
+      "6": {
+        "agent": "b",
+        "start": 15,
+        "end": 21
+      },
+      "7": {
+        "agent": "a",
+        "start": 16,
+        "end": 21
+      }
+    },
+    "observations": {
+      "1": [
+        "b",
+        4026400,
+        7426800
+      ],
+      "0": [
+        "a",
+        324700,
+        9472100
+      ],
+      "4": [
+        "b",
+        7431800,
+        10530200
+      ],
+      "2": [
+        "a",
+        9476300,
+        16662200
+      ],
+      "6": [
+        "b",
+        15153100,
+        21485300
+      ],
+      "7": [
+        "a",
+        16666500,
+        21987900
+      ],
+      "3": [
+        "a",
+        21991300,
+        27446800
+      ],
+      "5": [
+        "a",
+        27448300,
+        35962500
+      ]
+    }
+  },
+  {
+    "trial": 0,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 174700,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 0,
+        "end": 9
+      },
+      "6": {
+        "agent": "a",
+        "start": 9,
+        "end": 21
+      },
+      "3": {
+        "agent": "a",
+        "start": 21,
+        "end": 26
+      },
+      "7": {
+        "agent": "a",
+        "start": 26,
+        "end": 31
+      },
+      "2": {
+        "agent": "a",
+        "start": 31,
+        "end": 38
+      },
+      "5": {
+        "agent": "b",
+        "start": 0,
+        "end": 4
+      },
+      "1": {
+        "agent": "b",
+        "start": 4,
+        "end": 7
+      },
+      "4": {
+        "agent": "b",
+        "start": 7,
+        "end": 10
+      }
+    },
+    "observations": {
+      "5": [
+        "b",
+        374900,
+        4501700
+      ],
+      "1": [
+        "b",
+        4504500,
+        7820800
+      ],
+      "0": [
+        "a",
+        212300,
+        9827000
+      ],
+      "4": [
+        "b",
+        7826600,
+        11339600
+      ],
+      "6": [
+        "a",
+        9830900,
+        22302900
+      ],
+      "3": [
+        "a",
+        22307800,
+        27578400
+      ],
+      "7": [
+        "a",
+        27582900,
+        33007700
+      ],
+      "2": [
+        "a",
+        33012300,
+        40436700
+      ]
+    }
+  },
+  {
+    "trial": 1,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 194300,
+    "plan": {
+      "2": {
+        "agent": "a",
+        "start": 0,
+        "end": 10
+      },
+      "1": {
+        "agent": "a",
+        "start": 10,
+        "end": 16
+      },
+      "7": {
+        "agent": "a",
+        "start": 16,
+        "end": 28
+      },
+      "4": {
+        "agent": "a",
+        "start": 28,
+        "end": 34
+      },
+      "6": {
+        "agent": "a",
+        "start": 34,
+        "end": 39
+      },
+      "3": {
+        "agent": "b",
+        "start": 0,
+        "end": 4
+      },
+      "0": {
+        "agent": "b",
+        "start": 4,
+        "end": 7
+      },
+      "5": {
+        "agent": "b",
+        "start": 7,
+        "end": 10
+      }
+    },
+    "observations": {
+      "3": [
+        "b",
+        377800,
+        4712900
+      ],
+      "0": [
+        "b",
+        4717000,
+        7759200
+      ],
+      "2": [
+        "a",
+        220100,
+        10297400
+      ],
+      "5": [
+        "b",
+        7763100,
+        10819500
+      ],
+      "1": [
+        "a",
+        10301200,
+        16413900
+      ],
+      "7": [
+        "a",
+        16417700,
+        28662300
+      ],
+      "4": [
+        "a",
+        28667500,
+        34734800
+      ],
+      "6": [
+        "a",
+        34739000,
+        40054100
+      ]
+    }
+  },
+  {
+    "trial": 1,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 5721700,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 11,
+        "end": 19
+      },
+      "1": {
+        "agent": "a",
+        "start": 28,
+        "end": 34
+      },
+      "2": {
+        "agent": "b",
+        "start": 0,
+        "end": 7
+      },
+      "3": {
+        "agent": "a",
+        "start": 19,
+        "end": 28
+      },
+      "4": {
+        "agent": "a",
+        "start": 0,
+        "end": 6
+      },
+      "5": {
+        "agent": "a",
+        "start": 34,
+        "end": 39
+      },
+      "6": {
+        "agent": "a",
+        "start": 6,
+        "end": 11
+      },
+      "7": {
+        "agent": "b",
+        "start": 16,
+        "end": 22
+      }
+    },
+    "observations": {
+      "4": [
+        "a",
+        204400,
+        6446700
+      ],
+      "2": [
+        "b",
+        474000,
+        7936200
+      ],
+      "6": [
+        "a",
+        6451100,
+        11487800
+      ],
+      "0": [
+        "a",
+        11492000,
+        19590000
+      ],
+      "7": [
+        "b",
+        16044200,
+        22138400
+      ],
+      "3": [
+        "a",
+        19594000,
+        28989600
+      ],
+      "1": [
+        "a",
+        28994900,
+        35040400
+      ],
+      "5": [
+        "a",
+        35044400,
+        40152000
+      ]
+    }
+  },
+  {
+    "trial": 2,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 156000,
+    "plan": {
+      "5": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "1": {
+        "agent": "a",
+        "start": 7,
+        "end": 13
+      },
+      "2": {
+        "agent": "a",
+        "start": 13,
+        "end": 23
+      },
+      "7": {
+        "agent": "a",
+        "start": 23,
+        "end": 30
+      },
+      "3": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "4": {
+        "agent": "a",
+        "start": 30,
+        "end": 38
+      },
+      "0": {
+        "agent": "b",
+        "start": 5,
+        "end": 8
+      },
+      "6": {
+        "agent": "b",
+        "start": 8,
+        "end": 11
+      }
+    },
+    "observations": {
+      "3": [
+        "b",
+        325500,
+        5652400
+      ],
+      "5": [
+        "a",
+        167700,
+        8328300
+      ],
+      "0": [
+        "b",
+        5657000,
+        9172200
+      ],
+      "6": [
+        "b",
+        9176200,
+        12337700
+      ],
+      "1": [
+        "a",
+        8336000,
+        14837400
+      ],
+      "2": [
+        "a",
+        14841800,
+        25016200
+      ],
+      "7": [
+        "a",
+        25022300,
+        32065800
+      ],
+      "4": [
+        "a",
+        32070200,
+        40347900
+      ]
+    }
+  },
+  {
+    "trial": 2,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 6323800,
+    "plan": {
+      "0": {
+        "agent": "b",
+        "start": 5,
+        "end": 8
+      },
+      "1": {
+        "agent": "a",
+        "start": 7,
+        "end": 13
+      },
+      "2": {
+        "agent": "b",
+        "start": 13,
+        "end": 19
+      },
+      "3": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "4": {
+        "agent": "a",
+        "start": 20,
+        "end": 28
+      },
+      "5": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "6": {
+        "agent": "a",
+        "start": 28,
+        "end": 34
+      },
+      "7": {
+        "agent": "a",
+        "start": 13,
+        "end": 20
+      }
+    },
+    "observations": {
+      "3": [
+        "b",
+        399900,
+        5501700
+      ],
+      "5": [
+        "a",
+        217300,
+        7582600
+      ],
+      "0": [
+        "b",
+        5507500,
+        8594200
+      ],
+      "1": [
+        "a",
+        7590100,
+        13870300
+      ],
+      "2": [
+        "b",
+        13366600,
+        19885200
+      ],
+      "7": [
+        "a",
+        13874300,
+        21458300
+      ],
+      "4": [
+        "a",
+        21463900,
+        30004900
+      ],
+      "6": [
+        "a",
+        30009000,
+        36272200
+      ]
+    }
+  },
+  {
+    "trial": 3,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 7019100,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 30,
+        "end": 35
+      },
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 6
+      },
+      "2": {
+        "agent": "b",
+        "start": 7,
+        "end": 10
+      },
+      "3": {
+        "agent": "a",
+        "start": 23,
+        "end": 30
+      },
+      "4": {
+        "agent": "b",
+        "start": 0,
+        "end": 7
+      },
+      "5": {
+        "agent": "b",
+        "start": 11,
+        "end": 18
+      },
+      "6": {
+        "agent": "a",
+        "start": 6,
+        "end": 15
+      },
+      "7": {
+        "agent": "a",
+        "start": 15,
+        "end": 23
+      }
+    },
+    "observations": {
+      "1": [
+        "a",
+        247800,
+        6422900
+      ],
+      "4": [
+        "b",
+        446200,
+        7965600
+      ],
+      "2": [
+        "b",
+        7973500,
+        11001500
+      ],
+      "6": [
+        "a",
+        6425600,
+        15450600
+      ],
+      "5": [
+        "b",
+        11024400,
+        18059300
+      ],
+      "7": [
+        "a",
+        15452400,
+        23606800
+      ],
+      "3": [
+        "a",
+        23616100,
+        30749900
+      ],
+      "0": [
+        "a",
+        30753900,
+        35771400
+      ]
+    }
+  },
+  {
+    "trial": 3,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 184200,
+    "plan": {
+      "4": {
+        "agent": "a",
+        "start": 0,
+        "end": 10
+      },
+      "5": {
+        "agent": "a",
+        "start": 10,
+        "end": 20
+      },
+      "1": {
+        "agent": "a",
+        "start": 20,
+        "end": 26
+      },
+      "7": {
+        "agent": "a",
+        "start": 26,
+        "end": 34
+      },
+      "0": {
+        "agent": "a",
+        "start": 34,
+        "end": 39
+      },
+      "6": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "2": {
+        "agent": "b",
+        "start": 5,
+        "end": 8
+      },
+      "3": {
+        "agent": "b",
+        "start": 8,
+        "end": 11
+      }
+    },
+    "observations": {
+      "6": [
+        "b",
+        377100,
+        5411800
+      ],
+      "2": [
+        "b",
+        5415800,
+        8441800
+      ],
+      "4": [
+        "a",
+        216100,
+        10240400
+      ],
+      "3": [
+        "b",
+        8445600,
+        11754400
+      ],
+      "5": [
+        "a",
+        10244300,
+        20317700
+      ],
+      "1": [
+        "a",
+        20326500,
+        26466900
+      ],
+      "7": [
+        "a",
+        26471300,
+        34636800
+      ],
+      "0": [
+        "a",
+        34640700,
+        39665400
+      ]
+    }
+  },
+  {
+    "trial": 4,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 5755700,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 26,
+        "end": 32
+      },
+      "1": {
+        "agent": "b",
+        "start": 14,
+        "end": 17
+      },
+      "2": {
+        "agent": "a",
+        "start": 0,
+        "end": 8
+      },
+      "3": {
+        "agent": "b",
+        "start": 6,
+        "end": 10
+      },
+      "4": {
+        "agent": "a",
+        "start": 17,
+        "end": 26
+      },
+      "5": {
+        "agent": "b",
+        "start": 0,
+        "end": 6
+      },
+      "6": {
+        "agent": "a",
+        "start": 8,
+        "end": 17
+      },
+      "7": {
+        "agent": "b",
+        "start": 10,
+        "end": 14
+      }
+    },
+    "observations": {
+      "5": [
+        "b",
+        374600,
+        6493900
+      ],
+      "2": [
+        "a",
+        172600,
+        8532100
+      ],
+      "3": [
+        "b",
+        6498400,
+        10553900
+      ],
+      "7": [
+        "b",
+        10558000,
+        14914600
+      ],
+      "6": [
+        "a",
+        8536600,
+        17984400
+      ],
+      "1": [
+        "b",
+        14918700,
+        18015200
+      ],
+      "4": [
+        "a",
+        17997300,
+        27411800
+      ],
+      "0": [
+        "a",
+        27416000,
+        33923400
+      ]
+    }
+  },
+  {
+    "trial": 4,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 9
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 159200,
+    "plan": {
+      "2": {
+        "agent": "a",
+        "start": 0,
+        "end": 8
+      },
+      "6": {
+        "agent": "a",
+        "start": 8,
+        "end": 17
+      },
+      "4": {
+        "agent": "a",
+        "start": 17,
+        "end": 26
+      },
+      "0": {
+        "agent": "a",
+        "start": 26,
+        "end": 32
+      },
+      "5": {
+        "agent": "b",
+        "start": 0,
+        "end": 6
+      },
+      "3": {
+        "agent": "b",
+        "start": 6,
+        "end": 10
+      },
+      "7": {
+        "agent": "b",
+        "start": 10,
+        "end": 14
+      },
+      "1": {
+        "agent": "b",
+        "start": 14,
+        "end": 17
+      }
+    },
+    "observations": {
+      "5": [
+        "b",
+        363100,
+        6722800
+      ],
+      "2": [
+        "a",
+        185500,
+        8236300
+      ],
+      "3": [
+        "b",
+        6727000,
+        10788100
+      ],
+      "7": [
+        "b",
+        10792200,
+        14833200
+      ],
+      "6": [
+        "a",
+        8240300,
+        17382200
+      ],
+      "1": [
+        "b",
+        14837300,
+        17894500
+      ],
+      "4": [
+        "a",
+        17386200,
+        26625100
+      ],
+      "0": [
+        "a",
+        26629200,
+        32714200
+      ]
+    }
+  },
+  {
+    "trial": 5,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 156400,
+    "plan": {
+      "4": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "5": {
+        "agent": "a",
+        "start": 7,
+        "end": 17
+      },
+      "3": {
+        "agent": "a",
+        "start": 17,
+        "end": 28
+      },
+      "0": {
+        "agent": "a",
+        "start": 28,
+        "end": 33
+      },
+      "2": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "6": {
+        "agent": "b",
+        "start": 5,
+        "end": 10
+      },
+      "7": {
+        "agent": "b",
+        "start": 10,
+        "end": 14
+      },
+      "1": {
+        "agent": "a",
+        "start": 33,
+        "end": 39
+      }
+    },
+    "observations": {
+      "2": [
+        "b",
+        350200,
+        5651500
+      ],
+      "4": [
+        "a",
+        165500,
+        7661700
+      ],
+      "6": [
+        "b",
+        5655500,
+        10729400
+      ],
+      "7": [
+        "b",
+        10733400,
+        14774400
+      ],
+      "5": [
+        "a",
+        7666100,
+        17862900
+      ],
+      "3": [
+        "a",
+        17876000,
+        29314300
+      ],
+      "0": [
+        "a",
+        29350000,
+        34471800
+      ],
+      "1": [
+        "a",
+        34476000,
+        40969700
+      ]
+    }
+  },
+  {
+    "trial": 5,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 4
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 7195500,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 14,
+        "end": 19
+      },
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 6
+      },
+      "2": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "3": {
+        "agent": "b",
+        "start": 5,
+        "end": 11
+      },
+      "4": {
+        "agent": "a",
+        "start": 27,
+        "end": 34
+      },
+      "5": {
+        "agent": "b",
+        "start": 11,
+        "end": 18
+      },
+      "6": {
+        "agent": "a",
+        "start": 6,
+        "end": 14
+      },
+      "7": {
+        "agent": "a",
+        "start": 19,
+        "end": 27
+      }
+    },
+    "observations": {
+      "2": [
+        "b",
+        390200,
+        5737300
+      ],
+      "1": [
+        "a",
+        232500,
+        6757400
+      ],
+      "3": [
+        "b",
+        5744200,
+        12184900
+      ],
+      "6": [
+        "a",
+        6761300,
+        15204100
+      ],
+      "5": [
+        "b",
+        12189200,
+        19483900
+      ],
+      "0": [
+        "a",
+        15208000,
+        20493000
+      ],
+      "7": [
+        "a",
+        20498000,
+        28737500
+      ],
+      "4": [
+        "a",
+        28741500,
+        36196000
+      ]
+    }
+  },
+  {
+    "trial": 6,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 5823000,
+    "plan": {
+      "0": {
+        "agent": "b",
+        "start": 7,
+        "end": 13
+      },
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 6
+      },
+      "2": {
+        "agent": "b",
+        "start": 0,
+        "end": 3
+      },
+      "3": {
+        "agent": "a",
+        "start": 18,
+        "end": 25
+      },
+      "4": {
+        "agent": "a",
+        "start": 6,
+        "end": 11
+      },
+      "5": {
+        "agent": "a",
+        "start": 25,
+        "end": 31
+      },
+      "6": {
+        "agent": "a",
+        "start": 11,
+        "end": 18
+      },
+      "7": {
+        "agent": "b",
+        "start": 13,
+        "end": 18
+      }
+    },
+    "observations": {
+      "2": [
+        "b",
+        387800,
+        3709800
+      ],
+      "1": [
+        "a",
+        228300,
+        6493300
+      ],
+      "4": [
+        "a",
+        6496900,
+        11518000
+      ],
+      "0": [
+        "b",
+        7496700,
+        13525600
+      ],
+      "7": [
+        "b",
+        13527100,
+        18850900
+      ],
+      "6": [
+        "a",
+        11519700,
+        18885700
+      ],
+      "3": [
+        "a",
+        18897000,
+        26436100
+      ],
+      "5": [
+        "a",
+        26440100,
+        33210500
+      ]
+    }
+  },
+  {
+    "trial": 6,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 194500,
+    "plan": {
+      "3": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "0": {
+        "agent": "a",
+        "start": 7,
+        "end": 19
+      },
+      "1": {
+        "agent": "a",
+        "start": 19,
+        "end": 25
+      },
+      "4": {
+        "agent": "a",
+        "start": 25,
+        "end": 30
+      },
+      "7": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "2": {
+        "agent": "b",
+        "start": 5,
+        "end": 8
+      },
+      "5": {
+        "agent": "a",
+        "start": 30,
+        "end": 36
+      },
+      "6": {
+        "agent": "b",
+        "start": 8,
+        "end": 11
+      }
+    },
+    "observations": {
+      "7": [
+        "b",
+        466400,
+        5552100
+      ],
+      "3": [
+        "a",
+        280700,
+        7522200
+      ],
+      "2": [
+        "b",
+        5556300,
+        9048100
+      ],
+      "6": [
+        "b",
+        9052100,
+        12099600
+      ],
+      "0": [
+        "a",
+        7526300,
+        19557900
+      ],
+      "1": [
+        "a",
+        19567700,
+        25607200
+      ],
+      "4": [
+        "a",
+        25611500,
+        30855900
+      ],
+      "5": [
+        "a",
+        30868500,
+        37339000
+      ]
+    }
+  },
+  {
+    "trial": 7,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 184400,
+    "plan": {
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "7": {
+        "agent": "a",
+        "start": 7,
+        "end": 17
+      },
+      "2": {
+        "agent": "a",
+        "start": 17,
+        "end": 23
+      },
+      "3": {
+        "agent": "a",
+        "start": 23,
+        "end": 30
+      },
+      "0": {
+        "agent": "b",
+        "start": 0,
+        "end": 3
+      },
+      "4": {
+        "agent": "a",
+        "start": 30,
+        "end": 36
+      },
+      "5": {
+        "agent": "b",
+        "start": 3,
+        "end": 6
+      },
+      "6": {
+        "agent": "b",
+        "start": 6,
+        "end": 9
+      }
+    },
+    "observations": {
+      "0": [
+        "b",
+        481600,
+        3523300
+      ],
+      "5": [
+        "b",
+        3527600,
+        6571300
+      ],
+      "1": [
+        "a",
+        248400,
+        7580600
+      ],
+      "6": [
+        "b",
+        6575500,
+        10117600
+      ],
+      "7": [
+        "a",
+        7584700,
+        18140900
+      ],
+      "2": [
+        "a",
+        18159900,
+        24281400
+      ],
+      "3": [
+        "a",
+        24294800,
+        31775900
+      ],
+      "4": [
+        "a",
+        31781000,
+        38252300
+      ]
+    }
+  },
+  {
+    "trial": 7,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 12
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 7461100,
+    "plan": {
+      "0": {
+        "agent": "b",
+        "start": 0,
+        "end": 3
+      },
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "2": {
+        "agent": "a",
+        "start": 14,
+        "end": 20
+      },
+      "3": {
+        "agent": "a",
+        "start": 7,
+        "end": 14
+      },
+      "4": {
+        "agent": "a",
+        "start": 20,
+        "end": 26
+      },
+      "5": {
+        "agent": "b",
+        "start": 3,
+        "end": 6
+      },
+      "6": {
+        "agent": "a",
+        "start": 26,
+        "end": 32
+      },
+      "7": {
+        "agent": "b",
+        "start": 6,
+        "end": 12
+      }
+    },
+    "observations": {
+      "0": [
+        "b",
+        508800,
+        3940800
+      ],
+      "1": [
+        "a",
+        293400,
+        9933900
+      ],
+      "5": [
+        "b",
+        3946300,
+        9988100
+      ],
+      "7": [
+        "b",
+        9990000,
+        16129000
+      ],
+      "3": [
+        "a",
+        9944900,
+        17134600
+      ],
+      "2": [
+        "a",
+        17137700,
+        23451800
+      ],
+      "4": [
+        "a",
+        23456900,
+        29817000
+      ],
+      "6": [
+        "a",
+        29821300,
+        35870400
+      ]
+    }
+  },
+  {
+    "trial": 8,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 5919600,
+    "plan": {
+      "0": {
+        "agent": "b",
+        "start": 10,
+        "end": 13
+      },
+      "1": {
+        "agent": "a",
+        "start": 11,
+        "end": 17
+      },
+      "2": {
+        "agent": "a",
+        "start": 0,
+        "end": 11
+      },
+      "3": {
+        "agent": "b",
+        "start": 23,
+        "end": 28
+      },
+      "4": {
+        "agent": "a",
+        "start": 17,
+        "end": 23
+      },
+      "5": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "6": {
+        "agent": "a",
+        "start": 23,
+        "end": 31
+      },
+      "7": {
+        "agent": "b",
+        "start": 5,
+        "end": 10
+      }
+    },
+    "observations": {
+      "5": [
+        "b",
+        359200,
+        5634300
+      ],
+      "2": [
+        "a",
+        209500,
+        11389000
+      ],
+      "7": [
+        "b",
+        5638500,
+        11435700
+      ],
+      "0": [
+        "b",
+        11440900,
+        14617100
+      ],
+      "1": [
+        "a",
+        11401100,
+        17743100
+      ],
+      "4": [
+        "a",
+        17757800,
+        24084300
+      ],
+      "3": [
+        "b",
+        23574600,
+        29173000
+      ],
+      "6": [
+        "a",
+        24094800,
+        32297100
+      ]
+    }
+  },
+  {
+    "trial": 8,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 8
+          },
+          "b": {
+            "cost": 3,
+            "duration": 3
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 11
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 197700,
+    "plan": {
+      "2": {
+        "agent": "a",
+        "start": 0,
+        "end": 11
+      },
+      "1": {
+        "agent": "a",
+        "start": 11,
+        "end": 17
+      },
+      "4": {
+        "agent": "a",
+        "start": 17,
+        "end": 23
+      },
+      "3": {
+        "agent": "a",
+        "start": 23,
+        "end": 34
+      },
+      "5": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "7": {
+        "agent": "b",
+        "start": 5,
+        "end": 10
+      },
+      "0": {
+        "agent": "b",
+        "start": 10,
+        "end": 13
+      },
+      "6": {
+        "agent": "b",
+        "start": 13,
+        "end": 16
+      }
+    },
+    "observations": {
+      "5": [
+        "b",
+        414400,
+        5809600
+      ],
+      "7": [
+        "b",
+        5813800,
+        10857900
+      ],
+      "2": [
+        "a",
+        234400,
+        11365800
+      ],
+      "0": [
+        "b",
+        10861900,
+        13923500
+      ],
+      "6": [
+        "b",
+        13928500,
+        17412800
+      ],
+      "1": [
+        "a",
+        11369800,
+        17680500
+      ],
+      "4": [
+        "a",
+        17684900,
+        23725400
+      ],
+      "3": [
+        "a",
+        23729400,
+        34921900
+      ]
+    }
+  },
+  {
+    "trial": 9,
+    "method": "solver",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "optimal",
+    "planning_ns": 5039500,
+    "plan": {
+      "0": {
+        "agent": "a",
+        "start": 21,
+        "end": 27
+      },
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "2": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "3": {
+        "agent": "a",
+        "start": 34,
+        "end": 39
+      },
+      "4": {
+        "agent": "a",
+        "start": 7,
+        "end": 14
+      },
+      "5": {
+        "agent": "a",
+        "start": 27,
+        "end": 34
+      },
+      "6": {
+        "agent": "b",
+        "start": 27,
+        "end": 33
+      },
+      "7": {
+        "agent": "a",
+        "start": 14,
+        "end": 21
+      }
+    },
+    "observations": {
+      "2": [
+        "b",
+        361500,
+        5789500
+      ],
+      "1": [
+        "a",
+        187100,
+        7312600
+      ],
+      "4": [
+        "a",
+        7316600,
+        14759400
+      ],
+      "7": [
+        "a",
+        14763400,
+        22415300
+      ],
+      "0": [
+        "a",
+        22431200,
+        28941700
+      ],
+      "6": [
+        "b",
+        27274300,
+        33772000
+      ],
+      "5": [
+        "a",
+        28954300,
+        36310000
+      ],
+      "3": [
+        "a",
+        36322300,
+        41609900
+      ]
+    }
+  },
+  {
+    "trial": 9,
+    "method": "hint",
+    "tasks": {
+      "0": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 6
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "1": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      },
+      "2": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "3": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 5
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "4": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 7
+          }
+        }
+      },
+      "5": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 5
+          }
+        }
+      },
+      "6": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 10
+          },
+          "b": {
+            "cost": 3,
+            "duration": 6
+          }
+        }
+      },
+      "7": {
+        "parents": [],
+        "options": {
+          "a": {
+            "cost": 1,
+            "duration": 7
+          },
+          "b": {
+            "cost": 3,
+            "duration": 8
+          }
+        }
+      }
+    },
+    "deadline_ms": 40,
+    "status": "feasible",
+    "planning_ns": 200500,
+    "plan": {
+      "1": {
+        "agent": "a",
+        "start": 0,
+        "end": 7
+      },
+      "4": {
+        "agent": "a",
+        "start": 7,
+        "end": 14
+      },
+      "7": {
+        "agent": "a",
+        "start": 14,
+        "end": 21
+      },
+      "0": {
+        "agent": "a",
+        "start": 21,
+        "end": 27
+      },
+      "6": {
+        "agent": "a",
+        "start": 27,
+        "end": 37
+      },
+      "2": {
+        "agent": "b",
+        "start": 0,
+        "end": 5
+      },
+      "3": {
+        "agent": "b",
+        "start": 5,
+        "end": 10
+      },
+      "5": {
+        "agent": "b",
+        "start": 10,
+        "end": 15
+      }
+    },
+    "observations": {
+      "2": [
+        "b",
+        438700,
+        5852500
+      ],
+      "1": [
+        "a",
+        247200,
+        7367300
+      ],
+      "3": [
+        "b",
+        5856500,
+        11412800
+      ],
+      "4": [
+        "a",
+        7371900,
+        14553700
+      ],
+      "5": [
+        "b",
+        11417000,
+        16576200
+      ],
+      "7": [
+        "a",
+        14557700,
+        21620400
+      ],
+      "0": [
+        "a",
+        21641600,
+        27986600
+      ],
+      "6": [
+        "a",
+        27990900,
+        38079600
+      ]
+    }
+  }
+]

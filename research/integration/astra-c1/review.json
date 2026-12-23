@@ -1,0 +1,62 @@
+{
+  "task": "T73-C1",
+  "snapshot_utc": "2026-12-17T18:05:36.255714+00:00",
+  "source_sha256": {
+    "backend/qualification.py": "756c294d7a7ab7947299e26f1b9c9b65307c1c7f56154d4ef6191a51250c1f6a",
+    "backend/modules/runtime.py": "8641d7570cd81dca0767a80744f000ff4eec1e8b44d4c34b775f57046cb0f83a",
+    "backend/modules/agent_economics.py": "554a7aee71067ec6423ea8aeb84b4c7cf45bee3b2c54f840f6b19ec5d4742adf",
+    "backend/main.py": "e83d0626232fce3ee964e1d0c5d08b3de181cd42e97eb6a943e18a279bc870c8",
+    "integrations/verify/cooperative.py": "3fb1a5fbf1058a6f3ed73c4c6236d51988b825aa43a8e5d231053fcd15640e9f",
+    "integrations/verify/recovery.py": "f999fb81344a9a017419412f642cc4c70d588cb7c90f7b0010a351f0950f071a",
+    "infrastructure/migrations/versions/0009_economic_journal.py": "179b885afc50548bdd12dfa6e8f3b33e9620ee941f4a5cd12513149450bad495",
+    "docs/qualification.md": "d1977eba1e41e72f98ff5ac6bbfafdbc6da3798e8b0f26d46e69964fc4af987e",
+    "docs/t72-execution.md": "58794dc3b77dfa40edd6c62c6f919ddf1b3c66d0ffbdf9f1c630ade8a54521a9",
+    "scripts/distribution.py": "3aa108b8fd225f365e2036b8adf5c9a39a26287da595b8b4bb498820924a3c4a",
+    "scripts/source-files.json": "18638ffa516b2c66aee3e358a348238682a9e58a7b471eb0ec9abb6c8318e7e5",
+    "Dockerfile": "fd04b05674e08ae509e80e16761b7d63438a72dda81e011b492a81b25703bb74",
+    ".dockerignore": "ffa37fa88a788244871e9cf8bf63fc31c40fd5ef37b4903321cd01612029da9e",
+    "research/finalization/CAPABILITY-MATRIX.json": "929dce21b04276d86d49b752fc25329f50a8415002c0ccea9f8291fb4145da23",
+    "tests/test_qualification.py": "b09482ef54f4b1ee30c4ca5c0b9dfbbfe5a518e22ff4ce8dd36743b28c9a365c",
+    "tests/test_distribution.py": "68e8f3c489abf8666dad81b7ae71d31fde77020a84aa868d83ff092a0567c318",
+    "tests/test_platform.py": "2eaed99b2e9fd83c82510bd6a7ef9582b39434aeac2fc8f952853682ba92097b",
+    "tests/api/test_t72_cooperative.py": "2537f054bd47cd2e5e57a588287dd8f4354408e1cf28be21300495d7f705c4b6",
+    "tests/api/test_funded_connector.py": "029fa3a9f586711a364aa90c2a7b7023d78ab32354b0461877448dfeb17457dc",
+    "tests/independent/test_t73_c2_coupling.py": "6918225022a3c5ef0c9a68b64d16949f032ad2878101adfb459601cddec8209a",
+    "pyproject.toml": "ba5e05bebabb2f46f1e515abaac96e1bba11b4d1f2526a60a37c9958d180812f",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac",
+    "package-lock.json": "b7ced20a6f49d11dc37ce71318f388e8d57bc83c0552cda3b1687a7111a18f2f",
+    "AGENTS.md": "56ac319503d91e300d159f77b16ffab3063e42ab02d8a82b03e7d6646fe40fb4",
+    "research/integration/astra-c1/REPORT.md": "c655f8e62512c1b13b4f539c022ed7745870376c5afd19103f11221a7478f793",
+    "research/integration/astra-c1/gap-comparison.md": "7f8dffc62e3d0d10c9ad338f98480be2a80190490163b2f29b8cf5589b2cc32e",
+    "research/integration/astra-c1/inventory.json": "1297dd7fd38d0ae416f7d5c1d6a8683daaa02cf0e6973be9181c3e0deb62ce6f",
+    "research/integration/astra-c1/tests-final-current.log": "54b3aab56f85d3ec661a1c6002052c0cd1da5559f682b3cef38ee2bf0b140971",
+    "research/integration/astra-c1/packaged-compose-final.log": "71767bb4e84a188508e4af59c15f2deb6302c08b5739c40f5fb6ce1dba74a8cc",
+    "research/integration/astra-c1/ruff-final.log": "a4443afdcfb6d7363adb285762515ccf7cf50473b1a05c20c1a50f6bed4d26b0",
+    "research/integration/astra-c1/qualification-parity.json": "79f04c12138df50353e8d9f7ec09073f528965f2045bdc149bf1e2eab2482d0d"
+  },
+  "complete_recipe": {
+    "passed": 627,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 3
+  },
+  "distribution": {
+    "snapshot_utc": "2026-12-17T18:04:28.394113+00:00",
+    "archives": {
+      "ais-v6-client.zip": {
+        "bytes": 241886,
+        "sha256": "5e72f97a756de39274db8d2154d4420e2852a2382348ace8f6f057bee52ba3c8",
+        "members": 52
+      },
+      "ais-v6-server.zip": {
+        "bytes": 330819,
+        "sha256": "55e95e43ddd466d0666152215bcc3778b006583247a4a98297e2be6d3517d33e",
+        "members": 94
+      }
+    },
+    "scope": "Local source candidates only; no publication or redistribution clearance",
+    "server_schema": "0009",
+    "client_historical_bytes_unchanged": true
+  },
+  "review_status": "requested independently via Agent Sync; not self-approved"
+}

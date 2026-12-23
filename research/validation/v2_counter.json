@@ -1,0 +1,77 @@
+{
+  "r_mcp_1_greedy_vs_exhaustive": {
+    "cases": 3000,
+    "disagreements": 0,
+    "first": [],
+    "ratio_non_monotone_lists": 0
+  },
+  "r_mcp_1_single_group": {
+    "N": 10000,
+    "D": 100,
+    "n_min": 294,
+    "risk_n": 0.04982792267373402,
+    "risk_n_minus_1": 0.05034658534338879
+  },
+  "r_mcp_1_two_groups": {
+    "optimum": {
+      "n1": 236,
+      "n2": 25,
+      "cost_eur": 73.6,
+      "worst_risk": 0.049928320951948144
+    },
+    "feasible_n2_values": 76,
+    "cheap_only_worst_risk": 1.0,
+    "quoted_232_26": {
+      "cost_eur": 75.2,
+      "worst_risk": 0.04988374206162473
+    },
+    "strict_9_to_1": [
+      234,
+      26,
+      75.4
+    ],
+    "rounded_proportional_smallest_total": [
+      232,
+      26,
+      75.2
+    ]
+  },
+  "r_mcp_2_subset_scope": {
+    "configurations": 284,
+    "mismatches": 0
+  },
+  "r_mcp_3_fencing": {
+    "op_steps_explored": 659180,
+    "violations": 0,
+    "stale_publications_rejected": 4500,
+    "note": "own abstract model; counts are not comparable with R4's 5125 transitions (different model)"
+  },
+  "r5_b_packing": {
+    "cases": 1500,
+    "disagreements": 0,
+    "components_underestimate_cases": 627,
+    "example_A_AB_B": {
+      "max_disjoint": 2,
+      "components": 1
+    }
+  },
+  "r5_c_frechet": {
+    "independent": 0.3660323412732295,
+    "lower": "0",
+    "upper": "99/100",
+    "attained_lower": "0",
+    "attained_upper": "99/100"
+  },
+  "review_b_repeated_audits": {
+    "prior_1_1": {
+      "per_audit": 0.002943815404122763,
+      "matches_quoted_fraction": true,
+      "at_least_one_in_20": 0.05725848111196179
+    },
+    "prior_1_9": {
+      "per_audit": 0.021779608154592484,
+      "matches_quoted_fraction": true,
+      "at_least_one_in_20": 0.35622480891713737
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "r1": {
+    "bounds": 4368,
+    "inspection": 500,
+    "closure": 1000,
+    "proofs": 2145,
+    "updates": 1000
+  },
+  "independent": {
+    "coverage_bounds_R2": {
+      "cases": 3000,
+      "disagreements": 0,
+      "examples": [],
+      "threshold_cases": 24000,
+      "append_steps": 23853,
+      "lower_decreased": 1854,
+      "upper_increased": 725
+    },
+    "economics_bounds_R4": {
+      "cases": 2000,
+      "disagreements": 0,
+      "examples": [],
+      "fail_reverted": 0,
+      "note": "truth = every charge billed; a charge never billed counts at its final amount"
+    },
+    "inspection_plan_R4b": {
+      "cases": 1500,
+      "disagreements": 0,
+      "examples": [],
+      "greedy_counterexample": {
+        "greedy_items": [
+          "A",
+          "B"
+        ],
+        "greedy_cost": 9,
+        "engine_items": [
+          "B",
+          "C"
+        ],
+        "engine_cost": 8
+      },
+      "seconds_n200_deficit9000": 0.258,
+      "guard_300x7142": "inspection_limit"
+    },
+    "graph_closure_R7_R10": {
+      "cases": 800,
+      "disagreements": 0,
+      "examples": [],
+      "cycles_refused": 800,
+      "plans_checked": 800,
+      "replayed_engine": 1319,
+      "replayed_minimal_with_early_cutoff": 839,
+      "runs_with_nondeterministic_node": 721,
+      "runs_where_reused_output_differs_from_fresh_run": 392
+    },
+    "tolerance_R8": {
+      "cases": 20000,
+      "disagreements": 0,
+      "examples": [],
+      "refused_overflow": 0,
+      "float_boundary_1_0_vs_1_1_abs_0_1": false,
+      "non_transitive_0_1_2_abs_1": [
+        true,
+        true,
+        false
+      ],
+      "decimal_strings": true
+    },
+    "cohort_bounds_R5": {
+      "cases": 12,
+      "disagreements": 0,
+      "examples": [],
+      "runs_per_p": 600,
+      "horizon": 1000,
+      "alpha": 0.05,
+      "simultaneous_miscoverage": {
+        "0.01": {
+          "anytime_hoeffding": 0.0,
+          "wilson_peeking_every_n": 0.38166666666666665
+        },
+        "0.05": {
+          "anytime_hoeffding": 0.0,
+          "wilson_peeking_every_n": 0.39666666666666667
+        },
+        "0.2": {
+          "anytime_hoeffding": 0.0,
+          "wilson_peeking_every_n": 0.43666666666666665
+        },
+        "0.5": {
+          "anytime_hoeffding": 0.0,
+          "wilson_peeking_every_n": 0.48833333333333334
+        }
+      },
+      "wilson_min_exact_coverage_n100": [
+        0.9048,
+        0.999
+      ],
+      "widths": {
+        "5/100": {
+          "anytime_hoeffding": [
+            0.0,
+            0.3088138339478868
+          ],
+          "clopper_pearson_same_union_bound": [
+            0.001879,
+            0.225487
+          ],
+          "wilson_fixed_n": [
+            0.021544,
+            0.11175
+          ]
+        },
+        "0/100": {
+          "anytime_hoeffding": [
+            0.0,
+            0.2588138339478868
+          ],
+          "clopper_pearson_same_union_bound": [
+            0.0,
+            0.125383
+          ],
+          "wilson_fixed_n": [
+            0.0,
+            0.036993
+          ]
+        },
+        "50/1000": {
+          "anytime_hoeffding": [
+            0.0,
+            0.14487383810763893
+          ],
+          "clopper_pearson_same_union_bound": [
+            0.020428,
+            0.098339
+          ],
+          "wilson_fixed_n": [
+            0.03813,
+            0.065314
+          ]
+        },
+        "0/1000": {
+          "anytime_hoeffding": [
+            0.0,
+            0.09487383810763891
+          ],
+          "clopper_pearson_same_union_bound": [
+            0.0,
+            0.017841
+          ],
+          "wilson_fixed_n": [
+            0.0,
+            0.003827
+          ]
+        }
+      },
+      "zero_failure_bound_vs_one_sided_clopper_pearson": {
+        "10": [
+          0.25886555,
+          0.25886555
+        ],
+        "100": [
+          0.02951305,
+          0.02951305
+        ],
+        "1000": [
+          0.00299125,
+          0.00299125
+        ]
+      }
+    },
+    "merkle_R6": {
+      "cases": 700,
+      "disagreements": 0,
+      "examples": [],
+      "negative_controls": 3412
+    },
+    "trust_R10": {
+      "cases": 2363,
+      "disagreements": 0,
+      "examples": [],
+      "refinements_checked": 1094
+    },
+    "checkgraph_R10_incremental": {
+      "cases": 7500,
+      "disagreements": 0,
+      "examples": [],
+      "nodes_visited": 22614,
+      "nodes_changed": 9549
+    },
+    "knowledge_R9": {
+      "cases": 5500,
+      "disagreements": 0,
+      "examples": []
+    },
+    "failurebank_ranking_risk": {
+      "cases": 2399,
+      "disagreements": 0,
+      "examples": []
+    },
+    "contract_threshold": {
+      "cases": 4664,
+      "disagreements": 0,
+      "examples": []
+    }
+  },
+  "oracle_sha256": "f9479a373ae5d2480a772e66d5194db7025bc6cdae1a7bdc0115822210f04eea"
+}

@@ -1,0 +1,281 @@
+{
+  "model": "kiwi_kiwi/qwen3.8-abliterated-9b:q5k",
+  "transfer": [
+    {
+      "case": "lock",
+      "method": "manual",
+      "oracle": [
+        "notices"
+      ],
+      "selected": [
+        "notices"
+      ],
+      "exact": true,
+      "false_reuse": 0,
+      "missed_reuse": 0,
+      "after_transfer_filter": null,
+      "prompt_tokens": 125,
+      "output_tokens": 20,
+      "inference_ms": 7562.8577,
+      "api_recheck_ms": null,
+      "api_export_ms": null,
+      "local_manifest_end_to_end_ms": 2.1775,
+      "ais_capture_ms": null
+    },
+    {
+      "case": "lock",
+      "method": "ais",
+      "oracle": [
+        "notices"
+      ],
+      "selected": [
+        "client",
+        "notices",
+        "server",
+        "sources"
+      ],
+      "exact": false,
+      "false_reuse": 3,
+      "missed_reuse": 0,
+      "after_transfer_filter": [
+        "notices"
+      ],
+      "prompt_tokens": 100,
+      "output_tokens": 23,
+      "inference_ms": 607.742,
+      "api_recheck_ms": 13.9572,
+      "api_export_ms": 111.5261,
+      "local_manifest_end_to_end_ms": 2.1775,
+      "ais_capture_ms": 39.5924
+    },
+    {
+      "case": "client",
+      "method": "ais",
+      "oracle": [
+        "notices",
+        "server",
+        "sources"
+      ],
+      "selected": [
+        "notices",
+        "server",
+        "sources"
+      ],
+      "exact": true,
+      "false_reuse": 0,
+      "missed_reuse": 0,
+      "after_transfer_filter": [
+        "notices",
+        "server",
+        "sources"
+      ],
+      "prompt_tokens": 104,
+      "output_tokens": 20,
+      "inference_ms": 539.5514,
+      "api_recheck_ms": 12.9199,
+      "api_export_ms": 16.8561,
+      "local_manifest_end_to_end_ms": 2.1324,
+      "ais_capture_ms": 36.9777
+    },
+    {
+      "case": "client",
+      "method": "manual",
+      "oracle": [
+        "notices",
+        "server",
+        "sources"
+      ],
+      "selected": [
+        "notices"
+      ],
+      "exact": false,
+      "false_reuse": 0,
+      "missed_reuse": 2,
+      "after_transfer_filter": null,
+      "prompt_tokens": 125,
+      "output_tokens": 20,
+      "inference_ms": 550.9613,
+      "api_recheck_ms": null,
+      "api_export_ms": null,
+      "local_manifest_end_to_end_ms": 2.1324,
+      "ais_capture_ms": null
+    },
+    {
+      "case": "notices",
+      "method": "manual",
+      "oracle": [
+        "client",
+        "server",
+        "sources"
+      ],
+      "selected": [
+        "notices"
+      ],
+      "exact": false,
+      "false_reuse": 1,
+      "missed_reuse": 3,
+      "after_transfer_filter": null,
+      "prompt_tokens": 125,
+      "output_tokens": 20,
+      "inference_ms": 555.5646,
+      "api_recheck_ms": null,
+      "api_export_ms": null,
+      "local_manifest_end_to_end_ms": 2.5307999999999997,
+      "ais_capture_ms": null
+    },
+    {
+      "case": "notices",
+      "method": "ais",
+      "oracle": [
+        "client",
+        "server",
+        "sources"
+      ],
+      "selected": [
+        "client",
+        "server",
+        "sources"
+      ],
+      "exact": true,
+      "false_reuse": 0,
+      "missed_reuse": 0,
+      "after_transfer_filter": [
+        "client",
+        "server",
+        "sources"
+      ],
+      "prompt_tokens": 103,
+      "output_tokens": 43,
+      "inference_ms": 1002.3552,
+      "api_recheck_ms": 12.0214,
+      "api_export_ms": 7.1848,
+      "local_manifest_end_to_end_ms": 2.5307999999999997,
+      "ais_capture_ms": 52.2151
+    }
+  ],
+  "independence": [
+    {
+      "case": 0,
+      "greedy_count": 2,
+      "greedy_ms": 0.0071,
+      "naive_reviewer_count": 3,
+      "ais_lower": 2,
+      "ais_upper": 2,
+      "ais_mcp_ms": 11.3822
+    },
+    {
+      "case": 1,
+      "greedy_count": 1,
+      "greedy_ms": 0.0041,
+      "naive_reviewer_count": 3,
+      "ais_lower": 1,
+      "ais_upper": 1,
+      "ais_mcp_ms": 8.2496
+    },
+    {
+      "case": 2,
+      "greedy_count": 3,
+      "greedy_ms": 0.0061,
+      "naive_reviewer_count": 4,
+      "ais_lower": 3,
+      "ais_upper": 3,
+      "ais_mcp_ms": 7.2647
+    },
+    {
+      "case": 3,
+      "greedy_count": 1,
+      "greedy_ms": 0.0041,
+      "naive_reviewer_count": 3,
+      "ais_lower": 2,
+      "ais_upper": 2,
+      "ais_mcp_ms": 7.8792
+    }
+  ],
+  "topology": [
+    {
+      "deadline": 12,
+      "budget": 36,
+      "baseline_cost": 39,
+      "baseline_duration": 10,
+      "baseline_feasible": false,
+      "baseline_ms": 0.0664,
+      "cheapest_cost": 15,
+      "cheapest_duration": 21,
+      "cheapest_ms": 0.0476,
+      "cheapest_feasible": false,
+      "ais_status": "optimal",
+      "ais_cost": 26,
+      "ais_duration": 11,
+      "ais_gap": 0.0,
+      "ais_mcp_ms": 618.7384
+    },
+    {
+      "deadline": 17,
+      "budget": 36,
+      "baseline_cost": 39,
+      "baseline_duration": 10,
+      "baseline_feasible": false,
+      "baseline_ms": 0.0741,
+      "cheapest_cost": 15,
+      "cheapest_duration": 21,
+      "cheapest_ms": 0.0607,
+      "cheapest_feasible": false,
+      "ais_status": "optimal",
+      "ais_cost": 16,
+      "ais_duration": 17,
+      "ais_gap": 0.0,
+      "ais_mcp_ms": 15.2648
+    },
+    {
+      "deadline": 26,
+      "budget": 36,
+      "baseline_cost": 39,
+      "baseline_duration": 10,
+      "baseline_feasible": false,
+      "baseline_ms": 0.0447,
+      "cheapest_cost": 15,
+      "cheapest_duration": 21,
+      "cheapest_ms": 0.0469,
+      "cheapest_feasible": true,
+      "ais_status": "optimal",
+      "ais_cost": 15,
+      "ais_duration": 21,
+      "ais_gap": 0.0,
+      "ais_mcp_ms": 12.9279
+    },
+    {
+      "deadline": 17,
+      "budget": 20,
+      "baseline_cost": 39,
+      "baseline_duration": 10,
+      "baseline_feasible": false,
+      "baseline_ms": 0.0794,
+      "cheapest_cost": 15,
+      "cheapest_duration": 21,
+      "cheapest_ms": 0.0397,
+      "cheapest_feasible": false,
+      "ais_status": "optimal",
+      "ais_cost": 16,
+      "ais_duration": 17,
+      "ais_gap": 0.0,
+      "ais_mcp_ms": 14.8025
+    },
+    {
+      "deadline": 17,
+      "budget": 50,
+      "baseline_cost": 39,
+      "baseline_duration": 10,
+      "baseline_feasible": true,
+      "baseline_ms": 0.0676,
+      "cheapest_cost": 15,
+      "cheapest_duration": 21,
+      "cheapest_ms": 0.0332,
+      "cheapest_feasible": false,
+      "ais_status": "optimal",
+      "ais_cost": 16,
+      "ais_duration": 17,
+      "ais_gap": 0.0,
+      "ais_mcp_ms": 14.1889
+    }
+  ]
+}

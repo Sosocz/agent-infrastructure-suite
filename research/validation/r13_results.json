@@ -1,0 +1,238 @@
+{
+ "cases": [
+  {
+   "case": "valid",
+   "expected": "ok:active:unknown",
+   "python": "ok:active:unknown",
+   "typescript": "ok:active:unknown"
+  },
+  {
+   "case": "payload_byte_flipped",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "payload_type_swapped",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "signer_not_in_registry",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "key_of_other_org",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "ambiguous_registry",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "retired_key",
+   "expected": "ok:retired:unknown",
+   "python": "ok:retired:unknown",
+   "typescript": "ok:retired:unknown"
+  },
+  {
+   "case": "revoked_key",
+   "expected": "ok:revoked:revoked",
+   "python": "ok:revoked:revoked",
+   "typescript": "ok:revoked:revoked"
+  },
+  {
+   "case": "rotation_old_and_new",
+   "expected": "ok:active:unknown",
+   "python": "ok:active:unknown",
+   "typescript": "ok:active:unknown"
+  },
+  {
+   "case": "wrong_job",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "wrong_scope",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "decision_contradicts_checks",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "open_mission_signed",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "replay_failed_signed",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "claims_keyid_mismatch",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "two_signatures",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "noncanonical_base64",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "signature_zeroed",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "not_utf8",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "number_instead_of_string",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "duplicate_json_key",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "unknown_extra_claim",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "missing_claim",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "coverage_ratio_zero_den",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "policy_2_claimed",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "pretty_printed_payload",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "reordered_keys",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "malformed_entry_other_org",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "extra_field_in_registry",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v2_statistical_valid",
+   "expected": "ok:active:unknown",
+   "python": "ok:active:unknown",
+   "typescript": "ok:active:unknown"
+  },
+  {
+   "case": "v2_relabelled_as_v1",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v1_body_under_v2_type",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v2_without_guarantee",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v2_also_claims_coverage",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v2_continue_but_accepted",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v2_defects_exceed_checked",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v2_bad_risk_limit",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  },
+  {
+   "case": "v1_claims_sample_audit",
+   "expected": "refused",
+   "python": "refused",
+   "typescript": "refused"
+  }
+ ],
+ "disagreements": [],
+ "signer_refuses_inactive_key": {
+  "retired": "refused",
+  "revoked": "refused"
+ },
+ "signer_on_contradictory_claims": "refused"
+}

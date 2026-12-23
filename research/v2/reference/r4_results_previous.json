@@ -1,0 +1,42 @@
+{
+  "stratified_oracle_cases": 2500,
+  "explicit_draws_enumerated": 240,
+  "fixed_look_single_N10000_D100": 294,
+  "example": {
+    "population": [
+      900,
+      100
+    ],
+    "unacceptable_defects": 10,
+    "alpha": "1/20",
+    "cost_cents": [
+      10,
+      200
+    ],
+    "optimal_samples": [
+      236,
+      25
+    ],
+    "optimal_cost_cents": 7360,
+    "worst_risk_exact": "59202411862871/1185748103162700",
+    "worst_risk": 0.049928320951948144,
+    "worst_defect_allocation": [
+      4,
+      6
+    ],
+    "proportional_samples": [
+      232,
+      26
+    ],
+    "proportional_cost_cents": 7520,
+    "proportional_risk": 0.04988374206162473,
+    "cheap_only_risk": "1"
+  },
+  "fencing_model": {
+    "transitions_checked": 5125,
+    "rejected_publications": 4408,
+    "final_distinct_states": 185,
+    "explicit_stale_worker_scenario": "pass"
+  },
+  "subset_bound_cases": 240
+}

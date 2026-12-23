@@ -1,0 +1,662 @@
+{
+  "chance_retrieval": 0.0005,
+  "corpus": {
+    "corpus_sha256": "160dfbb5a33a958034f09f96082930586e8cc84b5a997f28afcc3565da6071b6",
+    "per_label_test": {
+      "coord": 1068,
+      "docs": 653,
+      "integrations": 0,
+      "research": 383
+    },
+    "sentences": 7500,
+    "test": 2104,
+    "train": 3603
+  },
+  "device": "NVIDIA GeForce RTX 3060",
+  "majority_test_rate": 0.5076045627376425,
+  "models": {
+    "minilm_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+    "qwen_revision": "da87bfb608c14b7cf20ba1ce41287e8de496c0cd",
+    "qwen_sha256": "cd2a512003e2f9f3cd3c32a9c3573f820bb28c940f73c57b1ddaa983d9223eba"
+  },
+  "non_claims": [
+    "Not a demonstration of reasoning-level or KV-cache communication between different architectures.",
+    "One corpus, one pair of small models, one task family: no generalisation claim beyond them.",
+    "The folder-label task may be partly lexical; the native and majority baselines bound what it shows."
+  ],
+  "packages": {
+    "safetensors": "0.8.0",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.6"
+  },
+  "posthoc_note": "retrieval_top1_centred_posthoc subtracts the receiver train mean before cosine. Not in the frozen protocol: exploratory only.",
+  "protocol_sha256": "1f0f04475deb38c59a34913631967c455f44154c9f1f5e116538677755b15588",
+  "results": {
+    "minilm_to_qwen_last": {
+      "methods": {
+        "all_train": {
+          "anchors": 3603,
+          "procrustes": {
+            "probe_transfer": {
+              "ci95": [
+                0.16576,
+                0.199199
+              ],
+              "hits": 383,
+              "n": 2104,
+              "rate": 0.18203422053231938
+            },
+            "retrieval_top1": {
+              "ci95": [
+                1.2e-05,
+                0.002783
+              ],
+              "hits": 1,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.585694,
+                0.627886
+              ],
+              "hits": 1277,
+              "n": 2104,
+              "rate": 0.6069391634980988
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.004959,
+                0.013575
+              ],
+              "hits": 17,
+              "n": 2000,
+              "rate": 0.0085
+            }
+          },
+          "ridge": {
+            "lambda": 1.0,
+            "probe_transfer": {
+              "ci95": [
+                0.675175,
+                0.714964
+              ],
+              "hits": 1463,
+              "n": 2104,
+              "rate": 0.6953422053231939
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.121744,
+                0.15233
+              ],
+              "hits": 273,
+              "n": 2000,
+              "rate": 0.1365
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.161948,
+                0.196
+              ],
+              "hits": 357,
+              "n": 2000,
+              "rate": 0.1785
+            }
+          }
+        }
+      },
+      "native_probe": {
+        "ci95": [
+          0.743087,
+          0.779945
+        ],
+        "hits": 1603,
+        "n": 2104,
+        "rate": 0.7618821292775665
+      }
+    },
+    "minilm_to_qwen_layer14": {
+      "methods": {
+        "1024": {
+          "anchors": 1024,
+          "procrustes": {
+            "probe_transfer": {
+              "ci95": [
+                0.16576,
+                0.199199
+              ],
+              "hits": 383,
+              "n": 2104,
+              "rate": 0.18203422053231938
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.000121,
+                0.003608
+              ],
+              "hits": 2,
+              "n": 2000,
+              "rate": 0.001
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.621682,
+                0.663091
+              ],
+              "hits": 1352,
+              "n": 2104,
+              "rate": 0.6425855513307985
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.000812,
+                0.005825
+              ],
+              "hits": 5,
+              "n": 2000,
+              "rate": 0.0025
+            }
+          },
+          "ridge": {
+            "lambda": 0.1,
+            "probe_transfer": {
+              "ci95": [
+                0.584256,
+                0.626476
+              ],
+              "hits": 1274,
+              "n": 2104,
+              "rate": 0.6055133079847909
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.19185,
+                0.228005
+              ],
+              "hits": 419,
+              "n": 2000,
+              "rate": 0.2095
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.175431,
+                0.210475
+              ],
+              "hits": 385,
+              "n": 2000,
+              "rate": 0.1925
+            }
+          }
+        },
+        "256": {
+          "anchors": 256,
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.652008,
+                0.692567
+              ],
+              "hits": 1415,
+              "n": 2104,
+              "rate": 0.6725285171102662
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.001101,
+                0.006519
+              ],
+              "hits": 6,
+              "n": 2000,
+              "rate": 0.003
+            }
+          },
+          "ridge": {
+            "lambda": 1.0,
+            "probe_transfer": {
+              "ci95": [
+                0.555075,
+                0.597753
+              ],
+              "hits": 1213,
+              "n": 2104,
+              "rate": 0.5765209125475285
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.03724,
+                0.056119
+              ],
+              "hits": 92,
+              "n": 2000,
+              "rate": 0.046
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.068017,
+                0.092233
+              ],
+              "hits": 159,
+              "n": 2000,
+              "rate": 0.0795
+            }
+          }
+        },
+        "64": {
+          "anchors": 64,
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.639,
+                0.679945
+              ],
+              "hits": 1388,
+              "n": 2104,
+              "rate": 0.6596958174904943
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.001101,
+                0.006519
+              ],
+              "hits": 6,
+              "n": 2000,
+              "rate": 0.003
+            }
+          },
+          "ridge": {
+            "lambda": 0.1,
+            "probe_transfer": {
+              "ci95": [
+                0.404133,
+                0.446836
+              ],
+              "hits": 895,
+              "n": 2104,
+              "rate": 0.42538022813688214
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.009731,
+                0.020759
+              ],
+              "hits": 29,
+              "n": 2000,
+              "rate": 0.0145
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.021218,
+                0.036208
+              ],
+              "hits": 56,
+              "n": 2000,
+              "rate": 0.028
+            }
+          }
+        },
+        "all_train": {
+          "anchors": 3603,
+          "procrustes": {
+            "probe_transfer": {
+              "ci95": [
+                0.16576,
+                0.199199
+              ],
+              "hits": 383,
+              "n": 2104,
+              "rate": 0.18203422053231938
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.000121,
+                0.003608
+              ],
+              "hits": 2,
+              "n": 2000,
+              "rate": 0.001
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.649116,
+                0.689764
+              ],
+              "hits": 1409,
+              "n": 2104,
+              "rate": 0.6696768060836502
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.001408,
+                0.007198
+              ],
+              "hits": 7,
+              "n": 2000,
+              "rate": 0.0035
+            }
+          },
+          "ridge": {
+            "lambda": 0.01,
+            "probe_transfer": {
+              "ci95": [
+                0.675175,
+                0.714964
+              ],
+              "hits": 1463,
+              "n": 2104,
+              "rate": 0.6953422053231939
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.296147,
+                0.337392
+              ],
+              "hits": 633,
+              "n": 2000,
+              "rate": 0.3165
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.224827,
+                0.262928
+              ],
+              "hits": 487,
+              "n": 2000,
+              "rate": 0.2435
+            }
+          }
+        }
+      },
+      "native_probe": {
+        "ci95": [
+          0.760643,
+          0.796562
+        ],
+        "hits": 1639,
+        "n": 2104,
+        "rate": 0.7789923954372624
+      }
+    },
+    "qwen_layer14_to_minilm": {
+      "methods": {
+        "1024": {
+          "anchors": 1024,
+          "procrustes": {
+            "probe_transfer": {
+              "ci95": [
+                0.526922,
+                0.569901
+              ],
+              "hits": 1154,
+              "n": 2104,
+              "rate": 0.5484790874524715
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.014325,
+                0.027136
+              ],
+              "hits": 40,
+              "n": 2000,
+              "rate": 0.02
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.29063,
+                0.330622
+              ],
+              "hits": 653,
+              "n": 2104,
+              "rate": 0.310361216730038
+            },
+            "retrieval_top1": {
+              "ci95": [
+                1.2e-05,
+                0.002783
+              ],
+              "hits": 1,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "ridge": {
+            "lambda": 100.0,
+            "probe_transfer": {
+              "ci95": [
+                0.701791,
+                0.740556
+              ],
+              "hits": 1518,
+              "n": 2104,
+              "rate": 0.7214828897338403
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.392798,
+                0.436453
+              ],
+              "hits": 829,
+              "n": 2000,
+              "rate": 0.4145
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.505843,
+                0.550075
+              ],
+              "hits": 1056,
+              "n": 2000,
+              "rate": 0.528
+            }
+          }
+        },
+        "256": {
+          "anchors": 256,
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.29063,
+                0.330622
+              ],
+              "hits": 653,
+              "n": 2104,
+              "rate": 0.310361216730038
+            },
+            "retrieval_top1": {
+              "ci95": [
+                1.2e-05,
+                0.002783
+              ],
+              "hits": 1,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "ridge": {
+            "lambda": 100.0,
+            "probe_transfer": {
+              "ci95": [
+                0.695977,
+                0.734979
+              ],
+              "hits": 1506,
+              "n": 2104,
+              "rate": 0.7157794676806084
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.138925,
+                0.171095
+              ],
+              "hits": 309,
+              "n": 2000,
+              "rate": 0.1545
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.244788,
+                0.283906
+              ],
+              "hits": 528,
+              "n": 2000,
+              "rate": 0.264
+            }
+          }
+        },
+        "64": {
+          "anchors": 64,
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.486006,
+                0.529182
+              ],
+              "hits": 1068,
+              "n": 2104,
+              "rate": 0.5076045627376425
+            },
+            "retrieval_top1": {
+              "ci95": [
+                1.2e-05,
+                0.002783
+              ],
+              "hits": 1,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "ridge": {
+            "lambda": 100.0,
+            "probe_transfer": {
+              "ci95": [
+                0.639482,
+                0.680413
+              ],
+              "hits": 1389,
+              "n": 2104,
+              "rate": 0.660171102661597
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.015175,
+                0.028281
+              ],
+              "hits": 42,
+              "n": 2000,
+              "rate": 0.021
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.034535,
+                0.052835
+              ],
+              "hits": 86,
+              "n": 2000,
+              "rate": 0.043
+            }
+          }
+        },
+        "all_train": {
+          "anchors": 3603,
+          "procrustes": {
+            "probe_transfer": {
+              "ci95": [
+                0.524063,
+                0.567065
+              ],
+              "hits": 1148,
+              "n": 2104,
+              "rate": 0.5456273764258555
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.022092,
+                0.03733
+              ],
+              "hits": 58,
+              "n": 2000,
+              "rate": 0.029
+            }
+          },
+          "relative": {
+            "probe_transfer": {
+              "ci95": [
+                0.29063,
+                0.330622
+              ],
+              "hits": 653,
+              "n": 2104,
+              "rate": 0.310361216730038
+            },
+            "retrieval_top1": {
+              "ci95": [
+                1.2e-05,
+                0.002783
+              ],
+              "hits": 1,
+              "n": 2000,
+              "rate": 0.0005
+            }
+          },
+          "ridge": {
+            "lambda": 100.0,
+            "probe_transfer": {
+              "ci95": [
+                0.735297,
+                0.772547
+              ],
+              "hits": 1587,
+              "n": 2104,
+              "rate": 0.754277566539924
+            },
+            "retrieval_top1": {
+              "ci95": [
+                0.562038,
+                0.605716
+              ],
+              "hits": 1168,
+              "n": 2000,
+              "rate": 0.584
+            },
+            "retrieval_top1_centred_posthoc": {
+              "ci95": [
+                0.669721,
+                0.710719
+              ],
+              "hits": 1381,
+              "n": 2000,
+              "rate": 0.6905
+            }
+          }
+        }
+      },
+      "native_probe": {
+        "ci95": [
+          0.675658,
+          0.71543
+        ],
+        "hits": 1464,
+        "n": 2104,
+        "rate": 0.6958174904942965
+      }
+    }
+  },
+  "seconds": {
+    "minilm": 4.431779199992889,
+    "qwen": 42.10480090000783,
+    "total": 133.0599532000051
+  },
+  "verdicts": {
+    "H1_retrieval": false,
+    "H2_capability_transfer": true,
+    "H3_smallest_anchor_count_meeting_H2": 3603
+  }
+}

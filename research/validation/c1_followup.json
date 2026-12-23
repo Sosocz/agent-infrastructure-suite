@@ -1,0 +1,13 @@
+{
+  "seed": 20261215,
+  "packing_cases": 500,
+  "gaps_cardinality_cover_final": [
+    2141,
+    192,
+    0
+  ],
+  "scheduling_cases": 120,
+  "schedule_seed": 371544,
+  "extra_bound_cases": 250,
+  "feasible": 220
+}

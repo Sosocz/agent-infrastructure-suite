@@ -1,0 +1,140 @@
+{
+  "images": {
+    "base": {
+      "id": "sha256:be7131117208f8a725e57cd0438c1039a3ac7008e69858d6ad78c6b7b0ff0a35",
+      "native": 495,
+      "notice_paths": 161,
+      "platform": "linux/amd64",
+      "unique_notices": 110
+    },
+    "topology": {
+      "id": "sha256:5ceb1bbb97b1e3ded45bfaf649dbc1ec4297a15d1f204edb485608ee35e91857",
+      "native": 686,
+      "notice_paths": 191,
+      "platform": "linux/amd64",
+      "unique_notices": 135
+    }
+  },
+  "native": "beeebff89c702dd309f1e432d221adb7683d692424620bd1962eb728be26f80c",
+  "release": "dfe8ca3f9b04b505088875a1767aeb5bd70ac4637331e490a4b6f2f0f2c3925d",
+  "sources": {
+    "client": {
+      "files": 44,
+      "refs": 32
+    },
+    "server": {
+      "files": 82,
+      "refs": 44
+    }
+  },
+  "tool": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738",
+  "wheels": {
+    "numpy": {
+      "build_ids": 20,
+      "declared_notices": 17,
+      "elf": 20,
+      "missing": {
+        "topology": [
+          {
+            "bytes_elsewhere": false,
+            "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt"
+          }
+        ]
+      },
+      "needed": 37,
+      "records": 923
+    },
+    "ortools": {
+      "build_ids": 125,
+      "declared_notices": 1,
+      "elf": 125,
+      "missing": {
+        "topology": []
+      },
+      "needed": 3747,
+      "records": 330
+    },
+    "pandas": {
+      "build_ids": 45,
+      "declared_notices": 19,
+      "elf": 45,
+      "missing": {
+        "topology": [
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE"
+          },
+          {
+            "bytes_elsewhere": true,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE"
+          },
+          {
+            "bytes_elsewhere": true,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE"
+          },
+          {
+            "bytes_elsewhere": false,
+            "path": "pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE"
+          }
+        ]
+      },
+      "needed": 53,
+      "records": 1557
+    },
+    "psycopg-binary": {
+      "build_ids": 15,
+      "declared_notices": 1,
+      "elf": 16,
+      "missing": {
+        "base": [],
+        "topology": []
+      },
+      "needed": 72,
+      "records": 25
+    }
+  }
+}

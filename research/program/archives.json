@@ -1,0 +1,2788 @@
+{
+  "openapi_sha256": "db87ea6201258027fb2e9f6daa1d108334406357aff22319928132bd17ea10ce",
+  "archives": {
+    "AIS-CHATGPT-REVIEW.zip": {
+      "sha256": "c458504fb18447439d76b214d85d12ec45e23d5aafafb2ed486ddc7eea36f392",
+      "crc": "ok",
+      "files": 352,
+      "manifests": {
+        "MANIFEST.json": {
+          "listed": 351,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "9474a3820dd31cf16a913eb898cdcb410fbc73c526cf9e529b5ce2cb5ab3874d",
+        "same": 285,
+        "changed": [
+          ".dockerignore",
+          "AGENTS.md",
+          "Dockerfile",
+          "README.md",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/core.py",
+          "backend/engines/audit.py",
+          "backend/engines/independence.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/agent_economics.py",
+          "backend/modules/analysis.py",
+          "backend/modules/assurance.py",
+          "backend/modules/runtime.py",
+          "backend/sampling.py",
+          "coord/blockers.md",
+          "coord/claude.md",
+          "coord/codex1.md",
+          "coord/codex2.md",
+          "coord/codex3.md",
+          "coord/decisions.md",
+          "coord/status.md",
+          "coord/tasks.md",
+          "docker-compose.yml",
+          "docs/README.md",
+          "docs/analysis-capabilities.md",
+          "docs/api-reference.md",
+          "docs/certification.md",
+          "docs/distribution.md",
+          "docs/mcp.md",
+          "docs/self-hosting.md",
+          "integrations/agent_team/team.py",
+          "integrations/remote.py",
+          "pyproject.toml",
+          "research/finalization/CAPABILITY-MATRIX.json",
+          "research/finalization/DISTRIBUTION-REPORT.md",
+          "research/finalization/KNOWN-LIMITATIONS.md",
+          "research/finalization/MATHEMATICAL-GUARANTEES.md",
+          "research/finalization/PERFORMANCE-REPORT.md",
+          "research/finalization/SECURITY-REPORT.md",
+          "research/finalization/VALIDATION-REPORT.md",
+          "scripts/distribution.py",
+          "scripts/native_evidence.py",
+          "scripts/source-files.json",
+          "scripts/target_inventory.py",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/pyproject.toml",
+          "sdk/python/tests/test_client.py",
+          "sdk/typescript/src/index.ts",
+          "sdk/typescript/test/client.test.mjs",
+          "tests/api/test_listing.py",
+          "tests/api/test_mcp.py",
+          "tests/api/test_oauth_tenants.py",
+          "tests/api/test_six_profiles.py",
+          "tests/independent/test_cover.py",
+          "tests/independent/test_schedule_bounds.py",
+          "tests/independent/test_topology.py",
+          "tests/test_distribution.py",
+          "tests/test_platform.py",
+          "tests/test_r15_audit.py",
+          "uv.lock"
+        ],
+        "unmapped": 2
+      }
+    },
+    "downloads/AIS-ASTRA-DEMO.zip": {
+      "sha256": "5df0f31af7829a6e8ed4d392925caae8b7700cc9c5f234a54b38573f334fe130",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-ASTRA-DEMO/BILAN_DEMO.md": true
+      },
+      "openapi": {
+        "AIS-ASTRA-DEMO/07-CONTRATS/openapi.json": {
+          "shared": 0,
+          "absent_today": [
+            "GET /research/status/{object_id}/{operation_id}"
+          ],
+          "changed_inline": []
+        }
+      },
+      "files": 61,
+      "manifests": {
+        "AIS-ASTRA-DEMO/01-VERIFY/HANDOFF-PROVENANCE.sha256": {
+          "listed": 3,
+          "unlisted": 57,
+          "errors": []
+        },
+        "AIS-ASTRA-DEMO/06-INDEPENDENCE/HANDOFF-PROVENANCE.sha256": {
+          "listed": 3,
+          "unlisted": 57,
+          "errors": []
+        },
+        "AIS-ASTRA-DEMO/MANIFEST.sha256": {
+          "listed": 60,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 61
+      }
+    },
+    "downloads/AIS-ASTRA-FUNDAMENTAL.zip": {
+      "sha256": "70f5338a3cbd0b42ed0fc2777bae46c75b3e83f2f2d0a684fb3360eb84400f56",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-ASTRA-FUNDAMENTAL/BILAN_FONDAMENTAL.md": true
+      },
+      "files": 44,
+      "manifests": {
+        "AIS-ASTRA-FUNDAMENTAL/MANIFEST.sha256": {
+          "listed": 43,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 44
+      }
+    },
+    "downloads/AIS-ASTRA-HANDOFF.zip": {
+      "sha256": "779ef64d63701d9a7e367d40a02c020c2734cb06f232a7b2f13442135b32e4c4",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-ASTRA-HANDOFF/RESULTATS_A_LIRE.md": true
+      },
+      "openapi": {
+        "AIS-ASTRA-HANDOFF/07-API-MCP-SDK/openapi.json": {
+          "shared": 0,
+          "absent_today": [
+            "GET /research/status/{object_id}/{operation_id}"
+          ],
+          "changed_inline": []
+        }
+      },
+      "files": 84,
+      "manifests": {
+        "AIS-ASTRA-HANDOFF/MANIFEST.sha256": {
+          "listed": 83,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 84
+      }
+    },
+    "downloads/AIS-ASTRA-INDUSTRIALIZATION.zip": {
+      "sha256": "54d5cf3d35f2116a31ef2c74e46f395b307c2f717160236b737062e593b967dd",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_INDUSTRIALISATION_ASTRA.md": true
+      },
+      "files": 63,
+      "manifests": {
+        "03-EVALUATION/qualification_ref/SHA256SUMS": {
+          "listed": 3,
+          "unlisted": 59,
+          "errors": []
+        },
+        "MANIFEST.sha256": {
+          "listed": 62,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 63
+      }
+    },
+    "downloads/AIS-ASTRA-INTEGRATION.zip": {
+      "sha256": "c75960eedf7de16d412fa6914c9f1ee19a59c96ee75c7603732a8ed9fecc6f04",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_INTEGRATION_ASTRA.md": true
+      },
+      "openapi": {
+        "01-DELEGATION/openapi.preview.json": {
+          "shared": 0,
+          "absent_today": [
+            "POST /v1/delegation/dry-run"
+          ],
+          "changed_inline": []
+        }
+      },
+      "files": 61,
+      "manifests": {
+        "01-DELEGATION/VERIFY-PROVENANCE.sha256": {
+          "listed": 1,
+          "unlisted": 59,
+          "errors": []
+        },
+        "MANIFEST.sha256": {
+          "listed": 60,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 61
+      }
+    },
+    "downloads/AIS-ASTRA-MASTER-HANDOFF.zip": {
+      "sha256": "71083b5c36c2cf57c0ea6fe3e440092464c8c94435f3d0653ff655b34f1a358e",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_MASTER_HANDOFF_ASTRA.md": true
+      },
+      "files": 61,
+      "manifests": {
+        "MANIFEST.sha256": {
+          "listed": 60,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 61
+      }
+    },
+    "downloads/AIS-ASTRA-RESEARCH-V3.zip": {
+      "sha256": "52a0e37ac6b3051a1685016e53990e215e6b50a4194f29cf56da8fd6163f43cd",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_RECHERCHE_V3_ASTRA.md": true
+      },
+      "openapi": {
+        "01-MISSION/openapi.preview.json": {
+          "shared": 0,
+          "absent_today": [
+            "GET /v3/missions/{mission_ref}/contract-status"
+          ],
+          "changed_inline": []
+        }
+      },
+      "files": 52,
+      "manifests": {
+        "MANIFEST.sha256": {
+          "listed": 51,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 52
+      }
+    },
+    "downloads/AIS-ASTRA-RESEARCH-V4.zip": {
+      "sha256": "b6e608f2ecbc0035a62a3fe53e6d34a88f0a19579f6d1215a7cf885f30ee2bb6",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_RECHERCHE_V4_ASTRA.md": true
+      },
+      "openapi": {
+        "01-VOI/openapi.preview.json": {
+          "shared": 0,
+          "absent_today": [
+            "GET /research/v4/voi/{run_ref}"
+          ],
+          "changed_inline": []
+        }
+      },
+      "files": 70,
+      "manifests": {
+        "MANIFEST.sha256": {
+          "listed": 69,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 70
+      }
+    },
+    "downloads/AIS-ASTRA-RESEARCH-V5.zip": {
+      "sha256": "cdb671fbed2ba2322984ca7177a9900abb2473a49200a17047b0c2c3059929c5",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_RECHERCHE_V5_ASTRA.md": true
+      },
+      "openapi": {
+        "01-VERIFY-INFRA/openapi.preview.json": {
+          "shared": 0,
+          "absent_today": [
+            "GET /research/v5/observations/{source}/{reference}"
+          ],
+          "changed_inline": []
+        }
+      },
+      "files": 87,
+      "manifests": {
+        "MANIFEST.sha256": {
+          "listed": 86,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 87
+      }
+    },
+    "downloads/AIS-ASTRA-RESEARCH-V6-PROVISOIRE.zip": {
+      "sha256": "a52ff04136b52e765db9e35c207ff66adeb04a5fd34d108f86df6d232fcba06f",
+      "crc": "ok",
+      "annex_matches": {
+        "NOTE-V6-PROVISOIRE.md": true
+      },
+      "files": 5,
+      "manifests": {
+        "MANIFEST.sha256": {
+          "listed": 4,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 5
+      }
+    },
+    "downloads/AIS-AUDIT-RC2.zip": {
+      "sha256": "96ee89ea1c2dbf77e1e7d35b3890c50907f318767beb48c235aa4c138a307f97",
+      "crc": "ok",
+      "annex_matches": {
+        "research/r1/reference/ais_rd_reference.py": true,
+        "research/r1/reference/ais_rd_results.json": true,
+        "research/r1/reference/ais_rd_specification.md": true
+      },
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 119,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 750,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 749,
+          "unlisted": 0,
+          "errors": []
+        },
+        "research/finalization/c3-infrastructure/SHA256SUMS": {
+          "listed": 51,
+          "unlisted": 698,
+          "errors": [
+            [
+              "mismatch",
+              "backend/modules/agent_economics.py"
+            ],
+            [
+              "mismatch",
+              "backend/modules/runtime.py"
+            ],
+            [
+              "mismatch",
+              "integrations/verify/cooperative.py"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/anchor.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/c1-qualification.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/economics-red.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/economics.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/final.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/integration.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/processes.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/provider-final.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/provider-fixed.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/provider-green.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/rebuild.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/roles.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/service-final.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/service-green.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/service-only.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/service-validated.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/validated-0009.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3-infrastructure/validated.xml"
+            ],
+            [
+              "mismatch",
+              "research/validation/t72-c3/provider.py"
+            ],
+            [
+              "mismatch",
+              "tests/api/test_t72_provider.py"
+            ]
+          ]
+        },
+        "research/finalization/c3/SHA256SUMS": {
+          "listed": 72,
+          "unlisted": 677,
+          "errors": [
+            [
+              "mismatch",
+              "research/finalization/c3/bounds.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/certificates.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/cross.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/focused.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/git.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/native.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/provider.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/red.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/regression.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/scope-red.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/scope.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/secondary.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/c3/stale-red.xml"
+            ],
+            [
+              "mismatch",
+              "research/finalization/CAPABILITY-MATRIX.json"
+            ],
+            [
+              "mismatch",
+              "research/finalization/validated.xml"
+            ],
+            [
+              "mismatch",
+              "research/validation/t72-c3/provider.py"
+            ],
+            [
+              "mismatch",
+              "tests/api/test_t72_provider.py"
+            ]
+          ]
+        },
+        "research/validation/t73-c2/SHA256SUMS": {
+          "listed": 15,
+          "unlisted": 734,
+          "errors": [
+            [
+              "mismatch",
+              "research/validation/t73-c2/sql-tests.xml"
+            ],
+            [
+              "mismatch",
+              "research/validation/t73-c2/tests.xml"
+            ]
+          ]
+        }
+      },
+      "nested": {
+        "audit_evidence/AIS-ASTRA-RESEARCH-V6-PROVISOIRE.zip": {
+          "sha256": "a52ff04136b52e765db9e35c207ff66adeb04a5fd34d108f86df6d232fcba06f",
+          "crc": "ok",
+          "annex_matches": {
+            "NOTE-V6-PROVISOIRE.md": true
+          },
+          "files": 5,
+          "manifests": {
+            "MANIFEST.sha256": {
+              "listed": 4,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 5
+          }
+        },
+        "release/ais-v6-client.zip": {
+          "sha256": "07eb276525b677b94e1aa9afa3d86ddbce218d5ab1d1a02cf5002609b3fee765",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 119,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 61,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 60,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "a16598fd16f33f4874e8714a2d55a7da196e655635296c89c5c3162b8c79b282",
+            "same": 46,
+            "changed": [
+              "docs/agent-team.md",
+              "docs/analysis-capabilities.md",
+              "docs/api-reference.md",
+              "docs/distribution.md",
+              "docs/self-hosting.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "sdk/python/ais_client/__init__.py",
+              "sdk/python/ais_client/mcp.py",
+              "sdk/typescript/src/index.ts",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 2
+          }
+        },
+        "release/ais-v6-server.zip": {
+          "sha256": "111ba587d22621e1d16a1f66cad819733e231251f59e05f4f0ece641b1e1dcdb",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 119,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 107,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 106,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "e2c91f59e821b372bac772f732e22b4d1ff7b69bbe9effcbfb3d98366b1a5abd",
+            "same": 87,
+            "changed": [
+              "Dockerfile",
+              "backend/accounts.py",
+              "backend/admin.py",
+              "backend/billing.py",
+              "backend/engines/topology.py",
+              "backend/main.py",
+              "backend/missions.py",
+              "backend/modules/assurance.py",
+              "demos/recover_booking.py",
+              "docker-compose.yml",
+              "docs/analysis-capabilities.md",
+              "docs/api-reference.md",
+              "docs/distribution.md",
+              "docs/self-hosting.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 1
+          }
+        },
+        "research/commercial/exp2/recovered-inputs.zip": {
+          "sha256": "049c3eebfa95a847a63d2beb55bf647035a173ed73a2b8a4c46b857b53b7e313",
+          "crc": "ok",
+          "files": 82,
+          "manifests": {},
+          "nested": {},
+          "complete": false,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 82
+          }
+        },
+        "research/finalization/base.notices.zip": {
+          "sha256": "831ab363acbaff87d1eca021d1d7797e306ef7f15c60410a1824db2240d44804",
+          "crc": "ok",
+          "files": 112,
+          "manifests": {
+            "<hash-names>": {
+              "listed": 112,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 112
+          }
+        },
+        "research/finalization/dist/ais-v6-client.zip": {
+          "sha256": "a40cfa9b10b729df43c24efa22c90c4053b8ac494546c0c4979652adc67781a5",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 51,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 50,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "a900cdc7866425537abbae35da5d1450f611e8c7861cde050e8683f2e0158bf5",
+            "same": 33,
+            "changed": [
+              "docs/agent-team.md",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "docs/finalization.md",
+              "integrations/agent_team/team.py",
+              "integrations/remote.py",
+              "integrations/transfer/evidence.py",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "sdk/python/ais_client/__init__.py",
+              "sdk/python/ais_client/mcp.py",
+              "sdk/python/pyproject.toml",
+              "sdk/typescript/src/index.ts",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 2
+          }
+        },
+        "research/finalization/dist/ais-v6-server.zip": {
+          "sha256": "9a9fd682d86ad0e5d67bcc85028b4e7de32cb38a8a5b66fd85fe57230b8776ca",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 88,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 87,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "ef3c3e5d291875e265f9df85c94f1d908812f2f5cef1b03d2ab8d826bcc0e9da",
+            "same": 62,
+            "changed": [
+              ".dockerignore",
+              "Dockerfile",
+              "backend/accounts.py",
+              "backend/admin.py",
+              "backend/billing.py",
+              "backend/core.py",
+              "backend/engines/audit.py",
+              "backend/engines/independence.py",
+              "backend/engines/topology.py",
+              "backend/main.py",
+              "backend/missions.py",
+              "backend/modules/agent_economics.py",
+              "backend/modules/analysis.py",
+              "backend/modules/assurance.py",
+              "backend/modules/runtime.py",
+              "backend/sampling.py",
+              "docker-compose.yml",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "docs/finalization.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 1
+          }
+        },
+        "research/finalization/local/ais-v6-client.zip": {
+          "sha256": "0970a940263059e97f1ba0f9ddd55c005aa19897fe7d707a779ae7b399d4067d",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 51,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 50,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "a900cdc7866425537abbae35da5d1450f611e8c7861cde050e8683f2e0158bf5",
+            "same": 35,
+            "changed": [
+              "docs/agent-team.md",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "integrations/agent_team/team.py",
+              "integrations/remote.py",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "sdk/python/ais_client/__init__.py",
+              "sdk/python/ais_client/mcp.py",
+              "sdk/python/pyproject.toml",
+              "sdk/typescript/src/index.ts",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 2
+          }
+        },
+        "research/finalization/local/ais-v6-server.zip": {
+          "sha256": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 88,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 87,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "ef3c3e5d291875e265f9df85c94f1d908812f2f5cef1b03d2ab8d826bcc0e9da",
+            "same": 63,
+            "changed": [
+              ".dockerignore",
+              "Dockerfile",
+              "backend/accounts.py",
+              "backend/admin.py",
+              "backend/billing.py",
+              "backend/core.py",
+              "backend/engines/audit.py",
+              "backend/engines/independence.py",
+              "backend/engines/topology.py",
+              "backend/main.py",
+              "backend/missions.py",
+              "backend/modules/agent_economics.py",
+              "backend/modules/analysis.py",
+              "backend/modules/assurance.py",
+              "backend/modules/runtime.py",
+              "backend/sampling.py",
+              "docker-compose.yml",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 1
+          }
+        },
+        "research/finalization/review/ais-v6-client.zip": {
+          "sha256": "16c95a73479e4fbba5f0871d307127b2cebb2da91c45978b702aa3e5ccd86fad",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 51,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 50,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "a900cdc7866425537abbae35da5d1450f611e8c7861cde050e8683f2e0158bf5",
+            "same": 34,
+            "changed": [
+              "docs/agent-team.md",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "integrations/agent_team/team.py",
+              "integrations/remote.py",
+              "integrations/transfer/evidence.py",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "sdk/python/ais_client/__init__.py",
+              "sdk/python/ais_client/mcp.py",
+              "sdk/python/pyproject.toml",
+              "sdk/typescript/src/index.ts",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 2
+          }
+        },
+        "research/finalization/review/ais-v6-server.zip": {
+          "sha256": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 88,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 87,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "ef3c3e5d291875e265f9df85c94f1d908812f2f5cef1b03d2ab8d826bcc0e9da",
+            "same": 63,
+            "changed": [
+              ".dockerignore",
+              "Dockerfile",
+              "backend/accounts.py",
+              "backend/admin.py",
+              "backend/billing.py",
+              "backend/core.py",
+              "backend/engines/audit.py",
+              "backend/engines/independence.py",
+              "backend/engines/topology.py",
+              "backend/main.py",
+              "backend/missions.py",
+              "backend/modules/agent_economics.py",
+              "backend/modules/analysis.py",
+              "backend/modules/assurance.py",
+              "backend/modules/runtime.py",
+              "backend/sampling.py",
+              "docker-compose.yml",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 1
+          }
+        },
+        "research/finalization/review/base.notices.zip": {
+          "sha256": "0fcc681abdac214ccb1ed353ed142fcd675680d2f956d71dbde5f9769edf89db",
+          "crc": "ok",
+          "files": 112,
+          "manifests": {
+            "<hash-names>": {
+              "listed": 112,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 112
+          }
+        },
+        "research/finalization/review/topology.notices.zip": {
+          "sha256": "b7102b2ee9bb511959af5a50981d8ca8d5198162c2b4bf10fc912ac548def943",
+          "crc": "ok",
+          "files": 153,
+          "manifests": {
+            "<hash-names>": {
+              "listed": 153,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 153
+          }
+        },
+        "research/finalization/t68-notices.zip": {
+          "sha256": "1bce0d3fbd03daf44609f986b17e16f8172d4d3db1feb272582ad5eaac1fb736",
+          "crc": "ok",
+          "files": 39,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 38,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 39
+          }
+        },
+        "research/finalization/topology.notices.zip": {
+          "sha256": "2fd7d4469e7d71abc177e892df9143dd44b3f1aec0d8da1a229d937314ee3ee3",
+          "crc": "ok",
+          "files": 153,
+          "manifests": {
+            "<hash-names>": {
+              "listed": 153,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 153
+          }
+        }
+      },
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "de3a95dce2b8afafbc6e3edaa3870f74b3a781fc08797021413f6563aa885f55",
+        "same": 606,
+        "changed": [
+          "AIS-HANDOFF.md",
+          "Dockerfile",
+          "README.md",
+          "apps/dashboard/app/actions.ts",
+          "apps/dashboard/app/app/billing/page.tsx",
+          "apps/dashboard/app/app/keys/page.tsx",
+          "apps/dashboard/app/app/layout.tsx",
+          "apps/dashboard/app/docs/page.tsx",
+          "apps/dashboard/app/forms.tsx",
+          "apps/dashboard/app/globals.css",
+          "apps/dashboard/app/layout.tsx",
+          "apps/dashboard/app/page.tsx",
+          "apps/dashboard/app/signup/page.tsx",
+          "apps/dashboard/lib/api.ts",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/assurance.py",
+          "demos/recover_booking.py",
+          "docs/analysis-capabilities.md",
+          "docs/api-reference.md",
+          "docs/distribution.md",
+          "docs/self-hosting.md",
+          "pyproject.toml",
+          "research/commercial/solo-tests.xml",
+          "research/finalization/audit.xml",
+          "research/finalization/c3-infrastructure/anchor.xml",
+          "research/finalization/c3-infrastructure/c1-qualification.xml",
+          "research/finalization/c3-infrastructure/economics-red.xml",
+          "research/finalization/c3-infrastructure/economics.xml",
+          "research/finalization/c3-infrastructure/final.xml",
+          "research/finalization/c3-infrastructure/integration.xml",
+          "research/finalization/c3-infrastructure/processes.xml",
+          "research/finalization/c3-infrastructure/provider-final.xml",
+          "research/finalization/c3-infrastructure/provider-fixed.xml",
+          "research/finalization/c3-infrastructure/provider-green.xml",
+          "research/finalization/c3-infrastructure/rebuild.xml",
+          "research/finalization/c3-infrastructure/roles.xml",
+          "research/finalization/c3-infrastructure/service-final.xml",
+          "research/finalization/c3-infrastructure/service-green.xml",
+          "research/finalization/c3-infrastructure/service-only.xml",
+          "research/finalization/c3-infrastructure/service-validated.xml",
+          "research/finalization/c3-infrastructure/validated-0009.xml",
+          "research/finalization/c3-infrastructure/validated.xml",
+          "research/finalization/c3/bounds.xml",
+          "research/finalization/c3/certificates.xml",
+          "research/finalization/c3/cross.xml",
+          "research/finalization/c3/focused.xml",
+          "research/finalization/c3/git.xml",
+          "research/finalization/c3/native.xml",
+          "research/finalization/c3/provider.xml",
+          "research/finalization/c3/red.xml",
+          "research/finalization/c3/regression.xml",
+          "research/finalization/c3/scope-red.xml",
+          "research/finalization/c3/scope.xml",
+          "research/finalization/c3/secondary.xml",
+          "research/finalization/c3/stale-red.xml",
+          "research/finalization/consumer.xml",
+          "research/finalization/engines.xml",
+          "research/finalization/final.xml",
+          "research/finalization/full.xml",
+          "research/finalization/local.xml",
+          "research/finalization/oauth.xml",
+          "research/finalization/review.xml",
+          "research/finalization/signed.xml",
+          "research/finalization/sync.xml",
+          "research/finalization/sync2.xml",
+          "research/finalization/validated.xml",
+          "research/finalization/verify.xml",
+          "research/validation/t73-c2/coupling-tests.xml",
+          "research/validation/t73-c2/sql-tests.xml",
+          "research/validation/t73-c2/tests.xml",
+          "schemas/openapi.json",
+          "scripts/distribution.py",
+          "scripts/native_evidence.py",
+          "scripts/source-files.json",
+          "scripts/target_inventory.py",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/tests/test_client.py",
+          "sdk/typescript/src/index.ts",
+          "sdk/typescript/test/client.test.mjs",
+          "tests/api/test_listing.py",
+          "tests/api/test_mcp.py",
+          "tests/api/test_six_profiles.py",
+          "tests/independent/test_schedule_bounds.py",
+          "tests/independent/test_topology.py",
+          "tests/test_platform.py",
+          "tests/test_r15_audit.py",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 49
+      }
+    },
+    "downloads/AIS-C3-RD-deleguee.zip": {
+      "sha256": "c68455d7892e801b0fe5131f52f872c1d4fd416637dbff0339731a900c1e4cb8",
+      "crc": "ok",
+      "files": 3,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 3
+      }
+    },
+    "downloads/AIS-Observabilite-bancs.zip": {
+      "sha256": "807beabac501cd10a3ee1a5748cd2fb9e953c1b3edb62bad420012c10478d412",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-Observabilite-capacites.md": true
+      },
+      "files": 14,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 14
+      }
+    },
+    "downloads/AIS-Observation-passive-bancs.zip": {
+      "sha256": "ea96590364fe600d8fe6e8fdb477f49d6623ae41d1353971ef6f4116deb2f8dd",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-Capacites-observation-passive.md": true
+      },
+      "files": 9,
+      "manifests": {},
+      "nested": {
+        "AIS-Observabilite-bancs.zip": {
+          "sha256": "807beabac501cd10a3ee1a5748cd2fb9e953c1b3edb62bad420012c10478d412",
+          "crc": "ok",
+          "annex_matches": {
+            "AIS-Observabilite-capacites.md": true
+          },
+          "files": 14,
+          "manifests": {},
+          "nested": {},
+          "complete": false,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 14
+          }
+        }
+      },
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 9
+      }
+    },
+    "downloads/AIS-Promptfoo-LangSmith-pilote.zip": {
+      "sha256": "d2b3992c66bb28dae75300038ebad50f89370d9fd35d9ab15a08a7b2df196fe2",
+      "crc": "ok",
+      "files": 10,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 10
+      }
+    },
+    "downloads/AIS-R2-recherche.zip": {
+      "sha256": "e52338e520bd5678e67545433d0735e0b7988cc8fc55e1f152167b5310810c11",
+      "crc": "ok",
+      "files": 3,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "prefix": "research/r2/reference/",
+        "source_snapshot": "7f79903f6147c2db39057d1fbcd856d6edcea489196709bba76e9fb512446253",
+        "same": 3,
+        "changed": [],
+        "unmapped": 0
+      }
+    },
+    "downloads/AIS-R3-recherche.zip": {
+      "sha256": "d4743df9c5f5e9bdf4ac01842509b6974805b37c84aedf6aa740c5052aede38b",
+      "crc": "ok",
+      "files": 3,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 3
+      }
+    },
+    "downloads/AIS-RD-Consolidation.zip": {
+      "sha256": "303ca453cfb46b35e7aaedc6f9f6f8cf6b56fd6bed44a925e950c6f5cacaacd0",
+      "crc": "ok",
+      "files": 4,
+      "manifests": {},
+      "nested": {
+        "AIS-Verify-RD2.zip": {
+          "sha256": "4ed3622144ff888672e0f773586e8155dd633b66e05ac423afc96103ccb8c36c",
+          "crc": "ok",
+          "files": 3,
+          "manifests": {},
+          "nested": {},
+          "complete": false,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 3
+          }
+        }
+      },
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 4
+      }
+    },
+    "downloads/AIS-RD-T59-T62.zip": {
+      "sha256": "a4a64de55f7749833dd7add9f57c49add6e7d731219004e171ace7d9d0c2d64f",
+      "crc": "ok",
+      "files": 6,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 6
+      }
+    },
+    "downloads/AIS-RD-T64.zip": {
+      "sha256": "360ee94fe839c583e36806daf66a4d3dca41a27743fbf3d6271203f5835575db",
+      "crc": "ok",
+      "files": 3,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "prefix": "research/t65/",
+        "source_snapshot": "5bb93e14a944b321fff9b22bf546c50142b50d5405caaaee322e0b7e23db0f8f",
+        "same": 2,
+        "changed": [],
+        "unmapped": 1
+      }
+    },
+    "downloads/AIS-Readiness-bancs.zip": {
+      "sha256": "9ca7ef9206bcafa84ee42b0185c722adc9e7dad33183b522235af0d9c20dc0d0",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-Readiness-recherche.md": true
+      },
+      "files": 11,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 11
+      }
+    },
+    "downloads/AIS-Sessions-bancs.zip": {
+      "sha256": "af2fcc294fb77dfc7188734d948a94ceec2acb86cda1fe280015f79b8417909f",
+      "crc": "ok",
+      "annex_matches": {
+        "AIS-Variabilite-sessions.md": true
+      },
+      "files": 7,
+      "manifests": {},
+      "nested": {
+        "AIS-Observabilite-bancs.zip": {
+          "sha256": "807beabac501cd10a3ee1a5748cd2fb9e953c1b3edb62bad420012c10478d412",
+          "crc": "ok",
+          "annex_matches": {
+            "AIS-Observabilite-capacites.md": true
+          },
+          "files": 14,
+          "manifests": {},
+          "nested": {},
+          "complete": false,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 14
+          }
+        }
+      },
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 7
+      }
+    },
+    "downloads/AIS-V2-RD-MCP.zip": {
+      "sha256": "f00d66c258e3e66895766f12051dd801d40728b8c04339ec643016a287dfe8bc",
+      "crc": "ok",
+      "files": 9,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "prefix": "research/v2/reference/",
+        "source_snapshot": "c0ce7497ab4d13a6cb6fa50b6f4883ae59543d1fd0cfa5a09818556f1b778eaf",
+        "same": 9,
+        "changed": [],
+        "unmapped": 0
+      }
+    },
+    "downloads/AIS-Verify-RD2.zip": {
+      "sha256": "4ed3622144ff888672e0f773586e8155dd633b66e05ac423afc96103ccb8c36c",
+      "crc": "ok",
+      "files": 3,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 3
+      }
+    },
+    "downloads/AIS-bancs-latents-reproductibles.zip": {
+      "sha256": "22045316dfe860cab634ac8bc07f326775c30cb26e451026328c9afe037d133a",
+      "crc": "ok",
+      "files": 10,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 10
+      }
+    },
+    "downloads/AIS-solo-source-20261218.zip": {
+      "sha256": "5d2b5d09a976c937c5921ec312bc10cf74263f43c47ea381de0ebb0deaafe1cc",
+      "crc": "ok",
+      "annex_matches": {
+        "research/r1/reference/ais_rd_reference.py": true,
+        "research/r1/reference/ais_rd_results.json": true,
+        "research/r1/reference/ais_rd_specification.md": true
+      },
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 703,
+      "manifests": {
+        "research/finalization/c3-infrastructure/SHA256SUMS": {
+          "listed": 51,
+          "unlisted": 651,
+          "errors": [
+            [
+              "mismatch",
+              "backend/modules/agent_economics.py"
+            ],
+            [
+              "mismatch",
+              "backend/modules/runtime.py"
+            ],
+            [
+              "mismatch",
+              "integrations/verify/cooperative.py"
+            ]
+          ]
+        },
+        "research/finalization/c3/SHA256SUMS": {
+          "listed": 72,
+          "unlisted": 630,
+          "errors": [
+            [
+              "mismatch",
+              "research/finalization/CAPABILITY-MATRIX.json"
+            ],
+            [
+              "mismatch",
+              "research/validation/t72-c3/provider.py"
+            ],
+            [
+              "mismatch",
+              "tests/api/test_t72_provider.py"
+            ]
+          ]
+        },
+        "research/t65/SHA256SUMS": {
+          "listed": 10,
+          "unlisted": 693,
+          "errors": [
+            [
+              "missing",
+              "research/t65/AIS-T65-native.zip"
+            ]
+          ]
+        },
+        "research/validation/t73-c2/SHA256SUMS": {
+          "listed": 15,
+          "unlisted": 687,
+          "errors": []
+        }
+      },
+      "nested": {
+        "research/commercial/exp2/recovered-inputs.zip": {
+          "sha256": "049c3eebfa95a847a63d2beb55bf647035a173ed73a2b8a4c46b857b53b7e313",
+          "crc": "ok",
+          "files": 82,
+          "manifests": {},
+          "nested": {},
+          "complete": false,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 82
+          }
+        }
+      },
+      "complete": false,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "4e3af04b760f2a278edb281ae3cc23d11670a0f126a75e809deff2c13628b492",
+        "same": 639,
+        "changed": [
+          "AIS-HANDOFF.md",
+          "Dockerfile",
+          "README.md",
+          "apps/dashboard/app/actions.ts",
+          "apps/dashboard/app/app/billing/page.tsx",
+          "apps/dashboard/app/app/keys/page.tsx",
+          "apps/dashboard/app/app/layout.tsx",
+          "apps/dashboard/app/docs/page.tsx",
+          "apps/dashboard/app/forms.tsx",
+          "apps/dashboard/app/globals.css",
+          "apps/dashboard/app/layout.tsx",
+          "apps/dashboard/app/page.tsx",
+          "apps/dashboard/app/signup/page.tsx",
+          "apps/dashboard/lib/api.ts",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/engines/audit.py",
+          "backend/engines/independence.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/analysis.py",
+          "backend/modules/assurance.py",
+          "coord/codex1.md",
+          "coord/codex2.md",
+          "coord/status.md",
+          "coord/tasks.md",
+          "demos/README.md",
+          "demos/loopback.py",
+          "docker-compose.yml",
+          "docs/README.md",
+          "docs/analysis-capabilities.md",
+          "docs/api-reference.md",
+          "docs/certification.md",
+          "docs/distribution.md",
+          "docs/mcp.md",
+          "docs/self-hosting.md",
+          "pyproject.toml",
+          "research/commercial/exp2/measure.py",
+          "research/validation/t72-c3/provider.py",
+          "schemas/openapi.json",
+          "scripts/distribution.py",
+          "scripts/native_evidence.py",
+          "scripts/source-files.json",
+          "scripts/target_inventory.py",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/pyproject.toml",
+          "sdk/python/tests/test_client.py",
+          "sdk/typescript/src/index.ts",
+          "sdk/typescript/test/client.test.mjs",
+          "tests/api/test_listing.py",
+          "tests/api/test_mcp.py",
+          "tests/api/test_six_profiles.py",
+          "tests/api/test_t72_provider.py",
+          "tests/independent/test_cover.py",
+          "tests/independent/test_schedule_bounds.py",
+          "tests/independent/test_topology.py",
+          "tests/test_platform.py",
+          "tests/test_r15_audit.py",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 0
+      }
+    },
+    "downloads/AIS-solo-validation-20261218.zip": {
+      "sha256": "bad8234e763192095a057263cf2b66ec812904ee1e22d28869d46507a4dc7e34",
+      "crc": "ok",
+      "annex_matches": {
+        "research/r1/reference/ais_rd_reference.py": true,
+        "research/r1/reference/ais_rd_results.json": true,
+        "research/r1/reference/ais_rd_specification.md": true
+      },
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 725,
+      "manifests": {
+        "dist/t73-candidate-final/SHA256SUMS": {
+          "listed": 2,
+          "unlisted": 722,
+          "errors": []
+        },
+        "research/finalization/c3-infrastructure/SHA256SUMS": {
+          "listed": 51,
+          "unlisted": 673,
+          "errors": [
+            [
+              "mismatch",
+              "backend/modules/agent_economics.py"
+            ],
+            [
+              "mismatch",
+              "backend/modules/runtime.py"
+            ],
+            [
+              "mismatch",
+              "integrations/verify/cooperative.py"
+            ]
+          ]
+        },
+        "research/finalization/c3/SHA256SUMS": {
+          "listed": 72,
+          "unlisted": 652,
+          "errors": [
+            [
+              "mismatch",
+              "research/finalization/CAPABILITY-MATRIX.json"
+            ],
+            [
+              "mismatch",
+              "research/validation/t72-c3/provider.py"
+            ],
+            [
+              "mismatch",
+              "tests/api/test_t72_provider.py"
+            ]
+          ]
+        },
+        "research/t65/SHA256SUMS": {
+          "listed": 10,
+          "unlisted": 715,
+          "errors": [
+            [
+              "missing",
+              "research/t65/AIS-T65-native.zip"
+            ]
+          ]
+        },
+        "research/validation/t73-c2/SHA256SUMS": {
+          "listed": 15,
+          "unlisted": 709,
+          "errors": []
+        }
+      },
+      "nested": {
+        "dist/t73-candidate-final/ais-v6-client.zip": {
+          "sha256": "5e72f97a756de39274db8d2154d4420e2852a2382348ace8f6f057bee52ba3c8",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 52,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 51,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "b1e8bf74408d0e9ad2a244c4e9d5870250453cd43daed9a3b134d7915f754ca4",
+            "same": 38,
+            "changed": [
+              "docs/agent-team.md",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "sdk/python/ais_client/__init__.py",
+              "sdk/python/ais_client/mcp.py",
+              "sdk/python/pyproject.toml",
+              "sdk/typescript/src/index.ts",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 2
+          }
+        },
+        "dist/t73-candidate-final/ais-v6-server.zip": {
+          "sha256": "55e95e43ddd466d0666152215bcc3778b006583247a4a98297e2be6d3517d33e",
+          "crc": "ok",
+          "openapi": {
+            "schemas/openapi.json": {
+              "shared": 117,
+              "absent_today": [],
+              "changed_inline": [
+                "GET /v1/jobs",
+                "GET /v1/orgs/{org}/billing/preview",
+                "GET /v1/orgs/{org}/usage"
+              ]
+            }
+          },
+          "files": 94,
+          "manifests": {
+            "SHA256SUMS": {
+              "listed": 93,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "prefix": "",
+            "source_snapshot": "3aceed4d5366a42c43aedcf4de379ee801cd237831989bc9d533ad5e8617b4f9",
+            "same": 74,
+            "changed": [
+              "Dockerfile",
+              "backend/accounts.py",
+              "backend/admin.py",
+              "backend/billing.py",
+              "backend/engines/audit.py",
+              "backend/engines/independence.py",
+              "backend/engines/topology.py",
+              "backend/main.py",
+              "backend/missions.py",
+              "backend/modules/analysis.py",
+              "backend/modules/assurance.py",
+              "docker-compose.yml",
+              "docs/analysis-capabilities.md",
+              "docs/distribution.md",
+              "pyproject.toml",
+              "schemas/openapi.json",
+              "third-party-licenses/NOTICES.txt",
+              "third-party-licenses/sbom.cdx.json",
+              "uv.lock"
+            ],
+            "unmapped": 1
+          }
+        },
+        "research/commercial/exp2/recovered-inputs.zip": {
+          "sha256": "049c3eebfa95a847a63d2beb55bf647035a173ed73a2b8a4c46b857b53b7e313",
+          "crc": "ok",
+          "files": 82,
+          "manifests": {},
+          "nested": {},
+          "complete": false,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 82
+          }
+        }
+      },
+      "complete": false,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "4583205d23daad786bbb91850de9496797d4d73c72e00797d189794db5628586",
+        "same": 657,
+        "changed": [
+          "AIS-HANDOFF.md",
+          "Dockerfile",
+          "README.md",
+          "apps/dashboard/app/actions.ts",
+          "apps/dashboard/app/app/billing/page.tsx",
+          "apps/dashboard/app/app/keys/page.tsx",
+          "apps/dashboard/app/app/layout.tsx",
+          "apps/dashboard/app/docs/page.tsx",
+          "apps/dashboard/app/forms.tsx",
+          "apps/dashboard/app/globals.css",
+          "apps/dashboard/app/layout.tsx",
+          "apps/dashboard/app/page.tsx",
+          "apps/dashboard/app/signup/page.tsx",
+          "apps/dashboard/lib/api.ts",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/engines/audit.py",
+          "backend/engines/independence.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/analysis.py",
+          "backend/modules/assurance.py",
+          "coord/codex1.md",
+          "coord/codex2.md",
+          "coord/status.md",
+          "coord/tasks.md",
+          "demos/README.md",
+          "demos/loopback.py",
+          "docker-compose.yml",
+          "docs/README.md",
+          "docs/analysis-capabilities.md",
+          "docs/api-reference.md",
+          "docs/certification.md",
+          "docs/distribution.md",
+          "docs/mcp.md",
+          "docs/self-hosting.md",
+          "pyproject.toml",
+          "research/validation/t72-c3/provider.py",
+          "schemas/openapi.json",
+          "scripts/distribution.py",
+          "scripts/native_evidence.py",
+          "scripts/source-files.json",
+          "scripts/target_inventory.py",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/pyproject.toml",
+          "sdk/python/tests/test_client.py",
+          "sdk/typescript/src/index.ts",
+          "sdk/typescript/test/client.test.mjs",
+          "tests/api/test_listing.py",
+          "tests/api/test_mcp.py",
+          "tests/api/test_six_profiles.py",
+          "tests/api/test_t72_provider.py",
+          "tests/independent/test_cover.py",
+          "tests/independent/test_schedule_bounds.py",
+          "tests/independent/test_topology.py",
+          "tests/test_platform.py",
+          "tests/test_r15_audit.py",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 5
+      }
+    },
+    "downloads/AIS-solo-validation-delta-20261218.zip": {
+      "sha256": "2db4ea8ebda8cee681f58c5145f6c57cd03d56399de52d4ba8fbc18dcd2f8f4f",
+      "crc": "ok",
+      "files": 5,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "a36a0a80e0d6d87cf9795426a29f8a5032e25582ed4373af36c001f762313649",
+        "same": 3,
+        "changed": [
+          "AIS-HANDOFF.md"
+        ],
+        "unmapped": 1
+      }
+    },
+    "downloads/AIS_6_Astra_Ultra_17dec.zip": {
+      "sha256": "0ca360b64d476284b0b49e776511057f896309a4849f881d78fe49106ee83484",
+      "crc": "ok",
+      "annex_matches": {
+        "RELAIS_CODEX_AIS_ULTRA.md": true
+      },
+      "files": 62,
+      "manifests": {
+        "MANIFESTE_SHA256.txt": {
+          "listed": 61,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 62
+      }
+    },
+    "downloads/BILAN_RECHERCHE_V3_ASTRA.zip": {
+      "sha256": "d01bdef5674183822053bbb5e8394b453063ddffe9a76acb127c251a444c3ee6",
+      "crc": "ok",
+      "annex_matches": {
+        "BILAN_RECHERCHE_V3_ASTRA.md": true,
+        "BILAN_RECHERCHE_V4_ASTRA.md": true,
+        "BILAN_RECHERCHE_V5_ASTRA.md": true,
+        "NOTE-V6-PROVISOIRE.md": true,
+        "RELAIS_CODEX_AIS_ULTRA.md": true,
+        "RESULTATS_A_LIRE.md": true,
+        "BILAN_DEMO.md": true,
+        "BILAN_FONDAMENTAL.md": true,
+        "BILAN_INTEGRATION_ASTRA.md": true,
+        "BILAN_INDUSTRIALISATION_ASTRA.md": true,
+        "BILAN_MASTER_HANDOFF_ASTRA.md": true
+      },
+      "files": 22,
+      "manifests": {},
+      "nested": {
+        "AIS-ASTRA-DEMO.zip": {
+          "sha256": "5df0f31af7829a6e8ed4d392925caae8b7700cc9c5f234a54b38573f334fe130",
+          "crc": "ok",
+          "annex_matches": {
+            "AIS-ASTRA-DEMO/BILAN_DEMO.md": true
+          },
+          "openapi": {
+            "AIS-ASTRA-DEMO/07-CONTRATS/openapi.json": {
+              "shared": 0,
+              "absent_today": [
+                "GET /research/status/{object_id}/{operation_id}"
+              ],
+              "changed_inline": []
+            }
+          },
+          "files": 61,
+          "manifests": {
+            "AIS-ASTRA-DEMO/01-VERIFY/HANDOFF-PROVENANCE.sha256": {
+              "listed": 3,
+              "unlisted": 57,
+              "errors": []
+            },
+            "AIS-ASTRA-DEMO/06-INDEPENDENCE/HANDOFF-PROVENANCE.sha256": {
+              "listed": 3,
+              "unlisted": 57,
+              "errors": []
+            },
+            "AIS-ASTRA-DEMO/MANIFEST.sha256": {
+              "listed": 60,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 61
+          }
+        },
+        "AIS-ASTRA-FUNDAMENTAL.zip": {
+          "sha256": "70f5338a3cbd0b42ed0fc2777bae46c75b3e83f2f2d0a684fb3360eb84400f56",
+          "crc": "ok",
+          "annex_matches": {
+            "AIS-ASTRA-FUNDAMENTAL/BILAN_FONDAMENTAL.md": true
+          },
+          "files": 44,
+          "manifests": {
+            "AIS-ASTRA-FUNDAMENTAL/MANIFEST.sha256": {
+              "listed": 43,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 44
+          }
+        },
+        "AIS-ASTRA-HANDOFF.zip": {
+          "sha256": "779ef64d63701d9a7e367d40a02c020c2734cb06f232a7b2f13442135b32e4c4",
+          "crc": "ok",
+          "annex_matches": {
+            "AIS-ASTRA-HANDOFF/RESULTATS_A_LIRE.md": true
+          },
+          "openapi": {
+            "AIS-ASTRA-HANDOFF/07-API-MCP-SDK/openapi.json": {
+              "shared": 0,
+              "absent_today": [
+                "GET /research/status/{object_id}/{operation_id}"
+              ],
+              "changed_inline": []
+            }
+          },
+          "files": 84,
+          "manifests": {
+            "AIS-ASTRA-HANDOFF/MANIFEST.sha256": {
+              "listed": 83,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 84
+          }
+        },
+        "AIS-ASTRA-INDUSTRIALIZATION.zip": {
+          "sha256": "54d5cf3d35f2116a31ef2c74e46f395b307c2f717160236b737062e593b967dd",
+          "crc": "ok",
+          "annex_matches": {
+            "BILAN_INDUSTRIALISATION_ASTRA.md": true
+          },
+          "files": 63,
+          "manifests": {
+            "03-EVALUATION/qualification_ref/SHA256SUMS": {
+              "listed": 3,
+              "unlisted": 59,
+              "errors": []
+            },
+            "MANIFEST.sha256": {
+              "listed": 62,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 63
+          }
+        },
+        "AIS-ASTRA-INTEGRATION.zip": {
+          "sha256": "c75960eedf7de16d412fa6914c9f1ee19a59c96ee75c7603732a8ed9fecc6f04",
+          "crc": "ok",
+          "annex_matches": {
+            "BILAN_INTEGRATION_ASTRA.md": true
+          },
+          "openapi": {
+            "01-DELEGATION/openapi.preview.json": {
+              "shared": 0,
+              "absent_today": [
+                "POST /v1/delegation/dry-run"
+              ],
+              "changed_inline": []
+            }
+          },
+          "files": 61,
+          "manifests": {
+            "01-DELEGATION/VERIFY-PROVENANCE.sha256": {
+              "listed": 1,
+              "unlisted": 59,
+              "errors": []
+            },
+            "MANIFEST.sha256": {
+              "listed": 60,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 61
+          }
+        },
+        "AIS-ASTRA-MASTER-HANDOFF.zip": {
+          "sha256": "71083b5c36c2cf57c0ea6fe3e440092464c8c94435f3d0653ff655b34f1a358e",
+          "crc": "ok",
+          "annex_matches": {
+            "BILAN_MASTER_HANDOFF_ASTRA.md": true
+          },
+          "files": 61,
+          "manifests": {
+            "MANIFEST.sha256": {
+              "listed": 60,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 61
+          }
+        },
+        "AIS-ASTRA-RESEARCH-V3.zip": {
+          "sha256": "52a0e37ac6b3051a1685016e53990e215e6b50a4194f29cf56da8fd6163f43cd",
+          "crc": "ok",
+          "annex_matches": {
+            "BILAN_RECHERCHE_V3_ASTRA.md": true
+          },
+          "openapi": {
+            "01-MISSION/openapi.preview.json": {
+              "shared": 0,
+              "absent_today": [
+                "GET /v3/missions/{mission_ref}/contract-status"
+              ],
+              "changed_inline": []
+            }
+          },
+          "files": 52,
+          "manifests": {
+            "MANIFEST.sha256": {
+              "listed": 51,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 52
+          }
+        },
+        "AIS-ASTRA-RESEARCH-V4.zip": {
+          "sha256": "b6e608f2ecbc0035a62a3fe53e6d34a88f0a19579f6d1215a7cf885f30ee2bb6",
+          "crc": "ok",
+          "annex_matches": {
+            "BILAN_RECHERCHE_V4_ASTRA.md": true
+          },
+          "openapi": {
+            "01-VOI/openapi.preview.json": {
+              "shared": 0,
+              "absent_today": [
+                "GET /research/v4/voi/{run_ref}"
+              ],
+              "changed_inline": []
+            }
+          },
+          "files": 70,
+          "manifests": {
+            "MANIFEST.sha256": {
+              "listed": 69,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 70
+          }
+        },
+        "AIS-ASTRA-RESEARCH-V5.zip": {
+          "sha256": "cdb671fbed2ba2322984ca7177a9900abb2473a49200a17047b0c2c3059929c5",
+          "crc": "ok",
+          "annex_matches": {
+            "BILAN_RECHERCHE_V5_ASTRA.md": true
+          },
+          "openapi": {
+            "01-VERIFY-INFRA/openapi.preview.json": {
+              "shared": 0,
+              "absent_today": [
+                "GET /research/v5/observations/{source}/{reference}"
+              ],
+              "changed_inline": []
+            }
+          },
+          "files": 87,
+          "manifests": {
+            "MANIFEST.sha256": {
+              "listed": 86,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 87
+          }
+        },
+        "AIS-ASTRA-RESEARCH-V6-PROVISOIRE.zip": {
+          "sha256": "a52ff04136b52e765db9e35c207ff66adeb04a5fd34d108f86df6d232fcba06f",
+          "crc": "ok",
+          "annex_matches": {
+            "NOTE-V6-PROVISOIRE.md": true
+          },
+          "files": 5,
+          "manifests": {
+            "MANIFEST.sha256": {
+              "listed": 4,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 5
+          }
+        },
+        "AIS_6_Astra_Ultra_17dec.zip": {
+          "sha256": "0ca360b64d476284b0b49e776511057f896309a4849f881d78fe49106ee83484",
+          "crc": "ok",
+          "annex_matches": {
+            "RELAIS_CODEX_AIS_ULTRA.md": true
+          },
+          "files": 62,
+          "manifests": {
+            "MANIFESTE_SHA256.txt": {
+              "listed": 61,
+              "unlisted": 0,
+              "errors": []
+            }
+          },
+          "nested": {},
+          "complete": true,
+          "sources": {
+            "same": 0,
+            "changed": [],
+            "unmapped": 62
+          }
+        }
+      },
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 22
+      }
+    },
+    "downloads/ais_rd_dossier.zip": {
+      "sha256": "4183be182cf7d4815d91d6141c3df2097d86b009a24f6a0f201253fc9946344f",
+      "crc": "ok",
+      "annex_matches": {
+        "ais_rd_specification.md": true,
+        "ais_rd_reference.py": true,
+        "ais_rd_results.json": true
+      },
+      "files": 3,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "prefix": "research/r1/reference/",
+        "source_snapshot": "ee092769de7d2d4a227195eb62d727b89f9963024441652d366e3ccbb89e1af6",
+        "same": 3,
+        "changed": [],
+        "unmapped": 0
+      }
+    },
+    "research/commercial/exp2/recovered-inputs.zip": {
+      "sha256": "049c3eebfa95a847a63d2beb55bf647035a173ed73a2b8a4c46b857b53b7e313",
+      "crc": "ok",
+      "files": 82,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 82
+      }
+    },
+    "research/finalization/base.notices.zip": {
+      "sha256": "831ab363acbaff87d1eca021d1d7797e306ef7f15c60410a1824db2240d44804",
+      "crc": "ok",
+      "files": 112,
+      "manifests": {
+        "<hash-names>": {
+          "listed": 112,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 112
+      }
+    },
+    "research/finalization/dist/ais-v6-client.zip": {
+      "sha256": "a40cfa9b10b729df43c24efa22c90c4053b8ac494546c0c4979652adc67781a5",
+      "crc": "ok",
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 51,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 50,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "a900cdc7866425537abbae35da5d1450f611e8c7861cde050e8683f2e0158bf5",
+        "same": 33,
+        "changed": [
+          "docs/agent-team.md",
+          "docs/analysis-capabilities.md",
+          "docs/distribution.md",
+          "docs/finalization.md",
+          "integrations/agent_team/team.py",
+          "integrations/remote.py",
+          "integrations/transfer/evidence.py",
+          "pyproject.toml",
+          "schemas/openapi.json",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/pyproject.toml",
+          "sdk/typescript/src/index.ts",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 2
+      }
+    },
+    "research/finalization/dist/ais-v6-server.zip": {
+      "sha256": "9a9fd682d86ad0e5d67bcc85028b4e7de32cb38a8a5b66fd85fe57230b8776ca",
+      "crc": "ok",
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 88,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 87,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "ef3c3e5d291875e265f9df85c94f1d908812f2f5cef1b03d2ab8d826bcc0e9da",
+        "same": 62,
+        "changed": [
+          ".dockerignore",
+          "Dockerfile",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/core.py",
+          "backend/engines/audit.py",
+          "backend/engines/independence.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/agent_economics.py",
+          "backend/modules/analysis.py",
+          "backend/modules/assurance.py",
+          "backend/modules/runtime.py",
+          "backend/sampling.py",
+          "docker-compose.yml",
+          "docs/analysis-capabilities.md",
+          "docs/distribution.md",
+          "docs/finalization.md",
+          "pyproject.toml",
+          "schemas/openapi.json",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 1
+      }
+    },
+    "research/finalization/local/ais-v6-client.zip": {
+      "sha256": "0970a940263059e97f1ba0f9ddd55c005aa19897fe7d707a779ae7b399d4067d",
+      "crc": "ok",
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 51,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 50,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "a900cdc7866425537abbae35da5d1450f611e8c7861cde050e8683f2e0158bf5",
+        "same": 35,
+        "changed": [
+          "docs/agent-team.md",
+          "docs/analysis-capabilities.md",
+          "docs/distribution.md",
+          "integrations/agent_team/team.py",
+          "integrations/remote.py",
+          "pyproject.toml",
+          "schemas/openapi.json",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/pyproject.toml",
+          "sdk/typescript/src/index.ts",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 2
+      }
+    },
+    "research/finalization/local/ais-v6-server.zip": {
+      "sha256": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+      "crc": "ok",
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 88,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 87,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "ef3c3e5d291875e265f9df85c94f1d908812f2f5cef1b03d2ab8d826bcc0e9da",
+        "same": 63,
+        "changed": [
+          ".dockerignore",
+          "Dockerfile",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/core.py",
+          "backend/engines/audit.py",
+          "backend/engines/independence.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/agent_economics.py",
+          "backend/modules/analysis.py",
+          "backend/modules/assurance.py",
+          "backend/modules/runtime.py",
+          "backend/sampling.py",
+          "docker-compose.yml",
+          "docs/analysis-capabilities.md",
+          "docs/distribution.md",
+          "pyproject.toml",
+          "schemas/openapi.json",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 1
+      }
+    },
+    "research/finalization/review/ais-v6-client.zip": {
+      "sha256": "16c95a73479e4fbba5f0871d307127b2cebb2da91c45978b702aa3e5ccd86fad",
+      "crc": "ok",
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 51,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 50,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "a900cdc7866425537abbae35da5d1450f611e8c7861cde050e8683f2e0158bf5",
+        "same": 34,
+        "changed": [
+          "docs/agent-team.md",
+          "docs/analysis-capabilities.md",
+          "docs/distribution.md",
+          "integrations/agent_team/team.py",
+          "integrations/remote.py",
+          "integrations/transfer/evidence.py",
+          "pyproject.toml",
+          "schemas/openapi.json",
+          "sdk/python/ais_client/__init__.py",
+          "sdk/python/ais_client/mcp.py",
+          "sdk/python/pyproject.toml",
+          "sdk/typescript/src/index.ts",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 2
+      }
+    },
+    "research/finalization/review/ais-v6-server.zip": {
+      "sha256": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+      "crc": "ok",
+      "openapi": {
+        "schemas/openapi.json": {
+          "shared": 117,
+          "absent_today": [],
+          "changed_inline": [
+            "GET /v1/jobs",
+            "GET /v1/orgs/{org}/billing/preview",
+            "GET /v1/orgs/{org}/usage"
+          ]
+        }
+      },
+      "files": 88,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 87,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "prefix": "",
+        "source_snapshot": "ef3c3e5d291875e265f9df85c94f1d908812f2f5cef1b03d2ab8d826bcc0e9da",
+        "same": 63,
+        "changed": [
+          ".dockerignore",
+          "Dockerfile",
+          "backend/accounts.py",
+          "backend/admin.py",
+          "backend/billing.py",
+          "backend/core.py",
+          "backend/engines/audit.py",
+          "backend/engines/independence.py",
+          "backend/engines/topology.py",
+          "backend/main.py",
+          "backend/missions.py",
+          "backend/modules/agent_economics.py",
+          "backend/modules/analysis.py",
+          "backend/modules/assurance.py",
+          "backend/modules/runtime.py",
+          "backend/sampling.py",
+          "docker-compose.yml",
+          "docs/analysis-capabilities.md",
+          "docs/distribution.md",
+          "pyproject.toml",
+          "schemas/openapi.json",
+          "third-party-licenses/NOTICES.txt",
+          "third-party-licenses/sbom.cdx.json",
+          "uv.lock"
+        ],
+        "unmapped": 1
+      }
+    },
+    "research/finalization/review/base.notices.zip": {
+      "sha256": "0fcc681abdac214ccb1ed353ed142fcd675680d2f956d71dbde5f9769edf89db",
+      "crc": "ok",
+      "files": 112,
+      "manifests": {
+        "<hash-names>": {
+          "listed": 112,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 112
+      }
+    },
+    "research/finalization/review/topology.notices.zip": {
+      "sha256": "b7102b2ee9bb511959af5a50981d8ca8d5198162c2b4bf10fc912ac548def943",
+      "crc": "ok",
+      "files": 153,
+      "manifests": {
+        "<hash-names>": {
+          "listed": 153,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 153
+      }
+    },
+    "research/finalization/t68-notices.zip": {
+      "sha256": "1bce0d3fbd03daf44609f986b17e16f8172d4d3db1feb272582ad5eaac1fb736",
+      "crc": "ok",
+      "files": 39,
+      "manifests": {
+        "SHA256SUMS": {
+          "listed": 38,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 39
+      }
+    },
+    "research/finalization/topology.notices.zip": {
+      "sha256": "2fd7d4469e7d71abc177e892df9143dd44b3f1aec0d8da1a229d937314ee3ee3",
+      "crc": "ok",
+      "files": 153,
+      "manifests": {
+        "<hash-names>": {
+          "listed": 153,
+          "unlisted": 0,
+          "errors": []
+        }
+      },
+      "nested": {},
+      "complete": true,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 153
+      }
+    },
+    "research/t65/AIS-T65-native.zip": {
+      "sha256": "beeebff89c702dd309f1e432d221adb7683d692424620bd1962eb728be26f80c",
+      "crc": "ok",
+      "files": 4,
+      "manifests": {},
+      "nested": {},
+      "complete": false,
+      "sources": {
+        "same": 0,
+        "changed": [],
+        "unmapped": 4
+      }
+    }
+  },
+  "annexes": {
+    "downloads/AIS-Capacites-observation-passive.md": "e4ff820509ed78a4a37a262eb49154a464a679f8564788b7aa31e873e35f29eb",
+    "downloads/AIS-Horizon-Web-des-agents.md": "232b99efa63f720d104c3bd1b5c13411524364a3d239c8d0fbda755bbf970ffa",
+    "downloads/AIS-Observabilite-capacites.md": "e05a19afe9e3ad0d72b58f8a9ec7e2edcb141a10df0d1d99c0c434874ff46ee6",
+    "downloads/AIS-Readiness-recherche.md": "c7e9f6301e5eaba06007c1bd9880bf4294da5b2b4431d2d95d9767f294145efa",
+    "downloads/AIS-T72-PLAN-DE-FINALISATION.md": "689c2516aa61e43e397be3440b662c76372d6685b31ef902c636fcb275c47c5a",
+    "downloads/AIS-V6-contre-expertise.md": "e018f4678b4f045148d24a90a7d26445099f3b48f8bf24383fa2661acb0a6187",
+    "downloads/AIS-Variabilite-sessions.md": "e4ad47ba03b2b835f10de017c53ff1204f1ad11e55898939951aaee0e26695dc",
+    "downloads/AIS-Web-conclusions-corrigibles.md": "925eb4bb3207f750c9b5a845f69cc4d37dbd1eb3cc731d39a2c32ef047249f22",
+    "downloads/BILAN_DEMO.md": "0899d51269e987597d0dd427f54b4c51dff774ada19256d66540e53ef86e6f18",
+    "downloads/BILAN_FONDAMENTAL.md": "15ca78280d4bc81f5fbe3606bd9dd6a37b143ed6c8522f32addde9c584826fdd",
+    "downloads/BILAN_INDUSTRIALISATION_ASTRA.md": "c587a89a06d2d866481c58086d46f9ec8f4e8cf97b03949ff2653fd72868b163",
+    "downloads/BILAN_INTEGRATION_ASTRA.md": "7c3f039b4fd895bdd6fb80ef9de28330ccb6e442665253b8a11ea5bcb6b3d9f7",
+    "downloads/BILAN_MASTER_HANDOFF_ASTRA.md": "96f8ebc051e9b76207afa2eaad104fb4db9acbc91477e66532f8066020d213c5",
+    "downloads/BILAN_RECHERCHE_V3_ASTRA.md": "a0273a757e7219e6c2b8c97d4a5cdab201ffb1efc2365605f83bd06445652f18",
+    "downloads/BILAN_RECHERCHE_V4_ASTRA.md": "a49deb594107c27f3394a8eabe1279dc2da702ce0f00cfe4da8e65fbdfd7c6a1",
+    "downloads/BILAN_RECHERCHE_V5_ASTRA.md": "24cf85150f21ec0721dd1f0934374c51086f228799c628a0c3a6ee6e3dde4654",
+    "downloads/NOTE-V6-PROVISOIRE.md": "fdcd19432ff0ac6c27c1dadf9b74b6c40117776a8a4b31d2c63421a24177895f",
+    "downloads/RELAIS_CODEX_AIS_ULTRA.md": "e884945715c96ce76b0ed835a278ea15d1fe6c5882525066e1c563597d75d7d6",
+    "downloads/RESULTATS_A_LIRE.md": "220ea840dc9f39891fb31ae72d568bc4acaed0943ad5e947673e39389a954c4d",
+    "downloads/ais-rejeu-conclusions.py": "c514d9712bae38360cc88b491454cc6540fab3a4f58fa8dcf5b42429ba864e3d",
+    "downloads/ais_rd_reference.py": "d62dc9177b34918f1d068b149705ad38d8e51133e4f0b91fbc30314f1cfff166",
+    "downloads/ais_rd_results.json": "332ab3fcc7d64dda7c4bc5fa7e28e181ff53bcc5cc162333522277caf516d923",
+    "downloads/ais_rd_specification.md": "331f56dd2c8170212ee13e22d5f3e29e2f58c4c279ead702a97584c6a658c492",
+    "downloads/ais_v6_checks.py": "de4b2f424c05ba1cad0bec0c55793b1238e093b2fd8e6f41070a46bb1847e3c8"
+  }
+}

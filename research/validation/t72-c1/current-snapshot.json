@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-16T17:44:34.138611+00:00",
+  "note": "OAuth changes already applied; remaining files pre-change baseline",
+  "sha256": {
+    "backend/main.py": "ec560cd20ee2f72a4840dc00a806cff830fd86e2cf03b59df68ea04376974d6a",
+    "integrations/remote.py": "6bf9b04680e827c785f20e87f23e51e14e3ef95ee6decbc8035bd4b7160cf09b",
+    "tests/api/test_oauth_tenants.py": "6f3e3a83d20be844356d9423aa193279d060e94df319af14865b750988ef3068",
+    "backend/billing.py": "0a7d72fabc0108eb894412601d898329da8108776f9b4eb0625860b190b9cc78",
+    "backend/core.py": "cc1bdec1433f8dafb7e3a0dec55208456f5b47417d20333f3bc877a83bcabef1",
+    "backend/modules/runtime.py": "f56b49e063a2f7351ea32a931ccc78d4a2361b5f6703b481ec8ae61a2f5c466e",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac"
+  }
+}

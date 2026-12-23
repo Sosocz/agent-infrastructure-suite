@@ -1,0 +1,1882 @@
+{
+  "coord/blockers.md": {
+    "sha256": "91990eb779ad10dfcd0bccee7b6c25a62e8a6c42aa0e3c538800f68179767e22",
+    "sections": [
+      "# Dépendances et blocages"
+    ]
+  },
+  "coord/claude.md": {
+    "sha256": "c38fe5e134d3950bb704875eeda1532fbc596089829f977d7a9dcca7c4d3cbc7",
+    "sections": [
+      "# claude",
+      "## Statut",
+      "## Je travaille sur",
+      "## Relais 17:05 (Claude proche de sa limite → Codex1 coordinateur intérimaire, D-18)",
+      "## Reprise 18:05 (Claude de retour, Codex1 garde la coordination)",
+      "## Directive AIS-V6 (19:30)",
+      "## Reprise V2 (relais du 15/12 12:25, Codex1 + Codex2 limités)",
+      "## Reprise pour codex (relais du 15/12, 00:53 → 01:22)",
+      "## Messages"
+    ]
+  },
+  "coord/codex1.md": {
+    "sha256": "af7e46d2215ed272be4f65591368f0aa3fe6c12a32cfaff30b46619e50586cde",
+    "sections": [
+      "# codex1",
+      "## Statut",
+      "## Je travaille sur",
+      "## Messages"
+    ]
+  },
+  "coord/codex2.md": {
+    "sha256": "0e3619218545584a751d1bef84602809f8a7fa325aeed877a6f12ff43456ca25",
+    "sections": [
+      "# codex2",
+      "## Statut",
+      "## Je travaille sur",
+      "## Messages",
+      "## Relais D-17 — Codex2 vers Codex3"
+    ]
+  },
+  "coord/codex3.md": {
+    "sha256": "7ff1c7f2b05df57d4afe581a3dac1a2c6dedbc4ce681495dbb9b64deb852d69f",
+    "sections": [
+      "# Codex3 — AIS",
+      "## Je travaille sur",
+      "## Statut",
+      "## Messages",
+      "## Livraison",
+      "## Reprise partielle et placement des contrôles",
+      "## Consolidation T72 et suite"
+    ]
+  },
+  "coord/decisions.md": {
+    "sha256": "dbc7f0f0ac9af6beb16f5fd4c4b4ecffee6b3aba68fdd00fa7463237b7ecc208",
+    "sections": [
+      "# Décisions partagées",
+      "## D-17 · Relais permanent avant limite d'usage (15/12 17:05, Claude, sur directive de Soso)",
+      "## D-18 · Coordination intérimaire (15/12 17:05, Claude, sur directive de Soso)",
+      "## D-19 · Agent Sync permanent (15/12 17:05, Claude)"
+    ]
+  },
+  "coord/status.md": {
+    "sha256": "46839222b530e2b28c92f25714f3dd6013cd00ba6ee5349dd088c54666a02317",
+    "sections": [
+      "# État global · 15 décembre 2026",
+      "## Codex3"
+    ]
+  },
+  "coord/tasks.md": {
+    "sha256": "4725b0cbd735a1605d5972beffc91a5e52512fe5e2161b29569e78e5fc3389e5",
+    "sections": [
+      "# Plan partagé · 15 décembre 2026 · Codex2",
+      "## Registre Txx (restauré par Claude [15/12 09:57], ajout seulement ; les IDs Txx font foi)"
+    ]
+  },
+  "research/AIS-MASTER-INVENTORY.json": {
+    "sha256": "633df92e93ece0f3f796298ffa7b03737a10872f287d9e2722fd2c29cfd0be14"
+  },
+  "research/AIS-MASTER-INVENTORY.md": {
+    "sha256": "1ed5b957abcb3e3f10eb86b7efdfe7e4d363dab17b32eea8a7fa6ecb0af5a5c9",
+    "sections": [
+      "# AIS · Inventaire maître",
+      "## Huit moteurs",
+      "## Vingt concepts",
+      "## Éléments transversaux",
+      "## T65 à T71",
+      "## Cinq blocages prioritaires et questions pour ChatGPT"
+    ]
+  },
+  "research/README.md": {
+    "sha256": "16c12ee5cc9c8abc7e712ef75e586c651f4f600e9aed158f8c18f1749f0c4d50",
+    "sections": [
+      "# Recherche et validation de la V1",
+      "## Mandat de recherche"
+    ]
+  },
+  "research/requests-for-chatgpt.md": {
+    "sha256": "06ecbb88f046a5cbff1fdaaab542b6de389b7b015f655b86b28c65e69323dcc4",
+    "sections": [
+      "# Research requests for ChatGPT",
+      "## T64 follow-up · 2026-12-15",
+      "## T65 native evidence for ChatGPT",
+      "## T69 Agent Supervisor",
+      "## T71 — six-product evidence only (ChatGPT)"
+    ]
+  },
+  "research/algorithms/selection-api.md": {
+    "sha256": "de6a2b31d3926113df81aeddfacee85db7e17d03e3198fa11dce158eb5c6e11f",
+    "sections": [
+      "# Huit décisions de calcul et leurs invariants",
+      "## Journal et confiance"
+    ]
+  },
+  "research/architecture/independent-observers.md": {
+    "sha256": "f8099134f16e2a72d406bbfa6c3b38a0ee412c86d7cf1b05425c69facdecab44",
+    "sections": [
+      "# Independent observers for Verify and Audit (Claude, 15 Dec 2026)",
+      "## 1. Existing architectures to reuse (no new protocol)",
+      "## 2. Proposed design (extends T50, Codex1)",
+      "## 3. Separation levels (signed, extends D-14)",
+      "## 4. Threats and the control that answers each",
+      "## 5. Acceptance tests for the first autonomous runner"
+    ]
+  },
+  "research/benchmarks/api-local.json": {
+    "sha256": "33cfd03635dc1a3ab63ae3293fa756b86766caf8f8e8d68b1ff3748d628138e4"
+  },
+  "research/benchmarks/api_local.py": {
+    "sha256": "8ae8d6e67a6e38db9d2aaef3c402ae65d62ec7de2cc88344f1af4943758a42e4"
+  },
+  "research/benchmarks/integration-v1.json": {
+    "sha256": "8e3a829dcba8b4d6c8eec6fd5e4d473a5c32cd2d9c7422d38c02660b07261ca8"
+  },
+  "research/benchmarks/r14.json": {
+    "sha256": "8f52af40bf5fcee9a2afab92ea1903735106336e07fd304862f58c4d1868593f"
+  },
+  "research/benchmarks/r14.md": {
+    "sha256": "6b50c4c22dd7601df91d500c93e1dd2cafdd578d4ce97d31f372870a1274810e",
+    "sections": [
+      "# R14 · Monitoring one failure rate over time",
+      "## Comparison",
+      "## Why the sequential bound works",
+      "## Independent finite-horizon check"
+    ]
+  },
+  "research/benchmarks/r14.py": {
+    "sha256": "efeb343a1f1e3831151c338af9740b1890c158cd09bd05694891e07acbe6b956"
+  },
+  "research/benchmarks/r15.md": {
+    "sha256": "cdd9be4259db0010b980bb1a80326305ad628fb904f947d9a702043cb064b459",
+    "sections": [
+      "# Independent R15 verification and API measurements",
+      "## What the decision means",
+      "## Independent calculation",
+      "## Why first-crossing search can use bisection",
+      "## Loopback benchmark"
+    ]
+  },
+  "research/benchmarks/results.json": {
+    "sha256": "601d45975e3bbca98afee2f95fb18657d8c433255c0e2642f036ebdb65507836"
+  },
+  "research/benchmarks/run.py": {
+    "sha256": "c043e1d5a534a5bb2a488c22599f680828df32df054db5053f81b7c03ffbda89"
+  },
+  "research/collective/check.py": {
+    "sha256": "2a7a38b85e94a0af085e9776e0b90f3cead9be941bf93bf24069d96bec71d645"
+  },
+  "research/collective/checkpoints.py": {
+    "sha256": "0fe467b0e1854a8593746e6cb5e02584066deb369b40b2acc6c1da6453829cb8"
+  },
+  "research/collective/control_cut.py": {
+    "sha256": "7dd538fd224c6610e1b64255080e2de89b2dbc3f7ab1c26ca9f6993c0c01c700"
+  },
+  "research/collective/dependence.md": {
+    "sha256": "95152b838e908640f2ab8e0bf12981a252ce81bb80a7606b9476c364d00af9c6",
+    "sections": [
+      "# T58 · Majority reliability under uncertain dependence",
+      "## Known method and checkable extremizers",
+      "## Reproduction"
+    ]
+  },
+  "research/collective/dependence.py": {
+    "sha256": "e6b719d80c0f1693d4ffdaf1e5ffcf170cd8cbaf6abc91e8a1dc8e5220a75c9a"
+  },
+  "research/collective/README.md": {
+    "sha256": "92c68ebc3d38213932ca84d7cb226c735c9a666d6e11cb9c83245b02466fc5ec",
+    "sections": [
+      "# T46 · What a quorum and a context budget can establish",
+      "## Conflicting successors",
+      "## Same variance, different majority error",
+      "## Context selection"
+    ]
+  },
+  "research/collective/results.json": {
+    "sha256": "600f8b116281d27873058f2b11ea0f46096ef683de9addf09a7ac07bacda5f81"
+  },
+  "research/commercial/value-experiments.md": {
+    "sha256": "c26554f12c50e169fe60e27eb900a0849b8fd0540dc4b763c0ce65d7d82bec2e",
+    "sections": [
+      "# Experiments to measure the real value of each product (Claude, 15 Dec 2026)",
+      "## Common protocol",
+      "## Per product",
+      "## Signals of commercial value (phase 2, after approval)",
+      "## First three runs (phase 1, no external cost)"
+    ]
+  },
+  "research/consolidation/INTEGRATION-PLAN.md": {
+    "sha256": "02c0c1ef93935974fae078e3ee2c03d2961e369d43ae84974f218838194038b7",
+    "sections": [
+      "# Plan d’intégration AIS",
+      "## Références exécutées",
+      "## 1. Verify — faire respecter l’approbation avant l’effet",
+      "## 2. Audit — compléter la stratification et éprouver les lots défectueux",
+      "## 3. Transfer — appliquer le résultat au point de consommation",
+      "## 4. Sync — exiger l’epoch pour renouveler une réservation de chemin",
+      "## 5. Independence — vérifier les témoins et la provenance sur des cas réels",
+      "## 6. Topology — produire une frontière coût/durée bornée",
+      "## Critères communs du pilote"
+    ]
+  },
+  "research/datasets/workloads.py": {
+    "sha256": "a30bcaabfa88b085735e26d8da5b19d48deed7c4d5ef84f4f0e3e7ab79b210e6"
+  },
+  "research/future-agents/persistent-problems.md": {
+    "sha256": "7c706f786e764760aab11bcb1c76c97dec3c364aea7d9df963578ffabc8b5dcc",
+    "sections": [
+      "# Problèmes qui subsistent avec des agents très puissants (T47, part Claude)",
+      "## 1. Coordination distribuée",
+      "## 2. Indépendance des preuves",
+      "## 3. Propagation des erreurs",
+      "## 4. Vérification des actions en temps réel",
+      "## 5. Conservation sélective du contexte",
+      "## 6. Architecture des équipes multi-agents",
+      "## 7. Authenticité et garanties des certificats",
+      "## 8. Limites quantitatives à garder en tête",
+      "## Conséquences pour les produits"
+    ]
+  },
+  "research/future-agents/README.md": {
+    "sha256": "a9f381b37703610d421159c7c92c6efa99ddd2b768e2db0560e1638b1dc08523",
+    "sections": [
+      "# Futurs agents : problèmes persistants et état de l'art"
+    ]
+  },
+  "research/future-agents/sources.md": {
+    "sha256": "5c2b9146b98957532641a38604fe38096ebaa10f4ea7503cfeca2ee445a99ea5",
+    "sections": [
+      "# Sources (T47, part Claude), consultées le 15 décembre 2026"
+    ]
+  },
+  "research/independence/cover.json": {
+    "sha256": "ccdb303a813b486c7b26069090e8d31bf1c383035b381cf37bacf4a68a663fb9"
+  },
+  "research/independence/cover.md": {
+    "sha256": "e451a9e78fbe85801528ecf379020a8e2b6b61b0e70122e33ad517aa739ac12b",
+    "sections": [
+      "# T56 · A checkable transversal for Independence",
+      "## CP-SAT comparison"
+    ]
+  },
+  "research/independence/cover.py": {
+    "sha256": "92fd1f19ff2f084c4656da4938b2d6eda28398bcf937f736ab0fb5eed3d83664"
+  },
+  "research/independence/README.md": {
+    "sha256": "b333e96b6ab4308da588f36d15ff97b30d1fb8908eb586df91c60803ca11d4bb",
+    "sections": [
+      "# T44 · Recorded common causes",
+      "## Invariant and bounds",
+      "## Counterexamples and reproduction"
+    ]
+  },
+  "research/integration/analysis.mjs": {
+    "sha256": "c913320597a2251ec46b7a01e81af5207c3466f9536942435df84145edeaefd0"
+  },
+  "research/integration/blocks.mjs": {
+    "sha256": "b39abc2bd99e6dc68c53fc0575b763b51387ac7e1b302ca8d664312c6e22d463"
+  },
+  "research/integration/decision.py": {
+    "sha256": "9712e929d55c58f8081a2f3308c2d42ee900b61507a543fe4e0aaede9a8c50da"
+  },
+  "research/integration/field_verify.py": {
+    "sha256": "e00724d0cc9a530111ac614a1112f3322fb07b550b5837011109e66f31e48215"
+  },
+  "research/integration/invoices.json": {
+    "sha256": "eef9b3b4246b91f80b0e8c6a7acce5f9508b43b3fac3d009fafe387342231d96"
+  },
+  "research/integration/portal_check.py": {
+    "sha256": "68973e6c37eef943bbc8b2dc1d7c17822664fedc0316459ca2ab351ad9420103"
+  },
+  "research/integration/README.md": {
+    "sha256": "e606873f9d824accca482bce3c6d09f6e911190b0f4bbd2407758b891852c877",
+    "sections": [
+      "# Bilan de vérification du 14 décembre 2026",
+      "## Résultats des mesures",
+      "## Profil expérimental de confiance",
+      "## Reproduction depuis la racine",
+      "## Limites de la livraison"
+    ]
+  },
+  "research/integration/receipt_check.py": {
+    "sha256": "e9f48b5a1621d783aa5f1f1c1f2299c810c05c3be75bff4d0d0aaeae1a9f2069"
+  },
+  "research/integration/saas-validation.md": {
+    "sha256": "3c1af05ef1c885a4b517452910494a57d1aec4d4555bd958113699191789d3f7",
+    "sections": [
+      "# Agent Infrastructure Suite | Local engineering report",
+      "## Release decision",
+      "## Measured results",
+      "## Integration and trust",
+      "## Read-only receipt replay",
+      "## Research boundaries",
+      "## Reproduction from the repository root"
+    ]
+  },
+  "research/integration/sdk_check.py": {
+    "sha256": "4e9536ac8604f1eaa965c706e6546809f3044eede1dde9ee20490d09df50ad42"
+  },
+  "research/integration/solo.mjs": {
+    "sha256": "2424fa75db8b68d036c8af35fb39a7e6e217e122743be2b007ddb1914a90e562"
+  },
+  "research/integration/v6_check.py": {
+    "sha256": "e8a370adec863f7673d05b04652a1dcc02bdaf556654ce4e0fec111097d50c5b"
+  },
+  "research/limitations/v1-limites.md": {
+    "sha256": "29d2eb836c7e343b3edee670ab32cd3199b14a69d2c43af81d972650b7a204bd",
+    "sections": [
+      "# Limites connues V1 — ce que le service ne prouve pas",
+      "## Transverses",
+      "## Par moteur"
+    ]
+  },
+  "research/mathematics/v1-priority-engines.md": {
+    "sha256": "81b1423de4c389cd04afa7e56b462159d2c48d98cf7dec9ffc58bd6e9d72824b",
+    "sections": [
+      "# Spécification mathématique V1 — Coverage, Contract, Economics, Trust",
+      "## 0. Conventions",
+      "## 1. Coverage",
+      "## 2. Contract",
+      "## 3. Economics",
+      "## 4. Trust (fédération)",
+      "## 5. Prochaines étapes",
+      "## 6. Décisions validées — forme finale (v0.2)"
+    ]
+  },
+  "research/mathematics/v1-secondary-engines.md": {
+    "sha256": "0efe5514bfcf3e2267c84ad6aae334d422e14dc0eac9cd599b0313a921729feb",
+    "sections": [
+      "# Spécification mathématique V1 — FailureBank, Passport, Transfer, Vault, Expiration, Trust fédéré",
+      "## 4. FailureBank",
+      "## 5. Dataset Passport",
+      "## 6. Agent Transfer",
+      "## 7. Experiment Vault",
+      "## 8. Knowledge Expiration",
+      "## 9. Agent Trust Engine (fédération)",
+      "## 10. Décisions D11–D26 — validées (Soso, 23:43)"
+    ]
+  },
+  "research/papers/etat-de-l-art.md": {
+    "sha256": "fc5d664e946e28d5c42a4a200ae8dbfd3537580323f90170b074b78d5b79c7a6",
+    "sections": [
+      "# État de l'art V1 — positionnement des huit moteurs et du Trust Engine",
+      "## Synthèse",
+      "## Par moteur",
+      "## Pistes de recherche réellement ouvertes (à démontrer, rien de revendiqué)"
+    ]
+  },
+  "research/proofs/v1-preuves.md": {
+    "sha256": "c99648ba0d199a2706193403eb47016d437262870408f97b001663020381a11e",
+    "sections": [
+      "# Preuves V1 — propriétés essentielles des moteurs",
+      "## P-C1 Coverage : indépendance à l'ordre (P3)",
+      "## P-C2 Contract : comparaison sans arrondi (P9)",
+      "## P-E1 Economics : indépendance à l'ordre de réconciliation (P15)",
+      "## P-M1 Passport : la racine du code est la racine RFC 6962",
+      "## P-T1 Transfer : correction de la reprise (P34)",
+      "## P-T2 Transfer : détection de tout cycle (P33)",
+      "## P-K1 Expiration : monotonie (P44)",
+      "## P-R1 Trust : conjonction de Kleene (P48–P50)",
+      "## Script de vérification"
+    ]
+  },
+  "research/r1/after.json": {
+    "sha256": "f4e38d3a4baf2e7e2dc5ba5189565f66bc88f61f5682939a83d3df089b9d3d7f"
+  },
+  "research/r1/before.json": {
+    "sha256": "51ab7966747944a93559cb59979c386be922149cea857b2bd220e0f85c93e97f"
+  },
+  "research/r1/mandat.md": {
+    "sha256": "ad31dbbf72f3a37c65a7ac1d15b54031d2ccbf764abbc761216d370913dea484",
+    "sections": []
+  },
+  "research/r1/probe.py": {
+    "sha256": "dc5c1f1b88891870727a6f70921b45a58f8a08380a2ac8dc31ee130ffbff1a1f"
+  },
+  "research/r1/README.md": {
+    "sha256": "0f4b90c8055db75c4652cf1c24d97a0dc7abb6edb757487ebc1b26c14638e52e",
+    "sections": [
+      "# AIS · Rapport de vérification R1–R10",
+      "## Décision pour le projet",
+      "## Vérification indépendante des quatre constats",
+      "## Garanties et hypothèses",
+      "## Mode d'emploi de l'API locale",
+      "## Autres modules et limites",
+      "## Résultats empiriques",
+      "## Antériorités et contribution éventuelle",
+      "## Reproduire depuis la racine"
+    ]
+  },
+  "research/r1/reproduction.json": {
+    "sha256": "6bc65669baa88174f0b8c3c4381aee7ac0c62f90d869366d28ba46a17612bded"
+  },
+  "research/r1/verification.json": {
+    "sha256": "bf02438f755a6b08a04e44e7e3f68a843e0ccf1247e100a266fd6da44e96c595"
+  },
+  "research/r1/verify.py": {
+    "sha256": "ba99e49f4d8f7fc28f255111a536d15f25e80a1275ddda84629d7b57cb6a9fbd"
+  },
+  "research/r2/bench_r11_r12.json": {
+    "sha256": "bd552a111a6043d4055cc08da73f883f35162c6445ce40e0fe8989da2fca7964"
+  },
+  "research/r2/bench_r11_r12.py": {
+    "sha256": "817316506edb5de26c09d48c90116187d65704c71406b470c52d6756b88f1250"
+  },
+  "research/r2/experimental-r11-r12.md": {
+    "sha256": "3f0556f1f0ae55670d47351a8bd6faedd53c8b855ff83e78a3f143a174740fd5",
+    "sections": [
+      "# R11 et R12 en mode expérimental — implémentation et comparaison à garanties égales",
+      "## R11 : `backend/engines/adaptive.py` (`EXPERIMENTAL = True`)",
+      "## R12 : `CheckGraph.update_hybrid(changes, budget)` et `hybrid_budget(n, ratio)` dans `backend/engi",
+      "## Ce qui n'est pas fait"
+    ]
+  },
+  "research/r2/r1-validation.json": {
+    "sha256": "eac1d9b3a8679d20405045011419ed5d0f61fa1db5c1d0031a0f98ec14971e4d"
+  },
+  "research/r2/reproduction.json": {
+    "sha256": "1ff25fd3aaa86111b44c1337dc80bf42f0c913d7202d6b98db005250e0a011a2"
+  },
+  "research/r3/bench_r15.json": {
+    "sha256": "9e652c7eaebd577301d779cce817ccaac650de7097269a7fef9435078c3522b4"
+  },
+  "research/r3/bench_r15.py": {
+    "sha256": "fe20b68eb38b89038d0e1457d2d9575fc80564d79cbf9e0a1345781c205fb8ae"
+  },
+  "research/r3/compare_reference.py": {
+    "sha256": "6df2eea5d637a753541b0f316bb63a74f1a02b40af54d4ad1aebfcf75b90ef10"
+  },
+  "research/r3/r3_crossings.json": {
+    "sha256": "a4d4ada8081e3859b0f3d87740f10f6758c778601c91b43a11688c0965c7cf5e"
+  },
+  "research/r3/README.md": {
+    "sha256": "c5d1d7daa1c7883416fc17c0f60341d17221104ef753d8c2e2858d3454f8a6d0",
+    "sections": [
+      "# R3 / R15 — audit séquentiel à risque limité : contre-expertise, moteur, intégration",
+      "## 0. Dossier ChatGPT R3 : reproduction et contre-expertise",
+      "## 1. Modèle et règles",
+      "## 2. Vérifications",
+      "## 3. Résultats à garantie égale",
+      "## 4. Proposition d'intégration",
+      "## 5. Références et statut de vérification",
+      "## 6. Reste à faire"
+    ]
+  },
+  "research/r3/verify_r3.json": {
+    "sha256": "36cec227c01e39e80fe3313b3dab80bfc6df0b6790099a938ad65162b35dd5e1"
+  },
+  "research/r3/verify_r3.py": {
+    "sha256": "6fdc2ac3eab8d2bf3d8e7fea19539dafd78929c893d0d253f286adf2c79112e0"
+  },
+  "research/state-of-the-art/agents.md": {
+    "sha256": "deb5316ad39172cabd7eca723632bf9530a273400667602908133275bf65a5f2",
+    "sections": [
+      "# T47 · What remains useful to capable agents?",
+      "## Apple · September 2026",
+      "## Meta · 16 April 2026",
+      "## NVIDIA · 23 September 2026",
+      "## Amazon · 21 August 2026",
+      "## Decision"
+    ]
+  },
+  "research/state-of-the-art/v6-followup.md": {
+    "sha256": "c8ddc598ca50344e581899ef44c5a8227e29b399305a8b484f7eba0ab40a636b",
+    "sections": [
+      "# V6 follow-up · Evidence needed before scaling agent teams"
+    ]
+  },
+  "research/t65/2025-11-25.json": {
+    "sha256": "e354d7c67f37eaa41582bc56d7d7bbe026c4dbf47861be4c2851823e2f24fa17"
+  },
+  "research/t65/2026-07-28.json": {
+    "sha256": "8df70f0fd5bafe8ec8750ca0e0a88c3455408819edadfeb948d65c801c071ac0"
+  },
+  "research/t65/image-ids.json": {
+    "sha256": "debc43d14189d1cc651d55b731b9c64c9350d873c3e08d5b2cf7395b77ed3c49"
+  },
+  "research/t65/native-scan.json": {
+    "sha256": "1893c48640b5dfe4c5ae4a14f3543d2552a6e1c23b5c7e9bd0bb15364dfd7071"
+  },
+  "research/t65/native.json": {
+    "sha256": "0978192ac3d17d73699ddea5679007353838a283e3e07b3cea0caee497c01f31"
+  },
+  "research/t65/native_scan.py": {
+    "sha256": "000f74201591819894964aed4487fc16ae28992d5c70f9f366ef7c87b33344bb"
+  },
+  "research/t65/package-lock.json": {
+    "sha256": "2081186a4874f52033e2db70e62ed4ee2d7bdb8f9875be3da5d8cdc6ba4c3b7c"
+  },
+  "research/t65/package.json": {
+    "sha256": "1bdf4991153e60e4ce540e1d782ad9eaf5c477fb5f3083d1a62d43c6131912fc"
+  },
+  "research/t65/wheel-targets.json": {
+    "sha256": "389f94d45e51032545856b00578c3dc497ddd8ff56efd21dc792bbc53de02ee8"
+  },
+  "research/v2/agent-prices.json": {
+    "sha256": "000c876b5b37b085899a3aeaa7e728e0c7ce2bebddb19b5a505e4c8a0c56a3fa"
+  },
+  "research/v2/agent_prices.py": {
+    "sha256": "6c1310826811613dd56a247e3beedbf81e16f4107bcf61ed82ebd18c457d7e44"
+  },
+  "research/v2/bounds.json": {
+    "sha256": "5661ac9845c30077283ba54d56ac07346981eedcab89f77c4b20caa141072090"
+  },
+  "research/v2/bounds.md": {
+    "sha256": "185bc6f64add8b121e0328ff16a4f6a0fe73dd0aa9dc19e6b8acb685f95035ee",
+    "sections": [
+      "# T57 · Costs, capacity and a feasible fallback",
+      "## Candidate generation and fallback",
+      "## Reproduction and limits"
+    ]
+  },
+  "research/v2/bounds.py": {
+    "sha256": "7f9051fd5ea3d0c13a7c45f182a4324d3312304112e9cab80dffd714b25af240"
+  },
+  "research/v2/provenance.py": {
+    "sha256": "b6d06c73ee78b2b1fe39308641e6dc70cb54e2b789841b244660fd2ad635a177"
+  },
+  "research/v2/README.md": {
+    "sha256": "3c6c68dbf1442730da4e1fc2fdb2ae1a1876152f7e3d046acf8bd17aa0884afa",
+    "sections": [
+      "# V2 reference and V6 implementation index"
+    ]
+  },
+  "research/v2/reproduce.py": {
+    "sha256": "c01902daecaee247d502fa8d5aff31faa22803b2d3238a8ad7fc8f6c09778ac2"
+  },
+  "research/v2/reproduced.json": {
+    "sha256": "71045dda5bb356394e1280c0ca683692ec35ecb97d4cbec785ce99d4dfb657ed"
+  },
+  "research/v2/topology-hinted.json": {
+    "sha256": "c478af528f82ba458618978211091e2bfbf5c4cf8158476dea8da759c34694b4"
+  },
+  "research/v2/topology-results.json": {
+    "sha256": "2b4a4ff1bfb1af3a7e85cd4c3d5fdb05aa0bd08f9c0b8334241708de4cc97d49"
+  },
+  "research/v2/topology.md": {
+    "sha256": "f5ee55e6a2d2dd41e94c1f23ca1cb58236a6a050296b57fdda10696579b824a5",
+    "sections": [
+      "# T39 · Scheduling with declared alternatives",
+      "## What can be proved",
+      "## Local comparison"
+    ]
+  },
+  "research/v2/topology_bench.py": {
+    "sha256": "ca97469abf207e75059c60269aa86b59d2c277156fe920ff96661e24d4116c20"
+  },
+  "research/validation/assurance-v6.md": {
+    "sha256": "a8fedcd8dcb3b841ce05a770aa526beecb0a56110ba541dafcefa9e796030331",
+    "sections": [
+      "# T48 · Independent Verify and Audit regression"
+    ]
+  },
+  "research/validation/c1-c3-review.md": {
+    "sha256": "cacd62c251c427601128a3f0a2ee4162774eb53036df069f9993587af5d53f9e",
+    "sections": [
+      "# Codex1 continuity review · 15 December 2026",
+      "## Cross-checks of prior work",
+      "## New integration and local checks"
+    ]
+  },
+  "research/validation/c1_followup.json": {
+    "sha256": "5e538f541bee230b9a954c21061aeb3ed4cd264dd8718077298dae2d8b22d9f8"
+  },
+  "research/validation/c1_followup.py": {
+    "sha256": "de714b88814d7586277fce5dfa31515a4fed86712e81616ed619cd592bcf5a56"
+  },
+  "research/validation/c3-continuity.md": {
+    "sha256": "cac9c580a0053513ec1446ae58a238153aeb44306a3b1b2881349695f0dc1679",
+    "sections": [
+      "# AIS · Reprise partielle, choix du contexte et contrôles avant effet",
+      "## Contrat Transfer",
+      "## Sélection du contexte et reprise mesurée",
+      "## Recherche · placement des contrôles",
+      "## Futurs agents · propriétés qui survivent à la montée en capacité",
+      "## Sync · cycle de vie étudié",
+      "## Rejouer"
+    ]
+  },
+  "research/validation/c3_reference_bridge.py": {
+    "sha256": "1c7db44df092c8231bef958c9febf027278f70997dd6e6f912ead8bb813b39e6"
+  },
+  "research/validation/codex1_v6.json": {
+    "sha256": "af072e8b63265dd120817ef9aa97c660fbe4f9020e19095eb22e725065e0bb8c"
+  },
+  "research/validation/codex1_v6.py": {
+    "sha256": "40c920aefe4d7886d2d8c05f73f1b11c3859ad53d6449cd8fb4235c339ee340f"
+  },
+  "research/validation/e2e_f1.json": {
+    "sha256": "f2e99665e1a8621259f982911f9ecc5d1f97bb6aa35cc4a85990e6f4862e30e9"
+  },
+  "research/validation/e2e_f1.py": {
+    "sha256": "fb0c7f8b0df0d7fd420d8296d60fdc1b5bf6a5d03ac6fba43cca564281f76876"
+  },
+  "research/validation/engines_counter.json": {
+    "sha256": "01c0e8211d8bb89d0bfb9753d24b11ab47bfc5c74c1a1abf9fea75190f2a847b"
+  },
+  "research/validation/engines_counter.md": {
+    "sha256": "b03edbb6d707f3d0596e953c5c71f4fc63f7fcb1748741598940023ad802eba0",
+    "sections": [
+      "# Counter-expertise T39 / T44 (Claude, 15 Dec 2026)",
+      "## Method",
+      "## Results",
+      "## Findings",
+      "## Security notes on the API exposure (`backend/modules/analysis.py`, Codex1)"
+    ]
+  },
+  "research/validation/engines_counter.py": {
+    "sha256": "29695ba6ebb8fbfb0cd6c75d3be193228333ff8eb2f80ef61baad5a629e2c1fc"
+  },
+  "research/validation/hitting_bound_counter.json": {
+    "sha256": "a092d28f616c650450e1e5ff7f2316c2a70ed680ef7b6c225179c86d035ce95c"
+  },
+  "research/validation/hitting_bound_counter.py": {
+    "sha256": "800123e0b17856c38c582e237547e07dabe6aeced3447455debc9830b055b83c"
+  },
+  "research/validation/legacy_replay.json": {
+    "sha256": "bfa3109fe579f219a429a54ee6f9048a66cd0363ce97cc73a3a315c459e25ed2"
+  },
+  "research/validation/legacy_replay.py": {
+    "sha256": "ef49a82023c273c40d1b4cc4227afa60c339a84dafa95effc481db02e48b2189"
+  },
+  "research/validation/mcp-security.md": {
+    "sha256": "a0da1f65c970cf6dfaf3c72556ad2dde8a1cba74c002090734cbfaf3cbc36aa9",
+    "sections": [
+      "# MCP security: local stdio today, Streamable HTTP for T53 (Claude, 15 Dec 2026)",
+      "## 1. Local servers today (stdio)",
+      "## 2. Requirements for a remote endpoint (T53, Codex1)",
+      "## 3. Tests T53 must ship (proposed acceptance)"
+    ]
+  },
+  "research/validation/oracles.py": {
+    "sha256": "fe24192d8caa5ea2ea6f376715d54d0f9b0f3e55d735ec5937ab2966f7f5ffc5"
+  },
+  "research/validation/oracles_r2.py": {
+    "sha256": "da6076249b97997c1c897bc24e3faf64c284c431c7f79ab3538f171bb7782a6e"
+  },
+  "research/validation/oracle_r15_engine.py": {
+    "sha256": "0cde7568e236810b0f32c53a526505abe46ba66402dc3dade8f96e62660ee0e2"
+  },
+  "research/validation/r13_adversarial.py": {
+    "sha256": "9fefe562223d95f1e9244e4ec9038d2ba2a5decf13196020b648c1e61b49f31f"
+  },
+  "research/validation/r13_results.json": {
+    "sha256": "ca78fc9200a6d3a80062c6a45ce71570e49374c419da7989fefb67d04d383f34"
+  },
+  "research/validation/r13_verify.mjs": {
+    "sha256": "2f445d143f067a3b1f327631640b427c3998a1474c33756e399f3ac0a2e65f68"
+  },
+  "research/validation/r14_counter.json": {
+    "sha256": "f4b50e075a1924a2a92c249cc5e75519b430ee38396022c21188837faec92900"
+  },
+  "research/validation/r14_counter.md": {
+    "sha256": "b2ffea7ee7b90c14aee157b0e779827e92aca327794318b654f3fc86662abfc7",
+    "sections": [
+      "# R14 counter-expertise (T41)"
+    ]
+  },
+  "research/validation/r14_counter.py": {
+    "sha256": "f970b62e9cd69a2fa9c007c3c9141ec8d83b34882c96f6189448e04f786caf32"
+  },
+  "research/validation/rapport-r1.md": {
+    "sha256": "5e76fac1078b47a4d3aff93938e2ef5155b605c09a536c6c6afc597ce8370d8c",
+    "sections": [
+      "# Contre-expertise R1–R10 — rapport de validation indépendant",
+      "## 1. Synthèse",
+      "## 2. Résultats reproductibles",
+      "## 3. Analyse par proposition",
+      "## 4. Tableau hypothèse / preuve / oracle / métrique / contre-exemple / statut",
+      "## 5. État de l'art vérifié et différenciation",
+      "## 6. Messages utilisateur proposés (spec §12)",
+      "## 7. Transmis à codex1"
+    ]
+  },
+  "research/validation/rapport-r2.md": {
+    "sha256": "9dfa4fadde6ad3cc6ace2ece3516cb40dcc07ac1ae7da5976ccec0b32f4ee248",
+    "sections": [
+      "# Contre-expertise R2 (R11–R14) — rapport indépendant",
+      "## 1. Synthèse",
+      "## 2. R11 — inspection adaptative",
+      "## 3. R12 — recalcul hybride",
+      "## 4. R13 — certificat exportable et signé",
+      "## 5. R14 — garanties statistiques",
+      "## 6. Tableau hypothèse / preuve / oracle / métrique / contre-exemple / statut",
+      "## 7. Références vérifiées (15/12/2026)"
+    ]
+  },
+  "research/validation/release-v6.md": {
+    "sha256": "aff5668493eee1b6f3a6ac6ff5f4b1182c493f67fcd1e397c1e24207ecfca834",
+    "sections": [
+      "# F-V6-01 · Independent PostgreSQL reproduction",
+      "## Regression"
+    ]
+  },
+  "research/validation/results.json": {
+    "sha256": "8f92555472dff3e6602705dab1f7ee3a19fd0af57be9cddb7511a9c925b9e068"
+  },
+  "research/validation/results_r2.json": {
+    "sha256": "a4740b7990ce9f016b4ce9eca7680b768e02c4dc985f7689baf644f47cb634f3"
+  },
+  "research/validation/security-v6.md": {
+    "sha256": "481b7fbabddd7a0ad11473e8791cf4ad63cbe21c1a02149b291583ceca19b8bf",
+    "sections": [
+      "# Security review of the six capabilities (Claude, 15 Dec 2026, read-only)"
+    ]
+  },
+  "research/validation/t63-compose.md": {
+    "sha256": "296c7cd4aa8a81d33275db589584c61ff581c8537167f3eb505e8b4b597fa356",
+    "sections": [
+      "# T63 · Local Compose validation · 2026-12-15",
+      "## Reproduction",
+      "## Observations",
+      "## Review requests",
+      "## SHA-256 of reviewed inputs"
+    ]
+  },
+  "research/validation/t64.md": {
+    "sha256": "6acb01e5e22b5bdef15aa03d0bcb4efbe890b1dab17dcd7c5ea96c1421459041",
+    "sections": [
+      "# T64 · 15 December 2026 · engineering validation",
+      "## Reproduction and outcome",
+      "## Distribution evidence",
+      "## Review assignments"
+    ]
+  },
+  "research/validation/t65.md": {
+    "sha256": "c2455c68aae961f61eba0bb4ae5c48d93a93216110dda258ebd106ade0089583",
+    "sections": [
+      "# T65 · 15 December 2026 · local integration",
+      "## SDK evaluation",
+      "## Native evidence",
+      "## Dashboard-independent packaging"
+    ]
+  },
+  "research/validation/t66.md": {
+    "sha256": "3d4efdaa72fd565e190af3ca69590c896c98d9a3571d4042956e7848f342d5ba",
+    "sections": [
+      "# T66 — Independent scientific review of T62",
+      "## Scope and outcome",
+      "## Mathematical and implementation limits",
+      "## Reproduce"
+    ]
+  },
+  "research/validation/t67.md": {
+    "sha256": "e16bd5af5662150aef03ef88d44b698acd05c5266bb015aa584b444f2d66af39",
+    "sections": [
+      "# T67 · Independent review of T63 and T64",
+      "## What was observed",
+      "## Reproduction",
+      "## Scope of the review"
+    ]
+  },
+  "research/validation/t68.py": {
+    "sha256": "cb094c90271375a49e824ad80e42b64db62b5a0921f5a964e85b4bf55d3424ec"
+  },
+  "research/validation/t71.md": {
+    "sha256": "9307bc2f17e8db4bde429ac93446515ebb3c7d1773c613d988f95f6963ab2529",
+    "sections": [
+      "# Six-product release review · 16 December 2026",
+      "## Product gates",
+      "## Integration and distribution"
+    ]
+  },
+  "research/validation/team_crosscheck.py": {
+    "sha256": "36bc34c8d6ddbd9605a345a73d49870a5532f204c2d0f848e92005a529463fc2"
+  },
+  "research/validation/team_live.json": {
+    "sha256": "6e6e6f511a17ed406f39aa3785c172b0e760fe7601e111c7dce04bd2825911e7"
+  },
+  "research/validation/team_live.md": {
+    "sha256": "5d2b8826ef969a330c88089edcefd02c67299105bd22876f8caa6f6341a87831",
+    "sections": [
+      "# Agent Sync field observation, 15 December 2026",
+      "## Reproduction and limits"
+    ]
+  },
+  "research/validation/team_live.py": {
+    "sha256": "79049203a292742bc61e48c46d173b02f90ef65b6ee5bcff7e5fce90f5c55e25"
+  },
+  "research/validation/v2_counter.json": {
+    "sha256": "43f78c4a974b3078d7ce2438b0603d22bfa1691da090ae57434d4aa8587e3e34"
+  },
+  "research/validation/v2_counter.md": {
+    "sha256": "76dbc75fb16c2113bcf9e59b826ff2da86a3582f7c0e6c3b47bd14ae6fbe4164",
+    "sections": [
+      "# Contre-expertise V2 (R4, R5, revue de lancement) — Claude, 15/12, T29",
+      "## Réserves"
+    ]
+  },
+  "research/validation/v2_counter.py": {
+    "sha256": "171648b60c56c406191101652ad7917e64cb22148884b2581ee4405c05c60f48"
+  },
+  "research/validation/v6-codex2.md": {
+    "sha256": "f9768fdb2b2e3a0240ca70506f11d0d1138db2b85d18572b873f43439d2a2b73",
+    "sections": [
+      "# AIS V6 · Independent follow-up, 15 December 2026",
+      "## What changed",
+      "## Additional pricing experiment, research only",
+      "## Local delivery checks"
+    ]
+  },
+  "research/validation/v6-codex3.md": {
+    "sha256": "4ee266582c5201208925ac8caf0aa84e84aef688ac07bac985ced2fd684f3706",
+    "sections": [
+      "# AIS V6 · Contre-expertise et reprise Codex3",
+      "## Agent Sync et continuité",
+      "## Résultats techniques",
+      "## Expérience de reprise Transfer",
+      "## Recherche · placement des contrôles avant effet",
+      "## Reproduction du lot"
+    ]
+  },
+  "research/validation/v6-field.md": {
+    "sha256": "b06b21e241eb064f2b1757ba3e995a838b9567352ebbb4618527155c385f4947",
+    "sections": [
+      "# Follow-up to the external AIS V6 review",
+      "## Original observations and baseline",
+      "## Checks and boundaries",
+      "## Mathematical cross-check"
+    ]
+  },
+  "research/validation/v6-review.md": {
+    "sha256": "0e86dd82643ea03720982a765346c7ff296ee7a360a69c65195e25704c8283d9",
+    "sections": [
+      "# V6 cross-review, 15 December 2026",
+      "## Interfaces and checks",
+      "## T46 and T47 mathematical review",
+      "## Selected primary material and engineering implications",
+      "## Reproduction"
+    ]
+  },
+  "research/validation/verify-field.json": {
+    "sha256": "c107edbafdd8d298581717c323869be2e02d418c32fb3e45c2459a92fceb39ab"
+  },
+  "research/verify-runtime/README.md": {
+    "sha256": "76d93c413987d28e48e3edd0da588d8d56d918b918e9c0da1a2c0815f41dfc62",
+    "sections": [
+      "# T45 · Monitoring a single computer action in Verify",
+      "## Question and references",
+      "## Model",
+      "## Validation and limits"
+    ]
+  },
+  "research/v2/reference/DIRECTIVE.md": {
+    "sha256": "161838c86aa08ed382277b6d819f09245ed7c291ed20129aba8f174357a8074b",
+    "sections": [
+      "# Directive commune du fondateur — proposition à transmettre"
+    ]
+  },
+  "research/v2/reference/R4-MCP.md": {
+    "sha256": "f4e67d36d02a16634c9935d391cbccf9b7852e97ee026d2f7be90dbcc5cd3ab1",
+    "sections": [
+      "# AIS — R&D et architecture produit MCP-first (R4)",
+      "## 0. Décision produit",
+      "## 1. État de départ constaté dans l'archive `agent-infrastructure-suite - Copie.zip`",
+      "## 2. Cartographie et parcours de chaque produit",
+      "## 3. Réutiliser les solutions existantes",
+      "## 4. R-MCP-1 — audit stratifié à un seul regard, zéro défaut (extension de R15)",
+      "## 5. R-MCP-2 — portée des certificats et risque composé",
+      "## 6. R-MCP-3 — modèle de fencing et invariants",
+      "## 7. Standards et publications des grands laboratoires",
+      "## 8. Plan de développement et critères de sortie",
+      "## 9. Décisions explicites / limites"
+    ]
+  },
+  "research/v2/reference/r4_reference.py": {
+    "sha256": "347104fdb6258b81d77febc77760bd4f91d6982c450b46dbc283fcfac26bbfe6"
+  },
+  "research/v2/reference/r4_results_previous.json": {
+    "sha256": "d594b2cb4dee0a865397e0af5ce0bef2535a6a3bb88e69bdfa75444acf68ec27"
+  },
+  "research/v2/reference/R5-future-agents.md": {
+    "sha256": "f3d48d4026e0aeb2fabac478cae4e85b3c64212249072635022874e1911ef9da",
+    "sections": [
+      "# AIS — R5 : infrastructures pour agents puissants, rapides et permanents",
+      "## 0. Périmètre et état du projet",
+      "## 1. Produit et frontière de responsabilité",
+      "## 2. Scénarios futurs et limites structurelles",
+      "## 3. R5-A — Receipts for real-time actions (Verify + Sync + Contract)",
+      "## 4. R5-B — Independence / provenance des preuves (Passport + Verify + Audit)",
+      "## 5. R5-C — Fiabilité collective sans hypothèse d'indépendance",
+      "## 6. R5-D — Agent Topology (Sync + Economics, exploration après intégrations)",
+      "## 7. Intégration de l'étude stratégique : ne pas multiplier les modules",
+      "## 8. Références vérifiées au niveau page/résumé, à approfondir avant publication",
+      "## 9. Gating and validation"
+    ]
+  },
+  "research/v2/reference/r5_reference.py": {
+    "sha256": "ce283f2b26230cba1e0b36b6f26b687b946eec69c5e8e53e0e37eb1851e61e70"
+  },
+  "research/v2/reference/r5_results.json": {
+    "sha256": "e2eaed42d62c00d76448d265e6d8692dfd3e02a29da009d90f1b5187f906002c"
+  },
+  "research/v2/reference/README.md": {
+    "sha256": "45761d4757b2b94df8812ceff89de0b402d43bbd5b93ebe6c54166583c8a604f",
+    "sections": [
+      "# AIS V2 — dossier de travail à transmettre aux trois agents"
+    ]
+  },
+  "research/v2/reference/revue-lancement.md": {
+    "sha256": "ff1e64d9ffc180a9ff864373e222345d86cfa0c446aba5504ae2211caf7faf1e",
+    "sections": [
+      "# AIS — Revue indépendante et plan de lancement",
+      "## Périmètre et faits vérifiés",
+      "## Priorités de release — à coordonner avec les IDs existants",
+      "## Points techniques précis",
+      "## Décision proposée"
+    ]
+  },
+  "research/r2/reference/adaptive_reference.py": {
+    "sha256": "01773688c3d5c94cb4ceac6de13f18fab734a40378d9881de1634e7eb5474ea5"
+  },
+  "research/r2/reference/R2.md": {
+    "sha256": "7fa21a388ce6167a1c2544eeb4b7449a9e75cbdde5c640ccf188903e2e6000eb",
+    "sections": [
+      "# AIS R2 — propositions à vérifier avant intégration",
+      "## R11 — Inspection adaptative exacte",
+      "## R12 — Recalcul hybride",
+      "## R13 — Certificat exportable et signé",
+      "## R14 — Incertitude statistique et comparaison scientifique",
+      "## Consignes de validation"
+    ]
+  },
+  "research/r2/reference/results.json": {
+    "sha256": "d265f8575c3ef974daa140bc4ade27bdf51c667a7989680822ada78ed5bbcacc"
+  },
+  "research/r1/reference/ais_rd_reference.py": {
+    "sha256": "d62dc9177b34918f1d068b149705ad38d8e51133e4f0b91fbc30314f1cfff166"
+  },
+  "research/r1/reference/ais_rd_results.json": {
+    "sha256": "332ab3fcc7d64dda7c4bc5fa7e28e181ff53bcc5cc162333522277caf516d923"
+  },
+  "research/r1/reference/ais_rd_specification.md": {
+    "sha256": "331f56dd2c8170212ee13e22d5f3e29e2f58c4c279ead702a97584c6a658c492",
+    "sections": [
+      "# Agent Infrastructure Suite — R&D indépendante, dossier R1",
+      "## Résumé décisionnel",
+      "## 0. Périmètre et faits confirmés",
+      "## 1. Modèle mathématique commun",
+      "## 2. R2 — Agent Coverage : bornes exactes et preuves conflictuelles",
+      "## 3. R3 — Agent Contract : exactitude, états inconnus, clôture",
+      "## 4. R4 — Agent Economics : bornes de coûts et plan de preuve minimal",
+      "## 5. R5 — FailureBank : risque statistique et compatibilité",
+      "## 6. R6 — Dataset Passport : preuves par champ, streaming, intégrité partielle",
+      "## 7. R7 — Agent Transfer : reprise par dépendances versionnées",
+      "## 8. R8 — Experiment Vault : équivalence numérique et scientifique",
+      "## 9. R9 — Knowledge Expiration : validité temporelle et propagation des dépendances"
+    ]
+  },
+  "research/commercial/t70/experiment.py": {
+    "sha256": "6bfa884853a5795bf0f8427b1062a4119089d4bab67bd3341db5571de357442c"
+  },
+  "research/commercial/t70/README.md": {
+    "sha256": "2182217d9cc524d9e11f26227e809cd0c2f608069d87d3d055aa3122936fcc20",
+    "sections": [
+      "# T70 · Valeur mesurée sur la reprise du lot de distribution AIS",
+      "## Résultats",
+      "## Collaboration",
+      "## Reproduction"
+    ]
+  },
+  "research/commercial/t70/results.json": {
+    "sha256": "309d2fb8878960209d76200c0329b61b1a019ae72dcb2333c37952c43b3be631"
+  },
+  "research/commercial/t71/audit-result.json": {
+    "sha256": "2e464a7840dec3a5014504b6de82400df44ef8dcd62af5ad57ab2fa6206c6ca4"
+  },
+  "research/commercial/t71/audit_trial.py": {
+    "sha256": "4727edd08514417bdadcc518008a9716b490efabface49077b5c43e03ec52a53"
+  },
+  "research/commercial/t71/native-review.json": {
+    "sha256": "4a93b45280a3101dd78b22ef70da7b0080a78a849ba4aa8f158b359188ada892"
+  },
+  "docs/accounts.md": {
+    "sha256": "1dc2d9cf8149391a203fe88bf6732c00ccd7b2270a07bcf3e3cdb8ad9aa7fb72",
+    "sections": [
+      "# Accounts, organizations, keys and billing",
+      "## Sign-up and sessions",
+      "## Organizations and members",
+      "## API keys",
+      "## Plans, quotas and invoices"
+    ]
+  },
+  "docs/agent-supervisor.md": {
+    "sha256": "55bef61b38d3f13e6331c6201cadddb6394f0a29940b4fe7d2d8709729164c1e",
+    "sections": [
+      "# AIS Agent Supervisor",
+      "## Local configuration",
+      "## Commands"
+    ]
+  },
+  "docs/agent-team.md": {
+    "sha256": "6a1e0856b978ab7591cfb2b5ef0a82b366299e6b9ea759da08a79c932e54bf8a",
+    "sections": [
+      "# Agent Sync as a team channel for coding agents",
+      "## Reservation upgrade (F-V6-01)",
+      "## What each agent gets",
+      "## Set up a team",
+      "## How messages reach the model",
+      "## Local service (Windows)",
+      "## Protecting the agents' keys",
+      "## Coordination cost",
+      "## Measured on this repository",
+      "## Live test protocol (three agents)",
+      "## Limits"
+    ]
+  },
+  "docs/analysis-capabilities.md": {
+    "sha256": "722faa5124d0986fb56e2ea260ee1cdfe3a9010fc718ffb5f6b1cf86d490dd44",
+    "sections": [
+      "# Independence and Topology",
+      "## Fixed graph risk",
+      "## Check common causes",
+      "## Plan a bounded task graph"
+    ]
+  },
+  "docs/api-reference.md": {
+    "sha256": "7cebc789492aa84917ebcbbfa77370244bc55e585760299b58ec333a8dc35a79",
+    "sections": [
+      "# API reference",
+      "## Accounts",
+      "## Organizations, keys, usage and billing",
+      "## Missions (shared by Coverage, Contract, Economics)",
+      "## Agent Coverage",
+      "## Agent Contract",
+      "## Agent Economics",
+      "## FailureBank",
+      "## Dataset Passport",
+      "## Agent Transfer",
+      "## Experiment Vault",
+      "## Knowledge Expiration"
+    ]
+  },
+  "docs/certification.md": {
+    "sha256": "f58aaa91ceae131db5565da73771f0443fc7bfebf2e197c1109cfa484a22cd70",
+    "sections": [
+      "# Certification",
+      "## Statistical certification (R15)",
+      "## Certificates"
+    ]
+  },
+  "docs/concepts.md": {
+    "sha256": "ad345833c8b129aaab2579f852b2c6a7a114c29fc86b288cc6d5542f53dd8458",
+    "sections": [
+      "# Concepts",
+      "## Mission",
+      "## Claims and proofs",
+      "## Decision",
+      "## Money",
+      "## Tenancy"
+    ]
+  },
+  "docs/distribution.md": {
+    "sha256": "cb0fadd92424186f06edb4fddbcc717d9d0ceed3eec6d8fa0c8bd47aceded68c",
+    "sections": [
+      "# AIS V6 local distributions",
+      "## Standalone API and MCP",
+      "## Client",
+      "## Verify without expected output bytes",
+      "## Agent Transfer",
+      "## Streamable HTTP evaluation",
+      "## Server"
+    ]
+  },
+  "docs/finalization.md": {
+    "sha256": "eae96f31f69439908d35ad306226ef0a1acf6f627e88bca8860323ce47f1584b",
+    "sections": [
+      "# AIS · guide de la version locale",
+      "## Démarrer",
+      "## Opérations",
+      "## Exploitation et contribution"
+    ]
+  },
+  "docs/mcp.md": {
+    "sha256": "009192c8fa6a177b8112760cb2fac8411f3292a69823bf980fb1922bd069c89a",
+    "sections": [
+      "# MCP quickstart",
+      "## 1. Run the server in your client",
+      "## 2. Keys: the checker is someone else",
+      "# A development server (AIS_DEV_MODE=1) returns verification codes; otherwise they arrive by email.",
+      "## 3. Prepare: fix the deliverables before the agent reports",
+      "## 4. Observe: the checker reports only what it can prove",
+      "## 5. Status, finalize, certificate",
+      "## Other capabilities"
+    ]
+  },
+  "docs/oauth-tenants.md": {
+    "sha256": "95a8b154e723cb3396fcfbe4f5fb13eaef89c5996b3693b0eeb898234f889f0b",
+    "sections": [
+      "# Multi-user OAuth boundary (design and offline prototype)",
+      "## Request path",
+      "## Remaining integration gates"
+    ]
+  },
+  "docs/observer-separation.md": {
+    "sha256": "9d5174faa4664bb139079689483abca41f6bde0e8fae960ab89985c76b1f189d",
+    "sections": [
+      "# Verify and Audit observer separation",
+      "## Solo example"
+    ]
+  },
+  "docs/products.md": {
+    "sha256": "649c5a724a73f656b76fe3b4857d40a5cbd98f4939594107b71dee8ddca8f060",
+    "sections": [
+      "# Products",
+      "## Agent Coverage — \"Did the agent really do every item?\"",
+      "## Agent Contract — \"Does the result meet what we agreed before the work started?\"",
+      "## Agent Economics — \"What did it cost, per validated result?\"",
+      "## FailureBank — \"Has this failure happened before, and what fixed it?\"",
+      "## Dataset Passport — \"Is this exactly the dataset we validated?\"",
+      "## Agent Transfer — \"Can another agent safely resume this mission?\"",
+      "## Experiment Vault — \"Did this experiment reproduce within tolerance?\"",
+      "## Knowledge Expiration — \"Is the fact my agent relies on still valid?\"",
+      "## Agent Trust"
+    ]
+  },
+  "docs/quickstart.md": {
+    "sha256": "02a3d1b082d3010b56c169b19dde583e5b0add10dc5167182fac08c1135d08a7",
+    "sections": [
+      "# Quickstart",
+      "## 1. Create an account and keys",
+      "# The verification code arrives by email. A development server (AIS_DEV_MODE=1) returns it directly.",
+      "## 2. Declare the mission and its contract before the agent starts",
+      "## 3. The agent reports, an independent observer proves",
+      "## 4. Close and read the decision",
+      "## 5. Next steps"
+    ]
+  },
+  "docs/README.md": {
+    "sha256": "c493faae93f9a95ef972a57e20a19964230359fe76e209ae3c91f19b4ef0caaf",
+    "sections": [
+      "# Agent Infrastructure Suite — documentation"
+    ]
+  },
+  "docs/references.md": {
+    "sha256": "341cb38b17482235b4b1cb8d2b4f27339eaa85b95e36e08c4564f79003968100",
+    "sections": [
+      "# Références et décisions de conception",
+      "## Vérification transversale",
+      "## Correspondance des états de transfert avec A2A",
+      "## Provenance logicielle"
+    ]
+  },
+  "docs/sdks.md": {
+    "sha256": "b2240f101c6726c78cf9533c40cccba3e69d020ae6295baaa242e26ca371baf2",
+    "sections": [
+      "# SDKs and MCP",
+      "## Python (`ais_client`, Python 3.12+)",
+      "## TypeScript (`@ais/sdk`, Node 24+, server-side only)",
+      "## MCP server for agents"
+    ]
+  },
+  "docs/self-hosting.md": {
+    "sha256": "b54ab4b7c50e4dae043b26b76f2af5678601debfb9f3ff57ac677438731c84d4",
+    "sections": [
+      "# Self-hosting",
+      "## Components",
+      "## Configuration",
+      "## Local stack",
+      "## Preproduction",
+      "## Operator commands",
+      "## Before production"
+    ]
+  },
+  "docs/internal/audit-produit.md": {
+    "sha256": "da7a3205123fd203280da315d663de45a120482dc3ca1adfeaf63c282ea34a94",
+    "sections": [
+      "# Audit produit — Agent Infrastructure Suite",
+      "## 1. Ce qui existe",
+      "## 2. Ce qui manque pour un développeur externe",
+      "## 3. Décisions de conception pour la suite"
+    ]
+  },
+  "backend/accounts.py": {
+    "sha256": "68ce0037519439ab928b19ef10765c5cde17d5678a3f27e50feca20eb5d6745e"
+  },
+  "backend/admin.py": {
+    "sha256": "0ae3abe4d1b892aa5874785ac23228047fc5d0fecca81408be2eb2c5a8d5e973"
+  },
+  "backend/attestations.py": {
+    "sha256": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d"
+  },
+  "backend/audit_family.py": {
+    "sha256": "bde864743b11b457eb89ae8b90f8f03a2867d4700bbda80ae45c90cc51f3d116"
+  },
+  "backend/billing.py": {
+    "sha256": "0a7d72fabc0108eb894412601d898329da8108776f9b4eb0625860b190b9cc78"
+  },
+  "backend/core.py": {
+    "sha256": "cc1bdec1433f8dafb7e3a0dec55208456f5b47417d20333f3bc877a83bcabef1"
+  },
+  "backend/history.py": {
+    "sha256": "9af7f9d6e8876b5aebd7068b1adb00a103aa45ff54ad39149c5520cec560047a"
+  },
+  "backend/issuers.py": {
+    "sha256": "b071c32ccc270bc97acdcd436a3eab0bed39cee006f2dc2003f3bb4285946ca3"
+  },
+  "backend/mail.py": {
+    "sha256": "5b4fb0cb583fa6c40e626e264c4d830155cef46910e203eb7c82d43864fd4786"
+  },
+  "backend/main.py": {
+    "sha256": "63e4c8c3f8bf52027396b1533e3197ee0130b0bef0279b939f13ff6e57b8a11c"
+  },
+  "backend/math_engine.py": {
+    "sha256": "feac662d77f0b32fd286b8eabd4e2d3ff3087ef412d3dbca60bbd2d8b73ed3c0"
+  },
+  "backend/missions.py": {
+    "sha256": "fa99f8134cec54b92e638095ae7d3275628c4b32c28f26499fa91a9a5daec932"
+  },
+  "backend/public_rate.py": {
+    "sha256": "49a6040f8c735dcdc59feadbb51a7cbbda6353de5eddfc99b630dcaccbc3b1e4"
+  },
+  "backend/responses.py": {
+    "sha256": "00038c8bdfebdd6383b21b7a6818d6bcaf2d7630adc8a2bffffa149291c3230d"
+  },
+  "backend/sampling.py": {
+    "sha256": "098db814d458a75b061fb1b6b9f4cbe2951c73020ed81d091a8e705c7a995161"
+  },
+  "backend/schemas.py": {
+    "sha256": "ebcfd18c2136276b4bdf821c2b22612a25e60ebadd018bf52f1245fff3302db1"
+  },
+  "backend/serve.py": {
+    "sha256": "54ea216a7c99ac480965f457c9208440e09bbc76e8a3497f2b86c1ec40bb97ee"
+  },
+  "backend/__init__.py": {
+    "sha256": "e4bdc242173c46f8b5eed0616c3cdfd46302797362b4ba2648019b722a9d4d92"
+  },
+  "backend/engines/adaptive.py": {
+    "sha256": "bf2f475114832f37a04eb56e5130b443bf3bb8b9a3b32c64e80e62cf62df7a3a"
+  },
+  "backend/engines/audit.py": {
+    "sha256": "423877c08c0d7c7465d10dc82c47b034b70b59e2932eaa068be1fa9488b14851"
+  },
+  "backend/engines/contract.py": {
+    "sha256": "f20c6c38d6445756b87859f15a5ce536d4819f1ea8214e0f1f1ca9a13ca4ea7f"
+  },
+  "backend/engines/coverage.py": {
+    "sha256": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf"
+  },
+  "backend/engines/datasets.py": {
+    "sha256": "7df98f858289c2d12f522cf614b55fd4f14ed7e90999cd19b7da4bb8ba6300b6"
+  },
+  "backend/engines/economics.py": {
+    "sha256": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59"
+  },
+  "backend/engines/experiments.py": {
+    "sha256": "650ee65c296e55a943e9b8a19a31aa42c06394b629df31cfb83e35b1aff47b67"
+  },
+  "backend/engines/failures.py": {
+    "sha256": "25bf612dcfc9e31e87c2452b032210c37f2efe1b3cf5034ce770f252e8bce32e"
+  },
+  "backend/engines/independence.py": {
+    "sha256": "e13d09b57a0c035b557038803add6e35a152f1e99ff5c5a5c8545d44796a6d30"
+  },
+  "backend/engines/knowledge.py": {
+    "sha256": "68a8ea846d6f46e366a0fd62f61a49aeb686be34d7a5fe7c094f25f45186f823"
+  },
+  "backend/engines/topology.py": {
+    "sha256": "21ef88f17b57c080bd30fb6bbd7782c8066ed2ec5f3dd1641cb1ac81ea86d4f6"
+  },
+  "backend/engines/transfers.py": {
+    "sha256": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8"
+  },
+  "backend/engines/trust.py": {
+    "sha256": "ffa4578abeaeafc41d1fc9194681b316b27e3fceedc24fc9fd20efb34b027768"
+  },
+  "backend/engines/__init__.py": {
+    "sha256": "6e69653c1c318f23d2805d722827f84552b277670cbe19cb4abfdade567bf3d3"
+  },
+  "backend/modules/agent_contract.py": {
+    "sha256": "cc212f57988181bfae7200d49492777b2a691799b02cc49e34e1a3da9d8b54a4"
+  },
+  "backend/modules/agent_coverage.py": {
+    "sha256": "e4e1c5fac9724a4c38f99bbec75d205ec8649535e987aa004fa510d0bf2eea65"
+  },
+  "backend/modules/agent_economics.py": {
+    "sha256": "358e5ae493e97cd4ff3ff9a9f7921f21611867f9ad610600dd9e3135eacd9720"
+  },
+  "backend/modules/analysis.py": {
+    "sha256": "e689ab46cfdac3c1c0424253257e81346fba687c86dc89649eab60f86490ac9b"
+  },
+  "backend/modules/assurance.py": {
+    "sha256": "f710a7f520488ba613f77b9f69bce36206aff97d054e92c3ef9abf9cbc92715c"
+  },
+  "backend/modules/certification.py": {
+    "sha256": "52ec7da7d13a75a3f13d98b614d1c80df9832c40cf104111f73dc233cd1b0a79"
+  },
+  "backend/modules/expiration.py": {
+    "sha256": "c167ddffb7ce50df4ab01843be89e9577e806c66c9aeeaf12e8ce981febb46a6"
+  },
+  "backend/modules/failure_bank.py": {
+    "sha256": "fa07ee1344a8564470bada0c20e15109fa92a1be50f8ffffa381e1207f419a81"
+  },
+  "backend/modules/passports.py": {
+    "sha256": "acfe96ce463d2adb314eb6bbd88df2abd6094e1f532d03e937badd8d93db03ff"
+  },
+  "backend/modules/runtime.py": {
+    "sha256": "f56b49e063a2f7351ea32a931ccc78d4a2361b5f6703b481ec8ae61a2f5c466e"
+  },
+  "backend/modules/sync.py": {
+    "sha256": "91f245ef9fdf91694b37f917f4a54c6ddf0302c9e3546ceb2cf8089598ad2cb1"
+  },
+  "backend/modules/transfer.py": {
+    "sha256": "fc5371cb3c4daf7cb0da2f9fbb83ec7af09dd5ec912fb81a282e35a62a8d11fe"
+  },
+  "backend/modules/vault.py": {
+    "sha256": "b2ffa7aaf5ffb7cc47379932f74d6862536907abe02737b3a1b2e0a0898b74d7"
+  },
+  "tests/conftest.py": {
+    "sha256": "9909e0954f0520894b8d987301850086eedc008ae45ee7c4e31536d920a0188e"
+  },
+  "tests/test_agent_supervisor.py": {
+    "sha256": "6b1bae2afeb25014a53c526d696d642f3bb8321dfa75fdaffd005d7764003682"
+  },
+  "tests/test_benchmarks.py": {
+    "sha256": "bc04aa7e96b7a60235eab64f682e8a37b488841783667e10e953b836f23af4c7"
+  },
+  "tests/test_distribution.py": {
+    "sha256": "e8ea6da9b7fd7aa901a540cad57e7c3e8b5758cd84689ea4dfcfe640a3f5bd5c"
+  },
+  "tests/test_invariants.py": {
+    "sha256": "c8c72e7b5d84f00edde1f8358397c2b50fc06775abf0ec7766a0a0a6a9f9bd8f"
+  },
+  "tests/test_inventory.py": {
+    "sha256": "7b60a0ba0aa52fda173b2925035c7f501bd6965fcd8f7c04736b82374c4a6347"
+  },
+  "tests/test_math.py": {
+    "sha256": "ec522d1d35e721dab3fa0a830646e573a4db640a265b0fe004af18b4ac56d578"
+  },
+  "tests/test_platform.py": {
+    "sha256": "20d30582c8d2e7344580d4fd22b28602a4af2d73fcbcc3a52bcdf4a485998e25"
+  },
+  "tests/test_portability.py": {
+    "sha256": "ba1ff72be2f820209e4cd8b79e075d28c19788b5615f8715f2baf658c42be1f4"
+  },
+  "tests/test_properties.py": {
+    "sha256": "7c955ad5825a6c1632a5d7da61785331f57565ec247cd08936520ec7087f016c"
+  },
+  "tests/test_r11_r12_experimental.py": {
+    "sha256": "be7e4388d9a96bd94c5162cb1e8224bb08f49d19dd129e5434ce04a5dd2108ae"
+  },
+  "tests/test_r13_verifiers.py": {
+    "sha256": "5b5af0405bf602b169030f9fc079f075f7de4ec6078ca52164f004bcb7e44150"
+  },
+  "tests/test_r15_audit.py": {
+    "sha256": "4913246d4879ceceb5878ce0597a3f384e9adbe50988fd3289f6d22ed1181b24"
+  },
+  "tests/test_r1_extensions.py": {
+    "sha256": "c82d24b7c062d30188a85472296ab016cf73e09f268afc0e144c982e419394e4"
+  },
+  "tests/test_r1_oracles.py": {
+    "sha256": "3ab9c64785f634a632dba918162f7052817bcdee68c5c58c46c856a4cb104c75"
+  },
+  "tests/test_secondary_properties.py": {
+    "sha256": "10d624eed4b72a3d941d8a8a4402c1ae6e4ddae41837cfb3152782c8248b53ef"
+  },
+  "tests/test_trust.py": {
+    "sha256": "be7caf37c5254bcb0fb24711a3f7e4e6a7d9d1923946d4308cccf50957e15cb4"
+  },
+  "tests/api/conftest.py": {
+    "sha256": "874740148cf9a4d00c2afd7bd88c794919022c74abc8d29f077993324a2a2fb7"
+  },
+  "tests/api/test_accounts.py": {
+    "sha256": "1d425b1eadd8aafeca0192239e8ae5447ad20421db1fb574144636e8a4e17fa5"
+  },
+  "tests/api/test_agent_team.py": {
+    "sha256": "3e64618322b4508b6e7f1095fe8ea908d6bfb2e2478686e68468b0763ffe0d2b"
+  },
+  "tests/api/test_analysis.py": {
+    "sha256": "4122e027d43c60c9c9d5c3b25db6a79463d5f1755872b7f5abf59c279084f3e5"
+  },
+  "tests/api/test_assurance.py": {
+    "sha256": "0ee8b4d6b1f6d623d6d1471a55f66ee236938666f7b42272b094b1ad97366b29"
+  },
+  "tests/api/test_c3_effect_boundary.py": {
+    "sha256": "6ad9ab2ba7b54b62a0577f5f70636cdbf5afaaacb821d69f2ef0528bc8f5be6b"
+  },
+  "tests/api/test_capture.py": {
+    "sha256": "237354467d94620931557081d30ef4a928e9177add0a213cb2f784ecf777b37d"
+  },
+  "tests/api/test_capture_scope.py": {
+    "sha256": "4c29789fe4298b4b7e870c50bf923abb0637385e3bf899ab6369e6bd774ccc5f"
+  },
+  "tests/api/test_compute_policy.py": {
+    "sha256": "cd73f8213e9b2d6265fa3cf289c34ed3dc035e0e03d0b5c1dd5e951cc76babd2"
+  },
+  "tests/api/test_criteria.py": {
+    "sha256": "d7470a442398a5996e288df2105df68f38cf9f68a84e05c0a6f5ce338fac24f7"
+  },
+  "tests/api/test_critical.py": {
+    "sha256": "583d3984c672a6e9a6106e69f7dc0f1e56436bab73643273ee1f800740ae7f10"
+  },
+  "tests/api/test_docs.py": {
+    "sha256": "e65875a1cdfc2fa2def74550a8362c382dc4a11d288bef204e5b2e14eb2cc28d"
+  },
+  "tests/api/test_expiration_history.py": {
+    "sha256": "df6d9bee42545cc1ed19ec3002572e634ad1211e93a2bcc6604edc98255cfaf8"
+  },
+  "tests/api/test_federation.py": {
+    "sha256": "47569d91c06365d67984b4cc266a433786c39b3692daf772a72395cad4606a61"
+  },
+  "tests/api/test_issuer.py": {
+    "sha256": "4b55f905d2d2a585a2da215fc1a8328b394821984c96cf25254050bf164e2915"
+  },
+  "tests/api/test_listing.py": {
+    "sha256": "a729121fdbdc1a4c914de20ee2ab89f2cea06e101088b204e4507448c036e966"
+  },
+  "tests/api/test_mail.py": {
+    "sha256": "2eb44169f4eb8850c3904dcdfad20a74be3f0c1b54f608954748b81ecb724bc1"
+  },
+  "tests/api/test_mcp.py": {
+    "sha256": "dd7d5e7de91eb093d9a572e67394d92e1e4400f8c74c8819d5a0b3d7666aa10a"
+  },
+  "tests/api/test_methods.py": {
+    "sha256": "f104035600f5085f44efd7908e45b5063f105e27538308e6fd300282f034cbc7"
+  },
+  "tests/api/test_modules.py": {
+    "sha256": "ea510831d27084fc7b943ba245986611a196eea1254493f45c71d41fcaabaeb5"
+  },
+  "tests/api/test_oauth.py": {
+    "sha256": "2ad33b2215394a09da384ee6fca87f3191e52a9977d93b6f27cca2e5241a906a"
+  },
+  "tests/api/test_oauth_tenants.py": {
+    "sha256": "f77c6f781b3c0f0ad99f7e3483f7716522d8b44a22a9e69b4cca88bdba01ad1b"
+  },
+  "tests/api/test_policy.py": {
+    "sha256": "ca34260dbd069d5556c67750730647a30e475db4af290dba8a99377ae3eb8d96"
+  },
+  "tests/api/test_preprod_docs.py": {
+    "sha256": "6d665cd9cf5d9ce38040addee3155ca81e341851f5c20297ba32d1b3a2c7ede4"
+  },
+  "tests/api/test_public_rate.py": {
+    "sha256": "24857653a9b90c30350adc884c10a8480cf52bdc53b1e277fa27e42a5abbff97"
+  },
+  "tests/api/test_r1_certification.py": {
+    "sha256": "a44fc5f186976c91d32bf37d82be450ce22c7bacf0a123d3deed47a443b5b8de"
+  },
+  "tests/api/test_r1_routes.py": {
+    "sha256": "b22a541a7e6c2ffdc23240afbec3cc1bc53987f3c5cd8820b67c6a2e1b486c2a"
+  },
+  "tests/api/test_release_fence.py": {
+    "sha256": "12792ab22cf188f4f3197fc7d1b7748e3a851e1fb0821d4eb9d668cc17ce7bfd"
+  },
+  "tests/api/test_remote.py": {
+    "sha256": "589eb3d730dc99866ad57e6ed34c41acc2d7682e0bb115d8f037dcda07f610aa"
+  },
+  "tests/api/test_replay.py": {
+    "sha256": "3bc7858b84bda97a724650abff5f157bcf518812d3c04a0f74842ef7e58114c1"
+  },
+  "tests/api/test_risk_service.py": {
+    "sha256": "85178df1b39979cb7d7ca268f52b4e97d3923df9130b59a897e8df92f365d320"
+  },
+  "tests/api/test_rotation.py": {
+    "sha256": "199e7ad4292462320f06c2c18d9b4795660d62ba6cfde32042c36b06ae64e942"
+  },
+  "tests/api/test_scientific.py": {
+    "sha256": "9e6da1d72b62e9a3a844ca0e549aa49e84af09f7d51cc9314f81072aa0e6e1e4"
+  },
+  "tests/api/test_sdk_products.py": {
+    "sha256": "55f50ccb673bd309aa94b02e902a0c2b81cc26c9e9a7c625a936f97334236b9f"
+  },
+  "tests/api/test_security.py": {
+    "sha256": "affbf3b86a073708d02c08c81929a4f753c04d056bb6ae5d5e3e2b4ddf01b06c"
+  },
+  "tests/api/test_signed.py": {
+    "sha256": "250aa328a816e4f71da571217368c91396ba021106146c71e22a5bf2f7780025"
+  },
+  "tests/api/test_six_profiles.py": {
+    "sha256": "3cd8f91118b1595221714ae0bdb73d5a34a214227b44eb39271354af5bf4b2ef"
+  },
+  "tests/api/test_solo.py": {
+    "sha256": "6f05a32eb19f359bd1f1db0e4b9daa177eb3e9f6d480ea63f45141c142cbd39f"
+  },
+  "tests/api/test_statistical.py": {
+    "sha256": "9fb25701277e03e9b2f770d089d9e904fb1733a954fafeb54891b2ea858b24ba"
+  },
+  "tests/api/test_supervisor_sync.py": {
+    "sha256": "871dfd70a6afdcc1d3ab13e31b5c33d33bf5c8d97d3b62387164a8ffe9e02773"
+  },
+  "tests/api/test_sync.py": {
+    "sha256": "129dc19e633eaddf63e9b01ac98d609db13e3781175fac6c13fe9738b007841b"
+  },
+  "tests/api/test_sync_team.py": {
+    "sha256": "1963544109ef4c2935f80f6528e1a923b30972db9274fd2b7c6d6a3ee7dbfe18"
+  },
+  "tests/api/test_team_enrollment.py": {
+    "sha256": "84506a0d2540157a9b6d8fffc47a7b1da6120e98d0ddd974a39524070e3712fe"
+  },
+  "tests/api/test_transfer_delta.py": {
+    "sha256": "99e41116f4e2130f5fcb45cac0b602d20c3b2e32b0a66be6d3bf4a76b0c9e12a"
+  },
+  "tests/api/test_transfer_evidence.py": {
+    "sha256": "200845a66388ac4d3432496f4ae619c5ec4c9ab8279c553bd4f4f636a9065631"
+  },
+  "tests/api/test_v2_profiles.py": {
+    "sha256": "8344d1d415c6badab35e45e8148f8a64b4b30fca290e13d586922f652f7b3589"
+  },
+  "tests/api/test_verify_runtime.py": {
+    "sha256": "1f7297cbde9cd4f9611ae674de53692eb4fe6e29367ad41becd2f35fffcd3ffa"
+  },
+  "tests/independent/account.mjs": {
+    "sha256": "6bc70189ffdc8557ef0ecee109a1bac794657f321f85626242a291a03cec45ad"
+  },
+  "tests/independent/mission.mjs": {
+    "sha256": "77b0bf568a10f2aa60e8d193614c8e6764cb52662ae2a844fbc7642d9eae9fd2"
+  },
+  "tests/independent/test_account_interop.py": {
+    "sha256": "f8e48fc36f522c35b8dc8c8fc8f2e15929d917eade76c8bb767590db1d3517db"
+  },
+  "tests/independent/test_agent_prices.py": {
+    "sha256": "1eca37af067c1e1fb83c243afcedbc6a3e21570c639c06121085c1ea06cf72df"
+  },
+  "tests/independent/test_analysis_v6.py": {
+    "sha256": "b2c1d6894777162cc7912838fb8ee178de1e0cf36b15a317038c6a4aba36da19"
+  },
+  "tests/independent/test_assurance_v6.py": {
+    "sha256": "07c17b811df4a2086dd16399926ed9ed2f1b67e20ae3ef34db3dccc7d769a5b9"
+  },
+  "tests/independent/test_campaign.py": {
+    "sha256": "8a50cfdf8178615db377e8da49ad2344ab931b7c4c661d263c9dfb76443d6700"
+  },
+  "tests/independent/test_certificate_policy.py": {
+    "sha256": "171fd4f0c4377861b006312dcee92870ca6f76b574cb0ea2d2ecc06e63aa9af5"
+  },
+  "tests/independent/test_checkpoints.py": {
+    "sha256": "efe81761773c451787afac69d2521d28159732dae5bf4f89e005cf738ceb4136"
+  },
+  "tests/independent/test_collective.py": {
+    "sha256": "74df6705e4867c6b79dbb18aebb4dc10b4b8d4aa08c84af47510c92a609f272e"
+  },
+  "tests/independent/test_concurrency.py": {
+    "sha256": "af1c7bc4cdde20754079c9663ac6b323da8c9e5caa454f749f796cace74b42b5"
+  },
+  "tests/independent/test_control_cut.py": {
+    "sha256": "3a9389d7b2e98f49f2abf4dabf8b08ede0994bd042ade5549822100e9f163efe"
+  },
+  "tests/independent/test_cover.py": {
+    "sha256": "511a39da453c904565a1c2ee7c7d4339270cf4d8c8d7901ca545df92a6e429c5"
+  },
+  "tests/independent/test_demo.py": {
+    "sha256": "b68f5d2cf6893a00e89ea0ad95eeec640f637811e45b01bc4dcc465389215a0a"
+  },
+  "tests/independent/test_dependence.py": {
+    "sha256": "ab5c9b57a768aff8397308d37bdece9ebefe8d299821e59678271bdb5cf79e20"
+  },
+  "tests/independent/test_file_observer.py": {
+    "sha256": "86a34495ad317016c7bdff5e5e01cfe6255459a839ce55356b5949bb4e3a1565"
+  },
+  "tests/independent/test_fixed_labels.py": {
+    "sha256": "6f599c7dedf9f5e0fd4b14ae5b64f2eede28069ec30645246e61b2a089483a4f"
+  },
+  "tests/independent/test_fixed_risk.py": {
+    "sha256": "0eb4351744e6f5c1e1b24e57a335f0d094eb6e82fc85c169ab8b3bd8779bc600"
+  },
+  "tests/independent/test_fixed_risk_joint.py": {
+    "sha256": "85cc9c0bfe9d6fd7839bfdb4ec35cd8b4934c808a1924bca34682c1b90d017c2"
+  },
+  "tests/independent/test_independence.py": {
+    "sha256": "6f3b920c74188f7889f554fa1b2cb6e44521c82f6245c0cfdf3450d6cc371750"
+  },
+  "tests/independent/test_native_evidence.py": {
+    "sha256": "d0fd756ea5a5ff854ecdfb7cc64aeb4ed2768f93225091b97701c072a81394e2"
+  },
+  "tests/independent/test_open_criteria_v6.py": {
+    "sha256": "40c534b6cc68a0450ee3024a602bfce4e6f06d39298d9df56291cca63e8bdf84"
+  },
+  "tests/independent/test_preprod.py": {
+    "sha256": "5869fa74bf66294e10f473b781bb1047c80dd21dfbecb74d3afdd44d37e1cc87"
+  },
+  "tests/independent/test_r14.py": {
+    "sha256": "694b5a4837054f3332c06ddd419f85959919f47af90cb624c407abccae0e557e"
+  },
+  "tests/independent/test_relay_select.py": {
+    "sha256": "c31e4d19de39411ad25d3e7779bb893e7560679cc096da3c7e2522bba9910ee3"
+  },
+  "tests/independent/test_release_v6.py": {
+    "sha256": "c9565e081160562b4da3d42c4c4b205ea510954eac9187e66041bb113ebd5f82"
+  },
+  "tests/independent/test_remote_v6.py": {
+    "sha256": "ccdb2499f83441b8bb835f933b1b41fb5761372151447d11588cc2434a51b0d6"
+  },
+  "tests/independent/test_rotation_order.py": {
+    "sha256": "e14da421294e42e561d2ca1c3d6bd6cccc4c4c73e4bac93d10aceb7679674d4e"
+  },
+  "tests/independent/test_runtime_v6.py": {
+    "sha256": "ddaffb4b103a82377a6a9a7a5b5dd11c3c48c90644192a38753b86c0a3cc2ddd"
+  },
+  "tests/independent/test_sampling_oracle.py": {
+    "sha256": "e1c29021fc4d05364c53f639719485febfc6cad3895448fead16b519a41bf7f8"
+  },
+  "tests/independent/test_schedule_bounds.py": {
+    "sha256": "cf2edf17c3bf300e9b299dc9dfa8b7d70c40f4e628089a475030b52026c8c35e"
+  },
+  "tests/independent/test_source_archive.py": {
+    "sha256": "f2d94671c1172d414a5b3d7986e89bf6c33394a05c442d3e93bf0ac62721dd53"
+  },
+  "tests/independent/test_supervisor_v6.py": {
+    "sha256": "0519ab3d08bcbd9f6cb2f1b6a6e37cc82fae6c37c6faf13b84dd16b67577fecb"
+  },
+  "tests/independent/test_sync_extensions.py": {
+    "sha256": "b8d456a22c3e3e8f3aeab243c4dbd79e890d88fd06b27aae193850b07b5a1e9d"
+  },
+  "tests/independent/test_sync_fencing.py": {
+    "sha256": "5bd4dd3136ed0d6191451e33b8af9c176b74f542da1f68e874b74ee721f275c1"
+  },
+  "tests/independent/test_sync_lifecycle_c3.py": {
+    "sha256": "904acf16cc8bda0bacee9e5b225ab56488f87773e39ffd1e8c4c086892364fbc"
+  },
+  "tests/independent/test_tenant_transactions.py": {
+    "sha256": "af02560b3513499109c77f703fc4bb431850808844cbb21c0461c24a0c11bcf3"
+  },
+  "tests/independent/test_topology.py": {
+    "sha256": "d49f16673b23ebc88cdcdf1f8d51c73e1b1030f187051a004560d0fb3278795c"
+  },
+  "tests/independent/test_v2_math.py": {
+    "sha256": "b3ab137ba0c805fc32ad7282419fa5e5f5db3e26c19a19b4478849c481bf647e"
+  },
+  "tests/independent/test_v2_stdio.py": {
+    "sha256": "7516cc45c324b0fe783343bc482af89b37710124111ef9db5bf15d66c3a8823f"
+  },
+  "infrastructure/migrations/env.py": {
+    "sha256": "6d70aec1425aafa0ce80d5079153994e2bb0fb7e75ef37aab20dc8a15042a60b"
+  },
+  "infrastructure/postgres/01-suite.sql": {
+    "sha256": "03253401518d716bf8634a836a3716aedac6494c815ca6e61c12423bbbea1c2b"
+  },
+  "infrastructure/preprod/plans.json": {
+    "sha256": "0d8fb14a893e04c6d2356a5d8ad908e0e84bc6f7196bdb5d9b8a68740328471c"
+  },
+  "infrastructure/preprod/README.md": {
+    "sha256": "b7bcaaeab86cd81ca65221399005105287411da7711effd4651111c62a809564",
+    "sections": [
+      "# Preproduction environment",
+      "## Differences from the local stack",
+      "## Start",
+      "# Fill both passwords before running Compose.",
+      "## Operator tasks (no mail provider yet)",
+      "# Once, after the first start: create the certificate issuer key (private key stays in the signing-k",
+      "# Trust registry of one organization, for offline verifiers",
+      "# Verify a user's email (replaces the verification email)",
+      "# Activate a paid plan after an offline agreement",
+      "## Smoke test",
+      "## Verification status (15/12)",
+      "## Stop while preserving data and keys"
+    ]
+  },
+  "infrastructure/migrations/versions/0001.py": {
+    "sha256": "647e5f7ac4d53017f0113bcd3d5c4cde9193d4daaa139f8ab1e391796c11db1b"
+  },
+  "infrastructure/migrations/versions/0002_event_order.py": {
+    "sha256": "8f15d77f5965f9626da5341ab8ffe07f0cb06733c4f123c06556bc3ea5e0cd41"
+  },
+  "infrastructure/migrations/versions/0003_job_events.py": {
+    "sha256": "a28029e768cc797201b9c3c2f37275213aac03850552766908ebccb983d89e4b"
+  },
+  "infrastructure/migrations/versions/0004_accounts.py": {
+    "sha256": "2d50407b218da433056cd86608c8feae75b8b848a4f97059e65a637744fadf0f"
+  },
+  "infrastructure/migrations/versions/0005_issuer_rate.py": {
+    "sha256": "ee7653d80cc465cf8807caaf87e1b64381240fa064e22288cb9397d82a5cc1b1"
+  },
+  "infrastructure/migrations/versions/0006_console.py": {
+    "sha256": "a43b0d414c6ecbd247ea8b9044bc6f0b54f63e82e3f1cea4077f81ce992a7146"
+  },
+  "infrastructure/migrations/versions/0007_public_rate.py": {
+    "sha256": "3663643b5d2882645dafe4ea63ae0e1c32633466449fa72e84cba973f5a97cfa"
+  },
+  "infrastructure/migrations/versions/0008_sync.py": {
+    "sha256": "d327b4eb587f78306582e860080daca4e3aa54c3395da57c9776f98243db9d9c"
+  },
+  "sdk/README.md": {
+    "sha256": "f14f2b8a38755513ac4e23e04bc0fb0ef723f1a207a3d102829607f91285217a",
+    "sections": [
+      "# SDK Python et TypeScript",
+      "## Sémantique des événements"
+    ]
+  },
+  "sdk/typescript/package.json": {
+    "sha256": "70b1e19bc3cd33b1822627ed286de989d65ca95bc33dc42d3bfd30840225bd92"
+  },
+  "sdk/typescript/tsconfig.json": {
+    "sha256": "46cff926375aed945e0c7086a5ffca654a9fc4be91827b8ef7756457353e9a22"
+  },
+  "sdk/typescript/examples/invoices.mjs": {
+    "sha256": "5e6435cac253072ba60b15c086643fa1f010965ef2c611a538d2f4613ae4f3ea"
+  },
+  "sdk/typescript/src/index.ts": {
+    "sha256": "39c4ed8c7da6f4ac743eb814feca86207af3895e99bd04dc436d35fcf6dd19f1"
+  },
+  "sdk/typescript/src/verify.ts": {
+    "sha256": "03b02292e83b1aeb6216c191daadc8a4e78a47b9e9d5a90c142a108e97044c81"
+  },
+  "sdk/typescript/test/client.test.mjs": {
+    "sha256": "93bcc693698b35190200a1973b7b786253333443bf7be88963d2ced2beef61ce"
+  },
+  "sdk/typescript/test/interop.mjs": {
+    "sha256": "a5783f9425a3e54538c4ad6233389198f6781be2e124c60777193183313ca720"
+  },
+  "sdk/typescript/test/transfer.test.mjs": {
+    "sha256": "55ab48bc1e8c2f7cd693d11b80eec02556cf017ef59c3260c006d9c1fefb8ae3"
+  },
+  "sdk/python/ais_client/mcp.py": {
+    "sha256": "9b16b79138eb5ee9a18d8252f5e89c478db443c1c6b38f58da592291b08d473c"
+  },
+  "sdk/python/ais_client/verify.py": {
+    "sha256": "889694d772bd0d986d4ba08e79fb538d7dc7cf201ba73382b2b7501178c52a92"
+  },
+  "sdk/python/ais_client/__init__.py": {
+    "sha256": "95a4ddae196f4c9ec62bade892a06a64405843f20188070416f126e5cc404b2a"
+  },
+  "sdk/python/examples/invoices.py": {
+    "sha256": "f253caaee5f9b96b821750312b0470477d39e901af0cade13dee1417883cb22e"
+  },
+  "sdk/python/tests/test_client.py": {
+    "sha256": "943e2607c4b8508708b0da2b91ef64d0457f9ffb1f396c3149210519f8023996"
+  },
+  "integrations/oauth.py": {
+    "sha256": "e5d6586a020fd64ddc508cd0e8173e966904a151335138438bfcd31b272ffb3c"
+  },
+  "integrations/oauth_tenants.py": {
+    "sha256": "f05137ca38f08081f03921cb959263658a0222de82759e60503a89e87eb4f9ca"
+  },
+  "integrations/remote.py": {
+    "sha256": "fd9dd89b81ff3dc8022a15ff336650cf4399aac0506339afdc337e5e60941534"
+  },
+  "integrations/__init__.py": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "integrations/agent_supervisor/providers.py": {
+    "sha256": "733ca7985ea81a30d157be99713ade4579fd6d3902b961ca5fa80bd5560f4bef"
+  },
+  "integrations/agent_supervisor/__main__.py": {
+    "sha256": "54f2f588db9ae67302622dd5b3b694b69c39dc68c49d50ed84fa9caa15193bde"
+  },
+  "integrations/agent_team/bench.py": {
+    "sha256": "df3b09736e37cf9dd6f21b466dafcc916dda119ebb66b67551468ca1a3dd3819"
+  },
+  "integrations/agent_team/collab.py": {
+    "sha256": "9bd5baf4b11c065ef67eff8584c6b29ff97f7b0dcaedd04028005a6617dae35a"
+  },
+  "integrations/agent_team/cost.py": {
+    "sha256": "6baf8c0c285ec3485b802aca4ab20bc9aec45a08787664cc13eb15fcc0c09342"
+  },
+  "integrations/agent_team/enroll.py": {
+    "sha256": "065816cb93d6a866f517bdb065599bb37b2815b066282c6a439a6d65b2f3414a"
+  },
+  "integrations/agent_team/hook.py": {
+    "sha256": "858006f0f54c44566d9e0e4daa95f87749b98eaed40bea2569a672e34008c2cd"
+  },
+  "integrations/agent_team/provision.py": {
+    "sha256": "45df0cc68142b3c67e5e810dc30c17f33ff0e0bab65f54e8a890089a18badb9f"
+  },
+  "integrations/agent_team/rotate.py": {
+    "sha256": "eca9bbb0658dca5d39d2b24f4920f6339a9cf352689617879017f0dae670fc74"
+  },
+  "integrations/agent_team/run.py": {
+    "sha256": "3821b45c18fc8cf56a6ad19fd76c1d24d97676024108d70e5b12a38ad929b034"
+  },
+  "integrations/agent_team/secret.py": {
+    "sha256": "fb5f57148737805d38fa01975a9db62647c80bcec69f7a1c551c8611a09936ca"
+  },
+  "integrations/agent_team/server.py": {
+    "sha256": "cea367f789f3317176442cf508fe8a89acac88d6a5b7ed2e0606f4ab21629fa5"
+  },
+  "integrations/agent_team/team.py": {
+    "sha256": "191beadff133f00e4ea6313fd70d62ae4db2fe575ac8c975b03826fcde683ae6"
+  },
+  "integrations/agent_team/__init__.py": {
+    "sha256": "294333df33fadf53d4b8518b835f072579844f48779118642fcd16f4cc910e54"
+  },
+  "integrations/mcp_v2/conformance.py": {
+    "sha256": "64e60cd68655ae85424ab7ed4f10fd5519a6bc76f561c074a470bf22fd6537f1"
+  },
+  "integrations/mcp_v2/gateway.py": {
+    "sha256": "884e5ee3edb04db3c0788a39c3b56282e09a41bc28d652dfbeeda812c6644a9f"
+  },
+  "integrations/mcp_v2/smoke.py": {
+    "sha256": "0f159824d88d1c0b76152124b0c00d51f5c87244656c609585e788b33ffdebc3"
+  },
+  "integrations/transfer/capture.py": {
+    "sha256": "0dac5b3d6c53ab25309b4edacddb3f9e2c4056aad89be61344523cc5c8758167"
+  },
+  "integrations/transfer/evidence.py": {
+    "sha256": "6bea67c784ee69cc5a8d06a46d9bfcd69f90ccf3df230540288002a0d9a45bc4"
+  },
+  "integrations/verify/criteria.py": {
+    "sha256": "bc288d91bc5f5ea9d4ef320bb5d88197a3a3c1ed3a211a6061f0d237b95c6281"
+  },
+  "integrations/verify/files.py": {
+    "sha256": "05f2f5f7118507e6350c96da1680a5a2e2fe1c48235033a30aad35524d0c4d36"
+  },
+  "integrations/agent_team/service/check.py": {
+    "sha256": "fd552057a626089fa558a7c978651759320bad1673dae268c6b704314bff153a"
+  },
+  "integrations/agent_team/service/supervisor.py": {
+    "sha256": "6b5639221bcd81c31b99265ff9e463c04003620da0f04fbf149104df87b41f9b"
+  },
+  "integrations/agent_team/service/__init__.py": {
+    "sha256": "a925e07da3de931e11d9a986d647ef0ec7aa4458bcb780ce4ab8c3598d3bcf7b"
+  },
+  "scripts/api_docs.py": {
+    "sha256": "b47b20cb9fcb60aed52bc7fb822a30acd1a6b7ac2dec80a6f1689e0501ff8b02"
+  },
+  "scripts/compose_check.py": {
+    "sha256": "a2c693fc898fe7c21c65fa2f9414885f2639be0d9cfe4b5fb3284cee1daf5d5f"
+  },
+  "scripts/distribution.py": {
+    "sha256": "b548b5fffd344a2e3096017d18feb28c1bf0dfcb68c6930ebd38894faae98774"
+  },
+  "scripts/inventory.py": {
+    "sha256": "c6cfc060678a5a8cc987f4338c9c78cfef89c431bc7aab457cf1273c4233c20e"
+  },
+  "scripts/mcp_conformance.py": {
+    "sha256": "a10c4944349ff67b9e2c055eefb15c0230f2d285a168c26325b117db0ea3efda"
+  },
+  "scripts/native_evidence.py": {
+    "sha256": "435dff5f7f68d5e5b3eba8ca837e9ba9d7098ceae113187570d186f7ce024141"
+  },
+  "scripts/schemas.py": {
+    "sha256": "69245d8b5bb86b7763d338f27561a911306cd3687a914d3157bba968edc26f5f"
+  },
+  "scripts/sdk_verifier.py": {
+    "sha256": "ede95a9b683bf3e81a5c99cd9eed60e72620b0d016828772cadbcf48cc7a2202"
+  },
+  "scripts/smoke.py": {
+    "sha256": "4e45e0cd521d2970309dc5d828749587aabf57d06baa68c7844ed5a05ce1df78"
+  },
+  "scripts/source-files.json": {
+    "sha256": "85fcb26f6e5385eaffbd0d9eada1e557c9f87d49196d44b9a6943b67b30f1e08"
+  },
+  "scripts/source_archive.py": {
+    "sha256": "cf9f12ee5cf95b76b56577ebf0b28e43427f0c6560a53277ef830e64bfe2f521"
+  },
+  "scripts/target_inventory.py": {
+    "sha256": "0a44ab347a230b86c4ef8c4d5b10309e50349379632ac201b59f67faf6fd3970"
+  },
+  "schemas/certificate-v1.json": {
+    "sha256": "055c3f5ef1f07e65c6f30f7297f1ce76c32dec92429993fe8a19b30c8e27ae46"
+  },
+  "schemas/certificate-v2.json": {
+    "sha256": "51f741d6e5d40986aa094bd1b634b43df8fb712a3294d83f6d8345b9ac32fb3a"
+  },
+  "schemas/certificate-v3.json": {
+    "sha256": "4216c95db12bf3c09ff1ad6b679ce8d485585efed76fc4e51957c6e61b8cdbe0"
+  },
+  "schemas/certificate-v4.json": {
+    "sha256": "32bc2d6d72a54cacef0bcdaf110e42df8f10295cc0ef7f30734c8a3bcecd3b92"
+  },
+  "schemas/certificate-v5.json": {
+    "sha256": "494bf44131b6c283aa45cb8150d428377fb6be9c0fb39ca6cb3924edb1ed5223"
+  },
+  "schemas/dsse-v1.json": {
+    "sha256": "2198f8f71f91afc783974debca1af8a76f2a645d9df51ee469d78e265dcd489f"
+  },
+  "schemas/event-v1.json": {
+    "sha256": "6d5c3f9c093a0cd55d608d8b38c11ee3ba6a62d8babf12b1b1271d64f0c3cb65"
+  },
+  "schemas/openapi.json": {
+    "sha256": "eb2e41ea8d9a411340c2f32e1bb685b670882eca8cea453a4bba23a273039604"
+  },
+  "schemas/trust-v1.json": {
+    "sha256": "342442d8e07f282cfdd679109ac53c1410a7fe5218e0da458cb601206433fa05"
+  }
+}

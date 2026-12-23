@@ -1,0 +1,51 @@
+{
+  "archives": {
+    "AIS-ASTRA-INDUSTRIALIZATION.zip": {
+      "sha256": "54d5cf3d35f2116a31ef2c74e46f395b307c2f717160236b737062e593b967dd",
+      "listed": 62,
+      "invalid": []
+    },
+    "AIS-ASTRA-INTEGRATION.zip": {
+      "sha256": "c75960eedf7de16d412fa6914c9f1ee19a59c96ee75c7603732a8ed9fecc6f04",
+      "listed": 60,
+      "invalid": []
+    },
+    "AIS-ASTRA-MASTER-HANDOFF.zip": {
+      "sha256": "71083b5c36c2cf57c0ea6fe3e440092464c8c94435f3d0653ff655b34f1a358e",
+      "listed": 60,
+      "invalid": []
+    },
+    "AIS-ASTRA-RESEARCH-V3.zip": {
+      "sha256": "52a0e37ac6b3051a1685016e53990e215e6b50a4194f29cf56da8fd6163f43cd",
+      "listed": 51,
+      "invalid": []
+    },
+    "AIS-ASTRA-RESEARCH-V4.zip": {
+      "sha256": "b6e608f2ecbc0035a62a3fe53e6d34a88f0a19579f6d1215a7cf885f30ee2bb6",
+      "listed": 69,
+      "invalid": []
+    },
+    "AIS-ASTRA-RESEARCH-V5.zip": {
+      "sha256": "cdb671fbed2ba2322984ca7177a9900abb2473a49200a17047b0c2c3059929c5",
+      "listed": 86,
+      "invalid": []
+    },
+    "AIS-ASTRA-RESEARCH-V6-PROVISOIRE.zip": {
+      "sha256": "a52ff04136b52e765db9e35c207ff66adeb04a5fd34d108f86df6d232fcba06f",
+      "listed": 4,
+      "invalid": []
+    }
+  },
+  "python": "3.13.14 (tags/v3.13.14:fd17997, Jun 10 2026, 13:03:48) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "files": {
+    "backend/core.py": "abe8d312b2dfd6e61d0872e3c7180ed2e30d71555e4fb94448e5ef3561e21770",
+    "backend/modules/runtime.py": "9f7e1669024e7a364d7cbe5e9f57aab8e4ef205fd5b9f775947c644e39c0bd6f",
+    "backend/modules/assurance.py": "f710a7f520488ba613f77b9f69bce36206aff97d054e92c3ef9abf9cbc92715c",
+    "backend/attestations.py": "a383c9445e85f166aa43769d0f0b3563f0ec49097c7868d4555bd9aa1b59c69d",
+    "integrations/verify/cooperative.py": "01f2fc6f375100883b5e5c42968c3cc5589fd1d9f7f855cba510ee4f9b367bdd",
+    "uv.lock": "736f6738cd242e5a94ec10dec10f336b8cfc62228318c3945f94b0ab7091c5ac",
+    "package-lock.json": "b7ced20a6f49d11dc37ce71318f388e8d57bc83c0552cda3b1687a7111a18f2f",
+    "scripts/inventory.py": "c6cfc060678a5a8cc987f4338c9c78cfef89c431bc7aab457cf1273c4233c20e"
+  }
+}

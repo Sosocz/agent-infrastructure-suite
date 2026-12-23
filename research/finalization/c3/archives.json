@@ -1,0 +1,63 @@
+{
+  "dist/t72-candidate/ais-v6-client.zip": {
+    "sha256": "5e72f97a756de39274db8d2154d4420e2852a2382348ace8f6f057bee52ba3c8",
+    "files": 51,
+    "matching_sources": {
+      "integrations/agent_team/team.py": true,
+      "integrations/remote.py": true,
+      "integrations/transfer/resume.py": true
+    }
+  },
+  "dist/t72-candidate/ais-v6-server.zip": {
+    "sha256": "9c9cbe8931acfe1f65bdabfb34fa14219ff95ff02fed131883522e6f012f0ec4",
+    "files": 88,
+    "matching_sources": {
+      "backend/billing.py": true,
+      "backend/core.py": true,
+      "backend/main.py": true,
+      "backend/modules/runtime.py": true,
+      "backend/modules/sync.py": true,
+      "integrations/verify/cooperative.py": true
+    }
+  },
+  "dist/t72-c1-integration/ais-v6-client.zip": {
+    "sha256": "5e72f97a756de39274db8d2154d4420e2852a2382348ace8f6f057bee52ba3c8",
+    "files": 51,
+    "matching_sources": {
+      "integrations/agent_team/team.py": true,
+      "integrations/remote.py": true,
+      "integrations/transfer/resume.py": true
+    }
+  },
+  "dist/t72-c1-integration/ais-v6-server.zip": {
+    "sha256": "e0c2a7e28d4b1aade4262f2e5067c9dacf73411818e9b2925de7b2155cbf9557",
+    "files": 88,
+    "matching_sources": {
+      "backend/billing.py": false,
+      "backend/core.py": false,
+      "backend/main.py": true,
+      "backend/modules/runtime.py": true,
+      "backend/modules/sync.py": true,
+      "integrations/verify/cooperative.py": true
+    }
+  },
+  "research/finalization/local/ais-v6-client.zip": {
+    "sha256": "0970a940263059e97f1ba0f9ddd55c005aa19897fe7d707a779ae7b399d4067d",
+    "files": 50,
+    "matching_sources": {
+      "integrations/agent_team/team.py": false,
+      "integrations/remote.py": false
+    }
+  },
+  "research/finalization/local/ais-v6-server.zip": {
+    "sha256": "1bbd3f741d49276a5903afe26e68c0b44787a25d3e4830e309fe5ad4cab210fc",
+    "files": 87,
+    "matching_sources": {
+      "backend/billing.py": false,
+      "backend/core.py": false,
+      "backend/main.py": false,
+      "backend/modules/runtime.py": false,
+      "backend/modules/sync.py": true
+    }
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "integral": {
+    "cases": 820,
+    "mismatches": 0
+  },
+  "widths": {
+    "cells": [
+      {
+        "cell": "0/100",
+        "recomputed": 0.073284,
+        "recorded": 0.07328
+      },
+      {
+        "cell": "5/100",
+        "recomputed": 0.153682,
+        "recorded": 0.15368
+      },
+      {
+        "cell": "50/100",
+        "recomputed": 0.310819,
+        "recorded": 0.31082
+      },
+      {
+        "cell": "0/1000",
+        "recomputed": 0.009856,
+        "recorded": 0.00986
+      },
+      {
+        "cell": "50/1000",
+        "recomputed": 0.051936,
+        "recorded": 0.05194
+      },
+      {
+        "cell": "500/1000",
+        "recomputed": 0.111229,
+        "recorded": 0.11123
+      },
+      {
+        "cell": "0/10000",
+        "recomputed": 0.00122,
+        "recorded": 0.00122
+      },
+      {
+        "cell": "500/10000",
+        "recomputed": 0.017665,
+        "recorded": 0.01766
+      },
+      {
+        "cell": "5000/10000",
+        "recomputed": 0.038392,
+        "recorded": 0.03839
+      },
+      {
+        "cell": "0/100000",
+        "recomputed": 0.000145,
+        "recorded": 0.00015
+      },
+      {
+        "cell": "5000/100000",
+        "recomputed": 0.005963,
+        "recorded": 0.00596
+      },
+      {
+        "cell": "50000/100000",
+        "recomputed": 0.013058,
+        "recorded": 0.01306
+      },
+      {
+        "cell": "500000/1000000",
+        "recomputed": 0.004399,
+        "recorded": 0.00439946
+      }
+    ],
+    "max_abs_difference": 4.923847178237603e-06,
+    "mixture_narrowest": {
+      "0/100": true,
+      "5/100": true,
+      "50/100": true,
+      "0/1000": true,
+      "50/1000": true,
+      "500/1000": true,
+      "0/10000": true,
+      "500/10000": true,
+      "5000/10000": true,
+      "0/100000": true,
+      "5000/100000": true,
+      "50000/100000": true,
+      "500000/1000000": false
+    }
+  },
+  "first_exit_by_256": {
+    "1/100": {
+      "exact": 0.01620106457831045,
+      "identical_to_recorded": true,
+      "below_ville_at_every_n": true,
+      "monte_carlo": 0.0155,
+      "monte_carlo_within_3_3_sd": true
+    },
+    "1/20": {
+      "exact": 0.018439520965119454,
+      "identical_to_recorded": true,
+      "below_ville_at_every_n": true,
+      "monte_carlo": 0.0178,
+      "monte_carlo_within_3_3_sd": true
+    },
+    "1/2": {
+      "exact": 0.0318533426465256,
+      "identical_to_recorded": true,
+      "below_ville_at_every_n": true,
+      "monte_carlo": 0.03405,
+      "monte_carlo_within_3_3_sd": true
+    }
+  }
+}

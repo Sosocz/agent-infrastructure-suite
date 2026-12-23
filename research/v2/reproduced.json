@@ -1,0 +1,75 @@
+{
+  "r4": {
+    "program_sha256": "347104fdb6258b81d77febc77760bd4f91d6982c450b46dbc283fcfac26bbfe6",
+    "equal_json": true,
+    "result": {
+      "stratified_oracle_cases": 2500,
+      "explicit_draws_enumerated": 240,
+      "fixed_look_single_N10000_D100": 294,
+      "example": {
+        "population": [
+          900,
+          100
+        ],
+        "unacceptable_defects": 10,
+        "alpha": "1/20",
+        "cost_cents": [
+          10,
+          200
+        ],
+        "optimal_samples": [
+          236,
+          25
+        ],
+        "optimal_cost_cents": 7360,
+        "worst_risk_exact": "59202411862871/1185748103162700",
+        "worst_risk": 0.049928320951948144,
+        "worst_defect_allocation": [
+          4,
+          6
+        ],
+        "proportional_samples": [
+          232,
+          26
+        ],
+        "proportional_cost_cents": 7520,
+        "proportional_risk": 0.04988374206162473,
+        "cheap_only_risk": "1"
+      },
+      "fencing_model": {
+        "transitions_checked": 5125,
+        "rejected_publications": 4408,
+        "final_distinct_states": 185,
+        "explicit_stale_worker_scenario": "pass"
+      },
+      "subset_bound_cases": 240
+    }
+  },
+  "r5": {
+    "program_sha256": "ce283f2b26230cba1e0b36b6f26b687b946eec69c5e8e53e0e37eb1851e61e70",
+    "equal_json": true,
+    "result": {
+      "action_model": {
+        "transitions_checked": 13890,
+        "final_states": 912,
+        "explicit_cases": 7
+      },
+      "provenance_packing": {
+        "random_oracle_cases": 1500,
+        "explicit_cases": 3
+      },
+      "reliability_example": {
+        "steps": 100,
+        "marginal_success": "99/100",
+        "lower_no_dependence": "0",
+        "upper_no_dependence": "99/100",
+        "independent": 0.3660323412732295
+      },
+      "limitations": [
+        "bounded finite model, not actual database",
+        "provider idempotency assumed",
+        "disjoint recorded sources do not imply statistical independence"
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+shard 0: exit 0, 312 passed, 6 skipped, 2 warnings in 146.70s (0:02:26)
+  SKIPPED [1] tests/api/test_agent_team.py:164: DPAPI is Windows only
+  SKIPPED [1] tests/api/test_agent_team.py:178: Windows path folding
+  SKIPPED [1] tests/independent/test_preprod.py:59: Compose CLI unavailable
+  SKIPPED [1] tests/independent/test_preprod.py:69: Compose CLI unavailable
+  SKIPPED [1] tests/independent/test_preprod.py:103: Compose CLI unavailable
+  SKIPPED [1] tests/api/test_preprod_docs.py:31: Compose CLI unavailable
+shard 1: exit 0, 284 passed, 15 skipped, 2 warnings in 74.13s (0:01:14)
+  SKIPPED [5] tests/independent/test_t73_c2_qualification.py:25: the received V6 archive is only on the reference machine
+  SKIPPED [1] tests/independent/test_t73_c2_qualification.py:48: the received V6 archive is only on the reference machine
+  SKIPPED [1] tests/independent/test_t73_c2_qualification.py:57: the received V6 archive is only on the reference machine
+  SKIPPED [1] tests/independent/test_t73_c2_qualification.py:63: the received V6 archive is only on the reference machine
+  SKIPPED [1] tests/api/test_rotation.py:15: DPAPI
+  SKIPPED [4] tests/api/test_rotation.py:43: DPAPI
+  SKIPPED [1] tests/api/test_rotation.py:95: DPAPI
+  SKIPPED [1] tests/api/test_agent_team_continuity.py:28: Windows junction
+shard 2: exit 0, 272 passed, 4 skipped in 76.02s (0:01:16)
+  SKIPPED [1] tests/independent/test_rotation_order.py:26: Windows DPAPI rotation
+  SKIPPED [2] tests/independent/test_rotation_order.py:92: Windows DPAPI rotation
+  SKIPPED [1] tests/api/test_v2_profiles.py:12: requires isolated v2 interpreter
+shard 3: exit 0, 273 passed, 5 skipped, 2 warnings in 74.82s (0:01:14)
+  SKIPPED [2] tests/independent/test_supervisor_v6.py:12: Windows supervisor
+  SKIPPED [1] tests/independent/test_supervisor_v6.py:27: Windows supervisor
+  SKIPPED [1] tests/independent/test_supervisor_v6.py:43: Windows supervisor
+  SKIPPED [1] tests/independent/test_supervisor_v6.py:54: Windows supervisor
+python 3.12.15 linux x86_64

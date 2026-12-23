@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="4" failures="0" skipped="0" tests="4" time="0.517" timestamp="2026-12-17T17:59:47.178650+01:00" hostname="DESKTOP-3SMVE3K"><testcase classname="tests.api.test_c3_economic_reservations" name="test_single_admission_and_no_unknown_release" time="0.286"><error message="failed on setup with &quot;AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'&quot;">tests\api\test_c3_economic_reservations.py:31: in bank
+    call(econ.open_reservations,pool,100,provider.public_key().public_bytes_raw().hex(),"provider")
+         ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'</error></testcase><testcase classname="tests.api.test_c3_economic_reservations" name="test_competing_bounds_rollback_and_cancellation" time="0.003"><error message="failed on setup with &quot;AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'&quot;">tests\api\test_c3_economic_reservations.py:31: in bank
+    call(econ.open_reservations,pool,100,provider.public_key().public_bytes_raw().hex(),"provider")
+         ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'</error></testcase><testcase classname="tests.api.test_c3_economic_reservations" name="test_bound_breach_retains_bill_and_freezes" time="0.003"><error message="failed on setup with &quot;AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'&quot;">tests\api\test_c3_economic_reservations.py:31: in bank
+    call(econ.open_reservations,pool,100,provider.public_key().public_bytes_raw().hex(),"provider")
+         ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'</error></testcase><testcase classname="tests.api.test_c3_economic_reservations" name="test_current_permission_and_quote_binding" time="0.002"><error message="failed on setup with &quot;AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'&quot;">tests\api\test_c3_economic_reservations.py:31: in bank
+    call(econ.open_reservations,pool,100,provider.public_key().public_bytes_raw().hex(),"provider")
+         ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'backend.modules.agent_economics' has no attribute 'open_reservations'</error></testcase></testsuite></testsuites>

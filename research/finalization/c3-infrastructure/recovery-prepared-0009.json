@@ -1,0 +1,54 @@
+{
+  "source": "ais_c3_astra_test",
+  "target": "ais_c3_astra_restore_ab96d217_test",
+  "version": "PG17 binary COPY fixture",
+  "tables": 17,
+  "bytes": 6305452,
+  "export_ms": 198.0769,
+  "restore_copy_ms": 482.6757,
+  "verification_and_restore_ms": 2393.317,
+  "sha256": {
+    "organizations": "717a28b6537d457f3a984e17966f6a2b7e52f34909d4768029c1f76463923c94",
+    "users": "8bf722de64a0fb9b4fe24537d579214452e42ed2c0e3c4320f9f9929acdcbed3",
+    "login_failures": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "issuer_keys": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "public_rate": "70ef02b32699412956d1dc2bc451667980679a725008f6bd26991e589072d75c",
+    "resources": "73ae1fede8d20bc786bb42bfed3cf180ba23a713a7de0e360b1d2a20bff92a4d",
+    "api_keys": "9347de5abb8e928b63dd55c2597e7eebd84decd416884ebfad5dfd8f66c4f807",
+    "usage_counters": "d87773d661d0ff3f72511218afd1e1a745c2881117287f32752e877090ef0a64",
+    "plan_changes": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "request_rate": "468b9d59ea9423089e7536206f975b12867994e338ca5290583703d0e7d1d783",
+    "memberships": "6e51aee9b107abe9101b55d808a9929627c1a51dbb4e72ceef7a57dbd353b1ef",
+    "sessions": "0d7875995c1c9f86e21bc7effa75cbd39b05b87e0cc4db6225fe449d506e3da1",
+    "account_tokens": "1d958b0c0bc755f87322c2f29d6ec79bedd6c97f02eb81a90194db97bb88651e",
+    "console_log": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "usage_log": "f25873864cb4c890ee956ecdf7c87f6cd4903712dc97f725efa7f106bf960466",
+    "events": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "sync_events": "2b4b1c5a2219cfce1d40042f1c9ac0903818a8962eab82d6b5d2edad889edd7a"
+  },
+  "checks": {
+    "unknown_retained": true,
+    "economic_exposure_retained": true,
+    "economic_projection_rebuilt": true,
+    "no_resend": true,
+    "signed_reconcile": true,
+    "revocation_retained": true,
+    "unread_preserved": true,
+    "stale_rejected": true,
+    "sequence_advanced": true,
+    "transfer_resumed": true,
+    "foreign_tenant_empty": true
+  },
+  "sequence_watermarks": {
+    "suite_event_order": [
+      1,
+      false
+    ],
+    "sync_events_seq_seq": [
+      564,
+      true
+    ]
+  },
+  "backup_point": "prepared",
+  "rollback_tombstone_blocked": true
+}

@@ -1,0 +1,106 @@
+{
+  "observed": {
+    "coverage_two_digests": {
+      "expected": 1,
+      "validated": 0,
+      "claimed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicates": 0,
+      "missing": [
+        "x"
+      ],
+      "ratio": 0.0,
+      "weighted_ratio": 0.0,
+      "done_weight": 0,
+      "total_weight": 1,
+      "formats": [],
+      "overclaimed": 0,
+      "overclaimed_items": [],
+      "critical_missing": [],
+      "contradictions": 0,
+      "failed_items": [],
+      "verified_weight": 0,
+      "impossible_weight": 0,
+      "unknown_weight": 1,
+      "coverage_lower": {
+        "num": "0",
+        "den": "1"
+      },
+      "coverage_upper": {
+        "num": "1",
+        "den": "1"
+      },
+      "conflict_count": 1,
+      "conflicts": [
+        "x"
+      ],
+      "impossible_items": []
+    },
+    "one_charge_settled": {
+      "billed_micros": 100,
+      "estimated_micros": 0,
+      "failed_micros": 0,
+      "total_micros": 100,
+      "by_category": {
+        "model": 100
+      },
+      "by_model": {
+        "m": 100
+      },
+      "attempts": 1,
+      "charges": 1,
+      "settled": true,
+      "known_charges_settled": true,
+      "ledger_complete": false,
+      "cost_lower_micros": 100,
+      "cost_upper_micros": null
+    },
+    "transfer_id_only": {
+      "remaining": [
+        "c"
+      ],
+      "ready": [
+        "c"
+      ],
+      "required_results": [
+        "b"
+      ]
+    },
+    "vault_current_accepts": false,
+    "vault_exact_accepts": false
+  },
+  "same_as_reference": {
+    "coverage_two_digests": false,
+    "one_charge_settled": false,
+    "transfer_id_only": true,
+    "vault_current_accepts": false,
+    "vault_exact_accepts": true
+  },
+  "version_change": {
+    "revalidate": [
+      "a",
+      "b",
+      "c"
+    ],
+    "reusable": [],
+    "manual": [],
+    "plan": {
+      "remaining": [
+        "a",
+        "b",
+        "c"
+      ],
+      "ready": [
+        "a"
+      ],
+      "required_results": []
+    }
+  },
+  "source_sha256": {
+    "backend.engines.coverage": "794975f02a428654d9857ff042b2b2d8d5f9b5e4fc95c94a662148cf0bb103bf",
+    "backend.engines.economics": "225cc3d887a54db8c0e670d14827ac2958ff6b234932292c946e1c164d9adb59",
+    "backend.engines.experiments": "650ee65c296e55a943e9b8a19a31aa42c06394b629df31cfb83e35b1aff47b67",
+    "backend.engines.transfers": "56ee3c301da6cc3c021f3bee59b5ce0957ad0116e9e06f912a4d9e30631b46e8"
+  }
+}

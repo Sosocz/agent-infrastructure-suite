@@ -1,0 +1,266 @@
+[
+  {
+    "task": "T37",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T38",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T39",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T40",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T43",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T44",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T45",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T46",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T47",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T48",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T49",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T50",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T51",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T52",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T53",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T54",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T55",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T56",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T57",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T58",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T59",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T60",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T61",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T62",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T63",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T64",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T65",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T66",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T67",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T68",
+    "revision": 1,
+    "epoch": 1,
+    "state": "leased",
+    "lease_active": false,
+    "owner_name": "codex2"
+  },
+  {
+    "task": "T69",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  },
+  {
+    "task": "T70",
+    "revision": 1,
+    "epoch": 1,
+    "state": "reviewed",
+    "lease_active": false,
+    "owner_name": "codex3"
+  },
+  {
+    "task": "T71",
+    "revision": 1,
+    "epoch": 1,
+    "state": "in_review",
+    "lease_active": false,
+    "owner_name": "codex1"
+  }
+]

@@ -1,0 +1,36 @@
+{
+ "lot": "T96",
+ "kind": "injected_faults_not_network_evidence",
+ "calls": 800,
+ "verdicts": {
+  "H1_integrity": true,
+  "H2_tail_halved": true,
+  "H3_request_overhead": true
+ },
+ "policies": {
+  "first_answer_unchecked": {
+   "p50_ms": 8.3,
+   "p95_ms": 19.0,
+   "p99_ms": 250.6,
+   "wrong_content_accepted": 41,
+   "unavailable": 0,
+   "requests_per_call": 1.048
+  },
+  "checked_sequential": {
+   "p50_ms": 8.8,
+   "p95_ms": 24.2,
+   "p99_ms": 251.0,
+   "wrong_content_accepted": 0,
+   "unavailable": 1,
+   "requests_per_call": 1.103
+  },
+  "ais_hedged": {
+   "p50_ms": 8.8,
+   "p95_ms": 25.7,
+   "p99_ms": 41.0,
+   "wrong_content_accepted": 0,
+   "unavailable": 1,
+   "requests_per_call": 1.153
+  }
+ }
+}

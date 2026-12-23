@@ -1,0 +1,2102 @@
+[
+  {
+    "workers": 2,
+    "mode": "replay",
+    "elapsed_ms": 136.2262,
+    "attempts_s": 14.68146362447165,
+    "timings": [
+      {
+        "ms": 135.3794,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 10.4811,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.0099,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 15.625,
+    "rss": 87416832,
+    "peak_rss": 87486464,
+    "trial": 0
+  },
+  {
+    "workers": 2,
+    "mode": "replay",
+    "elapsed_ms": 8.2828,
+    "attempts_s": 241.46423914618245,
+    "timings": [
+      {
+        "ms": 7.5187,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 5.7774,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.1226,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 0.0,
+    "rss": 87494656,
+    "peak_rss": 87556096,
+    "trial": 1
+  },
+  {
+    "workers": 2,
+    "mode": "replay",
+    "elapsed_ms": 7.8625,
+    "attempts_s": 254.37201907790143,
+    "timings": [
+      {
+        "ms": 5.1835,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 7.2341,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 2.7206,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 0.0,
+    "rss": 87519232,
+    "peak_rss": 87576576,
+    "trial": 2
+  },
+  {
+    "workers": 2,
+    "mode": "distinct",
+    "elapsed_ms": 8.5404,
+    "attempts_s": 234.18106880239802,
+    "timings": [
+      {
+        "ms": 7.8224,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 4.9974,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.3487,
+    "unique_reservations": 2,
+    "held": 20,
+    "cpu_ms": 0.0,
+    "rss": 87613440,
+    "peak_rss": 87674880,
+    "trial": 0
+  },
+  {
+    "workers": 2,
+    "mode": "distinct",
+    "elapsed_ms": 8.825,
+    "attempts_s": 226.62889518413598,
+    "timings": [
+      {
+        "ms": 4.6289,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 8.2623,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 2.9036,
+    "unique_reservations": 2,
+    "held": 20,
+    "cpu_ms": 0.0,
+    "rss": 87646208,
+    "peak_rss": 87707648,
+    "trial": 1
+  },
+  {
+    "workers": 2,
+    "mode": "distinct",
+    "elapsed_ms": 8.7846,
+    "attempts_s": 227.67115178835692,
+    "timings": [
+      {
+        "ms": 8.1091,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 4.8862,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.2783,
+    "unique_reservations": 2,
+    "held": 20,
+    "cpu_ms": 0.0,
+    "rss": 87674880,
+    "peak_rss": 87728128,
+    "trial": 2
+  },
+  {
+    "workers": 8,
+    "mode": "replay",
+    "elapsed_ms": 148.7822,
+    "attempts_s": 53.769873009002424,
+    "timings": [
+      {
+        "ms": 10.6361,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 36.3117,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.8601,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 38.3685,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 40.314,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 143.3853,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 139.4185,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 13.8698,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 2.9291,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 62.5,
+    "rss": 87937024,
+    "peak_rss": 88215552,
+    "trial": 0
+  },
+  {
+    "workers": 8,
+    "mode": "replay",
+    "elapsed_ms": 42.0982,
+    "attempts_s": 190.03187784750892,
+    "timings": [
+      {
+        "ms": 21.9798,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 11.7255,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 16.6722,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 19.2619,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 33.4098,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 38.8293,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 36.5248,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 14.362,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.6525,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 31.25,
+    "rss": 87969792,
+    "peak_rss": 88236032,
+    "trial": 1
+  },
+  {
+    "workers": 8,
+    "mode": "replay",
+    "elapsed_ms": 43.5292,
+    "attempts_s": 183.78467787140585,
+    "timings": [
+      {
+        "ms": 13.5178,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 20.9781,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 18.0149,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 10.8473,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 35.4459,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 37.4141,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 39.9283,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 15.5984,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.297,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 31.25,
+    "rss": 88018944,
+    "peak_rss": 88281088,
+    "trial": 2
+  },
+  {
+    "workers": 8,
+    "mode": "distinct",
+    "elapsed_ms": 50.928,
+    "attempts_s": 157.08451146716934,
+    "timings": [
+      {
+        "ms": 15.5756,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 19.3649,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 10.9601,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 24.0876,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 42.5635,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 47.4592,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 38.474,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 28.397,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 5.375,
+    "unique_reservations": 8,
+    "held": 80,
+    "cpu_ms": 93.75,
+    "rss": 88059904,
+    "peak_rss": 88317952,
+    "trial": 0
+  },
+  {
+    "workers": 8,
+    "mode": "distinct",
+    "elapsed_ms": 133.7787,
+    "attempts_s": 59.800252207563695,
+    "timings": [
+      {
+        "ms": 15.0611,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 22.747,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 10.5464,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 27.1807,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 131.6613,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 37.7982,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.9862,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 19.3081,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 5.0576,
+    "unique_reservations": 8,
+    "held": 80,
+    "cpu_ms": 62.5,
+    "rss": 88104960,
+    "peak_rss": 88371200,
+    "trial": 1
+  },
+  {
+    "workers": 8,
+    "mode": "distinct",
+    "elapsed_ms": 50.3206,
+    "attempts_s": 158.98061628835904,
+    "timings": [
+      {
+        "ms": 22.5416,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 10.1854,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 18.5581,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.841,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 37.1797,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.8215,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 46.6565,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 14.5805,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 5.1812,
+    "unique_reservations": 8,
+    "held": 80,
+    "cpu_ms": 46.875,
+    "rss": 88137728,
+    "peak_rss": 88403968,
+    "trial": 2
+  },
+  {
+    "workers": 16,
+    "mode": "replay",
+    "elapsed_ms": 78.1641,
+    "attempts_s": 204.69755296869022,
+    "timings": [
+      {
+        "ms": 43.4812,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 30.69,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 39.9445,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 66.0872,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 63.6337,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 55.5285,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 68.4679,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 52.2143,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 61.235,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 27.3096,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 26.5044,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 24.0068,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 48.69,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 16.5221,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 59.2143,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 20.8587,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.0921,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 109.375,
+    "rss": 88612864,
+    "peak_rss": 89174016,
+    "trial": 0
+  },
+  {
+    "workers": 16,
+    "mode": "replay",
+    "elapsed_ms": 162.1325,
+    "attempts_s": 98.68471774628776,
+    "timings": [
+      {
+        "ms": 28.8765,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.8957,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 22.5138,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 19.6457,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 40.2343,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 42.9843,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 46.3323,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 54.333,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 153.6412,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 56.7837,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 60.0869,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.0474,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 58.0851,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 52.0147,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 49.4039,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 16.3728,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.0987,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 125.0,
+    "rss": 88678400,
+    "peak_rss": 89235456,
+    "trial": 1
+  },
+  {
+    "workers": 16,
+    "mode": "replay",
+    "elapsed_ms": 152.2237,
+    "attempts_s": 105.10846865501232,
+    "timings": [
+      {
+        "ms": 28.907,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.6116,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 19.1025,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 39.6343,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 15.3601,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 43.3377,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 46.3021,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 49.3567,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 52.4438,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 57.4203,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 55.7923,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 59.6636,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 145.1875,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 61.4918,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.2444,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 22.3706,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 2.8288,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 171.875,
+    "rss": 88788992,
+    "peak_rss": 89346048,
+    "trial": 2
+  },
+  {
+    "workers": 16,
+    "mode": "distinct",
+    "elapsed_ms": 147.807,
+    "attempts_s": 108.24927100881555,
+    "timings": [
+      {
+        "ms": 21.9085,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 15.972,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 37.3805,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 26.4719,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 47.3365,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 53.8286,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 142.7107,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 66.2635,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 58.6429,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 68.1786,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 62.0457,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 69.7477,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 71.7664,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 73.6098,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 35.0909,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 31.2861,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 7.2428,
+    "unique_reservations": 10,
+    "held": 100,
+    "cpu_ms": 140.625,
+    "rss": 88915968,
+    "peak_rss": 89468928,
+    "trial": 0
+  },
+  {
+    "workers": 16,
+    "mode": "distinct",
+    "elapsed_ms": 88.8471,
+    "attempts_s": 180.08466230186468,
+    "timings": [
+      {
+        "ms": 29.1118,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 17.6876,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 33.5174,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 39.9363,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 51.9479,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 57.5019,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 67.3422,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 62.3828,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 72.2975,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 74.0748,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 78.1902,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 66.757,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 76.2905,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 79.3651,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 38.0127,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 24.4285,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 7.0025,
+    "unique_reservations": 10,
+    "held": 100,
+    "cpu_ms": 125.0,
+    "rss": 89030656,
+    "peak_rss": 89579520,
+    "trial": 1
+  },
+  {
+    "workers": 16,
+    "mode": "distinct",
+    "elapsed_ms": 134.2924,
+    "attempts_s": 119.1430043695697,
+    "timings": [
+      {
+        "ms": 16.6866,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 21.9671,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 26.4004,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 30.8364,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 48.8023,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 129.2028,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 63.6833,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 57.9494,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 68.5913,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 70.2022,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 74.096,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 34.9873,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 63.3912,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 72.0753,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 51.0373,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 36.6907,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 6.4017,
+    "unique_reservations": 10,
+    "held": 100,
+    "cpu_ms": 140.625,
+    "rss": 89079808,
+    "peak_rss": 89645056,
+    "trial": 2
+  },
+  {
+    "workers": 32,
+    "mode": "replay",
+    "elapsed_ms": 155.6983,
+    "attempts_s": 205.5256865360765,
+    "timings": [
+      {
+        "ms": 21.4388,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 27.771,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 16.5559,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 23.0573,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 58.8236,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 54.3061,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 67.1844,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 75.6216,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 73.8238,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 69.5103,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 145.5225,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 80.7327,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 85.1292,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 90.718,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 30.1498,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 34.4167,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 38.4887,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.8187,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 45.8432,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 56.4389,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 67.9395,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 59.1882,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 74.0741,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 76.0576,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 80.2211,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 85.8551,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 91.9725,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 94.3786,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 96.6691,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 99.2279,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 101.3131,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 31.5436,
+        "sql": 5,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.4562,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 125.0,
+    "rss": 89436160,
+    "peak_rss": 90492928,
+    "trial": 0
+  },
+  {
+    "workers": 32,
+    "mode": "replay",
+    "elapsed_ms": 120.7632,
+    "attempts_s": 264.9813850576997,
+    "timings": [
+      {
+        "ms": 34.2939,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.8152,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 21.8463,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 29.3331,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 56.222,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 65.7613,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 70.2171,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 58.3752,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 79.0593,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 74.7921,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 81.2051,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 89.7703,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 86.5618,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 93.2799,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.71,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 36.8765,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 31.7493,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 46.5097,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 56.8425,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 62.8427,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 68.0774,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 73.3116,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 80.316,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 89.6985,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 82.3384,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 94.3266,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 96.9313,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 99.3213,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 102.1987,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 107.6289,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 104.8481,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 18.1284,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.1973,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 156.25,
+    "rss": 89608192,
+    "peak_rss": 90648576,
+    "trial": 1
+  },
+  {
+    "workers": 32,
+    "mode": "replay",
+    "elapsed_ms": 121.0669,
+    "attempts_s": 264.31667119584296,
+    "timings": [
+      {
+        "ms": 34.1542,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 22.02,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 25.614,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 29.6594,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 59.5812,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 65.288,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 69.5618,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 61.9489,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 74.4941,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 76.5803,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 80.7335,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 82.5847,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 89.504,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 32.1496,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 90.5924,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 38.1155,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.8341,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 46.5344,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 49.9234,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 62.0972,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 67.3984,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 75.025,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 82.1563,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 84.0306,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 92.0075,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 94.61,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 96.8395,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 99.3024,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 101.6714,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 104.5312,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 107.0819,
+        "sql": 5,
+        "status": "reserved"
+      },
+      {
+        "ms": 18.3834,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 3.4865,
+    "unique_reservations": 1,
+    "held": 70,
+    "cpu_ms": 187.5,
+    "rss": 89681920,
+    "peak_rss": 90714112,
+    "trial": 2
+  },
+  {
+    "workers": 32,
+    "mode": "distinct",
+    "elapsed_ms": 131.5192,
+    "attempts_s": 243.310482423859,
+    "timings": [
+      {
+        "ms": 31.0432,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 40.176,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 47.3758,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 81.3146,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 24.6774,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 53.3316,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 84.6509,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 58.1245,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 88.6384,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 92.322,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 93.7789,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 97.5658,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 96.3842,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 66.4465,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 69.1954,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 58.8211,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 71.7882,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 82.1626,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 86.2546,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 98.3839,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 92.6267,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 100.9886,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 102.1653,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 105.3652,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 106.5444,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 76.4954,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 108.5482,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 112.6724,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 110.8804,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 116.8337,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 114.4772,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 18.4116,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 6.9001,
+    "unique_reservations": 10,
+    "held": 100,
+    "cpu_ms": 203.125,
+    "rss": 90001408,
+    "peak_rss": 91049984,
+    "trial": 0
+  },
+  {
+    "workers": 32,
+    "mode": "distinct",
+    "elapsed_ms": 157.3671,
+    "attempts_s": 203.34618862519548,
+    "timings": [
+      {
+        "ms": 31.9099,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 45.217,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 38.5356,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 19.8842,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 75.3325,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 80.354,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 81.8534,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 78.6994,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 139.9925,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 54.7223,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 87.4832,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 146.1178,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 62.8839,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 89.2458,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 55.932,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 45.2964,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 65.4099,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 94.7641,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 80.5825,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 86.7485,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 92.9319,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 95.7305,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 90.516,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 71.0571,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 99.5463,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 97.3579,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 103.4432,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 81.3835,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 101.4962,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 108.077,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 105.9362,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 26.1357,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 6.6937,
+    "unique_reservations": 10,
+    "held": 100,
+    "cpu_ms": 234.375,
+    "rss": 90042368,
+    "peak_rss": 91078656,
+    "trial": 1
+  },
+  {
+    "workers": 32,
+    "mode": "distinct",
+    "elapsed_ms": 132.7748,
+    "attempts_s": 241.00958916902906,
+    "timings": [
+      {
+        "ms": 26.0274,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 32.9984,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 18.6075,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 41.4051,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 67.0838,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 55.054,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 77.5638,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 79.1088,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 85.549,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 83.3559,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 92.6163,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 91.053,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 110.4703,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 105.5203,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 114.6204,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 104.302,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 116.6842,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 102.3969,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 107.9455,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 85.5355,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 77.3238,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 55.2542,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 65.3687,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 95.691,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 112.4644,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 69.9601,
+        "sql": 9,
+        "status": "reserved"
+      },
+      {
+        "ms": 98.8309,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 96.3583,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 99.7829,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 92.0209,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 118.9041,
+        "sql": 5,
+        "status": "refused"
+      },
+      {
+        "ms": 48.7524,
+        "sql": 9,
+        "status": "reserved"
+      }
+    ],
+    "rebuild_ms": 6.5532,
+    "unique_reservations": 10,
+    "held": 100,
+    "cpu_ms": 250.0,
+    "rss": 90255360,
+    "peak_rss": 91303936,
+    "trial": 2
+  }
+]

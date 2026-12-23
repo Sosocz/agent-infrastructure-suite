@@ -1,0 +1,241 @@
+{
+  "images": {
+    "base": {
+      "declared_matches": 1,
+      "image": "sha256:be7131117208f8a725e57cd0438c1039a3ac7008e69858d6ad78c6b7b0ff0a35",
+      "native": 495,
+      "new_paths": [
+        "srv/.venv/lib/python3.13/site-packages/sqlalchemy-2.0.59.dist-info/licenses/AUTHORS",
+        "usr/local/lib/python3.13/site-packages/pip-26.2.2.dist-info/licenses/AUTHORS.txt"
+      ],
+      "notices": 163,
+      "sbom_components": 118,
+      "unique_notice_hashes": 112
+    },
+    "topology": {
+      "declared_matches": 38,
+      "image": "sha256:5ceb1bbb97b1e3ded45bfaf649dbc1ec4297a15d1f204edb485608ee35e91857",
+      "native": 686,
+      "new_paths": [
+        "srv/.venv/lib/python3.13/site-packages/absl_py-2.5.1.dist-info/licenses/AUTHORS",
+        "srv/.venv/lib/python3.13/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+        "srv/.venv/lib/python3.13/site-packages/python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+        "srv/.venv/lib/python3.13/site-packages/sqlalchemy-2.0.59.dist-info/licenses/AUTHORS",
+        "usr/local/lib/python3.13/site-packages/pip-26.2.2.dist-info/licenses/AUTHORS.txt"
+      ],
+      "notices": 211,
+      "sbom_components": 126,
+      "unique_notice_hashes": 153
+    }
+  },
+  "pyelftools": "013df952a006db5e138b1edf6d8a68ecc50630adbd0d83a2d41e7f846163d738",
+  "restored": [
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+      "profile": "topology",
+      "sha256": "f7b14309e5f54e5022b26448eefd419988ada2aec01d3c1162d84a0ea8f21f2c"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/BOTTLENECK_LICENCE",
+      "profile": "topology",
+      "sha256": "053a90e30580f5d9d79817add1567f88b4a3eeb11bcded9ecf74619d17768066"
+    },
+    {
+      "other_t65_path_had_same_bytes": true,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/DATEUTIL_LICENSE",
+      "profile": "topology",
+      "sha256": "ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_LICENSE",
+      "profile": "topology",
+      "sha256": "48216b40b3d1b19452923dd6fd74655bf5c0df9d76b51eb0efade7e0b88bfbcc"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+      "profile": "topology",
+      "sha256": "87217d0a79195441ab615a3abb3ab6777502e57804ea83f973df975a67ebd720"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/KLIB_LICENSE",
+      "profile": "topology",
+      "sha256": "7463172c3a23321c1838896eba437f70a6de80ac5a840b2960966c8c5444abf1"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/MUSL_LICENSE",
+      "profile": "topology",
+      "sha256": "50a343c1ce9e27cd6c58023f13b91d2cd679861fe7fb6bbbbfbec3dcafc3583f"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/NUMPY_LICENSE",
+      "profile": "topology",
+      "sha256": "81d42da02a56b611c35abc83d2241564b46bec3a5b1960b395d55cebca68fb6f"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PACKAGING_LICENSE",
+      "profile": "topology",
+      "sha256": "1871330068a18f1f07c3f147a41c008e59f367f217041ca6eb20b0298639a128"
+    },
+    {
+      "other_t65_path_had_same_bytes": true,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PSF_LICENSE",
+      "profile": "topology",
+      "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PYPERCLIP_LICENSE",
+      "profile": "topology",
+      "sha256": "eafcd440e3570c6bc7b77dcec15dec398d13bc9b5e897336b221ff81ff19f345"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/PYUPGRADE_LICENSE",
+      "profile": "topology",
+      "sha256": "70aedcd6928272bd176e4fdc3384af22ee759d006fb15105d994756e4f2d1b7a"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/SAS7BDAT_LICENSE",
+      "profile": "topology",
+      "sha256": "458d5fd4175825440ad32d6bf6af45d1a19d4adb316b557d869c6560b6692e00"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/STATSBASE_JL_LICENSE",
+      "profile": "topology",
+      "sha256": "f371ccf0fb892a4cd9f2e550c4b8cf4362793d17028dc642ad55c1e01a41dfe1"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/ULTRAJSON_LICENSE",
+      "profile": "topology",
+      "sha256": "2bfbb5bb8ec66d136ec62d836ddc0c0019d44ef4d9389f1f6cab1c1109d774a2"
+    },
+    {
+      "other_t65_path_had_same_bytes": false,
+      "path": "pandas-3.1.2.dist-info/licenses/LICENSES/XSIMD_LICENSE",
+      "profile": "topology",
+      "sha256": "501352acba62cc54e8e3d293754d606f919c9b425b962193c211f9fa29cd9940"
+    }
+  ],
+  "sources": {
+    "components": 135,
+    "extra": {
+      "pypi:absl-py@2.5.1": {
+        "path": "absl_py-2.5.1.dist-info/licenses/AUTHORS",
+        "sha256": "6282ee76cca569083b5b998b9f816ba1032e127b8dc7c46942b86477fc6fbfa5",
+        "targets": [
+          "server"
+        ]
+      },
+      "pypi:pandas@3.1.2": {
+        "path": "pandas-3.1.2.dist-info/licenses/LICENSES/HAVEN_MIT",
+        "sha256": "87217d0a79195441ab615a3abb3ab6777502e57804ea83f973df975a67ebd720",
+        "targets": [
+          "server"
+        ]
+      },
+      "pypi:pygments@2.21.0": {
+        "path": "pygments-2.21.0.dist-info/licenses/AUTHORS",
+        "sha256": "71a83872ad82f57be692cf827e048e2cd51d45169cfa1ea3f28706d97a872c0f",
+        "targets": []
+      },
+      "pypi:pyjwt@2.15.1": {
+        "path": "pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst",
+        "sha256": "925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07",
+        "targets": [
+          "client"
+        ]
+      },
+      "pypi:python-dateutil@4.0.0": {
+        "path": "python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md",
+        "sha256": "56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640",
+        "targets": [
+          "server"
+        ]
+      },
+      "pypi:pywin32@312": {
+        "path": "pywin32-312.dist-info/licenses/isapi/README.txt",
+        "sha256": "41383bcc95edb8138d37077ae54bfdcbd2a3b77bf745a8529a9c161146e22303",
+        "targets": [
+          "client"
+        ]
+      },
+      "pypi:sqlalchemy@2.0.59": {
+        "path": "sqlalchemy-2.0.59.dist-info/licenses/AUTHORS",
+        "sha256": "11c9de6af24a1ce9db33019364c1c2441509d7dda13dc0949f1a4b83621b2195",
+        "targets": [
+          "server"
+        ]
+      },
+      "pypi:sse-starlette@4.0.0": {
+        "path": "sse_starlette-4.0.0.dist-info/licenses/AUTHORS",
+        "sha256": "c2ff63d2ecf128bbda8ab1b2016830a5da124202fbb97168685bb9946aed3f1a",
+        "targets": [
+          "client"
+        ]
+      }
+    },
+    "notices_sha256": "8359f290282e9480686d67d7080cbe225c9e4a99dfa4714b6f7dcb5480e2c880",
+    "profiles": {
+      "client": {
+        "changed": [
+          "pypi:pyjwt@2.15.1",
+          "pypi:pywin32@312",
+          "pypi:sse-starlette@4.0.0"
+        ],
+        "refs": 32,
+        "t72_sha256": "5e72f97a756de39274db8d2154d4420e2852a2382348ace8f6f057bee52ba3c8"
+      },
+      "server": {
+        "changed": [
+          "pypi:absl-py@2.5.1",
+          "pypi:pandas@3.1.2",
+          "pypi:python-dateutil@4.0.0",
+          "pypi:sqlalchemy@2.0.59"
+        ],
+        "refs": 44,
+        "t72_sha256": "9c9cbe8931acfe1f65bdabfb34fa14219ff95ff02fed131883522e6f012f0ec4"
+      }
+    },
+    "sbom_sha256": "703fb579dd29a0241c794b49b0eb1923064e789240b255951180a3cfcd9ba0df"
+  },
+  "t65": "dfe8ca3f9b04b505088875a1767aeb5bd70ac4637331e490a4b6f2f0f2c3925d",
+  "t65_native": "beeebff89c702dd309f1e432d221adb7683d692424620bd1962eb728be26f80c",
+  "t71": "1afc4f897f0b535941c096d56c62f835197f71bdb938c37342bd1b50112029fb",
+  "wheel_sonames": 123,
+  "wheel_totals": {
+    "build_ids": 205,
+    "declared_notices": 38,
+    "elf": 206,
+    "needed": 3909,
+    "records": 2835
+  },
+  "without_build_id": [
+    "psycopg_binary.libs/libcrypt-bc2db45e.so.1"
+  ]
+}

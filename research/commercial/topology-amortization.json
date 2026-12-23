@@ -1,0 +1,74 @@
+[
+ {
+  "reuse": 1,
+  "speed": 1,
+  "pairs": 20,
+  "positive": 0,
+  "median_gain_ms": -2.3733,
+  "total_gain_ms": -356.5355
+ },
+ {
+  "reuse": 1,
+  "speed": 10,
+  "pairs": 20,
+  "positive": 0,
+  "median_gain_ms": -2.34792,
+  "total_gain_ms": -355.35812
+ },
+ {
+  "reuse": 1,
+  "speed": 100,
+  "pairs": 20,
+  "positive": 0,
+  "median_gain_ms": -2.345382,
+  "total_gain_ms": -355.240382
+ },
+ {
+  "reuse": 10,
+  "speed": 1,
+  "pairs": 20,
+  "positive": 1,
+  "median_gain_ms": -2.3268,
+  "total_gain_ms": -368.3093
+ },
+ {
+  "reuse": 10,
+  "speed": 10,
+  "pairs": 20,
+  "positive": 0,
+  "median_gain_ms": -2.3733,
+  "total_gain_ms": -356.5355
+ },
+ {
+  "reuse": 10,
+  "speed": 100,
+  "pairs": 20,
+  "positive": 0,
+  "median_gain_ms": -2.34792,
+  "total_gain_ms": -355.35812
+ },
+ {
+  "reuse": 100,
+  "speed": 1,
+  "pairs": 20,
+  "positive": 7,
+  "median_gain_ms": -3.9198,
+  "total_gain_ms": -486.0473
+ },
+ {
+  "reuse": 100,
+  "speed": 10,
+  "pairs": 20,
+  "positive": 1,
+  "median_gain_ms": -2.3268,
+  "total_gain_ms": -368.3093
+ },
+ {
+  "reuse": 100,
+  "speed": 100,
+  "pairs": 20,
+  "positive": 0,
+  "median_gain_ms": -2.3733,
+  "total_gain_ms": -356.5355
+ }
+]

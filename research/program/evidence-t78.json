@@ -1,0 +1,304 @@
+{
+  "phase": "T78",
+  "baseline": "docs/T77-STATUS.md",
+  "concepts": {
+    "04": {
+      "status": "delivered",
+      "scope": "Declared Preview scenarios, persistent Audit receipts and Preview to Attention escalation",
+      "interfaces": [
+        "POST /v1/audit/preview",
+        "GET /v1/audit/preview/{id}",
+        "POST /v1/sync/attention/from-preview",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "tests": [
+        "tests/test_preview_engine.py",
+        "tests/api/test_preview_api.py",
+        "tests/api/test_preview_integration_c3.py",
+        "tests/api/test_attention.py"
+      ],
+      "evidence": [
+        "docs/T77-C1.md",
+        "research/program/results/t77-preview-perf.json"
+      ],
+      "limits": [
+        "Declared dependencies only",
+        "No execution permission",
+        "Performance excludes HTTP and PostgreSQL"
+      ]
+    },
+    "06": {
+      "status": "delivered",
+      "scope": "Finite joint-distribution observation plans",
+      "interfaces": [
+        "POST /v1/audit/observation-plan",
+        "GET /v1/audit/observation-plan/{id}",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "evidence": [
+        "docs/T77-STATUS.md"
+      ],
+      "limits": [
+        "Declared finite model",
+        "No causal identification"
+      ]
+    },
+    "13": {
+      "status": "prototype",
+      "scope": "Existing workspace alias resolution with live revocation check",
+      "interfaces": [
+        "GET /v1/sync/{workspace}/resolve/{name}",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "tests": [
+        "tests/api/test_discovery.py"
+      ],
+      "limits": [
+        "Workspace only",
+        "No cross-domain resolution or public alias registration"
+      ]
+    },
+    "14": {
+      "status": "prototype",
+      "scope": "Durable fixed-window attention budget, prioritized queue and Preview escalation",
+      "interfaces": [
+        "POST /v1/sync/attention/policy",
+        "POST /v1/sync/attention",
+        "POST /v1/sync/attention/drain",
+        "POST /v1/sync/attention/from-preview",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "tests": [
+        "tests/api/test_attention.py"
+      ],
+      "evidence": [
+        "docs/T78-C1.md"
+      ],
+      "limits": [
+        "Opt-in channel, existing Sync messages remain unrestricted",
+        "No automatic approval",
+        "No dependency grouping or starvation bound",
+        "Fixed-window boundary bursts possible"
+      ]
+    },
+    "18": {
+      "status": "prototype",
+      "scope": "Reported external inventory compared with authoritative Sync leases",
+      "interfaces": [
+        "POST /v1/sync/lifecycle",
+        "Python SDK",
+        "TypeScript SDK",
+        "MCP"
+      ],
+      "tests": [
+        "tests/test_lifecycle.py",
+        "tests/api/test_lifecycle_integration_c3.py"
+      ],
+      "limits": [
+        "Caller reports existence",
+        "No automatic deletion",
+        "No cloud inventory connector"
+      ]
+    },
+    "07": {
+      "status": "prototype",
+      "scope": "Tenant-local source catalogue",
+      "interfaces": [
+        "GET /v1/knowledge/catalog",
+        "POST /v1/knowledge/catalog"
+      ],
+      "evidence": [
+        "tests/api/test_source_catalog.py"
+      ],
+      "limits": [
+        "Declared metadata and licensing, no cross-domain discovery"
+      ]
+    },
+    "08": {
+      "status": "prototype",
+      "scope": "Measurement contracts bound to Sync task revisions",
+      "interfaces": [
+        "POST /v1/sync/observations",
+        "GET /v1/sync/observations/{id}"
+      ],
+      "evidence": [
+        "tests/api/test_observation_requests.py"
+      ],
+      "limits": [
+        "Does not verify results or buy observations"
+      ]
+    },
+    "09": {
+      "status": "delivered",
+      "scope": "Consent-gated pooled Pulse trials",
+      "interfaces": [
+        "POST /v1/audit/pulse/trials/{trial_id}/pool",
+        "POST /v1/audit/pulse/trials/{trial_id}/pool/revoke"
+      ],
+      "evidence": [
+        "tests/api/test_t77_pool.py",
+        "docs/T77-STATUS.md"
+      ],
+      "limits": [
+        "Explicit mutual consent for trial aggregates only"
+      ]
+    },
+    "10": {
+      "status": "prototype",
+      "scope": "Reusable exact computation packets",
+      "interfaces": [
+        "POST /v1/audit/computation",
+        "GET /v1/audit/computation/{id}"
+      ],
+      "evidence": [
+        "research/program/results/computation-t77.json"
+      ],
+      "limits": [
+        "Typed arithmetic only, no CPU gain versus memoization"
+      ]
+    },
+    "11": {
+      "status": "prototype",
+      "scope": "Reusable exact computation packets",
+      "interfaces": [
+        "POST /v1/audit/computation",
+        "GET /v1/audit/computation/{id}"
+      ],
+      "evidence": [
+        "research/program/results/computation-t77.json"
+      ],
+      "limits": [
+        "Typed arithmetic only, no CPU gain versus memoization"
+      ]
+    },
+    "12": {
+      "status": "prototype",
+      "scope": "Local predicate via Signal and artifact cache",
+      "interfaces": [
+        "Python adapter integrations/verify/private.py"
+      ],
+      "evidence": [
+        "tests/api/test_private_observation.py"
+      ],
+      "limits": [
+        "Trusted host, deliberate one-bit disclosure"
+      ]
+    },
+    "15": {
+      "status": "prototype",
+      "scope": "Tenant-local artifact cache backed by Signal",
+      "interfaces": [
+        "POST /v1/audit/cache",
+        "GET /v1/audit/cache/{id}"
+      ],
+      "evidence": [
+        "tests/api/test_artifact_cache.py"
+      ],
+      "limits": [
+        "No geographic replication, 256 KiB payload cap"
+      ]
+    },
+    "16": {
+      "status": "prototype",
+      "scope": "Flow tree, fencing, leases, sealed transfer of rights and budgets",
+      "interfaces": [
+        "POST /v1/sync/flows",
+        "POST /v1/sync/flows/{tree}/ops",
+        "GET /v1/sync/flows/{tree}"
+      ],
+      "evidence": [
+        "tests/test_flow_kernel.py",
+        "tests/api/test_flow_api.py",
+        "docs/flow-kernel.md"
+      ],
+      "limits": [
+        "Logical control only, no process execution or OS sandbox"
+      ]
+    },
+    "17": {
+      "status": "prototype",
+      "scope": "Flow tree, fencing, leases, sealed transfer of rights and budgets",
+      "interfaces": [
+        "POST /v1/sync/flows",
+        "POST /v1/sync/flows/{tree}/ops",
+        "GET /v1/sync/flows/{tree}"
+      ],
+      "evidence": [
+        "tests/test_flow_kernel.py",
+        "tests/api/test_flow_api.py",
+        "docs/flow-kernel.md"
+      ],
+      "limits": [
+        "Logical control only, no process execution or OS sandbox"
+      ]
+    },
+    "22": {
+      "status": "not_demonstrated",
+      "scope": "MiniLM to Qwen3 local experiments",
+      "interfaces": [
+        "research/program/latent_hetero.py"
+      ],
+      "evidence": [
+        "research/program/latent-hetero-t78.md",
+        "research/program/results/latent-hetero-t78.json"
+      ],
+      "limits": [
+        "Retrieval criterion failed. Folder probe only. Changed corpus hash. Per-sentence intervals ignore intra-file correlation."
+      ]
+    },
+    "pulse": {
+      "status": "delivered",
+      "scope": "Prospective trials and revocable pooling",
+      "interfaces": [
+        "POST /v1/audit/pulse/trials",
+        "GET /v1/audit/pulse/trials/{trial_id}/evaluation"
+      ],
+      "evidence": [
+        "tests/api/test_t77_pulse_trial.py",
+        "tests/api/test_t77_pool.py"
+      ],
+      "limits": [
+        "Fixed sample, IID conditional assumptions, no validated optional stopping"
+      ]
+    }
+  },
+  "resume": {
+    "codex2": [
+      "T78-C2 remains assigned, agent temporarily limited",
+      "Independent fairness and fixed-window boundary review of Attention",
+      "Temporal verification and anytime-valid Pulse using existing drift",
+      "Concept 22 heterogeneous local models with preregistered fidelity comparator"
+    ],
+    "codex3": [
+      "T78-C3 remains assigned, agent temporarily limited",
+      "Independent HTTP restart and rollback review of Attention",
+      "Virtualization and multilateral exchange integration with existing registries",
+      "Context loss, memory contradiction and reversibility tests"
+    ]
+  },
+  "capabilities": {
+    "23": {
+      "scope": "Expected loss by decision",
+      "limit": "No causal identification",
+      "route": "/v1/audit/observation-plan"
+    },
+    "27": {
+      "scope": "Sequential drift detector",
+      "limit": "Precommitment assumed",
+      "route": "/v1/audit/drift"
+    },
+    "28": {
+      "scope": "Quorum under shared cause domains",
+      "limit": "No general Byzantine guarantee",
+      "route": "/v1/independence/quorum"
+    }
+  }
+}

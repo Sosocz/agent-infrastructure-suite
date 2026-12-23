@@ -1,0 +1,152 @@
+[
+ {
+  "n": 100,
+  "bad": 0,
+  "ais": {
+   "expected_reads": "44",
+   "false_accept_probability": "0"
+  },
+  "classic": {
+   "expected_reads": "23",
+   "false_accept_probability": "0"
+  },
+  "ais_extra_expected_reads": 21.0,
+  "false_accept_probability_reduction": 0.0,
+  "risk_breakeven_in_reads": null
+ },
+ {
+  "n": 100,
+  "bad": 9,
+  "ais": {
+   "expected_reads": "1057255867769/10808135275",
+   "false_accept_probability": "0"
+  },
+  "classic": {
+   "expected_reads": "104449073/1130632",
+   "false_accept_probability": "0"
+  },
+  "ais_extra_expected_reads": 5.439237117581784,
+  "false_accept_probability_reduction": 0.0,
+  "risk_breakeven_in_reads": null
+ },
+ {
+  "n": 100,
+  "bad": 10,
+  "ais": {
+   "expected_reads": "3916783157685/39341612401",
+   "false_accept_probability": "0"
+  },
+  "classic": {
+   "expected_reads": "9776347257/102887512",
+   "false_accept_probability": "0"
+  },
+  "ais_extra_expected_reads": 4.538511880745551,
+  "false_accept_probability_reduction": 0.0,
+  "risk_breakeven_in_reads": null
+ },
+ {
+  "n": 100,
+  "bad": 11,
+  "ais": {
+   "expected_reads": "68929819332979/745420024440",
+   "false_accept_probability": "501368600947/141629804643600"
+  },
+  "classic": {
+   "expected_reads": "63544239121/712298160",
+   "false_accept_probability": "218427169/4629938040"
+  },
+  "ais_extra_expected_reads": 3.2609441833530415,
+  "false_accept_probability_reduction": 0.04363713212988801,
+  "risk_breakeven_in_reads": "461846887641975/6180318498763"
+ },
+ {
+  "n": 100,
+  "bad": 20,
+  "ais": {
+   "expected_reads": "28642473069873528844/541397343842232003",
+   "false_accept_probability": "3560422435763/2320274330752422870"
+  },
+  "classic": {
+   "expected_reads": "12440661555627745/235651985035551",
+   "false_accept_probability": "92484633086/33664569290793"
+  },
+  "ais_extra_expected_reads": 0.11219909808181046,
+  "false_accept_probability_reduction": 0.002745704974418138,
+  "risk_breakeven_in_reads": "5466986431468762310/133786564211194517"
+ },
+ {
+  "n": 300,
+  "bad": 0,
+  "ais": {
+   "expected_reads": "59",
+   "false_accept_probability": "0"
+  },
+  "classic": {
+   "expected_reads": "27",
+   "false_accept_probability": "0"
+  },
+  "ais_extra_expected_reads": 32.0,
+  "false_accept_probability_reduction": 0.0,
+  "risk_breakeven_in_reads": null
+ },
+ {
+  "n": 300,
+  "bad": 29,
+  "ais": {
+   "expected_reads": "6892132437850442904221353615779829250381/23211479251261605706705977220910734800",
+   "false_accept_probability": "0"
+  },
+  "classic": {
+   "expected_reads": "63626349399507668705737239259443/224425137580962416983408120520",
+   "false_accept_probability": "0"
+  },
+  "ais_extra_expected_reads": 13.419633074047463,
+  "false_accept_probability_reduction": 0.0,
+  "risk_breakeven_in_reads": null
+ },
+ {
+  "n": 300,
+  "bad": 30,
+  "ais": {
+   "expected_reads": "438667449280482297396724464341388810343033/1467739204654775534187374626268922130520",
+   "false_accept_probability": "0"
+  },
+  "classic": {
+   "expected_reads": "62139098728016295489927156368502/217211472444431482151798573789",
+   "false_accept_probability": "0"
+  },
+  "ais_extra_expected_reads": 12.796379866224687,
+  "false_accept_probability_reduction": 0.0,
+  "risk_breakeven_in_reads": null
+ },
+ {
+  "n": 300,
+  "bad": 31,
+  "ais": {
+   "expected_reads": "59045090853122853825600995895879566370761/202913254099738553113461929898929326800",
+   "false_accept_probability": "6858171027733111364841675409896377291/1597941876035441105768512697954068448550"
+  },
+  "classic": {
+   "expected_reads": "35844049295051324514551417385157/128242935760549952561947497440",
+   "false_accept_probability": "25012729909299003472725172524/549040068724854484405837723415"
+  },
+  "ais_extra_expected_reads": 11.48570102986142,
+  "false_accept_probability_reduction": 0.04126532542631539,
+  "risk_breakeven_in_reads": "17325687622769574215329631039400185421867039/62246974401430800925287941466165099244016"
+ },
+ {
+  "n": 300,
+  "bad": 60,
+  "ais": {
+   "expected_reads": "1383113144758535112158640052074391316853163115802257554738102290217/9041895610027575685191779749942532108946321093326851167807735600",
+   "false_accept_probability": "438449619506664630878608932614467039855834631602681629479/1130236951253446960648972468742816513618290136665856395975966950"
+  },
+  "classic": {
+   "expected_reads": "7291968933108337797631173/47746954834477804336915",
+   "false_accept_probability": "11560171627480429229876/6541332812323459194157355"
+  },
+  "ais_extra_expected_reads": 0.24603501232729133,
+  "false_accept_probability_reduction": 0.001766862258559094,
+  "risk_breakeven_in_reads": "2224622897875216027999243788225817665930281713653930262841057497/15975784099188878935767609845006197303111250147532433294202888"
+ }
+]

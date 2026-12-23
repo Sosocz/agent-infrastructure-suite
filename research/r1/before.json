@@ -1,0 +1,67 @@
+{
+  "observed": {
+    "coverage_two_digests": {
+      "expected": 1,
+      "validated": 1,
+      "claimed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicates": 1,
+      "missing": [],
+      "ratio": 1.0,
+      "weighted_ratio": 1.0,
+      "done_weight": 1,
+      "total_weight": 1,
+      "formats": [
+        "csv",
+        "json"
+      ],
+      "overclaimed": 0,
+      "overclaimed_items": [],
+      "critical_missing": [],
+      "contradictions": 0,
+      "failed_items": []
+    },
+    "one_charge_settled": {
+      "billed_micros": 100,
+      "estimated_micros": 0,
+      "failed_micros": 0,
+      "total_micros": 100,
+      "by_category": {
+        "model": 100
+      },
+      "by_model": {
+        "m": 100
+      },
+      "attempts": 1,
+      "charges": 1,
+      "settled": true
+    },
+    "transfer_id_only": {
+      "remaining": [
+        "c"
+      ],
+      "ready": [
+        "c"
+      ],
+      "required_results": [
+        "b"
+      ]
+    },
+    "vault_current_accepts": true,
+    "vault_exact_accepts": false
+  },
+  "same_as_reference": {
+    "coverage_two_digests": true,
+    "one_charge_settled": true,
+    "transfer_id_only": true,
+    "vault_current_accepts": true,
+    "vault_exact_accepts": true
+  },
+  "source_sha256": {
+    "backend.engines.coverage": "1f7b5a07401144d11e520a5fcd18388c244e8ff147ec61b250df635bc53f51bf",
+    "backend.engines.economics": "cca24e84ed829690d5252c037026c8597d6649a72ce4fcb275d7cd07ccdd5964",
+    "backend.engines.experiments": "63dc5830f0635398e0ab2aa666aae8b6d31e563fa449985464556b9db0b1032b",
+    "backend.engines.transfers": "c85b7a3de13d52448a7fdd8c18a7290c12b6880b3031e9644f59e070f86905d4"
+  }
+}

@@ -1,0 +1,108 @@
+{
+ "worker_killed": {
+  "ok": true,
+  "seconds": 16,
+  "good": 221,
+  "bad": {},
+  "longest_gap_s": 0.1,
+  "slowest_answer_s": 0.2,
+  "workers": [
+   4,
+   4
+  ]
+ },
+ "api_restarted": {
+  "ok": true,
+  "seconds": 22,
+  "good": 237,
+  "bad": {},
+  "longest_gap_s": 4.7,
+  "slowest_answer_s": 4.6
+ },
+ "database_crashed": {
+  "ok": true,
+  "seconds": 22,
+  "good": 253,
+  "bad": {
+   "503": 3
+  },
+  "longest_gap_s": 4.3,
+  "slowest_answer_s": 4.0
+ },
+ "passwords_rotated": {
+  "ok": true,
+  "seconds": 11,
+  "good": 44,
+  "bad": {},
+  "longest_gap_s": 4.8,
+  "slowest_answer_s": 4.7,
+  "old_refused": true
+ },
+ "signing_rotated": {
+  "ok": true,
+  "seconds": 11,
+  "after_rotation": {
+   "key_state": "retired",
+   "current_validity": "unknown"
+  },
+  "after_revocation": {
+   "key_state": "revoked",
+   "current_validity": "revoked"
+  }
+ },
+ "quota_reached": {
+  "ok": true,
+  "seconds": 6,
+  "answers": [
+   200,
+   200,
+   429,
+   429
+  ],
+  "other": 200,
+  "after_upgrade": 200
+ },
+ "backup_broken": {
+  "ok": true,
+  "seconds": 145,
+  "alert_after_s": 98,
+  "cleared_after_s": 42
+ },
+ "database_down": {
+  "ok": true,
+  "seconds": 136,
+  "alerts_after_s": 91,
+  "delivered_to_webhook": true,
+  "cleared_after_s": 31
+ },
+ "mistake_undone": {
+  "ok": true,
+  "seconds": 66,
+  "restore_s": 30.0,
+  "tables_compared": 35,
+  "tables_changed": [
+   "api_keys"
+  ],
+  "revoked_key_answer": 401,
+  "message": [
+   "Restored 20261223T125508Z: 875 rows in 38 tables, as in the manifest",
+   "Every session was closed, 1 later revocations kept.",
+   "The former database is kept as suite_before_20261223t125528z. Drop it once you no longer need it."
+  ]
+ },
+ "machine_lost": {
+  "ok": true,
+  "seconds": 122,
+  "total_s": 91.6,
+  "tables_compared": 35,
+  "tables_changed": [],
+  "old_certificates_valid": true
+ },
+ "large_database": {
+  "rows": 6359511,
+  "size": "3988 MB",
+  "encrypted_backup": "213 MB",
+  "backup_with_trial_restore_s": 115,
+  "restore_s": 144
+ }
+}

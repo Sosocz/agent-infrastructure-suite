@@ -1,0 +1,46 @@
+{
+  "méthode": "Suite complète du 23 décembre 2026, avec un traceur passif : compte une opération seulement si un test a obtenu une réponse 2xx de l'API réelle sur PostgreSQL, ou un résultat sans erreur de l'outil MCP. Les appels simulés sont exclus.",
+  "rest": {
+    "total": 233,
+    "exécutées": 230,
+    "par_produit": {
+      "Verify": [
+        9,
+        9
+      ],
+      "Audit": [
+        75,
+        75
+      ],
+      "Transfer": [
+        6,
+        6
+      ],
+      "Sync": [
+        33,
+        33
+      ],
+      "Independence": [
+        3,
+        3
+      ],
+      "Topology": [
+        3,
+        3
+      ],
+      "other": [
+        104,
+        101
+      ]
+    }
+  },
+  "mcp": {
+    "total": 173,
+    "exécutés": 173
+  },
+  "sdk_python": {
+    "méthodes": 209,
+    "exécutées": 186
+  },
+  "sdk_typescript": "toutes les routes des six produits atteintes avec un réseau simulé ; parcours réels dans le pilote"
+}

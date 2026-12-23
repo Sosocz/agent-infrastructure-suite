@@ -1,0 +1,62 @@
+{
+  "bound_threshold_cases": 4368,
+  "dp_vs_exhaustive": 500,
+  "invalidation_vs_fixed_point": 1000,
+  "exact_numeric_regression": true,
+  "anytime_example_5_of_100": [
+    0,
+    0.3088138339478868
+  ],
+  "snapshot_observations": {
+    "coverage_two_digests": {
+      "expected": 1,
+      "validated": 1,
+      "claimed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "duplicates": 1,
+      "missing": [],
+      "ratio": 1.0,
+      "weighted_ratio": 1.0,
+      "done_weight": 1,
+      "total_weight": 1,
+      "formats": [
+        "csv",
+        "json"
+      ],
+      "overclaimed": 0,
+      "overclaimed_items": [],
+      "critical_missing": [],
+      "contradictions": 0,
+      "failed_items": []
+    },
+    "one_charge_settled": {
+      "billed_micros": 100,
+      "estimated_micros": 0,
+      "failed_micros": 0,
+      "total_micros": 100,
+      "by_category": {
+        "model": 100
+      },
+      "by_model": {
+        "m": 100
+      },
+      "attempts": 1,
+      "charges": 1,
+      "settled": true
+    },
+    "transfer_id_only": {
+      "remaining": [
+        "c"
+      ],
+      "ready": [
+        "c"
+      ],
+      "required_results": [
+        "b"
+      ]
+    },
+    "vault_current_accepts": true,
+    "vault_exact_accepts": false
+  }
+}

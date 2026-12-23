@@ -1,0 +1,118 @@
+{
+ "none": {
+  "attack": {},
+  "customer": {
+   "status": {
+    "200": 44
+   },
+   "ms_p50": 18.0,
+   "ms_p95": 21.5,
+   "ms_max": 30.4
+  },
+  "ok": true
+ },
+ "anonymous": {
+  "attack": {
+   "200": 100,
+   "429": 13558
+  },
+  "customer": {
+   "status": {
+    "200": 50
+   },
+   "ms_p50": 20.3,
+   "ms_p95": 25.0,
+   "ms_max": 37.9
+  },
+  "ok": true
+ },
+ "invented_keys": {
+  "attack": {
+   "401": 600,
+   "429": 11973
+  },
+  "customer": {
+   "status": {
+    "200": 50
+   },
+   "ms_p50": 20.8,
+   "ms_p95": 72.1,
+   "ms_max": 146.8
+  },
+  "ok": true
+ },
+ "one_key": {
+  "attack": {
+   "200": 40,
+   "429": 11954
+  },
+  "customer": {
+   "status": {
+    "200": 50
+   },
+   "ms_p50": 21.5,
+   "ms_p95": 46.2,
+   "ms_max": 49.7
+  },
+  "ok": true
+ },
+ "one_organization": {
+  "attack": {
+   "200": 100,
+   "429": 11299
+  },
+  "customer": {
+   "status": {
+    "200": 50
+   },
+   "ms_p50": 22.0,
+   "ms_p95": 83.4,
+   "ms_max": 91.8
+  },
+  "ok": true
+ },
+ "passwords": {
+  "attack": {
+   "401": 10,
+   "429": 8174
+  },
+  "customer": {
+   "status": {
+    "200": 50
+   },
+   "ms_p50": 21.1,
+   "ms_p95": 27.4,
+   "ms_max": 30.2
+  },
+  "ok": true
+ },
+ "large_body": {
+  "attack": {
+   "413": 32
+  },
+  "customer": {
+   "status": {
+    "200": 51
+   },
+   "ms_p50": 17.8,
+   "ms_p95": 21.8,
+   "ms_max": 25.9
+  },
+  "ok": true
+ },
+ "slow_connections": {
+  "attack": {
+   "opened": 400,
+   "closed_by_server": 400
+  },
+  "customer": {
+   "status": {
+    "200": 78
+   },
+   "ms_p50": 17.7,
+   "ms_p95": 22.8,
+   "ms_max": 26.7
+  },
+  "ok": true
+ }
+}

@@ -1,0 +1,2232 @@
+{
+  "scope": "T76 shared matrix with T78 baseline and T79 consolidation evidence. Graph counts indicate indexed symbols. T73 and T75 statuses are historical. See each capability scope and limits.",
+  "phase": "T88 working tree, archived and qualified baseline T85",
+  "resume": {
+    "claude": [
+      "Flow v2 protocol and independent integration review",
+      "Latent interoperability v3 and transferable capability evidence"
+    ],
+    "codex2": [
+      "Concurrent Flow v2 linearizability and transaction review",
+      "Independent review of Pulse interval and drift assumptions"
+    ],
+    "codex3": [
+      "Attention isolation and runtime review",
+      "Flow v2 PostgreSQL capacity, queueing and partition measurements"
+    ],
+    "codex1": [
+      "Consolidate T79 and preserve T78 upgrade path",
+      "Publishable contracts for partial concepts and qualify clients on real server"
+    ]
+  },
+  "products": {
+    "verify": {
+      "routes": [
+        "POST /v1/verify/observe",
+        "POST /v1/verify/prepare",
+        "POST /v1/verify/runtime/{job}/observe",
+        "GET /v1/verify/runtime/{job}/status",
+        "POST /v1/verify/{id}/certificate",
+        "POST /v1/verify/{id}/check",
+        "POST /v1/verify/{id}/finalize",
+        "POST /v1/verify/{id}/revoke",
+        "GET /v1/verify/{id}/status"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_verify_certificate",
+          "ais_verify_check",
+          "ais_verify_finalize",
+          "ais_verify_prepare",
+          "ais_verify_runtime_status",
+          "ais_verify_status"
+        ],
+        "reader": [],
+        "agent": [],
+        "observer": [
+          "ais_verify_observe",
+          "ais_verify_runtime_observe"
+        ],
+        "reviewer": []
+      }
+    },
+    "audit": {
+      "routes": [
+        "POST /v1/audit/adaptive-test",
+        "GET /v1/audit/adaptive-test/{id}",
+        "POST /v1/audit/allocation",
+        "GET /v1/audit/allocation/{id}",
+        "POST /v1/audit/cache",
+        "POST /v1/audit/cache/check",
+        "GET /v1/audit/cache/{id}",
+        "POST /v1/audit/collective-advice",
+        "GET /v1/audit/collective-advice/{id}",
+        "POST /v1/audit/compact-computation",
+        "GET /v1/audit/compact-computation/{id}",
+        "POST /v1/audit/computation",
+        "GET /v1/audit/computation/{id}",
+        "POST /v1/audit/drift",
+        "GET /v1/audit/drift/{id}",
+        "POST /v1/audit/observation-plan",
+        "GET /v1/audit/observation-plan/{id}",
+        "POST /v1/audit/observe",
+        "POST /v1/audit/prediction",
+        "GET /v1/audit/prediction/{id}",
+        "POST /v1/audit/prepare",
+        "POST /v1/audit/preview",
+        "GET /v1/audit/preview/{id}",
+        "POST /v1/audit/pulse/sessions",
+        "POST /v1/audit/pulse/trials",
+        "GET /v1/audit/pulse/trials/{trial_id}/evaluation",
+        "GET /v1/audit/pulse/trials/{trial_id}/monitor",
+        "GET /v1/audit/pulse/trials/{trial_id}/pool",
+        "POST /v1/audit/pulse/trials/{trial_id}/pool",
+        "POST /v1/audit/pulse/trials/{trial_id}/pool/revoke",
+        "POST /v1/audit/pulse/trials/{trial_id}/sessions",
+        "GET /v1/audit/pulse/{baseline}/compare/{candidate}",
+        "GET /v1/audit/pulse/{baseline}/standardized/{candidate}",
+        "GET /v1/audit/pulse/{session_id}/history",
+        "POST /v1/audit/pulse/{session_id}/observe",
+        "GET /v1/audit/pulse/{session_id}/status",
+        "POST /v1/audit/recheck",
+        "POST /v1/audit/reevaluation-plan",
+        "GET /v1/audit/reevaluation-plan/{id}",
+        "POST /v1/audit/signal/feeds",
+        "POST /v1/audit/signal/{feed}/ack",
+        "POST /v1/audit/signal/{feed}/authority",
+        "GET /v1/audit/signal/{feed}/changes",
+        "GET /v1/audit/signal/{feed}/cursor",
+        "POST /v1/audit/signal/{feed}/observe",
+        "POST /v1/audit/signal/{feed}/recheck",
+        "POST /v1/audit/{id}/certificate",
+        "POST /v1/audit/{id}/check",
+        "POST /v1/audit/{id}/finalize",
+        "POST /v1/audit/{id}/revoke",
+        "POST /v1/audit/{id}/start",
+        "GET /v1/audit/{id}/status"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_audit_adaptive_test_result",
+          "ais_audit_allocate_observations",
+          "ais_audit_allocation_result",
+          "ais_audit_assess_drift",
+          "ais_audit_cache_check",
+          "ais_audit_cache_fetch",
+          "ais_audit_cache_publish",
+          "ais_audit_certificate",
+          "ais_audit_check",
+          "ais_audit_collective_advice",
+          "ais_audit_collective_advice_result",
+          "ais_audit_compact_computation",
+          "ais_audit_compact_computation_result",
+          "ais_audit_computation_result",
+          "ais_audit_drift_result",
+          "ais_audit_evaluate_computation",
+          "ais_audit_finalize",
+          "ais_audit_forecast_failures",
+          "ais_audit_observation_plan_result",
+          "ais_audit_plan_adaptive_test",
+          "ais_audit_plan_observations",
+          "ais_audit_prediction_result",
+          "ais_audit_prepare",
+          "ais_audit_preview",
+          "ais_audit_preview_result",
+          "ais_audit_progress",
+          "ais_audit_pulse_capability_history",
+          "ais_audit_pulse_capability_status",
+          "ais_audit_pulse_compare_sessions",
+          "ais_audit_pulse_compare_standardized",
+          "ais_audit_pulse_register_session",
+          "ais_audit_recheck",
+          "ais_audit_reevaluation_plan",
+          "ais_audit_reevaluation_result",
+          "ais_audit_signal_ack",
+          "ais_audit_signal_change_authority",
+          "ais_audit_signal_changes",
+          "ais_audit_signal_cursor",
+          "ais_audit_signal_recheck",
+          "ais_audit_signal_register_feed",
+          "ais_audit_start",
+          "ais_audit_trial_attach_session",
+          "ais_audit_trial_evaluation",
+          "ais_audit_trial_freeze",
+          "ais_audit_trial_monitor",
+          "ais_audit_trial_pool",
+          "ais_audit_trial_pool_revoke",
+          "ais_audit_trial_pooled"
+        ],
+        "reader": [],
+        "agent": [],
+        "observer": [
+          "ais_audit_observe",
+          "ais_audit_pulse_record_verified_outcome",
+          "ais_audit_signal_publish"
+        ],
+        "reviewer": []
+      }
+    },
+    "transfers": {
+      "routes": [
+        "GET /v1/transfers",
+        "POST /v1/transfers/export",
+        "POST /v1/transfers/import",
+        "POST /v1/transfers/validate",
+        "GET /v1/transfers/{id}",
+        "POST /v1/transfers/{id}/revalidate"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_export_transfer",
+          "ais_get_transfer",
+          "ais_import_transfer",
+          "ais_list",
+          "ais_revalidate_transfer",
+          "ais_validate_transfer"
+        ],
+        "reader": [
+          "ais_get_transfer",
+          "ais_list",
+          "ais_validate_transfer"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    },
+    "sync": {
+      "routes": [
+        "POST /v1/sync",
+        "POST /v1/sync/attention",
+        "POST /v1/sync/attention/drain",
+        "POST /v1/sync/attention/from-preview",
+        "POST /v1/sync/attention/policy",
+        "GET /v1/sync/exchanges/{workspace}",
+        "POST /v1/sync/exchanges/{workspace}/offers",
+        "POST /v1/sync/exchanges/{workspace}/offers/{offer_id}/withdraw",
+        "GET /v1/sync/exchanges/{workspace}/{cycle}",
+        "POST /v1/sync/exchanges/{workspace}/{cycle}/accept",
+        "POST /v1/sync/flows",
+        "GET /v1/sync/flows/{tree}",
+        "POST /v1/sync/flows/{tree}/ops",
+        "POST /v1/sync/lifecycle",
+        "POST /v1/sync/observations",
+        "GET /v1/sync/observations/{id}",
+        "POST /v1/sync/preview-grants",
+        "POST /v1/sync/preview-grants/{grant_id}/use",
+        "POST /v1/sync/preview-grants/{grant_id}/withdraw",
+        "POST /v1/sync/{workspace}/capabilities",
+        "GET /v1/sync/{workspace}/capabilities/{capability}",
+        "GET /v1/sync/{workspace}/inbox",
+        "GET /v1/sync/{workspace}/members",
+        "GET /v1/sync/{workspace}/messages",
+        "POST /v1/sync/{workspace}/reservation-flow",
+        "GET /v1/sync/{workspace}/reservations",
+        "GET /v1/sync/{workspace}/resolve/{name}",
+        "GET /v1/sync/{workspace}/tasks",
+        "GET /v1/sync/{workspace}/tasks/{task}"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_sync_accept_exchange",
+          "ais_sync_add_task",
+          "ais_sync_create_workspace",
+          "ais_sync_discover_exchange_cycle",
+          "ais_sync_drain_attention",
+          "ais_sync_flow_create",
+          "ais_sync_flow_op",
+          "ais_sync_flow_tree",
+          "ais_sync_inbox",
+          "ais_sync_inspect_lifecycle",
+          "ais_sync_members",
+          "ais_sync_observation_status",
+          "ais_sync_publish_resource_offer",
+          "ais_sync_read_messages",
+          "ais_sync_register_capability",
+          "ais_sync_release",
+          "ais_sync_request_attention",
+          "ais_sync_request_observation",
+          "ais_sync_reservation_flow",
+          "ais_sync_reservations",
+          "ais_sync_reserve",
+          "ais_sync_resolve_agent",
+          "ais_sync_resolve_capability",
+          "ais_sync_revise_task",
+          "ais_sync_send_message",
+          "ais_sync_set_attention_policy",
+          "ais_sync_task_status",
+          "ais_sync_tasks",
+          "ais_sync_use_preview_grant",
+          "ais_sync_verify_exchange_completion",
+          "ais_sync_withdraw_resource_offer"
+        ],
+        "reader": [
+          "ais_sync_flow_tree",
+          "ais_sync_inbox",
+          "ais_sync_inspect_lifecycle",
+          "ais_sync_members",
+          "ais_sync_observation_status",
+          "ais_sync_read_messages",
+          "ais_sync_reservation_flow",
+          "ais_sync_reservations",
+          "ais_sync_resolve_agent",
+          "ais_sync_resolve_capability",
+          "ais_sync_task_status",
+          "ais_sync_tasks"
+        ],
+        "agent": [
+          "ais_sync_accept_exchange",
+          "ais_sync_claim_task",
+          "ais_sync_discover_exchange_cycle",
+          "ais_sync_flow_create",
+          "ais_sync_flow_op",
+          "ais_sync_flow_tree",
+          "ais_sync_heartbeat",
+          "ais_sync_inbox",
+          "ais_sync_inspect_lifecycle",
+          "ais_sync_members",
+          "ais_sync_observation_status",
+          "ais_sync_publish_resource_offer",
+          "ais_sync_read_messages",
+          "ais_sync_register_capability",
+          "ais_sync_release",
+          "ais_sync_request_attention",
+          "ais_sync_request_review",
+          "ais_sync_reservation_flow",
+          "ais_sync_reservations",
+          "ais_sync_reserve",
+          "ais_sync_resolve_agent",
+          "ais_sync_resolve_capability",
+          "ais_sync_send_message",
+          "ais_sync_submit_result",
+          "ais_sync_task_status",
+          "ais_sync_tasks",
+          "ais_sync_use_preview_grant",
+          "ais_sync_verify_exchange_completion",
+          "ais_sync_withdraw_resource_offer"
+        ],
+        "observer": [],
+        "reviewer": [
+          "ais_sync_inbox",
+          "ais_sync_inspect_lifecycle",
+          "ais_sync_members",
+          "ais_sync_observation_status",
+          "ais_sync_read_messages",
+          "ais_sync_request_attention",
+          "ais_sync_reservation_flow",
+          "ais_sync_reservations",
+          "ais_sync_resolve_agent",
+          "ais_sync_resolve_capability",
+          "ais_sync_review",
+          "ais_sync_send_message",
+          "ais_sync_task_status",
+          "ais_sync_tasks"
+        ]
+      }
+    },
+    "independence": {
+      "routes": [
+        "POST /v1/independence/analyze",
+        "POST /v1/independence/quorum",
+        "GET /v1/independence/{id}"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_independence_analyze",
+          "ais_independence_qualify_quorum",
+          "ais_independence_result"
+        ],
+        "reader": [
+          "ais_independence_result"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    },
+    "topology": {
+      "routes": [
+        "POST /v1/topology/fixed-risk",
+        "POST /v1/topology/solve",
+        "GET /v1/topology/{id}"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_topology_fixed_risk",
+          "ais_topology_result",
+          "ais_topology_solve"
+        ],
+        "reader": [
+          "ais_topology_result"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    }
+  },
+  "legacy": {
+    "coverage": {
+      "routes": [
+        "POST /v1/coverage/events",
+        "POST /v1/coverage/jobs",
+        "GET /v1/coverage/jobs/{id}",
+        "POST /v1/coverage/jobs/{id}/close",
+        "GET /v1/coverage/jobs/{id}/discrepancies",
+        "GET /v1/coverage/jobs/{id}/missing"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_close_job",
+          "ais_create_job",
+          "ais_job_receipt",
+          "ais_missing_items"
+        ],
+        "reader": [
+          "ais_job_receipt",
+          "ais_missing_items"
+        ],
+        "agent": [
+          "ais_record_event"
+        ],
+        "observer": [
+          "ais_record_event"
+        ],
+        "reviewer": []
+      }
+    },
+    "contracts": {
+      "routes": [
+        "POST /v1/contracts",
+        "POST /v1/contracts/missions",
+        "GET /v1/contracts/{id}/audit",
+        "POST /v1/contracts/{id}/audit/start",
+        "GET /v1/contracts/{id}/report",
+        "POST /v1/contracts/{id}/validate",
+        "GET /v1/contracts/{id}/violations"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_audit_status",
+          "ais_close_job",
+          "ais_contract_report",
+          "ais_create_contract",
+          "ais_create_job",
+          "ais_prepare_audit",
+          "ais_start_audit"
+        ],
+        "reader": [
+          "ais_audit_status",
+          "ais_contract_report"
+        ],
+        "agent": [
+          "ais_record_event"
+        ],
+        "observer": [
+          "ais_record_event"
+        ],
+        "reviewer": [
+          "ais_record_event"
+        ]
+      }
+    },
+    "economics": {
+      "routes": [
+        "POST /v1/economics/budgets",
+        "GET /v1/economics/compare",
+        "POST /v1/economics/events",
+        "GET /v1/economics/forecast",
+        "GET /v1/economics/jobs/{id}"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_close_job",
+          "ais_create_job",
+          "ais_job_costs",
+          "ais_set_budget"
+        ],
+        "reader": [
+          "ais_job_costs"
+        ],
+        "agent": [],
+        "observer": [
+          "ais_record_event"
+        ],
+        "reviewer": []
+      }
+    },
+    "failures": {
+      "routes": [
+        "GET /v1/failures",
+        "POST /v1/failures",
+        "POST /v1/failures/attempts",
+        "GET /v1/failures/cohorts/{id}",
+        "POST /v1/failures/compatibility",
+        "POST /v1/failures/search",
+        "GET /v1/failures/statistics",
+        "POST /v1/failures/{id}/resolution"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_list",
+          "ais_record_failure",
+          "ais_search_failures"
+        ],
+        "reader": [
+          "ais_list",
+          "ais_search_failures"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    },
+    "datasets": {
+      "routes": [
+        "GET /v1/datasets",
+        "POST /v1/datasets/fingerprint-stream",
+        "POST /v1/datasets/register",
+        "GET /v1/datasets/{id}/lineage",
+        "GET /v1/datasets/{id}/passport",
+        "POST /v1/datasets/{id}/verify",
+        "POST /v1/datasets/{id}/verify-block",
+        "POST /v1/datasets/{id}/versions"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_list",
+          "ais_register_dataset",
+          "ais_verify_dataset"
+        ],
+        "reader": [
+          "ais_list",
+          "ais_verify_dataset"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    },
+    "transfers": {
+      "routes": [
+        "GET /v1/transfers",
+        "POST /v1/transfers/export",
+        "POST /v1/transfers/import",
+        "POST /v1/transfers/validate",
+        "GET /v1/transfers/{id}",
+        "POST /v1/transfers/{id}/revalidate"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_export_transfer",
+          "ais_get_transfer",
+          "ais_import_transfer",
+          "ais_list",
+          "ais_revalidate_transfer",
+          "ais_validate_transfer"
+        ],
+        "reader": [
+          "ais_get_transfer",
+          "ais_list",
+          "ais_validate_transfer"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    },
+    "experiments": {
+      "routes": [
+        "GET /v1/experiments",
+        "POST /v1/experiments",
+        "POST /v1/experiments/{id}/artifacts",
+        "GET /v1/experiments/{id}/compare",
+        "GET /v1/experiments/{id}/manifest",
+        "POST /v1/experiments/{id}/metrics"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_add_metrics",
+          "ais_compare_experiment",
+          "ais_create_experiment",
+          "ais_list"
+        ],
+        "reader": [
+          "ais_compare_experiment",
+          "ais_list"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    },
+    "knowledge": {
+      "routes": [
+        "GET /v1/knowledge",
+        "POST /v1/knowledge",
+        "GET /v1/knowledge/catalog",
+        "POST /v1/knowledge/catalog",
+        "GET /v1/knowledge/expired",
+        "GET /v1/knowledge/{id}/as-of",
+        "GET /v1/knowledge/{id}/history",
+        "POST /v1/knowledge/{id}/invalidate",
+        "POST /v1/knowledge/{id}/refresh",
+        "GET /v1/knowledge/{id}/status"
+      ],
+      "mcp": {
+        "manager": [
+          "ais_create_knowledge",
+          "ais_knowledge_status",
+          "ais_list"
+        ],
+        "reader": [
+          "ais_knowledge_status",
+          "ais_list"
+        ],
+        "agent": [],
+        "observer": [],
+        "reviewer": []
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": 1,
+      "name": "Coverage",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/coverage.py": 6,
+        "backend/modules/agent_coverage.py": 4
+      },
+      "evidence_t73": "tests/test_math.py::test_ten_thousand_obligations; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+      "limits_t73": "Mesure les preuves acceptées selon le manifeste. La compréhension et la vérité externe restent hors de cette mesure."
+    },
+    {
+      "id": 2,
+      "name": "Contract",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/contract.py": 3,
+        "backend/modules/agent_contract.py": 17
+      },
+      "evidence_t73": "tests/test_math.py::test_contract_does_not_round_to_pass_or_accept_unsettled_budget; tests/api/test_policy.py",
+      "limits_t73": "Le verdict porte sur les événements déclarés. Le système exécutant l’effet doit faire respecter ses permissions."
+    },
+    {
+      "id": 3,
+      "name": "Economics",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/economics.py": 9,
+        "backend/modules/agent_economics.py": 32
+      },
+      "evidence_t73": "tests/test_math.py::test_billed_supersedes_estimate_in_either_order; tests/api/test_sdk_products.py",
+      "limits_t73": "Exhaustivité conditionnée aux charges saisies et aux sources de facturation."
+    },
+    {
+      "id": 4,
+      "name": "FailureBank",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/failures.py": 11,
+        "backend/modules/failure_bank.py": 17
+      },
+      "evidence_t73": "tests/api/test_modules.py::test_failure_bank; tests/test_secondary_properties.py::test_p20_to_p22_wilson_contraction",
+      "limits_t73": "Le registre seul ne révèle pas le taux d’échec. La comparaison dépend du choix de cohorte et des observations."
+    },
+    {
+      "id": 5,
+      "name": "Transfer",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/transfers.py": 7,
+        "backend/modules/transfer.py": 13,
+        "integrations/transfer/capture.py": 12,
+        "integrations/transfer/evidence.py": 17,
+        "integrations/transfer/resume.py": 12
+      },
+      "evidence_t73": "tests/api/test_capture.py; tests/api/test_transfer_evidence.py; research/commercial/t70/README.md; tests/api/test_transfer_resume.py; research/finalization/c3/test_runner.py",
+      "limits_t73": "Reprise automatique validée pour le seul indexeur texte fermé sur snapshot immuable. Sans source de couverture fiable, abstention. Un tiers peut mentir sur une trace."
+    },
+    {
+      "id": 6,
+      "name": "Dataset Passport",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/datasets.py": 14,
+        "backend/modules/passports.py": 18
+      },
+      "evidence_t73": "tests/api/test_modules.py::test_dataset_passport; tests/test_secondary_properties.py::test_p26_to_p30_merkle_boundaries",
+      "limits_t73": "L’empreinte établit l’intégrité des octets. Les droits et la provenance déclarée nécessitent leurs propres preuves."
+    },
+    {
+      "id": 7,
+      "name": "Experiment Vault",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/engines/experiments.py": 4,
+        "backend/modules/vault.py": 13
+      },
+      "evidence_t73": "tests/api/test_modules.py::test_vault; tests/test_secondary_properties.py::test_p38_to_p40_symmetry",
+      "limits_t73": "Le code compare des résultats fournis. Le rejeu autonome de l’environnement complet et l’inférence sur répétitions restent ouverts."
+    },
+    {
+      "id": 8,
+      "name": "Knowledge Expiration",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/knowledge.py": 5,
+        "backend/modules/expiration.py": 18
+      },
+      "evidence_t73": "tests/api/test_expiration_history.py; tests/test_secondary_properties.py::test_p43_to_p47_timezones_and_decay",
+      "limits_t73": "La fraîcheur dépend des versions et dates enregistrées. Une source fraîche peut rester fausse."
+    },
+    {
+      "id": 9,
+      "name": "Execution Passport",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/attestations.py": 31,
+        "backend/modules/certification.py": 20,
+        "backend/modules/runtime.py": 28,
+        "integrations/verify/cooperative.py": 10
+      },
+      "evidence_t73": "tests/api/test_verify_runtime.py; tests/api/test_signed.py; tests/api/test_t72_provider.py; tests/independent/test_t72_c2_verify.py",
+      "limits_t73": "Preuve signée par fournisseur factice. La réalité de l’effet reste conditionnée à la fidélité de la source."
+    },
+    {
+      "id": 10,
+      "name": "Topology",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/topology.py": 21,
+        "backend/modules/analysis.py": 45
+      },
+      "evidence_t73": "tests/independent/test_topology.py; research/validation/t66.md; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+      "limits_t73": "Performances déclarées, capacité unitaire et solveur borné. Aucun gain monétaire réel validé sur T70."
+    },
+    {
+      "id": 11,
+      "name": "Independence",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/engines/independence.py": 15,
+        "backend/modules/analysis.py": 45
+      },
+      "evidence_t73": "tests/independent/test_cover.py; research/commercial/t70/README.md; research/finalization/c3/operations.py",
+      "limits_t73": "Disjonction des origines déclarées seulement. Les dépendances non observées et la corrélation des erreurs restent indéterminées."
+    },
+    {
+      "id": 12,
+      "name": "Error Propagation",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/independence.py": 15,
+        "backend/engines/transfers.py": 7
+      },
+      "evidence_t73": "tests/api/test_capture.py::test_transitive_invalidation_preserves_independent_branch; tests/api/test_analysis.py::test_analysis_independence",
+      "limits_t73": "Propagation structurelle déclarée. Les corrélations et l’amplification des erreurs demandent des hypothèses supplémentaires."
+    },
+    {
+      "id": 13,
+      "name": "Context Loss",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/engines/coverage.py": 6,
+        "integrations/transfer/evidence.py": 17,
+        "integrations/transfer/resume.py": 12
+      },
+      "evidence_t73": "tests/api/test_transfer_evidence.py; research/validation/c3-continuity.md; tests/api/test_transfer_resume.py",
+      "limits_t73": "La suffisance porte sur le catalogue déclaré. Les petites évaluations locales ne couvrent pas la perte sémantique générale."
+    },
+    {
+      "id": 14,
+      "name": "Deduplication",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/coverage.py": 6,
+        "backend/engines/transfers.py": 7,
+        "backend/modules/sync.py": 56
+      },
+      "evidence_t73": "tests/independent/test_release_v6.py; tests/test_math.py::test_only_independent_success_with_artifact_counts_once",
+      "limits_t73": "Identités et périmètre définis. Les effets externes exigent leur propre idempotence."
+    },
+    {
+      "id": 15,
+      "name": "Temporal Verification",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/modules/runtime.py": 28
+      },
+      "evidence_t73": "tests/api/test_verify_runtime.py; tests/independent/test_runtime_v6.py; tests/api/test_t72_provider.py",
+      "limits_t73": "Préfixe passif et réservation préventive interne, sans garantie sur les opérations émises hors connecteur."
+    },
+    {
+      "id": 16,
+      "name": "Memory Contradiction",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/engines/coverage.py": 6,
+        "backend/engines/knowledge.py": 5,
+        "backend/modules/runtime.py": 28
+      },
+      "evidence_t73": "tests/api/test_expiration_history.py; tests/api/test_verify_runtime.py",
+      "limits_t73": "Les contrôles couvrent l’historique d’une source et des contradictions spécialisées. La réconciliation générique d’une mémoire multisource reste ouverte."
+    },
+    {
+      "id": 17,
+      "name": "Uncertainty",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/audit.py": 32,
+        "backend/engines/trust.py": 19,
+        "backend/sampling.py": 12
+      },
+      "evidence_t73": "tests/test_r15_audit.py; tests/independent/test_sampling_oracle.py; tests/test_trust.py; tests/independent/test_t72_c2_sampling.py; tests/independent/test_t72_c2_campaign.py",
+      "limits_t73": "Les garanties dépendent du protocole et de la population. Aucun score universel de confiance."
+    },
+    {
+      "id": 18,
+      "name": "Conflict",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/transfers.py": 7,
+        "backend/modules/sync.py": 56
+      },
+      "evidence_t73": "tests/api/test_sync_team.py; tests/independent/test_sync_fencing.py; tests/api/test_agent_team_continuity.py",
+      "limits_t73": "Protection pour les clients et ressources qui respectent la réservation. Les conflits sémantiques entre sorties restent à traiter."
+    },
+    {
+      "id": 19,
+      "name": "Forecast",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/modules/agent_economics.py": 32
+      },
+      "evidence_t73": "tests/api/test_sdk_products.py; route contrôlée dans le code, aucune validation prédictive hors échantillon identifiée",
+      "limits_t73": "Pas d’intervalle prédictif ni correction du mélange de tâches ou de la dérive.",
+      "current_evidence": {
+        "scope": "Prequential KT prediction mixing global, contextual and rolling experts",
+        "limit": "Declared histories and descriptive calibration, no production guarantee",
+        "route": "/v1/audit/prediction"
+      }
+    },
+    {
+      "id": 20,
+      "name": "Reversibility",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/engines/transfers.py": 7,
+        "backend/modules/runtime.py": 28
+      },
+      "evidence_t73": "tests/api/test_verify_runtime.py; tests/api/test_c3_effect_boundary.py",
+      "limits_t73": "Une compensation exige une opération distincte. La possibilité matérielle d’annuler dépend du fournisseur."
+    },
+    {
+      "id": 21,
+      "name": "Dependency",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/topology.py": 21,
+        "backend/engines/transfers.py": 7,
+        "backend/modules/sync.py": 56
+      },
+      "evidence_t73": "tests/api/test_capture.py; tests/api/test_sync.py; tests/independent/test_topology.py; tests/api/test_transfer_resume.py",
+      "limits_t73": "Le graphe est fourni. Une dépendance implicite reste invisible."
+    },
+    {
+      "id": 22,
+      "name": "Consensus",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/modules/sync.py": 56
+      },
+      "evidence_t73": "tests/api/test_sync_team.py; tests/independent/test_tenant_transactions.py",
+      "limits_t73": "Coordination centralisée. Un consensus distribué tolérant des nœuds byzantins reste hors périmètre."
+    },
+    {
+      "id": 23,
+      "name": "Counterfactual",
+      "historical_status_t73": "absent",
+      "graph_nodes": {},
+      "evidence_t73": "Aucune validation causale identifiée. Revue fondatrice dans R5 §7.",
+      "limits_t73": "Sans intervention, hypothèses d’identification et données appropriées, un résultat alternatif reste indéterminé.",
+      "current_evidence": {
+        "scope": "Expected loss by decision",
+        "limit": "No causal identification",
+        "route": "/v1/audit/observation-plan"
+      }
+    },
+    {
+      "id": 24,
+      "name": "Resource Allocation",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/topology.py": 21,
+        "backend/modules/sync.py": 56
+      },
+      "evidence_t73": "tests/independent/test_topology.py; tests/api/test_sync_team.py",
+      "limits_t73": "Allocation déclarative et réservations coopératives. La contention et les durées réelles restent à mesurer.",
+      "current_evidence": {
+        "scope": "Consented atomic reassignment of Sync lease",
+        "limit": "Fixed existing leases and workspace",
+        "route": "/v1/sync/exchanges/{workspace}/{cycle}/accept"
+      }
+    },
+    {
+      "id": 25,
+      "name": "Budget Optimization",
+      "historical_status_t73": "fusionné",
+      "graph_nodes": {
+        "backend/engines/adaptive.py": 19,
+        "backend/engines/economics.py": 9,
+        "backend/engines/topology.py": 21
+      },
+      "evidence_t73": "tests/independent/test_schedule_bounds.py; tests/test_r11_r12_experimental.py; research/commercial/t70/README.md",
+      "limits_t73": "Les coûts et probabilités d’inspection sont déclarés ou estimés. Les garanties restent propres aux hypothèses et profils de chaque solveur.",
+      "current_evidence": {
+        "scope": "Integer sample allocation and finite path-budget adaptive planning",
+        "limit": "Declared costs and variance assumptions; no purchase",
+        "route": "/v1/audit/adaptive-test"
+      }
+    },
+    {
+      "id": 26,
+      "name": "Permission Proof",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/attestations.py": 31,
+        "backend/core.py": 17,
+        "backend/modules/runtime.py": 28,
+        "integrations/remote.py": 17,
+        "integrations/verify/recovery.py": 25
+      },
+      "evidence_t73": "tests/api/test_security.py; tests/independent/test_tenant_transactions.py; tests/api/test_verify_runtime.py; tests/independent/test_t72_c2_oauth.py",
+      "limits_t73": "L’autorité locale contrôle la réservation. Le tiers peut déjà avoir reçu une requête.",
+      "current_evidence": {
+        "scope": "Flow-fenced Preview read grant consumed once",
+        "limit": "Read-only declared state",
+        "route": "/v1/sync/preview-grants/{grant_id}/use"
+      }
+    },
+    {
+      "id": 27,
+      "name": "Drift",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/engines/failures.py": 11,
+        "backend/modules/expiration.py": 18,
+        "backend/qualification.py": 12,
+        "backend/sampling.py": 12
+      },
+      "evidence_t73": "tests/api/test_expiration_history.py; tests/independent/test_r14.py; tests/api/test_statistical.py",
+      "limits_t73": "La dérive de distribution n’est pas détectée par un changement de version seul. Aucun détecteur multivarié général identifié.",
+      "current_evidence": {
+        "scope": "Sequential Pulse monitor with unknowns and frozen attachment order",
+        "limit": "Conditional-mean and precommitment assumptions",
+        "route": "/v1/audit/pulse/trials/{trial_id}/monitor"
+      }
+    },
+    {
+      "id": 28,
+      "name": "Swarm Verification",
+      "historical_status_t73": "partiel",
+      "graph_nodes": {
+        "backend/engines/independence.py": 15,
+        "backend/modules/assurance.py": 27,
+        "research/collective/dependence.py": 5
+      },
+      "evidence_t73": "tests/independent/test_campaign.py; tests/independent/test_dependence.py; research/validation/t66.md",
+      "limits_t73": "Le contrat collectif et les mécanismes de preuve existent. L’attestation de quorum intégrée avec dépendances réelles reste ouverte.",
+      "current_evidence": {
+        "scope": "Quorum under shared cause domains",
+        "limit": "No general Byzantine guarantee",
+        "route": "/v1/independence/quorum"
+      }
+    },
+    {
+      "id": 29,
+      "name": "Trust",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/attestations.py": 31,
+        "backend/engines/trust.py": 19,
+        "backend/modules/certification.py": 20
+      },
+      "evidence_t73": "tests/test_trust.py; tests/api/test_signed.py; tests/independent/test_certificate_policy.py; tests/api/test_assurance.py; tests/independent/test_t72_c2_certificates.py",
+      "limits_t73": "Le certificat lie des faits observés à une politique et un émetteur. Il ne prouve pas la vérité générale du résultat."
+    },
+    {
+      "id": 30,
+      "name": "Sync",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "backend/modules/sync.py": 56,
+        "integrations/agent_team/rotate.py": 6,
+        "integrations/agent_team/team.py": 38
+      },
+      "evidence_t73": "research/validation/team_live.md; research/validation/t67.md; research/validation/t71.md; tests/api/test_release_fence.py; tests/independent/test_sync_extensions.py; tests/api/test_agent_team_continuity.py; tests/independent/test_rotation_order.py",
+      "limits_t73": "Baux coopératifs. Le gain contre un registre de fichiers pour des agents réels reste à mesurer.",
+      "current_evidence": {
+        "scope": "Atomic prioritized delivery into the durable Sync inbox",
+        "limit": "Opt-in fixed window",
+        "route": "/v1/sync/attention/drain"
+      }
+    },
+    {
+      "id": 31,
+      "name": "Supervisor",
+      "historical_status_t73": "implémenté",
+      "graph_nodes": {
+        "integrations/agent_supervisor/__main__.py": 23,
+        "integrations/agent_supervisor/providers.py": 9
+      },
+      "evidence_t73": "tests/test_agent_supervisor.py::test_four_processes_quota_and_recovery; tests/api/test_supervisor_sync.py; docs/agent-supervisor.md",
+      "limits_t73": "Exécution réelle en pause selon T71. Validation à quatre sur processus simulés et workspace jetable, sans pilote multi-agents réel."
+    }
+  ],
+  "concepts": [
+    {
+      "id": "01",
+      "name": "Verify avancé",
+      "status": "prototype",
+      "artefact": "integrations/verify/cooperative.py",
+      "test": "tests/api/test_c3_recovery.py",
+      "counterexample": "Provider that never returns a signed receipt: the attempt stays unknown, never success.",
+      "missing": "Measure unresolved and double effects after failure with a consenting external provider.",
+      "graph_nodes": {
+        "integrations/verify/cooperative.py": 10
+      }
+    },
+    {
+      "id": "02",
+      "name": "Recheck",
+      "status": "delivered",
+      "artefact": "backend/engines/recheck.py, backend/modules/signal.py (recheck at sequence)",
+      "test": "tests/test_recheck.py, tests/api/test_t75_signal.py",
+      "counterexample": "Fact observed with an expired TTL: verdict recheck, never supported (test_pagination_and_expiry).",
+      "missing": "Field use; facts remain declared by the publisher.",
+      "graph_nodes": {
+        "backend/engines/recheck.py": 20,
+        "backend/modules/signal.py": 27
+      }
+    },
+    {
+      "id": "03",
+      "name": "Signal",
+      "status": "delivered",
+      "artefact": "backend/modules/signal.py, sdk/python/ais_client/signal.py, SDK TS Signal, MCP ais_audit_signal_*",
+      "test": "tests/api/test_t75_signal.py, scripts/t75_pilot.py (restart, TS and MCP)",
+      "counterexample": "Acknowledgement lost after applying: events are redelivered, skipped by sequence, applied once.",
+      "comparison": "Idle consumer: 2 calls versus 31 for polling 30 sources then Recheck; 3 calls when a fact changes. T76 rechecks freshness even without new events.",
+      "missing": "No push; consumers poll. Feed limited to 2048 events per feed.",
+      "graph_nodes": {
+        "backend/modules/signal.py": 27,
+        "sdk/python/ais_client/signal.py": 10
+      }
+    },
+    {
+      "id": "04",
+      "name": "Preview",
+      "status": "delivered",
+      "missing": "Declared dependencies and scenarios only; Grants disclose a state and confer no authority to execute; External provider dry-run parity pending",
+      "historical_status_t75": "prototype",
+      "historical_missing": "External provider dry-run parity and field evaluation.",
+      "current_evidence": {
+        "status": "delivered",
+        "scope": "Persistent Preview, escalations and one-use read-only grants tied to Flow holder and epoch",
+        "interfaces": [
+          "POST /v1/audit/preview",
+          "GET /v1/audit/preview/{id}",
+          "POST /v1/sync/attention/from-preview",
+          "POST /v1/sync/preview-grants",
+          "POST /v1/sync/preview-grants/{grant_id}/use",
+          "POST /v1/sync/preview-grants/{grant_id}/withdraw",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/api/test_preview_api.py",
+          "tests/api/test_t79_client.py"
+        ],
+        "evidence": [
+          "research/program/results/t77-preview-perf.json"
+        ],
+        "limits": [
+          "Declared dependencies and scenarios only",
+          "Grants disclose a state and confer no authority to execute",
+          "External provider dry-run parity pending"
+        ]
+      },
+      "scope": "Persistent Preview, escalations and one-use read-only grants tied to Flow holder and epoch",
+      "historical_artefact": "backend/engines/preview.py",
+      "historical_test": "tests/test_preview_engine.py",
+      "historical_graph_nodes": {
+        "backend/engines/preview.py": 18
+      },
+      "historical_counterexample": "A plan optimal under declared durations says nothing about real duration.",
+      "historical_comparison": "T76 SQLite local oracle, failure before a write, stale final target, no external action."
+    },
+    {
+      "id": "05",
+      "name": "Web de conclusions corrigibles",
+      "status": "delivered",
+      "artefact": "sdk/python/ais_client/signal.py (SignalFollower)",
+      "test": "tests/api/test_t75_signal.py::test_disconnected_consumer_revises_after_correction",
+      "counterexample": "Evaluation at the old sequence keeps the old verdict: history is not rewritten.",
+      "comparison": "TypeScript and MCP consumers revise identically after a server restart (pilot).",
+      "missing": "Multi-organization propagation.",
+      "graph_nodes": {
+        "sdk/python/ais_client/signal.py": 10
+      }
+    },
+    {
+      "id": "06",
+      "name": "Contrat d'observation",
+      "status": "delivered",
+      "missing": "Declared finite model; No causal identification",
+      "historical_status_t75": "prototype",
+      "historical_missing": "Compare realized cost and risk with an exhaustive campaign.",
+      "current_evidence": {
+        "status": "delivered",
+        "scope": "Finite joint-distribution observation plans",
+        "interfaces": [
+          "POST /v1/audit/observation-plan",
+          "GET /v1/audit/observation-plan/{id}",
+          "Python SDK",
+          "TypeScript SDK",
+          "MCP"
+        ],
+        "evidence": [
+          "docs/T77-STATUS.md"
+        ],
+        "limits": [
+          "Declared finite model",
+          "No causal identification"
+        ]
+      },
+      "scope": "Finite joint-distribution observation plans",
+      "historical_artefact": "backend/engines/audit.py (reevaluation_plan)",
+      "historical_test": "tests/api/test_reevaluation_plan.py",
+      "historical_graph_nodes": {
+        "backend/engines/audit.py": 32
+      },
+      "historical_counterexample": "Bounds entered by the client drive the plan; wrong bounds give a wrong plan."
+    },
+    {
+      "id": "07",
+      "name": "Réseau mondial de connaissances",
+      "status": "prototype",
+      "missing": "Declared metadata and licensing, no cross-domain discovery",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Rights, licences and conflict protocol between organizations.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Tenant-local source catalogue",
+        "interfaces": [
+          "GET /v1/knowledge/catalog",
+          "POST /v1/knowledge/catalog"
+        ],
+        "evidence": [
+          "tests/api/test_source_catalog.py"
+        ],
+        "limits": [
+          "Declared metadata and licensing, no cross-domain discovery"
+        ]
+      },
+      "scope": "Tenant-local source catalogue",
+      "historical_artefact": "backend/engines/knowledge.py (organization registry only)",
+      "historical_test": "tests/api/test_expiration_history.py",
+      "historical_graph_nodes": {
+        "backend/engines/knowledge.py": 5
+      },
+      "historical_counterexample": "A source from another organization is not found (RLS): resolution across organizations is absent."
+    },
+    {
+      "id": "08",
+      "name": "Production d'informations",
+      "status": "prototype",
+      "missing": "Declared finite model and first observation only; No dispatch, purchase or verification of a submitted value",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Discovery and paid ordering; Pulse further_checks only ranks costs, never buys.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "A manager with Audit and Sync can explicitly request the initial observation in a stored joint-law or adaptive item plan",
+        "interfaces": [
+          "POST /v1/audit/observation-plan",
+          "GET /v1/audit/observation-plan/{id}",
+          "POST /v1/sync/observations",
+          "GET /v1/sync/observations/{id}",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/api/test_observation_requests.py",
+          "tests/independent/test_observation.py"
+        ],
+        "evidence": [
+          "docs/T84-C1.md",
+          "research/program/results/t84-observation-plan-perf.json"
+        ],
+        "limits": [
+          "Declared finite model and first observation only",
+          "No dispatch, purchase or verification of a submitted value"
+        ]
+      },
+      "scope": "A manager with Audit and Sync can explicitly request the initial observation in a stored joint-law or adaptive item plan",
+      "historical_artefact": "backend/modules/runtime.py",
+      "historical_test": "tests/independent/test_file_observer.py",
+      "historical_graph_nodes": {
+        "backend/modules/runtime.py": 28
+      },
+      "historical_counterexample": "No discovery or ordering of an absent measurement exists."
+    },
+    {
+      "id": "09",
+      "name": "Mutualisation des observations",
+      "status": "delivered",
+      "scope": "Consent-gated pooled Pulse trials",
+      "missing": "Explicit mutual consent for trial aggregates only",
+      "historical_status_t75": "delivered",
+      "historical_missing": "Across organizations: separate, revocable consent required; not built.",
+      "current_evidence": {
+        "status": "delivered",
+        "scope": "Consent-gated pooled Pulse trials",
+        "interfaces": [
+          "POST /v1/audit/pulse/trials/{trial_id}/pool",
+          "POST /v1/audit/pulse/trials/{trial_id}/pool/revoke"
+        ],
+        "evidence": [
+          "tests/api/test_t77_pool.py",
+          "docs/T77-STATUS.md"
+        ],
+        "limits": [
+          "Explicit mutual consent for trial aggregates only"
+        ]
+      },
+      "historical_artefact": "backend/modules/pulse.py (Verify-bound sessions)",
+      "historical_test": "tests/api/test_t75_pulse_verify.py::test_evidence_reuse_across_sessions_with_shared_revocation",
+      "historical_graph_nodes": {
+        "backend/modules/pulse.py": 42
+      },
+      "historical_counterexample": "Revoking the shared Verify mission removes the evidence from every session at once.",
+      "historical_comparison": "3 Verify acquisitions instead of 6 for two measurements of the same units."
+    },
+    {
+      "id": "10",
+      "name": "Compression des connaissances",
+      "status": "prototype",
+      "missing": "Declared typed integer arithmetic; Compression depends on duplicate expressions; Outputs-only memoization is faster when proof and replay are unnecessary",
+      "historical_status_t75": "prototype",
+      "historical_missing": "Bytes, tokens and fidelity on the same mission versus full context.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Source and compact exact integer DAG receipts; compact packets and aliases replay on the existing endpoint",
+        "interfaces": [
+          "POST /v1/audit/computation",
+          "GET /v1/audit/computation/{id}",
+          "POST /v1/audit/compact-computation",
+          "GET /v1/audit/compact-computation/{id}",
+          "Python SDK",
+          "TypeScript SDK",
+          "MCP"
+        ],
+        "evidence": [
+          "research/program/results/computation-t77.json",
+          "docs/T86-C1.md",
+          "research/program/results/computation-t88.json"
+        ],
+        "limits": [
+          "Declared typed integer arithmetic",
+          "Compression depends on duplicate expressions",
+          "Outputs-only memoization is faster when proof and replay are unnecessary"
+        ],
+        "tests": [
+          "tests/independent/test_computation.py",
+          "tests/api/test_computation_compact_api.py",
+          "tests/api/test_t86_sdk.py"
+        ]
+      },
+      "scope": "Source and compact exact integer DAG receipts; compact packets and aliases replay on the existing endpoint",
+      "historical_artefact": "integrations/transfer/evidence.py",
+      "historical_test": "tests/independent/test_relay_select.py",
+      "historical_graph_nodes": {
+        "integrations/transfer/evidence.py": 17
+      },
+      "historical_counterexample": "Selection under budget does not guarantee semantic fidelity."
+    },
+    {
+      "id": "11",
+      "name": "Calcul collectif",
+      "status": "prototype",
+      "missing": "Declared typed integer arithmetic; Compression depends on duplicate expressions; Outputs-only memoization is faster when proof and replay are unnecessary",
+      "historical_status_t75": "prototype",
+      "historical_missing": "Shared registry of computations and cost sharing.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Source and compact exact integer DAG receipts; compact packets and aliases replay on the existing endpoint",
+        "interfaces": [
+          "POST /v1/audit/computation",
+          "GET /v1/audit/computation/{id}",
+          "POST /v1/audit/compact-computation",
+          "GET /v1/audit/compact-computation/{id}",
+          "Python SDK",
+          "TypeScript SDK",
+          "MCP"
+        ],
+        "evidence": [
+          "research/program/results/computation-t77.json",
+          "docs/T86-C1.md",
+          "research/program/results/computation-t88.json"
+        ],
+        "limits": [
+          "Declared typed integer arithmetic",
+          "Compression depends on duplicate expressions",
+          "Outputs-only memoization is faster when proof and replay are unnecessary"
+        ],
+        "tests": [
+          "tests/independent/test_computation.py",
+          "tests/api/test_computation_compact_api.py",
+          "tests/api/test_t86_sdk.py"
+        ]
+      },
+      "scope": "Source and compact exact integer DAG receipts; compact packets and aliases replay on the existing endpoint",
+      "historical_artefact": "backend/engines/transfers.py",
+      "historical_test": "tests/api/test_transfer_resume.py",
+      "historical_graph_nodes": {
+        "backend/engines/transfers.py": 7
+      },
+      "historical_counterexample": "A parent version change invalidates the reused result (revalidate)."
+    },
+    {
+      "id": "12",
+      "name": "Connaissances privées",
+      "status": "prototype",
+      "missing": "Trusted host and deliberate one-bit disclosure; No differential privacy or arbitrary secure computation",
+      "historical_status_t75": "prototype",
+      "historical_missing": "Leakage model and privacy budget before any shared computation.",
+      "current_evidence": {
+        "scope": "One-bit local observation over Signal and cache, with durable replay after interrupted delivery",
+        "interfaces": [
+          "Python SDK ais_client.private_observation",
+          "Existing Signal and cache REST/MCP routes"
+        ],
+        "tests": [
+          "tests/api/test_private_observation.py"
+        ],
+        "evidence": [],
+        "status": "prototype",
+        "limits": [
+          "Trusted host and deliberate one-bit disclosure",
+          "No differential privacy or arbitrary secure computation"
+        ]
+      },
+      "scope": "One-bit local observation over Signal and cache, with durable replay after interrupted delivery",
+      "historical_artefact": "backend/core.py (organization-bound transactions); Pulse and Signal store opaque identifiers only",
+      "historical_test": "tests/independent/test_tenant_transactions.py, tests/api/test_t75_pulse_verify.py (foreign evidence refused)",
+      "historical_graph_nodes": {
+        "backend/core.py": 17
+      },
+      "historical_counterexample": "Evidence from another organization is refused as not found, without disclosing it exists."
+    },
+    {
+      "id": "13",
+      "name": "DNS agentique",
+      "status": "prototype",
+      "missing": "Provider-declared capacity, exact-name and version matching; Workspace only; no federation or execution authority; Read-only reservation projection has no mutable Flow state",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Resolution service and revocation measurements.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Workspace-local identity and capability discovery over live, explicit Sync reservations",
+        "interfaces": [
+          "GET /v1/sync/{workspace}/resolve/{name}",
+          "POST /v1/sync/{workspace}/capabilities",
+          "GET /v1/sync/{workspace}/capabilities/{capability}",
+          "POST /v1/sync/{workspace}/reservation-flow",
+          "Python SDK",
+          "TypeScript SDK",
+          "MCP"
+        ],
+        "tests": [
+          "tests/api/test_discovery.py",
+          "tests/api/test_t83_registry.py",
+          "tests/api/test_reservation_flow.py",
+          "tests/api/test_t82_typescript.py"
+        ],
+        "evidence": [
+          "docs/T83-C1.md",
+          "research/program/results/t83-reservation-flow-perf.json"
+        ],
+        "limits": [
+          "Provider-declared capacity, exact-name and version matching",
+          "Workspace only; no federation or execution authority",
+          "Read-only reservation projection has no mutable Flow state"
+        ]
+      },
+      "scope": "Workspace-local identity and capability discovery over live, explicit Sync reservations",
+      "historical_artefact": "sdk/python/ais_client/mcp.py (catalog filtered by grants)",
+      "historical_test": "tests/api/test_six_profiles.py",
+      "historical_graph_nodes": {
+        "sdk/python/ais_client/mcp.py": 19
+      },
+      "historical_counterexample": "Catalog filtering is static per key; no dynamic cross-domain resolution."
+    },
+    {
+      "id": "14",
+      "name": "TCP de l'attention",
+      "status": "prototype",
+      "missing": "Opt-in channel; Fixed-window boundaries and starvation under sustained higher-priority arrivals; No automatic approval or dependency grouping",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Rate regulation and grouping of human requests.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Persisted attention budget, prioritized delivery, truthful Sync event origin and transactional batch drain",
+        "interfaces": [
+          "POST /v1/sync/attention/policy",
+          "POST /v1/sync/attention",
+          "POST /v1/sync/attention/drain",
+          "POST /v1/sync/attention/from-preview",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/api/test_attention.py"
+        ],
+        "evidence": [
+          "research/program/results/t78-perf.json"
+        ],
+        "limits": [
+          "Opt-in channel",
+          "Fixed-window boundaries and starvation under sustained higher-priority arrivals",
+          "No automatic approval or dependency grouping"
+        ]
+      },
+      "scope": "Persisted attention budget, prioritized delivery, truthful Sync event origin and transactional batch drain",
+      "historical_artefact": "backend/modules/sync.py",
+      "historical_test": "tests/api/test_agent_team.py",
+      "historical_graph_nodes": {
+        "backend/modules/sync.py": 56
+      },
+      "historical_counterexample": "An acknowledgement is not a review verdict."
+    },
+    {
+      "id": "15",
+      "name": "CDN agentique",
+      "status": "prototype",
+      "missing": "No geographic replication; Validates stored receipts and current Signal evidence, with local hashing by caller; 256 KiB payload cap",
+      "historical_status_t75": "prototype",
+      "historical_missing": "Replication and cache hit measurements.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Tenant-local Signal-backed cache with batched revalidation of client-supplied digest against active publisher and facts",
+        "interfaces": [
+          "POST /v1/audit/cache",
+          "GET /v1/audit/cache/{id}",
+          "POST /v1/audit/cache/check",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/api/test_t82_cache.py"
+        ],
+        "evidence": [
+          "research/program/results/t82-cache.json",
+          "docs/T82-C1.md"
+        ],
+        "limits": [
+          "No geographic replication",
+          "Validates stored receipts and current Signal evidence, with local hashing by caller",
+          "256 KiB payload cap"
+        ]
+      },
+      "scope": "Tenant-local Signal-backed cache with batched revalidation of client-supplied digest against active publisher and facts",
+      "historical_artefact": "backend/modules/transfer.py",
+      "historical_test": "tests/api/test_sdk_products.py",
+      "historical_graph_nodes": {
+        "backend/modules/transfer.py": 13
+      },
+      "historical_counterexample": "Altered bytes are refused at import."
+    },
+    {
+      "id": "16",
+      "name": "OS agentique",
+      "status": "prototype",
+      "missing": "Logical control on one authoritative PostgreSQL database; No worker execution or OS sandbox; Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Isolated execution. Supervisor stays paused.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Flow v2 normalized per-flow state, epoch fencing, lazy v1 migration, budget conservation and parallel disjoint effects",
+        "interfaces": [
+          "POST /v1/sync/flows",
+          "POST /v1/sync/flows/{tree}/ops",
+          "GET /v1/sync/flows/{tree}",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/test_flow_kernel.py",
+          "tests/api/test_flow_api.py",
+          "tests/api/test_t82_typescript.py",
+          "tests/independent/test_flow_v2_history.py",
+          "tests/independent/test_flow_v2_migration.py"
+        ],
+        "evidence": [
+          "docs/flow-kernel.md",
+          "docs/T79-STATUS.md",
+          "research/validation/c2-flow-v2.md",
+          "research/program/results/t82-flow-v2-perf.json"
+        ],
+        "limits": [
+          "Logical control on one authoritative PostgreSQL database",
+          "No worker execution or OS sandbox",
+          "Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow"
+        ]
+      },
+      "scope": "Flow v2 normalized per-flow state, epoch fencing, lazy v1 migration, budget conservation and parallel disjoint effects",
+      "historical_artefact": "backend/modules/sync.py, backend/engines/topology.py",
+      "historical_test": "tests/independent/test_sync_lifecycle_c3.py",
+      "historical_graph_nodes": {
+        "backend/modules/sync.py": 56,
+        "backend/engines/topology.py": 21
+      },
+      "historical_counterexample": "Leases and plans do not execute, suspend or resume processes."
+    },
+    {
+      "id": "17",
+      "name": "Virtualisation agentique",
+      "status": "prototype",
+      "missing": "Logical control on one authoritative PostgreSQL database; No worker execution or OS sandbox; Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Confinement and reproducibility tests.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Flow v2 normalized per-flow state, epoch fencing, lazy v1 migration, budget conservation and parallel disjoint effects",
+        "interfaces": [
+          "POST /v1/sync/flows",
+          "POST /v1/sync/flows/{tree}/ops",
+          "GET /v1/sync/flows/{tree}",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/test_flow_kernel.py",
+          "tests/api/test_flow_api.py",
+          "tests/api/test_t82_typescript.py",
+          "tests/independent/test_flow_v2_history.py",
+          "tests/independent/test_flow_v2_migration.py"
+        ],
+        "evidence": [
+          "docs/flow-kernel.md",
+          "docs/T79-STATUS.md",
+          "research/validation/c2-flow-v2.md",
+          "research/program/results/t82-flow-v2-perf.json"
+        ],
+        "limits": [
+          "Logical control on one authoritative PostgreSQL database",
+          "No worker execution or OS sandbox",
+          "Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow"
+        ]
+      },
+      "scope": "Flow v2 normalized per-flow state, epoch fencing, lazy v1 migration, budget conservation and parallel disjoint effects",
+      "historical_artefact": "integrations/transfer/capture.py",
+      "historical_test": "tests/api/test_capture_scope.py",
+      "historical_graph_nodes": {
+        "integrations/transfer/capture.py": 12
+      },
+      "historical_counterexample": "The manifest captures files, not process memory or environment."
+    },
+    {
+      "id": "18",
+      "name": "Cycle de vie des ressources",
+      "status": "prototype",
+      "missing": "Caller reports existence; No automatic deletion; No cloud inventory connector",
+      "historical_status_t75": "prototype",
+      "historical_missing": "External resources and orphan detection without automatic deletion.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Reported external inventory compared with authoritative Sync leases",
+        "interfaces": [
+          "POST /v1/sync/lifecycle",
+          "Python SDK",
+          "TypeScript SDK",
+          "MCP"
+        ],
+        "tests": [
+          "tests/test_lifecycle.py",
+          "tests/api/test_lifecycle_integration_c3.py"
+        ],
+        "limits": [
+          "Caller reports existence",
+          "No automatic deletion",
+          "No cloud inventory connector"
+        ]
+      },
+      "scope": "Reported external inventory compared with authoritative Sync leases",
+      "historical_artefact": "backend/modules/sync.py (reservations, fencing)",
+      "historical_test": "tests/independent/test_sync_fencing.py",
+      "historical_graph_nodes": {
+        "backend/modules/sync.py": 56
+      },
+      "historical_counterexample": "A stale lease holder is fenced off."
+    },
+    {
+      "id": "19",
+      "name": "Rejeu des missions",
+      "status": "delivered",
+      "scope": "journal replay; external effects are not replayed",
+      "artefact": "backend/missions.py (replay), used by Pulse admission",
+      "test": "tests/api/test_replay.py, tests/api/test_t75_pulse_verify.py (verify_inconsistent path)",
+      "counterexample": "A mission whose replay does not match is refused as evidence.",
+      "missing": "Isolated variants and attribution of differences to rule changes.",
+      "graph_nodes": {
+        "backend/missions.py": 16
+      }
+    },
+    {
+      "id": "20",
+      "name": "Échanges multilatéraux",
+      "status": "prototype",
+      "missing": "One indivisible active lease per participating agent; strict submitted preferences; Single tenant workspace and database; No payment, guarantee of participation or market clearing",
+      "historical_status_t75": "not_demonstrated",
+      "historical_missing": "Atomic settlement on fictitious units, partial failures.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Consented top trading cycles atomically transfer live Sync leases with incremented epochs and unchanged expirations",
+        "interfaces": [
+          "POST /v1/sync/exchanges/{workspace}/offers",
+          "POST /v1/sync/exchanges/{workspace}/offers/{offer_id}/withdraw",
+          "GET /v1/sync/exchanges/{workspace}",
+          "POST /v1/sync/exchanges/{workspace}/{cycle}/accept",
+          "GET /v1/sync/exchanges/{workspace}/{cycle}",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/test_exchange_engine.py",
+          "tests/api/test_exchange.py",
+          "tests/api/test_t82_typescript.py"
+        ],
+        "evidence": [
+          "research/program/results/t79-perf.json",
+          "docs/T80-C1.md",
+          "research/program/results/t80-indexed.json"
+        ],
+        "limits": [
+          "One indivisible active lease per participating agent; strict submitted preferences",
+          "Single tenant workspace and database",
+          "No payment, guarantee of participation or market clearing"
+        ]
+      },
+      "scope": "Consented top trading cycles atomically transfer live Sync leases with incremented epochs and unchanged expirations",
+      "historical_artefact": "backend/modules/agent_economics.py (internal reservations)",
+      "historical_test": "tests/api/test_c3_economic_reservations.py",
+      "historical_graph_nodes": {
+        "backend/modules/agent_economics.py": 32
+      },
+      "historical_counterexample": "No market or cycle search exists."
+    },
+    {
+      "id": "21",
+      "name": "Autonomie graduée",
+      "status": "prototype",
+      "missing": "One read-only verdict, no permission to execute; No general adaptive autonomy policy",
+      "historical_status_t75": "prototype",
+      "historical_missing": "Revocation races up to the effect with a real provider.",
+      "current_evidence": {
+        "status": "prototype",
+        "scope": "Explicit manager grant for one Preview verdict under Flow holder, scope, epoch and expiry",
+        "interfaces": [
+          "POST /v1/sync/preview-grants",
+          "POST /v1/sync/preview-grants/{grant_id}/use",
+          "POST /v1/sync/preview-grants/{grant_id}/withdraw",
+          "MCP",
+          "Python SDK",
+          "TypeScript SDK"
+        ],
+        "tests": [
+          "tests/api/test_t79_client.py"
+        ],
+        "evidence": [],
+        "limits": [
+          "One read-only verdict, no permission to execute",
+          "No general adaptive autonomy policy"
+        ]
+      },
+      "scope": "Explicit manager grant for one Preview verdict under Flow holder, scope, epoch and expiry",
+      "historical_artefact": "integrations/verify/cooperative.py, backend/engines/topology.py (fixed risk)",
+      "historical_test": "tests/api/test_c3_effect_boundary.py",
+      "historical_graph_nodes": {
+        "integrations/verify/cooperative.py": 10,
+        "backend/engines/topology.py": 21
+      },
+      "historical_counterexample": "A risk bound never delegates a right."
+    },
+    {
+      "id": "22",
+      "name": "Interopérabilité latente",
+      "status": "not_demonstrated",
+      "missing": "Latent message did not beat the stronger of text and sending the answer in any of six directed pairs; One frozen four-class task, quantized Gemma and no behavioral transfer evidence",
+      "historical_status_t75": "rejected",
+      "historical_missing": "Local authorized weights, same-cost text channel, out-of-distribution tests.",
+      "current_evidence": {
+        "status": "not_demonstrated",
+        "scope": "Frozen file-grouped MiniLM, Qwen3 and quantized Gemma experiments",
+        "interfaces": [
+          "research/program/latent_hetero_v2.py"
+        ],
+        "tests": [],
+        "evidence": [
+          "research/program/results/t81-latent-v2.json",
+          "docs/T81-C1.md",
+          "research/program/latent-v3.md",
+          "research/program/results/t82-latent-v3.json",
+          "research/program/results/t82-latent-v3-posthoc.json"
+        ],
+        "limits": [
+          "Latent message did not beat the stronger of text and sending the answer in any of six directed pairs",
+          "One frozen four-class task, quantized Gemma and no behavioral transfer evidence"
+        ]
+      },
+      "scope": "Frozen file-grouped MiniLM, Qwen3 and quantized Gemma experiments",
+      "historical_artefact": "external archive AIS-bancs-latents-reproductibles.zip (not in service)",
+      "historical_test": "none in AIS",
+      "historical_graph_nodes": {},
+      "historical_reason": "Kept in R&D: no reproducible comparison on several open models against text and structured exchanges at measured fidelity, cost and latency.",
+      "historical_counterexample": "CRC checks prove neither origin nor fidelity."
+    }
+  ],
+  "pulse": {
+    "id": "pulse",
+    "name": "Pulse (programme de mesure)",
+    "status": "delivered",
+    "scope": "Prospective trials, revocable pooling and sequential read-only monitor for fixed cells, plus prequential forecasts, finite adaptive tests, stratified allocation and collective advice",
+    "missing": "Sequential bounds require precommitted cells and conditional-mean assumptions; Synthetic calibration, no provider-wide reliability claim; Monitor recommends; it confers no authority; Stratified allocation uses declared costs, capacities and variance upper bounds; bounded results carry a gap; Forecasts, model-based plans, and collective point estimates never count as verified Pulse outcomes; group dependence can bias them",
+    "historical_status_t75": "delivered",
+    "historical_missing": "Prediction and automatic model selection deliberately not activated: no prospective evaluation with pre-registered thresholds.",
+    "current_evidence": {
+      "status": "delivered",
+      "scope": "Prospective trials, revocable pooling and sequential read-only monitor for fixed cells, plus prequential forecasts, finite adaptive tests, stratified allocation and collective advice",
+      "interfaces": [
+        "POST /v1/audit/pulse/trials",
+        "GET /v1/audit/pulse/trials/{trial_id}/evaluation",
+        "GET /v1/audit/pulse/trials/{trial_id}/monitor",
+        "POST /v1/audit/pulse/trials/{trial_id}/pool",
+        "MCP",
+        "Python SDK",
+        "TypeScript SDK",
+        "POST /v1/audit/allocation",
+        "GET /v1/audit/allocation/{id}",
+        "POST /v1/audit/prediction",
+        "GET /v1/audit/prediction/{id}",
+        "POST /v1/audit/adaptive-test",
+        "GET /v1/audit/adaptive-test/{id}",
+        "POST /v1/audit/collective-advice",
+        "GET /v1/audit/collective-advice/{id}"
+      ],
+      "tests": [
+        "tests/api/test_t77_pulse_trial.py",
+        "tests/api/test_t77_pool.py",
+        "tests/api/test_t81_pulse.py",
+        "tests/test_pulse_anytime.py",
+        "tests/independent/test_allocation.py",
+        "tests/api/test_allocation_api.py",
+        "tests/api/test_pulse_prediction_api.py",
+        "tests/api/test_psychometrics_api.py",
+        "tests/api/test_pulse_collective_api.py",
+        "tests/api/test_t86_sdk.py"
+      ],
+      "evidence": [
+        "research/program/results/t81-pulse.json",
+        "docs/T81-C1.md",
+        "docs/T85-C1.md",
+        "research/program/results/t82-pulse-grid.json",
+        "research/program/results/allocation-t85.json",
+        "docs/T86-C1.md",
+        "research/program/results/pulse-prediction-t86.json",
+        "research/program/results/psychometrics-t87.json",
+        "research/program/results/t86-collective.json"
+      ],
+      "limits": [
+        "Sequential bounds require precommitted cells and conditional-mean assumptions",
+        "Synthetic calibration, no provider-wide reliability claim",
+        "Monitor recommends; it confers no authority",
+        "Stratified allocation uses declared costs, capacities and variance upper bounds; bounded results carry a gap",
+        "Forecasts, model-based plans, and collective point estimates never count as verified Pulse outcomes; group dependence can bias them"
+      ]
+    },
+    "historical_artefact": "backend/modules/pulse.py, backend/engines/pulse.py",
+    "historical_test": "tests/api/test_t75_pulse_verify.py, tests/api/test_t75_restart.py, tests/api/test_t75_cohorts.py, tests/api/test_t75_value.py",
+    "historical_graph_nodes": {
+      "backend/modules/pulse.py": 42,
+      "backend/engines/pulse.py": 19
+    },
+    "historical_counterexample": "Raw rate 89 % to 71 % from task mix alone: standardized change equal, not lower.",
+    "historical_comparison": "Same scenario: naive SQL 4 false successes after revocation; diligent SQL 0 with 15 Verify calls per read; AIS 0 with 1 call."
+  },
+  "definitions": {
+    "delivered": "Complete use demonstrated locally, independent test, compared with the simplest path under the same rights.",
+    "prototype": "Working component with tests; the complete use or the comparison is missing.",
+    "not_demonstrated": "No service or no evidence; nothing is claimed.",
+    "rejected": "Deliberately not activated, with reason."
+  },
+  "python_lock": [
+    {
+      "name": "absl-py",
+      "version": "2.5.1",
+      "dependencies": []
+    },
+    {
+      "name": "agent-infrastructure-suite",
+      "version": "0.1.0",
+      "dependencies": [
+        "alembic",
+        "cryptography",
+        "fastapi",
+        "opentelemetry-sdk",
+        "packaging",
+        "psycopg",
+        "pydantic",
+        "securesystemslib",
+        "sqlalchemy",
+        "typing-extensions",
+        "uvicorn"
+      ]
+    },
+    {
+      "name": "alembic",
+      "version": "1.20.1",
+      "dependencies": [
+        "mako",
+        "sqlalchemy",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "dependencies": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "dependencies": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "dependencies": [
+        "idna",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "dependencies": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "dependencies": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "dependencies": [
+        "pycparser"
+      ]
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "dependencies": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "dependencies": []
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "dependencies": [
+        "cffi"
+      ]
+    },
+    {
+      "name": "fastapi",
+      "version": "0.168.1",
+      "dependencies": [
+        "annotated-doc",
+        "anyio",
+        "opentelemetry-api",
+        "pydantic",
+        "starlette",
+        "typing-extensions",
+        "typing-inspection"
+      ]
+    },
+    {
+      "name": "greenlet",
+      "version": "3.5.6",
+      "dependencies": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "dependencies": []
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "dependencies": [
+        "certifi",
+        "h11"
+      ]
+    },
+    {
+      "name": "httpcore2",
+      "version": "2.18.1",
+      "dependencies": [
+        "h11",
+        "truststore"
+      ]
+    },
+    {
+      "name": "httpx",
+      "version": "0.29.0",
+      "dependencies": [
+        "anyio",
+        "certifi",
+        "httpcore",
+        "idna"
+      ]
+    },
+    {
+      "name": "httpx-sse",
+      "version": "0.4.3",
+      "dependencies": []
+    },
+    {
+      "name": "httpx2",
+      "version": "2.18.1",
+      "dependencies": [
+        "anyio",
+        "httpcore2",
+        "httpx2-jsfetch",
+        "idna",
+        "truststore",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "httpx2-jsfetch",
+      "version": "1.0",
+      "dependencies": []
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "dependencies": []
+    },
+    {
+      "name": "immutabledict",
+      "version": "4.3.1",
+      "dependencies": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "dependencies": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "dependencies": [
+        "attrs",
+        "jsonschema-specifications",
+        "referencing",
+        "rpds-py"
+      ]
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "dependencies": [
+        "referencing"
+      ]
+    },
+    {
+      "name": "mako",
+      "version": "1.4.3",
+      "dependencies": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "dependencies": []
+    },
+    {
+      "name": "mcp",
+      "version": "1.30.0",
+      "dependencies": [
+        "anyio",
+        "httpx",
+        "httpx-sse",
+        "jsonschema",
+        "pydantic",
+        "pydantic-settings",
+        "pyjwt",
+        "python-multipart",
+        "pywin32",
+        "sse-starlette",
+        "starlette",
+        "typing-extensions",
+        "typing-inspection",
+        "uvicorn"
+      ]
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "dependencies": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "dependencies": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "opentelemetry-sdk",
+      "version": "1.46.1",
+      "dependencies": [
+        "opentelemetry-api",
+        "opentelemetry-semantic-conventions",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.67b1",
+      "dependencies": [
+        "opentelemetry-api",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "ortools",
+      "version": "9.15.6755",
+      "dependencies": [
+        "absl-py",
+        "immutabledict",
+        "numpy",
+        "pandas",
+        "protobuf",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "dependencies": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.2",
+      "dependencies": [
+        "numpy",
+        "python-dateutil",
+        "tzdata"
+      ]
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "dependencies": []
+    },
+    {
+      "name": "protobuf",
+      "version": "6.33.6",
+      "dependencies": []
+    },
+    {
+      "name": "psycopg",
+      "version": "3.3.10",
+      "dependencies": [
+        "typing-extensions",
+        "tzdata"
+      ]
+    },
+    {
+      "name": "psycopg-binary",
+      "version": "3.3.10",
+      "dependencies": []
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "dependencies": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "dependencies": [
+        "annotated-types",
+        "pydantic-core",
+        "typing-extensions",
+        "typing-inspection"
+      ]
+    },
+    {
+      "name": "pydantic-core",
+      "version": "2.50.5",
+      "dependencies": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "pydantic-settings",
+      "version": "2.16.4",
+      "dependencies": [
+        "pydantic",
+        "python-dotenv",
+        "typing-extensions",
+        "typing-inspection"
+      ]
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "dependencies": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "dependencies": []
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "dependencies": [
+        "colorama",
+        "iniconfig",
+        "packaging",
+        "pluggy",
+        "pygments"
+      ]
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "dependencies": [
+        "tzdata"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "dependencies": []
+    },
+    {
+      "name": "python-multipart",
+      "version": "0.0.34",
+      "dependencies": []
+    },
+    {
+      "name": "pywin32",
+      "version": "312",
+      "dependencies": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "dependencies": [
+        "attrs",
+        "rpds-py",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "dependencies": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.7",
+      "dependencies": []
+    },
+    {
+      "name": "securesystemslib",
+      "version": "1.6.0",
+      "dependencies": []
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.0.59",
+      "dependencies": [
+        "greenlet",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "sse-starlette",
+      "version": "4.0.0",
+      "dependencies": [
+        "anyio",
+        "starlette"
+      ]
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "dependencies": [
+        "anyio",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "truststore",
+      "version": "0.10.5",
+      "dependencies": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "dependencies": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "dependencies": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "dependencies": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.57.0",
+      "dependencies": [
+        "click",
+        "h11"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,975 @@
+{
+ "note": "Docker Desktop, 12 threads shared by load, proxy, API and database. Request limits off. First 8-process run discarded: a proxy limit of 100 million exhausted its memory (docs/PILOTE-PRIVE.md).",
+ "runs": [
+  {
+   "workers": 1,
+   "phases": [
+    {
+     "users": 8,
+     "seconds": 10.4,
+     "requests": 856,
+     "requests_per_second": 82.1,
+     "missions_per_second": 10.3,
+     "status": {
+      "200": 856
+     },
+     "ms_p50_p95_p99_max": [
+      85.5,
+      145.6,
+      232.1,
+      717.1
+     ],
+     "routes_ms_p50_p95_p99": {
+      "observe": [
+       69.5,
+       99.0,
+       200.1
+      ],
+      "cohort": [
+       94.4,
+       130.7,
+       172.2
+      ],
+      "list": [
+       81.7,
+       145.4,
+       648.8
+      ],
+      "prepare": [
+       97.8,
+       213.9,
+       232.1
+      ],
+      "certificate": [
+       84.0,
+       124.8,
+       175.2
+      ],
+      "finalize": [
+       85.2,
+       128.3,
+       153.4
+      ],
+      "check": [
+       94.4,
+       151.6,
+       188.0
+      ],
+      "mission": [
+       86.1,
+       129.6,
+       162.2
+      ]
+     }
+    },
+    {
+     "users": 32,
+     "seconds": 12.1,
+     "requests": 1024,
+     "requests_per_second": 84.7,
+     "missions_per_second": 10.6,
+     "status": {
+      "200": 1024
+     },
+     "ms_p50_p95_p99_max": [
+      353.5,
+      539.6,
+      612.4,
+      676.8
+     ],
+     "routes_ms_p50_p95_p99": {
+      "observe": [
+       302.9,
+       352.5,
+       367.6
+      ],
+      "cohort": [
+       499.7,
+       605.2,
+       626.9
+      ],
+      "list": [
+       366.1,
+       518.1,
+       613.3
+      ],
+      "prepare": [
+       358.8,
+       457.6,
+       513.8
+      ],
+      "certificate": [
+       348.6,
+       398.6,
+       413.7
+      ],
+      "finalize": [
+       345.6,
+       399.6,
+       417.0
+      ],
+      "check": [
+       339.5,
+       428.4,
+       495.2
+      ],
+      "mission": [
+       406.3,
+       606.0,
+       632.6
+      ]
+     }
+    },
+    {
+     "users": 128,
+     "seconds": 12.0,
+     "requests": 1024,
+     "requests_per_second": 85.3,
+     "missions_per_second": 10.7,
+     "status": {
+      "200": 1024
+     },
+     "ms_p50_p95_p99_max": [
+      1383.5,
+      2215.4,
+      2396.7,
+      2477.8
+     ],
+     "routes_ms_p50_p95_p99": {
+      "observe": [
+       1241.6,
+       1387.1,
+       1428.9
+      ],
+      "cohort": [
+       2063.6,
+       2412.8,
+       2472.7
+      ],
+      "list": [
+       1366.1,
+       1429.2,
+       1567.6
+      ],
+      "prepare": [
+       992.6,
+       1581.0,
+       1664.1
+      ],
+      "certificate": [
+       1427.1,
+       1473.3,
+       1490.5
+      ],
+      "finalize": [
+       1277.6,
+       1436.4,
+       1456.4
+      ],
+      "check": [
+       1377.2,
+       1432.6,
+       1464.9
+      ],
+      "mission": [
+       1692.2,
+       2335.7,
+       2396.4
+      ]
+     }
+    }
+   ],
+   "audit": {
+    "audit": {
+     "accepted": 363,
+     "own": 363,
+     "closed": 363
+    },
+    "pass": {
+     "no_server_error": true,
+     "nothing_lost_or_mixed": true,
+     "bounded_connections": true
+    },
+    "status": {
+     "200": 2904
+    }
+   }
+  },
+  {
+   "workers": 2,
+   "phases": [
+    {
+     "users": 8,
+     "seconds": 10.3,
+     "requests": 1744,
+     "requests_per_second": 170.0,
+     "missions_per_second": 21.2,
+     "status": {
+      "200": 1744
+     },
+     "ms_p50_p95_p99_max": [
+      44.3,
+      67.1,
+      92.7,
+      221.4
+     ],
+     "routes_ms_p50_p95_p99": {
+      "check": [
+       44.8,
+       70.1,
+       87.0
+      ],
+      "prepare": [
+       48.1,
+       79.5,
+       201.7
+      ],
+      "observe": [
+       38.0,
+       57.0,
+       75.6
+      ],
+      "cohort": [
+       48.9,
+       68.2,
+       86.9
+      ],
+      "certificate": [
+       45.1,
+       69.3,
+       91.6
+      ],
+      "finalize": [
+       46.4,
+       69.7,
+       86.1
+      ],
+      "list": [
+       41.2,
+       59.0,
+       69.6
+      ],
+      "mission": [
+       39.5,
+       64.1,
+       74.1
+      ]
+     }
+    },
+    {
+     "users": 32,
+     "seconds": 11.3,
+     "requests": 1760,
+     "requests_per_second": 155.5,
+     "missions_per_second": 19.4,
+     "status": {
+      "200": 1760
+     },
+     "ms_p50_p95_p99_max": [
+      180.0,
+      322.8,
+      374.3,
+      448.9
+     ],
+     "routes_ms_p50_p95_p99": {
+      "check": [
+       191.9,
+       342.8,
+       375.8
+      ],
+      "prepare": [
+       234.4,
+       353.0,
+       393.1
+      ],
+      "observe": [
+       179.5,
+       298.5,
+       323.6
+      ],
+      "cohort": [
+       158.2,
+       293.6,
+       321.1
+      ],
+      "certificate": [
+       209.7,
+       335.8,
+       397.2
+      ],
+      "finalize": [
+       225.8,
+       333.1,
+       391.7
+      ],
+      "list": [
+       156.0,
+       281.1,
+       316.1
+      ],
+      "mission": [
+       150.3,
+       300.9,
+       342.6
+      ]
+     }
+    },
+    {
+     "users": 128,
+     "seconds": 15.1,
+     "requests": 2112,
+     "requests_per_second": 140.2,
+     "missions_per_second": 17.5,
+     "status": {
+      "200": 2112
+     },
+     "ms_p50_p95_p99_max": [
+      599.5,
+      1406.6,
+      1489.7,
+      1586.0
+     ],
+     "routes_ms_p50_p95_p99": {
+      "check": [
+       596.4,
+       1440.4,
+       1505.2
+      ],
+      "prepare": [
+       706.5,
+       1426.4,
+       1540.3
+      ],
+      "observe": [
+       1042.6,
+       1268.5,
+       1472.0
+      ],
+      "cohort": [
+       501.9,
+       1411.7,
+       1511.1
+      ],
+      "certificate": [
+       794.1,
+       1403.2,
+       1489.7
+      ],
+      "finalize": [
+       1037.2,
+       1383.4,
+       1510.9
+      ],
+      "list": [
+       495.5,
+       1404.8,
+       1452.9
+      ],
+      "mission": [
+       466.4,
+       1382.1,
+       1474.2
+      ]
+     }
+    }
+   ],
+   "audit": {
+    "audit": {
+     "accepted": 702,
+     "own": 702,
+     "closed": 702
+    },
+    "pass": {
+     "no_server_error": true,
+     "nothing_lost_or_mixed": true,
+     "bounded_connections": true
+    },
+    "status": {
+     "200": 5616
+    }
+   }
+  },
+  {
+   "workers": 4,
+   "phases": [
+    {
+     "users": 8,
+     "seconds": 10.3,
+     "requests": 1824,
+     "requests_per_second": 177.4,
+     "missions_per_second": 22.2,
+     "status": {
+      "200": 1824
+     },
+     "ms_p50_p95_p99_max": [
+      37.0,
+      84.8,
+      134.8,
+      406.1
+     ],
+     "routes_ms_p50_p95_p99": {
+      "certificate": [
+       37.2,
+       83.2,
+       104.0
+      ],
+      "mission": [
+       32.3,
+       71.4,
+       80.6
+      ],
+      "list": [
+       32.5,
+       71.3,
+       88.0
+      ],
+      "cohort": [
+       48.3,
+       89.1,
+       195.9
+      ],
+      "prepare": [
+       38.7,
+       98.0,
+       392.9
+      ],
+      "finalize": [
+       38.8,
+       89.1,
+       106.6
+      ],
+      "check": [
+       34.6,
+       87.6,
+       106.6
+      ],
+      "observe": [
+       29.1,
+       73.1,
+       108.4
+      ]
+     }
+    },
+    {
+     "users": 32,
+     "seconds": 10.7,
+     "requests": 2656,
+     "requests_per_second": 248.0,
+     "missions_per_second": 31.0,
+     "status": {
+      "200": 2656
+     },
+     "ms_p50_p95_p99_max": [
+      113.4,
+      204.3,
+      286.7,
+      1933.1
+     ],
+     "routes_ms_p50_p95_p99": {
+      "certificate": [
+       118.1,
+       213.5,
+       290.2
+      ],
+      "mission": [
+       104.7,
+       183.4,
+       234.1
+      ],
+      "list": [
+       98.3,
+       169.8,
+       223.5
+      ],
+      "cohort": [
+       112.6,
+       181.8,
+       219.3
+      ],
+      "prepare": [
+       130.2,
+       284.5,
+       1898.9
+      ],
+      "finalize": [
+       126.2,
+       205.4,
+       257.3
+      ],
+      "check": [
+       118.7,
+       195.7,
+       248.3
+      ],
+      "observe": [
+       100.7,
+       207.2,
+       286.7
+      ]
+     }
+    },
+    {
+     "users": 128,
+     "seconds": 13.1,
+     "requests": 2872,
+     "requests_per_second": 219.9,
+     "missions_per_second": 27.5,
+     "status": {
+      "200": 2872
+     },
+     "ms_p50_p95_p99_max": [
+      526.5,
+      792.1,
+      998.1,
+      2434.2
+     ],
+     "routes_ms_p50_p95_p99": {
+      "certificate": [
+       536.8,
+       800.1,
+       891.6
+      ],
+      "mission": [
+       477.9,
+       806.8,
+       2121.0
+      ],
+      "list": [
+       488.1,
+       734.6,
+       796.4
+      ],
+      "cohort": [
+       500.9,
+       790.5,
+       863.8
+      ],
+      "prepare": [
+       584.1,
+       894.2,
+       2265.3
+      ],
+      "finalize": [
+       528.3,
+       786.6,
+       2271.7
+      ],
+      "check": [
+       557.6,
+       812.3,
+       928.8
+      ],
+      "observe": [
+       509.1,
+       773.1,
+       2211.1
+      ]
+     }
+    }
+   ],
+   "audit": {
+    "audit": {
+     "accepted": 919,
+     "own": 919,
+     "closed": 919
+    },
+    "pass": {
+     "no_server_error": true,
+     "nothing_lost_or_mixed": true,
+     "bounded_connections": true
+    },
+    "status": {
+     "200": 7352
+    }
+   }
+  },
+  {
+   "workers": 8,
+   "phases": [
+    {
+     "users": 8,
+     "seconds": 10.2,
+     "requests": 2840,
+     "requests_per_second": 279.1,
+     "missions_per_second": 34.9,
+     "status": {
+      "200": 2840
+     },
+     "ms_p50_p95_p99_max": [
+      27.6,
+      39.9,
+      48.3,
+      146.9
+     ],
+     "routes_ms_p50_p95_p99": {
+      "list": [
+       26.4,
+       37.4,
+       43.2
+      ],
+      "finalize": [
+       29.5,
+       41.0,
+       54.5
+      ],
+      "observe": [
+       23.7,
+       31.6,
+       40.8
+      ],
+      "certificate": [
+       28.2,
+       40.0,
+       56.0
+      ],
+      "mission": [
+       24.9,
+       36.1,
+       38.9
+      ],
+      "check": [
+       27.5,
+       38.9,
+       45.9
+      ],
+      "prepare": [
+       28.4,
+       41.2,
+       72.3
+      ],
+      "cohort": [
+       33.1,
+       43.9,
+       46.7
+      ]
+     }
+    },
+    {
+     "users": 32,
+     "seconds": 10.5,
+     "requests": 3744,
+     "requests_per_second": 356.0,
+     "missions_per_second": 44.5,
+     "status": {
+      "200": 3744
+     },
+     "ms_p50_p95_p99_max": [
+      79.0,
+      168.3,
+      201.7,
+      251.6
+     ],
+     "routes_ms_p50_p95_p99": {
+      "list": [
+       67.5,
+       142.3,
+       175.1
+      ],
+      "finalize": [
+       90.2,
+       178.5,
+       217.2
+      ],
+      "observe": [
+       67.0,
+       151.7,
+       177.1
+      ],
+      "certificate": [
+       85.1,
+       180.1,
+       203.2
+      ],
+      "mission": [
+       72.0,
+       158.0,
+       183.1
+      ],
+      "check": [
+       80.8,
+       172.8,
+       199.5
+      ],
+      "prepare": [
+       85.2,
+       195.9,
+       223.2
+      ],
+      "cohort": [
+       76.3,
+       149.2,
+       167.9
+      ]
+     }
+    },
+    {
+     "users": 128,
+     "seconds": 11.7,
+     "requests": 3544,
+     "requests_per_second": 303.7,
+     "missions_per_second": 38.0,
+     "status": {
+      "200": 3544
+     },
+     "ms_p50_p95_p99_max": [
+      369.6,
+      652.9,
+      812.4,
+      2446.0
+     ],
+     "routes_ms_p50_p95_p99": {
+      "list": [
+       314.7,
+       570.8,
+       683.0
+      ],
+      "finalize": [
+       409.2,
+       654.7,
+       784.7
+      ],
+      "observe": [
+       351.4,
+       600.4,
+       854.0
+      ],
+      "certificate": [
+       391.9,
+       658.6,
+       757.2
+      ],
+      "mission": [
+       327.7,
+       607.0,
+       725.5
+      ],
+      "check": [
+       393.2,
+       672.5,
+       777.3
+      ],
+      "prepare": [
+       448.1,
+       801.3,
+       2258.7
+      ],
+      "cohort": [
+       328.9,
+       616.9,
+       744.0
+      ]
+     }
+    }
+   ],
+   "audit": {
+    "audit": {
+     "accepted": 1266,
+     "own": 1266,
+     "closed": 1266
+    },
+    "pass": {
+     "no_server_error": true,
+     "nothing_lost_or_mixed": true,
+     "bounded_connections": true
+    },
+    "status": {
+     "200": 10128
+    }
+   }
+  },
+  {
+   "workers": 1,
+   "phases": [
+    {
+     "users": 8,
+     "seconds": 10.5,
+     "requests": 952,
+     "requests_per_second": 90.3,
+     "missions_per_second": 11.3,
+     "status": {
+      "200": 952
+     },
+     "ms_p50_p95_p99_max": [
+      83.8,
+      126.3,
+      158.1,
+      225.4
+     ],
+     "routes_ms_p50_p95_p99": {
+      "finalize": [
+       85.4,
+       125.4,
+       166.2
+      ],
+      "mission": [
+       77.2,
+       128.9,
+       138.4
+      ],
+      "list": [
+       87.4,
+       124.2,
+       131.0
+      ],
+      "observe": [
+       64.3,
+       106.6,
+       122.3
+      ],
+      "prepare": [
+       84.1,
+       128.9,
+       217.2
+      ],
+      "cohort": [
+       100.3,
+       133.4,
+       146.8
+      ],
+      "certificate": [
+       86.7,
+       126.7,
+       168.8
+      ],
+      "check": [
+       85.8,
+       137.7,
+       158.1
+      ]
+     }
+    },
+    {
+     "users": 32,
+     "seconds": 11.9,
+     "requests": 1024,
+     "requests_per_second": 85.7,
+     "missions_per_second": 10.7,
+     "status": {
+      "200": 1024
+     },
+     "ms_p50_p95_p99_max": [
+      348.1,
+      547.8,
+      616.3,
+      674.5
+     ],
+     "routes_ms_p50_p95_p99": {
+      "finalize": [
+       340.8,
+       424.7,
+       448.5
+      ],
+      "mission": [
+       395.5,
+       592.9,
+       618.9
+      ],
+      "list": [
+       346.7,
+       455.9,
+       544.0
+      ],
+      "observe": [
+       293.3,
+       335.1,
+       350.9
+      ],
+      "prepare": [
+       328.4,
+       416.1,
+       450.2
+      ],
+      "cohort": [
+       496.4,
+       637.0,
+       660.6
+      ],
+      "certificate": [
+       357.8,
+       410.9,
+       429.4
+      ],
+      "check": [
+       350.5,
+       423.6,
+       456.6
+      ]
+     }
+    },
+    {
+     "users": 128,
+     "seconds": 12.3,
+     "requests": 1024,
+     "requests_per_second": 83.1,
+     "missions_per_second": 10.4,
+     "status": {
+      "200": 1024
+     },
+     "ms_p50_p95_p99_max": [
+      1441.5,
+      2231.8,
+      2409.3,
+      2484.1
+     ],
+     "routes_ms_p50_p95_p99": {
+      "finalize": [
+       1305.5,
+       1461.1,
+       1493.6
+      ],
+      "mission": [
+       1718.3,
+       2352.9,
+       2422.4
+      ],
+      "list": [
+       1418.8,
+       1486.4,
+       1523.1
+      ],
+      "observe": [
+       1170.8,
+       1400.8,
+       1413.1
+      ],
+      "prepare": [
+       1114.7,
+       1675.7,
+       1708.2
+      ],
+      "cohort": [
+       2011.1,
+       2439.4,
+       2467.2
+      ],
+      "certificate": [
+       1501.1,
+       1596.4,
+       1614.6
+      ],
+      "check": [
+       1524.7,
+       1650.4,
+       1670.2
+      ]
+     }
+    }
+   ],
+   "audit": {
+    "audit": {
+     "accepted": 375,
+     "own": 375,
+     "closed": 375
+    },
+    "pass": {
+     "no_server_error": true,
+     "nothing_lost_or_mixed": true,
+     "bounded_connections": true
+    },
+    "status": {
+     "200": 3000
+    }
+   }
+  }
+ ]
+}

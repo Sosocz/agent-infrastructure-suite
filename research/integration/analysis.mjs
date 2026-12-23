@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import {Client} from "../../sdk/typescript/dist/index.js";
+const {base,manager,observer}=JSON.parse(readFileSync(0,"utf8"));
+const m=new Client(base,manager), o=new Client(base,observer);
+const {key_id}=await o.capabilities();
+const binding="a".repeat(64);
+const job=await m.verify.prepare({request_id:"prep",observer:key_id,revision:"r1",
+  criterion_sha256:"b".repeat(64),artifacts:{a:binding}});
+assert.equal(job.scope.separation,"operator_issued");
+const fact={scope:job.scope,item:"a",binding_sha256:binding};
+await o.runtimeObserve(job.id,{...fact,seq:1,at_ms:1,kind:"approval_observed",expires_ms:3});
+await o.runtimeObserve(job.id,{...fact,seq:2,at_ms:2,kind:"dispatched"});
+assert.equal((await m.runtimeStatus(job.id,"a")).effect,"UNKNOWN");
+const graph={request_id:"g",graph:{x:["a"],y:["a"],z:["unknown"]},origins:{a:"A"},evidence:["x","y","z"]};
+const check=await m.analyzeIndependence(graph);
+assert.equal((await m.independenceResult(check.id)).result.lower,1);
+const model={request_id:"m",tasks:{a:{parents:[],options:{one:{duration:3,cost:1}}}},deadline:4,budget:1};
+const plan=await m.solveTopology(model);
+assert.equal((await m.topologyResult(plan.id)).result.status,"optimal");
+process.stdout.write(JSON.stringify({job,graph,model,check,plan}));

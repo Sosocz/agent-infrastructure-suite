@@ -1,0 +1,364 @@
+{
+  "scope": "two local clusters, fixed 5000 quota each, central credential lock, same tree always on one shard; ABBA; no cross-shard quota borrowing",
+  "cases": [
+    {
+      "partitions": 1,
+      "workers": 8,
+      "trees_per_partition": {
+        "0": 8
+      },
+      "operations": 200,
+      "throughput_ops_s": 27.189917413064574,
+      "latency_ms": {
+        "p50": 152.79290000034962,
+        "p95": 930.7602000044426,
+        "p99": 1237.554999999702
+      },
+      "gateway_cpu_s": 0.671875,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 82350080,
+      "api_rss_bytes_sampled_sum": 4395008,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        272
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 1,
+      "workers": 16,
+      "trees_per_partition": {
+        "0": 8
+      },
+      "operations": 200,
+      "throughput_ops_s": 26.495434094842736,
+      "latency_ms": {
+        "p50": 261.68820000020787,
+        "p95": 2237.5583999964874,
+        "p99": 2960.21400000609
+      },
+      "gateway_cpu_s": 0.796875,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 82898944,
+      "api_rss_bytes_sampled_sum": 4382720,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        272
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 1,
+      "workers": 32,
+      "trees_per_partition": {
+        "0": 8
+      },
+      "operations": 200,
+      "throughput_ops_s": 27.776746180303366,
+      "latency_ms": {
+        "p50": 759.5089000024018,
+        "p95": 3171.979499995359,
+        "p99": 3964.0320999897085
+      },
+      "gateway_cpu_s": 0.890625,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 83271680,
+      "api_rss_bytes_sampled_sum": 4382720,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        272
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 2,
+      "workers": 8,
+      "trees_per_partition": {
+        "0": 4,
+        "1": 4
+      },
+      "operations": 200,
+      "throughput_ops_s": 53.031161773375054,
+      "latency_ms": {
+        "p50": 90.99135000724345,
+        "p95": 265.42440000048373,
+        "p99": 1026.9902000000002
+      },
+      "gateway_cpu_s": 0.75,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 83533824,
+      "api_rss_bytes_sampled_sum": 8761344,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        138,
+        134
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 2,
+      "workers": 16,
+      "trees_per_partition": {
+        "0": 4,
+        "1": 4
+      },
+      "operations": 200,
+      "throughput_ops_s": 15.879202460691943,
+      "latency_ms": {
+        "p50": 136.72465000126977,
+        "p95": 3808.2616000028793,
+        "p99": 10385.086299997056
+      },
+      "gateway_cpu_s": 0.703125,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 83611648,
+      "api_rss_bytes_sampled_sum": 8761344,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        138,
+        134
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 2,
+      "workers": 32,
+      "trees_per_partition": {
+        "0": 4,
+        "1": 4
+      },
+      "operations": 200,
+      "throughput_ops_s": 24.348556501303644,
+      "latency_ms": {
+        "p50": 215.14964999369113,
+        "p95": 6515.257899998687,
+        "p99": 7490.539400008856
+      },
+      "gateway_cpu_s": 0.59375,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 84951040,
+      "api_rss_bytes_sampled_sum": 8761344,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        138,
+        134
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 2,
+      "workers": 8,
+      "trees_per_partition": {
+        "0": 4,
+        "1": 4
+      },
+      "operations": 200,
+      "throughput_ops_s": 134.9053766933868,
+      "latency_ms": {
+        "p50": 42.20129999885103,
+        "p95": 191.96630000078585,
+        "p99": 209.45619999838527
+      },
+      "gateway_cpu_s": 0.375,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 85663744,
+      "api_rss_bytes_sampled_sum": 8761344,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        138,
+        134
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 2,
+      "workers": 16,
+      "trees_per_partition": {
+        "0": 4,
+        "1": 4
+      },
+      "operations": 200,
+      "throughput_ops_s": 153.3647066390591,
+      "latency_ms": {
+        "p50": 76.87874999828637,
+        "p95": 227.77339999447577,
+        "p99": 389.9221000028774
+      },
+      "gateway_cpu_s": 0.421875,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 86016000,
+      "api_rss_bytes_sampled_sum": 8761344,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        138,
+        134
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 2,
+      "workers": 32,
+      "trees_per_partition": {
+        "0": 4,
+        "1": 4
+      },
+      "operations": 200,
+      "throughput_ops_s": 99.31780092352831,
+      "latency_ms": {
+        "p50": 100.85970001091482,
+        "p95": 1070.7087000046158,
+        "p99": 1596.3415000005625
+      },
+      "gateway_cpu_s": 0.640625,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 86335488,
+      "api_rss_bytes_sampled_sum": 8761344,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        138,
+        134
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 1,
+      "workers": 8,
+      "trees_per_partition": {
+        "0": 8
+      },
+      "operations": 200,
+      "throughput_ops_s": 85.54925509075102,
+      "latency_ms": {
+        "p50": 83.28579999215435,
+        "p95": 181.9398999941768,
+        "p99": 222.7671000000555
+      },
+      "gateway_cpu_s": 0.40625,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 86372352,
+      "api_rss_bytes_sampled_sum": 4382720,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        272
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 1,
+      "workers": 16,
+      "trees_per_partition": {
+        "0": 8
+      },
+      "operations": 200,
+      "throughput_ops_s": 77.21998479444702,
+      "latency_ms": {
+        "p50": 143.71920000121463,
+        "p95": 547.9485999967437,
+        "p99": 679.9901000049431
+      },
+      "gateway_cpu_s": 0.453125,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 86814720,
+      "api_rss_bytes_sampled_sum": 4382720,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        272
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    },
+    {
+      "partitions": 1,
+      "workers": 32,
+      "trees_per_partition": {
+        "0": 8
+      },
+      "operations": 200,
+      "throughput_ops_s": 101.31393022999343,
+      "latency_ms": {
+        "p50": 259.8890000008396,
+        "p95": 522.0835000072839,
+        "p99": 596.8768000020646
+      },
+      "gateway_cpu_s": 0.5625,
+      "api_cpu_s": 0.0,
+      "gateway_rss_bytes": 86056960,
+      "api_rss_bytes_sampled_sum": 4382720,
+      "request_body_bytes": 34290,
+      "response_body_bytes": 44490,
+      "usage_per_partition": [
+        272
+      ],
+      "invariants_verified": true,
+      "external_spend": 0,
+      "llm_tokens_consumed": 0
+    }
+  ],
+  "recovery": {
+    "partitions": 2,
+    "workers": 8,
+    "trees_per_partition": {
+      "0": 4,
+      "1": 4
+    },
+    "operations": 32,
+    "throughput_ops_s": 112.08323861732553,
+    "latency_ms": {
+      "p50": 49.07929999899352,
+      "p95": 165.09870000299998,
+      "p99": 177.92630000622012
+    },
+    "gateway_cpu_s": 0.046875,
+    "api_cpu_s": 0.0,
+    "gateway_rss_bytes": 86081536,
+    "api_rss_bytes_sampled_sum": 8761344,
+    "request_body_bytes": 5462,
+    "response_body_bytes": 7094,
+    "usage_per_partition": [
+      54,
+      50
+    ],
+    "invariants_verified": true,
+    "external_spend": 0,
+    "llm_tokens_consumed": 0,
+    "recovery": {
+      "unavailable_status": 500,
+      "other_partition_available": true,
+      "replay_once": true,
+      "tenant_isolation": true,
+      "central_revocation": true
+    }
+  }
+}

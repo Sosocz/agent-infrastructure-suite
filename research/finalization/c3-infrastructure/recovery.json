@@ -1,0 +1,38 @@
+{
+  "source": "ais_c3_astra_test",
+  "target": "ais_c3_astra_restore_9faa3205_test",
+  "version": "PG17 binary COPY fixture",
+  "tables": 17,
+  "bytes": 24842,
+  "export_ms": 34.3756,
+  "sha256": {
+    "organizations": "c172597d0a418cf5b419423af8dc1d799c2ec8632f816cbe531a39fd396df888",
+    "users": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "login_failures": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "issuer_keys": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "public_rate": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "resources": "4621709b28f493ffb6e4d91bae3eb6f49534ce94dfdc03a2b70dbd2844967c4c",
+    "api_keys": "af88c2d7fdffb88493cc2fe53d6e2d7a45c43c01da444a3a02e204e98d11c1bf",
+    "usage_counters": "339d7adc0c9a26ca39245718a4c2af63d4a42d25035b9294f4edfa57b664ba4c",
+    "plan_changes": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "request_rate": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "memberships": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "sessions": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "account_tokens": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "console_log": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "usage_log": "0b53440210c600e43826b9a8e718b39441bb4524d3fa0eea79023ef3b2bb7d1d",
+    "events": "62a74fd0e2d1e3a59b88b5b71c06ca8d43662c6787430c516b8e0bc28bbbda02",
+    "sync_events": "139bce03dd028dcf9a1000216672f61c51f10f532f8bdb0edee8972ed725acc2"
+  },
+  "checks": {
+    "unknown_retained": true,
+    "no_resend": true,
+    "signed_reconcile": true,
+    "revocation_retained": true,
+    "unread_preserved": true,
+    "stale_rejected": true,
+    "sequence_advanced": true,
+    "transfer_resumed": true,
+    "foreign_tenant_empty": true
+  }
+}

@@ -1,0 +1,1022 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "components": [
+    {
+      "type": "library",
+      "name": "adduser",
+      "version": "3.152",
+      "bom-ref": "deb:adduser@3.152"
+    },
+    {
+      "type": "library",
+      "name": "apt",
+      "version": "3.0.4",
+      "bom-ref": "deb:apt@3.0.4"
+    },
+    {
+      "type": "library",
+      "name": "base-files",
+      "version": "13.8+deb13u8",
+      "bom-ref": "deb:base-files@13.8+deb13u8"
+    },
+    {
+      "type": "library",
+      "name": "base-passwd",
+      "version": "3.6.7",
+      "bom-ref": "deb:base-passwd@3.6.7"
+    },
+    {
+      "type": "library",
+      "name": "bash",
+      "version": "5.2.37-2+b10",
+      "bom-ref": "deb:bash@5.2.37-2+b10"
+    },
+    {
+      "type": "library",
+      "name": "bsdutils",
+      "version": "1:2.41.5-0+deb13u1",
+      "bom-ref": "deb:bsdutils@1:2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "ca-certificates",
+      "version": "20250419+deb13u1",
+      "bom-ref": "deb:ca-certificates@20250419+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "coreutils",
+      "version": "9.7-3",
+      "bom-ref": "deb:coreutils@9.7-3"
+    },
+    {
+      "type": "library",
+      "name": "dash",
+      "version": "0.5.12-12",
+      "bom-ref": "deb:dash@0.5.12-12"
+    },
+    {
+      "type": "library",
+      "name": "debconf",
+      "version": "1.5.91",
+      "bom-ref": "deb:debconf@1.5.91"
+    },
+    {
+      "type": "library",
+      "name": "debian-archive-keyring",
+      "version": "2025.1",
+      "bom-ref": "deb:debian-archive-keyring@2025.1"
+    },
+    {
+      "type": "library",
+      "name": "debianutils",
+      "version": "5.23.2",
+      "bom-ref": "deb:debianutils@5.23.2"
+    },
+    {
+      "type": "library",
+      "name": "diffutils",
+      "version": "1:3.10-4",
+      "bom-ref": "deb:diffutils@1:3.10-4"
+    },
+    {
+      "type": "library",
+      "name": "dpkg",
+      "version": "1.22.22",
+      "bom-ref": "deb:dpkg@1.22.22"
+    },
+    {
+      "type": "library",
+      "name": "findutils",
+      "version": "4.10.0-3",
+      "bom-ref": "deb:findutils@4.10.0-3"
+    },
+    {
+      "type": "library",
+      "name": "gcc-14-base",
+      "version": "14.2.0-19",
+      "bom-ref": "deb:gcc-14-base@14.2.0-19"
+    },
+    {
+      "type": "library",
+      "name": "grep",
+      "version": "3.11-4",
+      "bom-ref": "deb:grep@3.11-4"
+    },
+    {
+      "type": "library",
+      "name": "gzip",
+      "version": "1.13-1+deb13u1",
+      "bom-ref": "deb:gzip@1.13-1+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "hostname",
+      "version": "3.25",
+      "bom-ref": "deb:hostname@3.25"
+    },
+    {
+      "type": "library",
+      "name": "init-system-helpers",
+      "version": "1.69~deb13u1",
+      "bom-ref": "deb:init-system-helpers@1.69~deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libacl1",
+      "version": "2.3.2-2+b1",
+      "bom-ref": "deb:libacl1@2.3.2-2+b1"
+    },
+    {
+      "type": "library",
+      "name": "libapt-pkg7.0",
+      "version": "3.0.4",
+      "bom-ref": "deb:libapt-pkg7.0@3.0.4"
+    },
+    {
+      "type": "library",
+      "name": "libattr1",
+      "version": "1:2.5.2-3",
+      "bom-ref": "deb:libattr1@1:2.5.2-3"
+    },
+    {
+      "type": "library",
+      "name": "libaudit-common",
+      "version": "1:4.0.2-2+deb13u1",
+      "bom-ref": "deb:libaudit-common@1:4.0.2-2+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libaudit1",
+      "version": "1:4.0.2-2+deb13u1",
+      "bom-ref": "deb:libaudit1@1:4.0.2-2+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libblkid1",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:libblkid1@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libbsd0",
+      "version": "0.12.2-2",
+      "bom-ref": "deb:libbsd0@0.12.2-2"
+    },
+    {
+      "type": "library",
+      "name": "libbz2-1.0",
+      "version": "1.0.8-6",
+      "bom-ref": "deb:libbz2-1.0@1.0.8-6"
+    },
+    {
+      "type": "library",
+      "name": "libc-bin",
+      "version": "2.41-12+deb13u5",
+      "bom-ref": "deb:libc-bin@2.41-12+deb13u5"
+    },
+    {
+      "type": "library",
+      "name": "libc6",
+      "version": "2.41-12+deb13u5",
+      "bom-ref": "deb:libc6@2.41-12+deb13u5"
+    },
+    {
+      "type": "library",
+      "name": "libcap-ng0",
+      "version": "0.8.5-4+b1",
+      "bom-ref": "deb:libcap-ng0@0.8.5-4+b1"
+    },
+    {
+      "type": "library",
+      "name": "libcap2",
+      "version": "1:2.75-10+deb13u1+b3",
+      "bom-ref": "deb:libcap2@1:2.75-10+deb13u1+b3"
+    },
+    {
+      "type": "library",
+      "name": "libcrypt1",
+      "version": "1:4.4.38-1",
+      "bom-ref": "deb:libcrypt1@1:4.4.38-1"
+    },
+    {
+      "type": "library",
+      "name": "libdb5.3t64",
+      "version": "5.3.28+dfsg2-9",
+      "bom-ref": "deb:libdb5.3t64@5.3.28+dfsg2-9"
+    },
+    {
+      "type": "library",
+      "name": "libdebconfclient0",
+      "version": "0.280",
+      "bom-ref": "deb:libdebconfclient0@0.280"
+    },
+    {
+      "type": "library",
+      "name": "libffi8",
+      "version": "3.4.8-2",
+      "bom-ref": "deb:libffi8@3.4.8-2"
+    },
+    {
+      "type": "library",
+      "name": "libgcc-s1",
+      "version": "14.2.0-19",
+      "bom-ref": "deb:libgcc-s1@14.2.0-19"
+    },
+    {
+      "type": "library",
+      "name": "libgdbm6t64",
+      "version": "1.24-2",
+      "bom-ref": "deb:libgdbm6t64@1.24-2"
+    },
+    {
+      "type": "library",
+      "name": "libgmp10",
+      "version": "2:6.3.0+dfsg-3",
+      "bom-ref": "deb:libgmp10@2:6.3.0+dfsg-3"
+    },
+    {
+      "type": "library",
+      "name": "libhogweed6t64",
+      "version": "3.10.1-1",
+      "bom-ref": "deb:libhogweed6t64@3.10.1-1"
+    },
+    {
+      "type": "library",
+      "name": "liblastlog2-2",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:liblastlog2-2@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "liblz4-1",
+      "version": "1.10.0-4",
+      "bom-ref": "deb:liblz4-1@1.10.0-4"
+    },
+    {
+      "type": "library",
+      "name": "liblzma5",
+      "version": "5.8.1-1+deb13u2",
+      "bom-ref": "deb:liblzma5@5.8.1-1+deb13u2"
+    },
+    {
+      "type": "library",
+      "name": "libmd0",
+      "version": "1.1.0-2+b1",
+      "bom-ref": "deb:libmd0@1.1.0-2+b1"
+    },
+    {
+      "type": "library",
+      "name": "libmount1",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:libmount1@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libncursesw6",
+      "version": "6.5+20250216-2",
+      "bom-ref": "deb:libncursesw6@6.5+20250216-2"
+    },
+    {
+      "type": "library",
+      "name": "libnettle8t64",
+      "version": "3.10.1-1",
+      "bom-ref": "deb:libnettle8t64@3.10.1-1"
+    },
+    {
+      "type": "library",
+      "name": "libpam-modules-bin",
+      "version": "1.7.0-5",
+      "bom-ref": "deb:libpam-modules-bin@1.7.0-5"
+    },
+    {
+      "type": "library",
+      "name": "libpam-modules",
+      "version": "1.7.0-5",
+      "bom-ref": "deb:libpam-modules@1.7.0-5"
+    },
+    {
+      "type": "library",
+      "name": "libpam-runtime",
+      "version": "1.7.0-5",
+      "bom-ref": "deb:libpam-runtime@1.7.0-5"
+    },
+    {
+      "type": "library",
+      "name": "libpam0g",
+      "version": "1.7.0-5",
+      "bom-ref": "deb:libpam0g@1.7.0-5"
+    },
+    {
+      "type": "library",
+      "name": "libpcre2-8-0",
+      "version": "10.46-1~deb13u3",
+      "bom-ref": "deb:libpcre2-8-0@10.46-1~deb13u3"
+    },
+    {
+      "type": "library",
+      "name": "libreadline8t64",
+      "version": "8.2-6",
+      "bom-ref": "deb:libreadline8t64@8.2-6"
+    },
+    {
+      "type": "library",
+      "name": "libseccomp2",
+      "version": "2.6.0-2",
+      "bom-ref": "deb:libseccomp2@2.6.0-2"
+    },
+    {
+      "type": "library",
+      "name": "libselinux1",
+      "version": "3.8.1-1",
+      "bom-ref": "deb:libselinux1@3.8.1-1"
+    },
+    {
+      "type": "library",
+      "name": "libsemanage-common",
+      "version": "3.8.1-1",
+      "bom-ref": "deb:libsemanage-common@3.8.1-1"
+    },
+    {
+      "type": "library",
+      "name": "libsemanage2",
+      "version": "3.8.1-1",
+      "bom-ref": "deb:libsemanage2@3.8.1-1"
+    },
+    {
+      "type": "library",
+      "name": "libsepol2",
+      "version": "3.8.1-1",
+      "bom-ref": "deb:libsepol2@3.8.1-1"
+    },
+    {
+      "type": "library",
+      "name": "libsmartcols1",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:libsmartcols1@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libsqlite3-0",
+      "version": "3.46.1-7+deb13u2",
+      "bom-ref": "deb:libsqlite3-0@3.46.1-7+deb13u2"
+    },
+    {
+      "type": "library",
+      "name": "libssl3t64",
+      "version": "3.5.9-1~deb13u1",
+      "bom-ref": "deb:libssl3t64@3.5.9-1~deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libstdc++6",
+      "version": "14.2.0-19",
+      "bom-ref": "deb:libstdc++6@14.2.0-19"
+    },
+    {
+      "type": "library",
+      "name": "libsystemd0",
+      "version": "257.13-1~deb13u1",
+      "bom-ref": "deb:libsystemd0@257.13-1~deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libtinfo6",
+      "version": "6.5+20250216-2",
+      "bom-ref": "deb:libtinfo6@6.5+20250216-2"
+    },
+    {
+      "type": "library",
+      "name": "libudev1",
+      "version": "257.13-1~deb13u1",
+      "bom-ref": "deb:libudev1@257.13-1~deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libuuid1",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:libuuid1@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "libxxhash0",
+      "version": "0.8.3-2",
+      "bom-ref": "deb:libxxhash0@0.8.3-2"
+    },
+    {
+      "type": "library",
+      "name": "libzstd1",
+      "version": "1.5.7+dfsg-1",
+      "bom-ref": "deb:libzstd1@1.5.7+dfsg-1"
+    },
+    {
+      "type": "library",
+      "name": "login.defs",
+      "version": "1:4.17.4-2",
+      "bom-ref": "deb:login.defs@1:4.17.4-2"
+    },
+    {
+      "type": "library",
+      "name": "login",
+      "version": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "bom-ref": "deb:login@1:4.16.0-2+really2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "mawk",
+      "version": "1.3.4.20250131-1",
+      "bom-ref": "deb:mawk@1.3.4.20250131-1"
+    },
+    {
+      "type": "library",
+      "name": "mount",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:mount@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "ncurses-base",
+      "version": "6.5+20250216-2",
+      "bom-ref": "deb:ncurses-base@6.5+20250216-2"
+    },
+    {
+      "type": "library",
+      "name": "ncurses-bin",
+      "version": "6.5+20250216-2",
+      "bom-ref": "deb:ncurses-bin@6.5+20250216-2"
+    },
+    {
+      "type": "library",
+      "name": "netbase",
+      "version": "6.5",
+      "bom-ref": "deb:netbase@6.5"
+    },
+    {
+      "type": "library",
+      "name": "openssl-provider-legacy",
+      "version": "3.5.9-1~deb13u1",
+      "bom-ref": "deb:openssl-provider-legacy@3.5.9-1~deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "openssl",
+      "version": "3.5.9-1~deb13u1",
+      "bom-ref": "deb:openssl@3.5.9-1~deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "passwd",
+      "version": "1:4.17.4-2",
+      "bom-ref": "deb:passwd@1:4.17.4-2"
+    },
+    {
+      "type": "library",
+      "name": "perl-base",
+      "version": "5.40.1-6+deb13u1",
+      "bom-ref": "deb:perl-base@5.40.1-6+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "readline-common",
+      "version": "8.2-6",
+      "bom-ref": "deb:readline-common@8.2-6"
+    },
+    {
+      "type": "library",
+      "name": "sed",
+      "version": "4.9-2+deb13u1",
+      "bom-ref": "deb:sed@4.9-2+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "sqv",
+      "version": "1.3.0-3+b2",
+      "bom-ref": "deb:sqv@1.3.0-3+b2"
+    },
+    {
+      "type": "library",
+      "name": "sysvinit-utils",
+      "version": "3.14-4",
+      "bom-ref": "deb:sysvinit-utils@3.14-4"
+    },
+    {
+      "type": "library",
+      "name": "tar",
+      "version": "1.35+dfsg-3.1",
+      "bom-ref": "deb:tar@1.35+dfsg-3.1"
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026f-0+deb13u1",
+      "bom-ref": "deb:tzdata@2026f-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "util-linux",
+      "version": "2.41.5-0+deb13u1",
+      "bom-ref": "deb:util-linux@2.41.5-0+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "zlib1g",
+      "version": "1:1.3.dfsg+really1.3.1-1+deb13u1",
+      "bom-ref": "deb:zlib1g@1:1.3.dfsg+really1.3.1-1+deb13u1"
+    },
+    {
+      "type": "library",
+      "name": "Mako",
+      "version": "1.4.3",
+      "bom-ref": "pypi:Mako@1.4.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "bom-ref": "pypi:MarkupSafe@3.0.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "SQLAlchemy",
+      "version": "2.0.59",
+      "bom-ref": "pypi:SQLAlchemy@2.0.59",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "absl-py",
+      "version": "2.5.1",
+      "bom-ref": "pypi:absl-py@2.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "alembic",
+      "version": "1.20.1",
+      "bom-ref": "pypi:alembic@1.20.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "bom-ref": "pypi:annotated-doc@0.0.7",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "bom-ref": "pypi:annotated-types@0.8.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "anyio",
+      "version": "4.16.0",
+      "bom-ref": "pypi:anyio@4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cffi",
+      "version": "2.1.1",
+      "bom-ref": "pypi:cffi@2.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT-0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "click",
+      "version": "8.5.1",
+      "bom-ref": "pypi:click@8.5.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "51.0.1",
+      "bom-ref": "pypi:cryptography@51.0.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 OR BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "fastapi",
+      "version": "0.168.1",
+      "bom-ref": "pypi:fastapi@0.168.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "greenlet",
+      "version": "3.5.6",
+      "bom-ref": "pypi:greenlet@3.5.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT AND PSF-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "h11",
+      "version": "0.16.0",
+      "bom-ref": "pypi:h11@0.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "idna",
+      "version": "3.22",
+      "bom-ref": "pypi:idna@3.22",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "immutabledict",
+      "version": "4.3.1",
+      "bom-ref": "pypi:immutabledict@4.3.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "numpy",
+      "version": "2.5.5",
+      "bom-ref": "pypi:numpy@2.5.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-api",
+      "version": "1.46.1",
+      "bom-ref": "pypi:opentelemetry-api@1.46.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-sdk",
+      "version": "1.46.1",
+      "bom-ref": "pypi:opentelemetry-sdk@1.46.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "opentelemetry-semantic-conventions",
+      "version": "0.67b1",
+      "bom-ref": "pypi:opentelemetry-semantic-conventions@0.67b1",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "ortools",
+      "version": "9.14.6206",
+      "bom-ref": "pypi:ortools@9.14.6206",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache 2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "packaging",
+      "version": "26.4",
+      "bom-ref": "pypi:packaging@26.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0 OR BSD-2-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pandas",
+      "version": "3.1.2",
+      "bom-ref": "pypi:pandas@3.1.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pip",
+      "version": "26.2.2",
+      "bom-ref": "pypi:pip@26.2.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "protobuf",
+      "version": "6.31.1",
+      "bom-ref": "pypi:protobuf@6.31.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "3-Clause BSD License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg-binary",
+      "version": "3.3.10",
+      "bom-ref": "pypi:psycopg-binary@3.3.10",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "psycopg",
+      "version": "3.3.10",
+      "bom-ref": "pypi:psycopg@3.3.10",
+      "licenses": [
+        {
+          "license": {
+            "name": "LGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pycparser",
+      "version": "3.12",
+      "bom-ref": "pypi:pycparser@3.12",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "bom-ref": "pypi:pydantic@2.14.4",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "bom-ref": "pypi:pydantic_core@2.50.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "bom-ref": "pypi:python-dateutil@4.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "securesystemslib",
+      "version": "1.6.0",
+      "bom-ref": "pypi:securesystemslib@1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "starlette",
+      "version": "1.10.0",
+      "bom-ref": "pypi:starlette@1.10.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "bom-ref": "pypi:typing-inspection@0.4.5",
+      "licenses": [
+        {
+          "license": {
+            "name": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "bom-ref": "pypi:typing_extensions@4.16.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PSF-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tzdata",
+      "version": "2026.6",
+      "bom-ref": "pypi:tzdata@2026.6",
+      "licenses": [
+        {
+          "license": {
+            "name": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "uvicorn",
+      "version": "0.57.0",
+      "bom-ref": "pypi:uvicorn@0.57.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "python",
+      "version": "3.13.18",
+      "bom-ref": "runtime:python@3.13.18"
+    },
+    {
+      "type": "library",
+      "name": "uv",
+      "version": "0.13.1",
+      "bom-ref": "runtime:uv@0.13.1"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+ "atlas": {
+  "checks": {
+   "every task reviewed": true,
+   "no lease given twice": true,
+   "the dead agent's task was taken over": true,
+   "every wrong result refused, every right one accepted": true,
+   "accepted totals are right": true,
+   "no write lost in the shared ledger": true,
+   "partner's certificate verified offline": true,
+   "altered certificate refused": true,
+   "certificate refused for another organization": true,
+   "forged statement refused": true,
+   "partner's report matches its signed statement": true,
+   "withdrawn statement no longer usable": true,
+   "nothing of the partner opened": true,
+   "own mission listed, none of the partner's": true,
+   "own work unchanged by the partner's attempts": true
+  },
+  "facts": {
+   "seconds": 9.8,
+   "agents": 4,
+   "claims": 19,
+   "claims_refused_because_taken": 77,
+   "waits_for_the_ledger": 14,
+   "leases_lost": 0,
+   "wrong_results": 6,
+   "intrusions_tried": 155,
+   "intrusions_opened": [],
+   "refusals": {
+    "404": 105,
+    "403": 42
+   },
+   "usage": {
+    "period": "2026-12",
+    "plan": "free",
+    "requests": 289,
+    "by_product": {
+     "missions": 2,
+     "economics": 1,
+     "sync": 196,
+     "failures": 18,
+     "verify": 66,
+     "knowledge": 6
+    },
+    "quota": 10000,
+    "remaining": 9711
+   }
+  }
+ },
+ "boreal": {
+  "checks": {
+   "every task reviewed": true,
+   "no lease given twice": true,
+   "the dead agent's task was taken over": true,
+   "every wrong result refused, every right one accepted": true,
+   "accepted totals are right": true,
+   "no write lost in the shared ledger": true,
+   "partner's certificate verified offline": true,
+   "altered certificate refused": true,
+   "certificate refused for another organization": true,
+   "forged statement refused": true,
+   "partner's report matches its signed statement": true,
+   "withdrawn statement no longer usable": true,
+   "nothing of the partner opened": true,
+   "own mission listed, none of the partner's": true,
+   "own work unchanged by the partner's attempts": true
+  },
+  "facts": {
+   "seconds": 24.9,
+   "agents": 4,
+   "claims": 16,
+   "claims_refused_because_taken": 57,
+   "waits_for_the_ledger": 170,
+   "leases_lost": 0,
+   "wrong_results": 3,
+   "intrusions_tried": 155,
+   "intrusions_opened": [],
+   "refusals": {
+    "404": 105,
+    "403": 42
+   },
+   "usage": {
+    "period": "2026-12",
+    "plan": "free",
+    "requests": 325,
+    "by_product": {
+     "missions": 2,
+     "economics": 1,
+     "sync": 244,
+     "failures": 15,
+     "verify": 57,
+     "knowledge": 6
+    },
+    "quota": 10000,
+    "remaining": 9675
+   }
+  }
+ }
+}

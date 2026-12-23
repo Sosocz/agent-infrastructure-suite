@@ -1,0 +1,23 @@
+{
+  "action_model": {
+    "transitions_checked": 13890,
+    "final_states": 912,
+    "explicit_cases": 7
+  },
+  "provenance_packing": {
+    "random_oracle_cases": 1500,
+    "explicit_cases": 3
+  },
+  "reliability_example": {
+    "steps": 100,
+    "marginal_success": "99/100",
+    "lower_no_dependence": "0",
+    "upper_no_dependence": "99/100",
+    "independent": 0.3660323412732295
+  },
+  "limitations": [
+    "bounded finite model, not actual database",
+    "provider idempotency assumed",
+    "disjoint recorded sources do not imply statistical independence"
+  ]
+}

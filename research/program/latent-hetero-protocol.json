@@ -1,0 +1,39 @@
+{
+  "id": "latent-hetero-t78",
+  "frozen_before_measurement": true,
+  "question": "Can two heterogeneous local models (BERT-style encoder all-MiniLM-L6-v2, 384-d, WordPiece; decoder Qwen3-0.6B-Base, 1024-d, BPE) exchange latent representations through a map learned from a small set of shared anchor sentences, so that a capability learned only in one model's latent space works on latents sent by the other model?",
+  "models": {
+    "sender": "sentence-transformers/all-MiniLM-L6-v2 (local HF cache, Apache-2.0), mean pooling over attention mask, L2-normalised",
+    "receiver": "Qwen3-0.6B-Base (E:/AI/Qwen3-Base/model, Apache-2.0), mean pooling over attention mask of hidden layer 14 of 28 (primary); last layer reported as secondary"
+  },
+  "corpus": {
+    "source": "Markdown files of this repository under docs/, research/, coord/, integrations/ (no download). Sentences split on . ! ? and newlines, 40..300 characters, deduplicated, whitespace normalised.",
+    "label": "top-level folder of the file (4 classes)",
+    "per_class_cap": 2500,
+    "sampling": "sort by sha256(sentence), keep the first per_class_cap",
+    "split": "by file: sha256(path) mod 10 in {0..5} = train (map and probes), {6,7} = unused, {8,9} = test. No sentence of a test file is ever seen by a map or a probe."
+  },
+  "methods": {
+    "ridge": "affine ridge map X->Y, centred, lambda chosen by 5-fold CV on train only from [1e-3, 1e-2, 1e-1, 1, 10, 100]",
+    "procrustes": "orthogonal Procrustes after centring, PCA of receiver to 384 dims fitted on train",
+    "relative": "relative representations (Moschella et al., ICLR 2023): cosine similarity to the same anchor sentences in each model, compared directly; no learned map",
+    "chance": "1 / number of test candidates"
+  },
+  "anchors": [64, 256, 1024, "all_train"],
+  "seed": 20261220,
+  "metrics": {
+    "retrieval_top1": "for each test sentence, translate the sender latent and rank all test receiver latents by cosine; correct if its own sentence ranks first. Candidates = all test sentences, capped at 2000 by sha256 order.",
+    "probe_transfer": "ridge classifier (one-hot targets, lambda by 5-fold CV on train) trained ONLY on receiver latents of train sentences, evaluated on translated sender latents of test sentences. Compared with the same probe on native receiver latents (native) and the majority class.",
+    "intervals": "exact Clopper-Pearson 95% two-sided"
+  },
+  "success_criteria": {
+    "H1_retrieval": "ridge with all_train anchors, sender->receiver: Clopper-Pearson lower bound of top-1 > 10 x chance and top-1 >= 0.5",
+    "H2_capability_transfer": "ridge with all_train anchors: transferred probe accuracy >= 0.8 x native probe accuracy AND its lower bound > majority-class rate",
+    "H3_anchor_efficiency": "reported, no threshold: smallest anchor count meeting H2"
+  },
+  "non_claims": [
+    "Not a demonstration of reasoning-level or KV-cache communication between different architectures.",
+    "One corpus, one pair of small models, one task family: no generalisation claim beyond them.",
+    "The folder-label task may be partly lexical; the native and majority baselines bound what it shows."
+  ]
+}

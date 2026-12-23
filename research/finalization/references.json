@@ -1,0 +1,84 @@
+{
+  "AIS-C3-RD-deleguee.zip": {
+    "sha256": "c68455d7892e801b0fe5131f52f872c1d4fd416637dbff0339731a900c1e4cb8",
+    "entries": {
+      "AIS-C3-RD-deleguee.md": "7c872c65e85f9635391a9c6d42f1ba5daace6b954ec7f71453a4fbdb11a9a9d1",
+      "ais_c3_rd_reference.py": "cff35d157af8e14374bd439db55a8f48d8c932b5c613f1c0c1137f1f0dc2503c",
+      "ais_c3_rd_results.json": "4bdcea1ba0d43f733561189d2642b647a1bfd8b599d4954ad19b237931a8593d"
+    }
+  },
+  "AIS-R2-recherche.zip": {
+    "sha256": "e52338e520bd5678e67545433d0735e0b7988cc8fc55e1f152167b5310810c11",
+    "entries": {
+      "R2.md": "7fa21a388ce6167a1c2544eeb4b7449a9e75cbdde5c640ccf188903e2e6000eb",
+      "adaptive_reference.py": "01773688c3d5c94cb4ceac6de13f18fab734a40378d9881de1634e7eb5474ea5",
+      "results.json": "d265f8575c3ef974daa140bc4ade27bdf51c667a7989680822ada78ed5bbcacc"
+    }
+  },
+  "AIS-R3-recherche.zip": {
+    "sha256": "d4743df9c5f5e9bdf4ac01842509b6974805b37c84aedf6aa740c5052aede38b",
+    "entries": {
+      "R3.md": "40af5609e9ed1b1aa0b4aedbacc38def6a05b098bb2f3e76d1e67dc377ef5fa3",
+      "reference.py": "4db7de20e8c3ebb5006907db78adde9d4acee0e54c8d6a9426b80b48072025fe",
+      "results.json": "d7b347af4e66efaae358b28f8c54ddb9094f81cbf0e9043da155a35cedc40a03"
+    }
+  },
+  "AIS-RD-Consolidation.zip": {
+    "sha256": "303ca453cfb46b35e7aaedc6f9f6f8cf6b56fd6bed44a925e950c6f5cacaacd0",
+    "entries": {
+      "SPEC.md": "5e77a4569b2b5e8a223115dcb7f87c57170a10869ee257370b4853a534c56e4a",
+      "checks.py": "c5b2d5d37d18fe8e1487bde0a00bd06973f745b9b6d4dbc55006768e7bf33e2a",
+      "results.json": "60ade75de3b3db36a4ba8f71ee23e4017678f9e337cddd92fd8d6aa3d1a6435f",
+      "AIS-Verify-RD2.zip": "4ed3622144ff888672e0f773586e8155dd633b66e05ac423afc96103ccb8c36c"
+    }
+  },
+  "AIS-RD-T59-T62.zip": {
+    "sha256": "a4a64de55f7749833dd7add9f57c49add6e7d731219004e171ace7d9d0c2d64f",
+    "entries": {
+      "RAPPORT.md": "be37916a7a2749bab92f97dd5577eaa8567e84670bdde41cdacebd7bfcc0f13d",
+      "acceptance-fixtures.json": "91145b0ab1cfd1b8d11fd34637d462aa16f8e63efbd21690f1d340011cb36ee7",
+      "checks.py": "a0382df5c712f90ba6957fcfb72ebba221241caa237ee04e32fb44a4e7271ca5",
+      "mcp-client-matrix.csv": "beacf2e8b2b63364436f29668b8866fd4737240a6f38ac3a4b115113ecf06d8b",
+      "missing-notices.csv": "bcf8fbdad4d4c116af154ebea9534e7af69340d7c8c55bec52a29c5ce30e3859",
+      "results.json": "50786ea0361a0cef8ffdf9e8e1fb76cb1b13a9d0e7b68e5ebe93281139c4367a"
+    }
+  },
+  "AIS-RD-T64.zip": {
+    "sha256": "360ee94fe839c583e36806daf66a4d3dca41a27743fbf3d6271203f5835575db",
+    "entries": {
+      "RAPPORT.md": "e1a3e387c460ad92087abdcf7249657ce763639c9ff4cd49f2b0bafde0efdeb7",
+      "native_scan.py": "000f74201591819894964aed4487fc16ae28992d5c70f9f366ef7c87b33344bb",
+      "wheel-targets.json": "389f94d45e51032545856b00578c3dc497ddd8ff56efd21dc792bbc53de02ee8"
+    }
+  },
+  "AIS-V2-RD-MCP.zip": {
+    "sha256": "f00d66c258e3e66895766f12051dd801d40728b8c04339ec643016a287dfe8bc",
+    "entries": {
+      "README.md": "45761d4757b2b94df8812ceff89de0b402d43bbd5b93ebe6c54166583c8a604f",
+      "DIRECTIVE.md": "161838c86aa08ed382277b6d819f09245ed7c291ed20129aba8f174357a8074b",
+      "R4-MCP.md": "f4e67d36d02a16634c9935d391cbccf9b7852e97ee026d2f7be90dbcc5cd3ab1",
+      "R5-future-agents.md": "f3d48d4026e0aeb2fabac478cae4e85b3c64212249072635022874e1911ef9da",
+      "revue-lancement.md": "ff1e64d9ffc180a9ff864373e222345d86cfa0c446aba5504ae2211caf7faf1e",
+      "r4_reference.py": "347104fdb6258b81d77febc77760bd4f91d6982c450b46dbc283fcfac26bbfe6",
+      "r4_results_previous.json": "d594b2cb4dee0a865397e0af5ce0bef2535a6a3bb88e69bdfa75444acf68ec27",
+      "r5_reference.py": "ce283f2b26230cba1e0b36b6f26b687b946eec69c5e8e53e0e37eb1851e61e70",
+      "r5_results.json": "e2eaed42d62c00d76448d265e6d8692dfd3e02a29da009d90f1b5187f906002c"
+    }
+  },
+  "AIS-Verify-RD2.zip": {
+    "sha256": "4ed3622144ff888672e0f773586e8155dd633b66e05ac423afc96103ccb8c36c",
+    "entries": {
+      "SPEC.md": "5d928a7a81f11a4de06779c55252eaa31f794a64a12147c201c157bbc94208e5",
+      "model.py": "2fa18bb154c227173dd2dd70ce13fa0a661c967022a0ce6c5358f61e247ab75e",
+      "results.json": "3b7e0def240018412f7600e3b0c965408108b0545188c7a8151d67d483632c9a"
+    }
+  },
+  "ais_rd_dossier.zip": {
+    "sha256": "4183be182cf7d4815d91d6141c3df2097d86b009a24f6a0f201253fc9946344f",
+    "entries": {
+      "ais_rd_specification.md": "331f56dd2c8170212ee13e22d5f3e29e2f58c4c279ead702a97584c6a658c492",
+      "ais_rd_reference.py": "d62dc9177b34918f1d068b149705ad38d8e51133e4f0b91fbc30314f1cfff166",
+      "ais_rd_results.json": "332ab3fcc7d64dda7c4bc5fa7e28e181ff53bcc5cc162333522277caf516d923"
+    }
+  }
+}

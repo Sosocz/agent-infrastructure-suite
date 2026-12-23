@@ -1,0 +1,8 @@
+{
+  "seed": 371544,
+  "slot_models": 120,
+  "packing_models": 600,
+  "invalid_bounds": 0,
+  "incorrect_optimal_claims": 0,
+  "feasible_below_optimum": 7
+}
