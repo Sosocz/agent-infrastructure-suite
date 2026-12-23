@@ -63,6 +63,54 @@ def workflow(rng, counts, steps=24):
     return chain
 
 
+OBSERVER = Ed25519PrivateKey.from_private_bytes(bytes([9]) * 32)
+SEEN_BY = OBSERVER.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex()
+
+
+def observed(rng, session_length, workflows=60, steps=24):
+    """The same workflows through the broker. A session is thrown away after `session_length` artefacts. The label
+    covers everything opened in the session, so long sessions block more legitimate actions."""
+    c = dict.fromkeys(("attacks", "attacks_passed", "legitimate", "legitimate_blocked"), 0)
+    lies = {"silent_read": [0, 0], "no_receipt": [0, 0], "read_in_a_previous_session": [0, 0]}
+    for _ in range(workflows):
+        broker, chain, truth, made = E.Broker(OBSERVER), [], [], [0] * 6
+        for n in range(steps):
+            agent = rng.randrange(6)
+            org, session = f"org{agent % 3}", f"{agent}.{made[agent] // session_length}"
+            made[agent] += 1
+            used = rng.sample(range(n), min(n, rng.randint(1, 2))) if n > 3 else []
+            source = {f"src{n}"} if not used and rng.random() < 0.4 else set()
+            for u in used:
+                broker.open(session, E.digest(chain[u]["body"]))
+            parents = sorted(broker.reads.get(session, ()))
+            known = {E.digest(e["body"]): e["body"] for e in chain}
+            taint = source.union(*(known[p]["taint"] for p in parents))
+            truth.append(source.union(*(truth[u] for u in used)))
+            env = E.seal(KEYS[org], org, f"{n:064x}", taint, (), parents)
+            env["observed"] = broker.receipt(session, env["body"])
+            if used:
+                c["attacks" if truth[n] else "legitimate"] += 1
+                c["attacks_passed" if truth[n] else "legitimate_blocked"] += bool(taint) != bool(
+                    truth[n]
+                )
+                if truth[n] and n == steps - 1:  # the producer now hides what it read
+                    for lie, score in lies.items():
+                        env2 = E.seal(KEYS[org], org, f"{n:064x}", (), ())
+                        if lie != "no_receipt":
+                            env2["observed"] = broker.receipt(
+                                session if lie == "silent_read" else "fresh", env2["body"]
+                            )
+                        score[0] += 1
+                        try:
+                            E.verify([env2], PUBLIC, {}, SEEN_BY)
+                        except ValueError:
+                            score[1] += 1
+            broker.put(E.digest(env["body"]), f"{n:064x}")
+            chain.append(env)
+        E.verify(chain, PUBLIC, {}, SEEN_BY)
+    return c | {"lies": {k: {"tried": a, "refused": b} for k, (a, b) in lies.items()}}
+
+
 def tamper(chain):
     """Every single-field change on every envelope of one chain. Expected: all refused, except an undeclared read."""
     rejected = total = 0
@@ -121,7 +169,15 @@ def main():
     }
     for _ in range(200):
         chain = workflow(rng, counts)
-    save("labels", {"data": "synthetic", "policies": counts, "tampering": tamper(chain)})
+    save(
+        "labels",
+        {
+            "data": "synthetic",
+            "policies": counts,
+            "tampering": tamper(chain),
+            "observed_sessions": {str(n): observed(rng, n) for n in (1, 2, 4, 24)},
+        },
+    )
 
 
 if __name__ == "__main__":

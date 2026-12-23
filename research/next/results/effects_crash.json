@@ -1,0 +1,78 @@
+{
+ "data": "real processes, real PostgreSQL, injected faults",
+ "runs": {
+  "expiring": {
+   "declared_done_but_absent": 0,
+   "duplicated": 0,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 97
+  },
+  "expiring_stale_reads": {
+   "declared_done_but_absent": 0,
+   "duplicated": 24,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 104
+  },
+  "key": {
+   "declared_done_but_absent": 0,
+   "duplicated": 50,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 101
+  },
+  "key_forever": {
+   "declared_done_but_absent": 0,
+   "duplicated": 0,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 98
+  },
+  "lookup": {
+   "declared_done_but_absent": 0,
+   "duplicated": 11,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 63
+  },
+  "record_unknown": {
+   "declared_done_but_absent": 0,
+   "duplicated": 0,
+   "effects_wanted": 96,
+   "ended_unknown": 67,
+   "unknown_and_absent": 16,
+   "worker_kills": 46
+  },
+  "replay": {
+   "declared_done_but_absent": 0,
+   "duplicated": 59,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 94
+  },
+  "versioned": {
+   "declared_done_but_absent": 0,
+   "duplicated": 0,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 62
+  },
+  "versioned_stale_reads": {
+   "declared_done_but_absent": 0,
+   "duplicated": 0,
+   "effects_wanted": 96,
+   "ended_unknown": 0,
+   "unknown_and_absent": 0,
+   "worker_kills": 107
+  }
+ },
+ "server": "17.12"
+}

@@ -1,6 +1,6 @@
 {
  "id": "labels",
- "version": "0.1.0",
+ "version": "0.2.0",
  "title": "Signed information-flow labels across agents",
  "status": "experimental",
  "contract": 1,

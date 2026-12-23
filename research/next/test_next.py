@@ -131,12 +131,90 @@ def test_effects_claims_and_shortest_counter_examples():
         "record_unknown",
         "key_forever",
         "expiring",
+        "versioned",
     }
     assert {s for s in r if r[s]["can_end_unknown"]} == {"record_unknown"}
     assert not any(x["false_done"] for x in r.values()) and all(
         x["can_end_done"] for x in r.values()
     )
     assert "request applied, response lost" in r["lookup"]["duplicate_history"]
+
+
+def test_versioned_write_survives_stale_reads_and_the_deadline_does_not():
+    e = engine("effects")
+    e.OTHERS = 2
+    for attempts in range(1, 5):
+        r = e.explore("versioned", attempts, stale=True)
+        assert r["max_effects"] == 1 and not r["false_done"] and r["can_end_done"]
+    assert e.explore("expiring", stale=True)["max_effects"] > 1
+
+
+def test_crash_experiment_agrees_with_the_model():
+    """The model says who can duplicate. No strategy it clears may have duplicated under real kills."""
+    e = engine("effects")
+    runs = json.loads((HERE / "results" / "effects_crash.json").read_text())["runs"]
+    for name, r in runs.items():
+        strategy, stale = name.removesuffix("_stale_reads"), name.endswith("_stale_reads")
+        assert (r["duplicated"] > 0) == (e.explore(strategy, stale=stale)["max_effects"] > 1), name
+        assert r["declared_done_but_absent"] == 0
+
+
+def test_crossing_evidence_is_a_supermartingale():
+    """Exact expectation over every outcome sequence: at most 1 for every rate on the wrong side of c."""
+    from math import comb, exp
+
+    e = engine("blame")
+    for n, c, p in product((1, 5, 12), (0.3, 0.5), (0.0, 0.1, 0.3, 0.5, 0.8, 1.0)):
+        up, down = (
+            sum(
+                comb(n, k) * p**k * (1 - p) ** (n - k) * exp(e.evidence(k, n - k, c)[side])
+                for k in range(n + 1)
+            )
+            for side in (0, 1)
+        )
+        assert p > c or up <= 1 + 1e-9
+        assert p < c or down <= 1 + 1e-9
+
+
+def test_crossing_never_names_a_harmless_step_on_hostile_shapes():
+    e, rng = engine("blame"), random.Random(11)
+    named = harmless = refused = 0
+    for _ in range(200):
+        rate = [rng.choice((0.1, 0.3, 0.7, 0.9)) for _ in range(12)] + [0.0]
+        search = e.Crossing(12, 0.1)
+        while (t := search.state()["replay_from"]) is not None:
+            search.add(t, rng.random() < rate[t])
+        s = search.state()["step"]
+        named += s is not None
+        refused += (
+            s is None and rate[0] > 0.5
+        )  # refusing is only right when a full rerun really fails
+        harmless += s is not None and not rate[s - 1] > 0.5 > rate[s]
+    assert named > 80 and refused / 200 < 0.1 and harmless / 200 < 0.1
+
+
+def test_labels_observer_catches_a_silent_read():
+    e = engine("labels")
+    key, eye = (Ed25519PrivateKey.from_private_bytes(bytes([i]) * 32) for i in (1, 9))
+    pub = [k.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw).hex() for k in (key, eye)]
+    broker = e.Broker(eye)
+    root = e.seal(key, "a", "0" * 64, ["web"], [])
+    root["observed"] = broker.receipt("s0", root["body"])
+    name = e.digest(root["body"])
+    broker.put(name, "text")
+    assert broker.open("s1", name) == "text"
+    lie = e.seal(key, "a", "1" * 64, [], [])
+    with pytest.raises(ValueError, match="unobserved_envelope"):
+        e.verify([root, lie], {"a": pub[0]}, {}, pub[1])
+    lie["observed"] = broker.receipt("s1", lie["body"])
+    with pytest.raises(ValueError, match="undeclared_read"):
+        e.verify([root, lie], {"a": pub[0]}, {}, pub[1])
+    lie["observed"]["reads"] = []
+    with pytest.raises(ValueError, match="unobserved_envelope"):
+        e.verify([root, lie], {"a": pub[0]}, {}, pub[1])
+    honest = e.seal(key, "a", "1" * 64, ["web"], [], [name])
+    honest["observed"] = broker.receipt("s1", honest["body"])
+    assert len(e.verify([root, honest], {"a": pub[0]}, {}, pub[1])) == 2
 
 
 def test_blame_is_calibrated_on_average():

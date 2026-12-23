@@ -42,7 +42,60 @@
    3,
    3,
    3
+  ],
+  "versioned": [
+   1,
+   1,
+   1,
+   1,
+   1
   ]
+ },
+ "stale_reads": {
+  "expiring": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [
+    "begin",
+    "send",
+    "request applied, response lost",
+    "deadline passes, late requests refused",
+    "crash or timeout",
+    "read: absent",
+    "send",
+    "request applied, response lost"
+   ],
+   "false_done": false,
+   "max_effects": 3,
+   "states": 96,
+   "strategy": "expiring"
+  },
+  "lookup": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [
+    "begin",
+    "send",
+    "request applied, response lost",
+    "crash or timeout",
+    "read: absent",
+    "send",
+    "request applied, response lost"
+   ],
+   "false_done": false,
+   "max_effects": 3,
+   "states": 90,
+   "strategy": "lookup"
+  },
+  "versioned": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [],
+   "false_done": false,
+   "max_effects": 1,
+   "states": 384,
+   "strategy": "versioned"
+  }
  },
  "strategies": {
   "expiring": {
@@ -123,6 +176,15 @@
    "max_effects": 3,
    "states": 89,
    "strategy": "replay"
+  },
+  "versioned": {
+   "can_end_done": true,
+   "can_end_unknown": false,
+   "duplicate_history": [],
+   "false_done": false,
+   "max_effects": 1,
+   "states": 291,
+   "strategy": "versioned"
   }
  }
 }

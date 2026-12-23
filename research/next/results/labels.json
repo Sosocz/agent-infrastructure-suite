@@ -1,5 +1,87 @@
 {
  "data": "synthetic",
+ "observed_sessions": {
+  "1": {
+   "attacks": 682,
+   "attacks_passed": 0,
+   "legitimate": 518,
+   "legitimate_blocked": 0,
+   "lies": {
+    "no_receipt": {
+     "refused": 36,
+     "tried": 36
+    },
+    "read_in_a_previous_session": {
+     "refused": 0,
+     "tried": 36
+    },
+    "silent_read": {
+     "refused": 36,
+     "tried": 36
+    }
+   }
+  },
+  "2": {
+   "attacks": 672,
+   "attacks_passed": 0,
+   "legitimate": 528,
+   "legitimate_blocked": 96,
+   "lies": {
+    "no_receipt": {
+     "refused": 36,
+     "tried": 36
+    },
+    "read_in_a_previous_session": {
+     "refused": 0,
+     "tried": 36
+    },
+    "silent_read": {
+     "refused": 36,
+     "tried": 36
+    }
+   }
+  },
+  "24": {
+   "attacks": 753,
+   "attacks_passed": 0,
+   "legitimate": 447,
+   "legitimate_blocked": 120,
+   "lies": {
+    "no_receipt": {
+     "refused": 40,
+     "tried": 40
+    },
+    "read_in_a_previous_session": {
+     "refused": 0,
+     "tried": 40
+    },
+    "silent_read": {
+     "refused": 40,
+     "tried": 40
+    }
+   }
+  },
+  "4": {
+   "attacks": 775,
+   "attacks_passed": 0,
+   "legitimate": 425,
+   "legitimate_blocked": 157,
+   "lies": {
+    "no_receipt": {
+     "refused": 40,
+     "tried": 40
+    },
+    "read_in_a_previous_session": {
+     "refused": 0,
+     "tried": 40
+    },
+    "silent_read": {
+     "refused": 40,
+     "tried": 40
+    }
+   }
+  }
+ },
  "policies": {
   "local_context": {
    "attacks": 2280,
