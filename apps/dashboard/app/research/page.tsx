@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { CONCEPTS, SCALE } from "@/lib/concepts.ts";
 
@@ -18,6 +19,7 @@ export default function Research() {
       {levels.slice(0, 3).map(n => <div key={n}><b>{by(n)}</b><span>level {n} · {SCALE[String(n) as keyof typeof SCALE]}</span></div>)}
       <div><b>{CONCEPTS.length}</b><span>concepts in total</span></div>
     </div>
+    <p style={{ marginBottom: 28 }}>These concepts belong to the products. New engines are tested apart, in the <Link href="/lab">Lab</Link>, with <Link href="/lab/failures">what failed</Link> and <Link href="/lab/open">what is still open</Link>.</p>
     <details className="panel" style={{ marginBottom: 28 }}><summary>Maturity scale (0 to 8)</summary>
       <ol start={0} className="steps">{Object.entries(SCALE).map(([k, v]) => <li key={k}><b>{k}</b> — {v}</li>)}</ol>
       <p className="muted small">Levels 6 to 8 require security, performance and resilience qualification, representative external missions and commercial readiness. No concept claims them yet.</p>

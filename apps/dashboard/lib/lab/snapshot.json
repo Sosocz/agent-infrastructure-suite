@@ -715,6 +715,27 @@
        "as": "pts"
       }
      ]
+    },
+    {
+     "kind": "result",
+     "text": "The same method says whether asking a model more often can help. From three answers per question, the majority of nine was predicted between {0} and {1} on real answers. Measured: {2}.",
+     "values": [
+      {
+       "result": "s3_votes_ceiling",
+       "at": "/real/all_questions/certified_9/0",
+       "as": "pct"
+      },
+      {
+       "result": "s3_votes_ceiling",
+       "at": "/real/all_questions/certified_9/1",
+       "as": "pct"
+      },
+      {
+       "result": "s3_votes_ceiling",
+       "at": "/real/all_questions/majority_of_9_measured",
+       "as": "pct"
+      }
+     ]
     }
    ],
    "figures": [
@@ -746,6 +767,36 @@
        "as": "pct"
       }
      ]
+    },
+    {
+     "kind": "interval",
+     "title": "Majority of nine answers, predicted from three",
+     "evidence": "real",
+     "result": "s3_votes_ceiling",
+     "at": "/real",
+     "columns": [
+      {
+       "label": "Certified from",
+       "at": "/certified_9/0",
+       "as": "pct"
+      },
+      {
+       "label": "Certified to",
+       "at": "/certified_9/1",
+       "as": "pct"
+      },
+      {
+       "label": "Measured",
+       "at": "/majority_of_9_measured",
+       "as": "pct"
+      },
+      {
+       "label": "Beta fit",
+       "at": "/beta_guess",
+       "as": "pct"
+      }
+     ],
+     "note": "300 questions to one local model. The answers were cut at 12 tokens: the rates do not measure the level of the model."
     }
    ],
    "form": [
@@ -862,7 +913,8 @@
     ]
    ],
    "bench": [
-    "bench_horizon.py"
+    "bench_horizon.py",
+    "bench_votes_ceiling.py"
    ],
    "id": "horizon",
    "title": "Reliability over many repetitions from few trials",
@@ -888,7 +940,8 @@
     "can_execute": false
    },
    "files": [
-    "horizon"
+    "horizon",
+    "s3_votes_ceiling"
    ],
    "code_sha256": "4bf1c65872e502b7164a64d674228f413939e69ea4dab1f820398f98e3f29819"
   },
@@ -3442,8 +3495,57 @@
    "question": "The model already said the same thing five times. Ask again?",
    "summary": "Stops repeated sampling when the vote can no longer change, or when a certified lead is reached.",
    "equation": "certain stop:  leader − second > samples left",
-   "findings": [],
-   "figures": [],
+   "findings": [
+    {
+     "kind": "result",
+     "text": "On 240 questions to a real local model, stopping early under a 5% promise used {0} answers instead of nine, and changed the decision in {1} of cases.",
+     "values": [
+      {
+       "result": "s2_votes",
+       "at": "/certified_margin/0.05/known_families/samples",
+       "as": "num"
+      },
+      {
+       "result": "s2_votes",
+       "at": "/certified_margin/0.05/known_families/decision_changed",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "On a kind of question never seen before, it still used {0} answers out of nine: less than the 15% saving fixed in advance. The answers were cut at 12 tokens, so the scores say nothing about the level of the model.",
+     "values": [
+      {
+       "result": "s2_votes",
+       "at": "/certified_margin/0.05/reserved_family/samples",
+       "as": "num"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Answers asked before deciding, out of nine",
+     "evidence": "real",
+     "result": "s2_votes",
+     "at": "/rules",
+     "columns": [
+      {
+       "label": "Known kinds of question",
+       "at": "/known_families/samples",
+       "as": "num"
+      },
+      {
+       "label": "Reserved kind",
+       "at": "/reserved_family/samples",
+       "as": "num"
+      }
+     ],
+     "note": "300 questions, 9 answers each, one local model. Certain stop and adaptive consistency never changed a decision here."
+    }
+   ],
    "form": [
     {
      "at": "/limit",
@@ -6868,7 +6970,9 @@
     "data_access": "none",
     "can_execute": false
    },
-   "files": [],
+   "files": [
+    "s2_votes"
+   ],
    "code_sha256": "c739d325dc20fef278bfeb29febf609ba1effce2ac21382b40ba8c930bf106ea"
   },
   {
@@ -7785,6 +7889,22 @@
        "as": "pct"
       }
      ]
+    },
+    {
+     "kind": "negative",
+     "text": "Using the results of earlier agents to guess the difficulty of each task saves {0} of the runs instead of {1}. That is less than the three points fixed in advance as worth it.",
+     "values": [
+      {
+       "result": "s3_referee_history",
+       "at": "/with_history/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s3_referee_history",
+       "at": "/without_history/runs_saved",
+       "as": "pct"
+      }
+     ]
     }
    ],
    "figures": [
@@ -8137,9 +8257,10 @@
     "can_execute": false
    },
    "files": [
-    "s3_referee"
+    "s3_referee",
+    "s3_referee_history"
    ],
-   "code_sha256": "ff1ebf25e8ec8770da3bd945b6dd151af2d56bc7bfe0570028ed61c04ac37da7"
+   "code_sha256": "a3a7e459cff3d20aaae315a8519027ebfd00132427bfacc05fbb27b8cd5af9f0"
   },
   {
    "lab": 1,
@@ -13305,6 +13426,10 @@
    "sha256": "9d21b8bd0090264360bcdaa60f7bbcb8ed6a9eba0dee2d0204798cd2e87e27bd",
    "text": "{\n \"beats_the_old_version\": {\n  \"100%_old_failures_first\": {\n   \"runs_saved\": 0.2203,\n   \"runs_saved_ignoring_budget\": 0.2203,\n   \"same_verdict\": 1,\n   \"settled\": 1\n  },\n  \"100%_random_order\": {\n   \"runs_saved\": 0.201,\n   \"runs_saved_ignoring_budget\": 0.201,\n   \"same_verdict\": 1,\n   \"settled\": 1\n  },\n  \"25%_old_failures_first\": {\n   \"runs_saved\": 0.9382,\n   \"runs_saved_ignoring_budget\": 0.0366,\n   \"same_verdict\": 1,\n   \"settled\": 0.0631\n  },\n  \"25%_random_order\": {\n   \"runs_saved\": 0.9376,\n   \"runs_saved_ignoring_budget\": 0.0262,\n   \"same_verdict\": 1,\n   \"settled\": 0.0438\n  },\n  \"50%_old_failures_first\": {\n   \"runs_saved\": 0.579,\n   \"runs_saved_ignoring_budget\": 0.0567,\n   \"same_verdict\": 1,\n   \"settled\": 0.0826\n  },\n  \"50%_random_order\": {\n   \"runs_saved\": 0.6298,\n   \"runs_saved_ignoring_budget\": 0.0468,\n   \"same_verdict\": 1,\n   \"settled\": 0.08\n  }\n },\n \"data\": \"real\",\n \"engine_agrees\": 96,\n \"fixed_bar\": {\n  \"100%_random_order\": {\n   \"runs_saved\": 0.2888,\n   \"runs_saved_ignoring_budget\": 0.2888,\n   \"same_verdict\": 1,\n   \"settled\": 1\n  },\n  \"25%_random_order\": {\n   \"runs_saved\": 0.8898,\n   \"runs_saved_ignoring_budget\": 0.0,\n   \"same_verdict\": 1,\n   \"settled\": 0\n  },\n  \"50%_random_order\": {\n   \"runs_saved\": 0.5054,\n   \"runs_saved_ignoring_budget\": 0.0281,\n   \"same_verdict\": 1,\n   \"settled\": 0.1565\n  }\n },\n \"orders\": 200,\n \"questions\": {\n  \"beats_the_old_version\": 50,\n  \"fixed_bar\": 78\n }\n}\n"
   },
+  "s2_votes": {
+   "sha256": "fff16d8102bb8977a1eb63079970e37cfbf4e25a0262d6998021476c4f580c82",
+   "text": "{\n \"certified_margin\": {\n  \"0.05\": {\n   \"answers\": 1,\n   \"known_families\": {\n    \"decision_changed\": 0.0047,\n    \"promise_broken\": 0.0067,\n    \"right\": 0.2691,\n    \"samples\": 5.9443\n   },\n   \"mean_margin\": 2.993,\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"promise_broken\": 0,\n    \"right\": 0.0167,\n    \"samples\": 8.1907\n   }\n  },\n  \"0.1\": {\n   \"answers\": 1,\n   \"known_families\": {\n    \"decision_changed\": 0.0385,\n    \"promise_broken\": 0,\n    \"right\": 0.2623,\n    \"samples\": 4.6015\n   },\n   \"mean_margin\": 2.28,\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"promise_broken\": 0,\n    \"right\": 0.0167,\n    \"samples\": 7.192\n   }\n  }\n },\n \"completion_tokens\": 19840,\n \"data\": \"real\",\n \"model\": \"Qwen4-35B-A3B, UD-Q4_K_M, llama.cpp b13559, local, reasoning off\",\n \"questions\": {\n  \"known_families\": 240,\n  \"reserved_family\": 60\n },\n \"right_by_family_full_vote\": {\n  \"arithmetic\": 0.4333,\n  \"dates\": 0.1,\n  \"letters\": 0.4667,\n  \"ranking\": 0.1,\n  \"story\": 0.0167\n },\n \"rules\": {\n  \"adaptive_consistency\": {\n   \"known_families\": {\n    \"decision_changed\": 0,\n    \"right\": 0.275,\n    \"samples\": 7.208\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"right\": 0.0167,\n    \"samples\": 8.9\n   }\n  },\n  \"certain_stop\": {\n   \"known_families\": {\n    \"decision_changed\": 0,\n    \"right\": 0.275,\n    \"samples\": 7.254\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"right\": 0.0167,\n    \"samples\": 8.533\n   }\n  },\n  \"fixed_3\": {\n   \"known_families\": {\n    \"decision_changed\": 0.1958,\n    \"right\": 0.2708,\n    \"samples\": 3\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0.55,\n    \"right\": 0.0167,\n    \"samples\": 3\n   }\n  },\n  \"fixed_5\": {\n   \"known_families\": {\n    \"decision_changed\": 0.1458,\n    \"right\": 0.2708,\n    \"samples\": 5\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0.2833,\n    \"right\": 0.0167,\n    \"samples\": 5\n   }\n  },\n  \"full_vote_of_9\": {\n   \"known_families\": {\n    \"decision_changed\": 0,\n    \"right\": 0.275,\n    \"samples\": 9\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"right\": 0.0167,\n    \"samples\": 9\n   }\n  },\n  \"one_answer\": {\n   \"known_families\": {\n    \"decision_changed\": 0.2125,\n    \"right\": 0.275,\n    \"samples\": 1\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0.5667,\n    \"right\": 0.0167,\n    \"samples\": 1\n   }\n  }\n },\n \"samples_per_question\": 9\n}\n"
+  },
   "s3_credit": {
    "sha256": "aaf4ffec16a2a097b1dc22e39aaf72f50f1ded39993544840bccbbea9e51f215",
    "text": "{\n \"alpha\": 0.05,\n \"success_when_everything_is_shown\": 0.5288,\n \"success_without_outdated_items\": 0.9,\n \"synthetic\": {\n  \"1600 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0333,\n    \"outdated_item_found\": 1.0,\n    \"useful_item_removed\": 0.0014,\n    \"well_classified\": 0.6646\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.6972,\n    \"success_during_use\": 0.4952,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.8569\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5007\n   }\n  },\n  \"200 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.1306,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.2847\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.0,\n    \"success_during_use\": 0.4947,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.2507\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 0.4917,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5354\n   }\n  },\n  \"3200 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 1.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6681\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.9972,\n    \"success_during_use\": 0.4925,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.9993\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5\n   }\n  },\n  \"400 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0083,\n    \"outdated_item_found\": 0.7056,\n    \"useful_item_removed\": 0.0014,\n    \"well_classified\": 0.4944\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.0056,\n    \"success_during_use\": 0.4957,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.3292\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 0.9167,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6104\n   }\n  },\n  \"800 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0083,\n    \"outdated_item_found\": 0.9917,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6472\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.1722,\n    \"success_during_use\": 0.4901,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.4958\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5417\n   }\n  }\n },\n \"true_effects\": {\n  \"copy0\": 0.3081,\n  \"copy1\": 0.3,\n  \"note1\": 0.0,\n  \"note2\": 0.0,\n  \"note3\": 0.0,\n  \"old0\": -0.3781,\n  \"old2\": -0.2888,\n  \"old3\": -0.2612,\n  \"right0\": 0.3081,\n  \"right1\": 0.3,\n  \"right2\": 0.5437,\n  \"right3\": 0.6162\n }\n}\n"
@@ -13317,9 +13442,17 @@
    "sha256": "98cbaa625f221c0878ba2de45add6d6290c9180a75a708b3904e23a427884989",
    "text": "{\n \"alpha\": 0.05,\n \"by_gap\": {\n  \"5_to_15_points\": {\n   \"certain_only\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.1506,\n    \"wrong_verdict\": 0\n   },\n   \"referee\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.5227,\n    \"wrong_verdict\": 0\n   },\n   \"wald_gap_10\": {\n    \"decided\": 0.7699,\n    \"runs_saved\": 0.485,\n    \"wrong_verdict\": 0\n   },\n   \"z_test_looked_at_each_run\": {\n    \"decided\": 0.9179,\n    \"runs_saved\": 0.6578,\n    \"wrong_verdict\": 0.0359\n   }\n  },\n  \"over_15_points\": {\n   \"certain_only\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.4377,\n    \"wrong_verdict\": 0\n   },\n   \"referee\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.9078,\n    \"wrong_verdict\": 0\n   },\n   \"wald_gap_10\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.9132,\n    \"wrong_verdict\": 0\n   },\n   \"z_test_looked_at_each_run\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.9453,\n    \"wrong_verdict\": 0.0014\n   }\n  },\n  \"under_5_points\": {\n   \"certain_only\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.0582,\n    \"wrong_verdict\": 0\n   },\n   \"referee\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.1798,\n    \"wrong_verdict\": 0.0028\n   },\n   \"wald_gap_10\": {\n    \"decided\": 0.1056,\n    \"runs_saved\": 0.4097,\n    \"wrong_verdict\": 0.0014\n   },\n   \"z_test_looked_at_each_run\": {\n    \"decided\": 0.4778,\n    \"runs_saved\": 0.353,\n    \"wrong_verdict\": 0.0903\n   }\n  }\n },\n \"data\": \"real\",\n \"no_true_difference\": {\n  \"certain_only\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.0,\n   \"wrong_verdict\": 0\n  },\n  \"referee\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.0189,\n   \"wrong_verdict\": 0.025\n  },\n  \"wald_gap_10\": {\n   \"decided\": 0.0343,\n   \"runs_saved\": 0.5126,\n   \"wrong_verdict\": 0.0343\n  },\n  \"z_test_looked_at_each_run\": {\n   \"decided\": 0.3113,\n   \"runs_saved\": 0.2829,\n   \"wrong_verdict\": 0.3113\n  }\n },\n \"real_pairs\": {\n  \"certain_only\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.1973,\n   \"wrong_verdict\": 0\n  },\n  \"referee\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.5328,\n   \"wrong_verdict\": 0.0007\n  },\n  \"wald_gap_10\": {\n   \"decided\": 0.6657,\n   \"runs_saved\": 0.5697,\n   \"wrong_verdict\": 0.0003\n  },\n  \"z_test_looked_at_each_run\": {\n   \"decided\": 0.832,\n   \"runs_saved\": 0.6536,\n   \"wrong_verdict\": 0.0407\n  }\n },\n \"selection\": {\n  \"telecom_setups_gpt-4.1\": {\n   \"best_kept\": 0.9833333333333333,\n   \"configurations\": 8,\n   \"halving_same_budget\": {\n    \"best_chosen\": 0.95,\n    \"points_lost\": 0.001,\n    \"runs_saved\": 0.5578\n   },\n   \"left_at_the_end\": 1,\n   \"rates\": {\n    \"telecom-workflow_default\": 0.518,\n    \"telecom-workflow_no-user\": 0.684,\n    \"telecom-workflow_no-user-op\": 0.748,\n    \"telecom-workflow_op\": 0.566,\n    \"telecom_default\": 0.342,\n    \"telecom_no-user\": 0.515,\n    \"telecom_no-user-op\": 0.721,\n    \"telecom_op\": 0.728\n   },\n   \"runs_saved\": 0.5262,\n   \"suite\": 456\n  },\n  \"telecom_setups_o4-mini\": {\n   \"best_kept\": 1,\n   \"configurations\": 8,\n   \"halving_same_budget\": {\n    \"best_chosen\": 1,\n    \"points_lost\": 0.0,\n    \"runs_saved\": 0.7505\n   },\n   \"left_at_the_end\": 1,\n   \"rates\": {\n    \"telecom-workflow_default\": 0.594,\n    \"telecom-workflow_no-user\": 0.721,\n    \"telecom-workflow_no-user-op\": 0.904,\n    \"telecom-workflow_op\": 0.879,\n    \"telecom_default\": 0.421,\n    \"telecom_no-user\": 0.673,\n    \"telecom_no-user-op\": 0.989,\n    \"telecom_op\": 0.963\n   },\n   \"runs_saved\": 0.7487,\n   \"suite\": 456\n  }\n }\n}\n"
   },
+  "s3_referee_history": {
+   "sha256": "54314bdfa7033be944b7924da2ba547b9bc309c949a4886b41160d6e6a6bca5e",
+   "text": "{\n \"alpha\": 0.05,\n \"data\": \"real\",\n \"with_history\": {\n  \"decided\": 1,\n  \"runs_saved\": 0.4554,\n  \"wrong_verdict\": 0.0023\n },\n \"with_shuffled_history\": {\n  \"decided\": 1,\n  \"runs_saved\": 0.4279,\n  \"wrong_verdict\": 0.0037\n },\n \"without_history\": {\n  \"decided\": 1,\n  \"runs_saved\": 0.4353,\n  \"wrong_verdict\": 0.0032\n },\n \"wrong_with_history_when_equal\": 0.0292\n}\n"
+  },
   "s3_sentinel": {
    "sha256": "d925bd375a3e004720a34d356141d14c09c087164d178523d2df92fa12146d10",
    "text": "{\n \"every\": 500,\n \"limit\": 0.1,\n \"real_agents\": {\n  \"5 to 15 points above the promise\": {\n   \"alarm_before_the_change\": 0.0475,\n   \"change_found_before_the_end\": 0.9525,\n   \"median_tasks_to_find_it\": 87\n  },\n  \"changes\": 2,\n  \"drawn_streams\": 400,\n  \"more than 15 points above\": null\n },\n \"stopped_at\": 5000,\n \"synthetic\": {\n  \"mean_tasks_before_a_false_alarm_at_the_limit\": {\n   \"cusum_told_the_new_rate\": 3640.4,\n   \"rolling_mean_of_50\": 608.7,\n   \"sentinel\": 918.3\n  },\n  \"mean_tasks_to_find_the_change\": {\n   \"loss rate 15%\": {\n    \"cusum_told_the_new_rate\": 435.3,\n    \"rolling_mean_of_50\": 116.1,\n    \"sentinel\": 144.5\n   },\n   \"loss rate 20%\": {\n    \"cusum_told_the_new_rate\": 117.9,\n    \"rolling_mean_of_50\": 52.7,\n    \"sentinel\": 61.6\n   },\n   \"loss rate 30%\": {\n    \"cusum_told_the_new_rate\": 36.3,\n    \"rolling_mean_of_50\": 29.5,\n    \"sentinel\": 25.6\n   },\n   \"loss rate 50%\": {\n    \"cusum_told_the_new_rate\": 11.6,\n    \"rolling_mean_of_50\": 16.2,\n    \"sentinel\": 9.8\n   }\n  }\n }\n}\n"
+  },
+  "s3_votes_ceiling": {
+   "sha256": "da2999358aa871768643db765fc6de3661dc9b90990bdf91cf20889ac9e3eca2",
+   "text": "{\n \"alpha\": 0.05,\n \"answers_shown\": 3,\n \"data\": \"real, then synthetic coverage\",\n \"groups\": 6,\n \"inside_certified\": 6,\n \"mean_error\": {\n  \"beta\": 0.059,\n  \"equal_questions\": 0.0771\n },\n \"real\": {\n  \"all_questions\": {\n   \"as_if_all_questions_were_equal\": 0.0257,\n   \"beta_guess\": 0.3312,\n   \"certified_9\": [\n    0.1084,\n    0.3194\n   ],\n   \"certified_99\": [\n    0.0939,\n    0.3607\n   ],\n   \"majority_of_9_measured\": 0.2033,\n   \"one_answer\": 0.2159,\n   \"questions\": 300\n  },\n  \"arithmetic\": {\n   \"as_if_all_questions_were_equal\": 0.3786,\n   \"beta_guess\": 0.4837,\n   \"certified_9\": [\n    0.2464,\n    0.6643\n   ],\n   \"certified_99\": [\n    0.2285,\n    0.6823\n   ],\n   \"majority_of_9_measured\": 0.4167,\n   \"one_answer\": 0.4519,\n   \"questions\": 60\n  },\n  \"dates\": {\n   \"as_if_all_questions_were_equal\": 0.0005,\n   \"beta_guess\": 0.082,\n   \"certified_9\": [\n    0.0018,\n    0.2853\n   ],\n   \"certified_99\": [\n    0.0,\n    0.3432\n   ],\n   \"majority_of_9_measured\": 0.0667,\n   \"one_answer\": 0.0907,\n   \"questions\": 60\n  },\n  \"letters\": {\n   \"as_if_all_questions_were_equal\": 0.3526,\n   \"beta_guess\": 0.4403,\n   \"certified_9\": [\n    0.1645,\n    0.7293\n   ],\n   \"certified_99\": [\n    0.1234,\n    0.7932\n   ],\n   \"majority_of_9_measured\": 0.45,\n   \"one_answer\": 0.4444,\n   \"questions\": 60\n  },\n  \"ranking\": {\n   \"as_if_all_questions_were_equal\": 0.0002,\n   \"beta_guess\": 0.2007,\n   \"certified_9\": [\n    0.0018,\n    0.2352\n   ],\n   \"certified_99\": [\n    0.0,\n    0.2478\n   ],\n   \"majority_of_9_measured\": 0.0667,\n   \"one_answer\": 0.0833,\n   \"questions\": 60\n  },\n  \"story\": {\n   \"as_if_all_questions_were_equal\": 0.0,\n   \"beta_guess\": 0.0167,\n   \"certified_9\": [\n    0.0,\n    0.1137\n   ],\n   \"certified_99\": [\n    0.0,\n    0.1193\n   ],\n   \"majority_of_9_measured\": 0.0167,\n   \"one_answer\": 0.0093,\n   \"questions\": 60\n  }\n },\n \"synthetic\": {\n  \"all_equal, 100 tasks, 9 votes\": {\n   \"coverage\": 0.98,\n   \"mean_width\": 0.3809,\n   \"truth\": 0.8283\n  },\n  \"all_equal, 100 tasks, 99 votes\": {\n   \"coverage\": 0.99,\n   \"mean_width\": 0.5355,\n   \"truth\": 0.9989\n  },\n  \"all_equal, 400 tasks, 9 votes\": {\n   \"coverage\": 0.96,\n   \"mean_width\": 0.1781,\n   \"truth\": 0.8283\n  },\n  \"all_equal, 400 tasks, 99 votes\": {\n   \"coverage\": 0.97,\n   \"mean_width\": 0.3076,\n   \"truth\": 0.9989\n  },\n  \"known_or_unknown, 100 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.3466,\n   \"truth\": 0.6\n  },\n  \"known_or_unknown, 100 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.3807,\n   \"truth\": 0.6\n  },\n  \"known_or_unknown, 400 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.2132,\n   \"truth\": 0.6\n  },\n  \"known_or_unknown, 400 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.2498,\n   \"truth\": 0.6\n  },\n  \"near_one_half, 100 tasks, 9 votes\": {\n   \"coverage\": 0.97,\n   \"mean_width\": 0.4705,\n   \"truth\": 0.5\n  },\n  \"near_one_half, 100 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.9015,\n   \"truth\": 0.5\n  },\n  \"near_one_half, 400 tasks, 9 votes\": {\n   \"coverage\": 0.99,\n   \"mean_width\": 0.2453,\n   \"truth\": 0.5\n  },\n  \"near_one_half, 400 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.6866,\n   \"truth\": 0.5\n  },\n  \"spread, 100 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.5691,\n   \"truth\": 0.55\n  },\n  \"spread, 100 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.7753,\n   \"truth\": 0.55\n  },\n  \"spread, 400 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.3523,\n   \"truth\": 0.55\n  },\n  \"spread, 400 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.645,\n   \"truth\": 0.55\n  }\n }\n}\n"
   }
  }
 }
