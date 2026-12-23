@@ -1,0 +1,125 @@
+[
+ {
+  "id": "one_guarantee_many_compressors",
+  "state": "being_tested",
+  "page": "frontier",
+  "claim": "One promise of quality can cover the choice between quantised, evicted and mixed key-value caches at almost no extra cost.",
+  "why": "Published certificates choose the setting of one compressor. Choosing between compressors spends the same calibration files again.",
+  "test": "Same bytes, same files, several families: broken promises on new files, bytes lost against the best family known afterwards.",
+  "sources": [
+   [
+    "Risk-controlled KV-cache eviction, 2026",
+    "https://arxiv.org/abs/2609.27981"
+   ],
+   [
+    "Benchmark of KV-cache methods, 2026",
+    "https://arxiv.org/abs/2607.05399"
+   ]
+  ]
+ },
+ {
+  "id": "cause_of_success",
+  "state": "being_tested",
+  "page": "credit",
+  "claim": "Showing each memory with a known probability is enough to learn which ones help, from ordinary use.",
+  "why": "A memory is recalled when the task resembles it. Success with and without it then compares different tasks.",
+  "test": "Memories with known effects given to a real local model, against replays with one memory removed.",
+  "sources": [
+   [
+    "Always-on agents, survey, 2026",
+    "https://arxiv.org/abs/2606.30306"
+   ],
+   [
+    "MemAudit, 2026",
+    "https://arxiv.org/abs/2605.23723"
+   ]
+  ]
+ },
+ {
+  "id": "safe_forgetting",
+  "state": "untested",
+  "claim": "There is a checkable condition under which raw episodes can be deleted once a lesson has been written from them.",
+  "why": "Lessons rewritten again and again become worse than the episodes they came from. No published rule says when an episode is no longer needed.",
+  "test": "Delete only what the condition allows, then ask questions unknown at that time. One wrong answer that the episodes would have prevented refutes the condition.",
+  "sources": [
+   [
+    "Useful memories become faulty, 2026",
+    "https://arxiv.org/abs/2605.12978"
+   ],
+   [
+    "Agentic memory is a memo, 2026",
+    "https://arxiv.org/abs/2604.27707"
+   ]
+  ]
+ },
+ {
+  "id": "gain_times_need",
+  "state": "untested",
+  "claim": "Under a token budget, the memories worth keeping are those with the largest product of measured effect and expected use.",
+  "why": "The rule comes from a model of replay in the brain. Its two terms can now be measured for an agent, one by the Credit engine, the other by counting recalls.",
+  "test": "Same token budget: gain times need, against recency, similarity and gain alone.",
+  "sources": [
+   [
+    "Prioritized memory access explains planning and hippocampal replay, 2018",
+    "https://www.nature.com/articles/s41593-018-0232-z"
+   ]
+  ]
+ },
+ {
+  "id": "certificate_under_change",
+  "state": "untested",
+  "claim": "A certificate can carry its own alarm: a cheap signal that says when the tasks have changed too much for it to hold.",
+  "why": "Certified stopping rules exceeded their risk in 18 of 44 task changes. Recalibration works, but nobody is told when to do it.",
+  "test": "Move from one task family to another. The alarm must sound before the promised loss is exceeded, and stay silent otherwise.",
+  "sources": [
+   [
+    "When does learning to stop help, 2026",
+    "https://arxiv.org/abs/2606.30852"
+   ]
+  ]
+ },
+ {
+  "id": "ceiling_of_repetition",
+  "state": "being_tested",
+  "page": "horizon",
+  "claim": "Three answers per question are enough to know whether asking the same model more often can still help.",
+  "why": "Majority voting only helps on questions that the model solves more than half of the time. The share of such questions is not visible in the average score.",
+  "test": "Predict the majority of nine from three answers of a real model, without assuming how difficulty is spread.",
+  "sources": [
+   [
+    "Moment problem, Karlin and Studden 1966",
+    "https://www.ams.org/journals/bull/1968-74-03/S0002-9904-1968-11958-1/"
+   ]
+  ]
+ },
+ {
+  "id": "slowing_before_failure",
+  "state": "untested",
+  "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",
+  "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. It is unknown whether agents do.",
+  "test": "Long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
+  "sources": [
+   [
+    "Early-warning signals for critical transitions, 2009",
+    "https://www.nature.com/articles/nature08227"
+   ]
+  ]
+ },
+ {
+  "id": "doubt_beyond_votes",
+  "state": "untested",
+  "claim": "What a model says about its own doubt adds nothing once its repeated answers are known.",
+  "why": "Both signals predict errors. Whether the second brings new information decides if a metacognitive module is worth its tokens.",
+  "test": "Error prediction from votes alone, then from votes and declared doubt, on new questions.",
+  "sources": [
+   [
+    "Evidence for limited metacognition in language models, 2026",
+    "https://arxiv.org/abs/2509.21545"
+   ],
+   [
+    "Causal evidence for confidence-driven abstention, 2026",
+    "https://arxiv.org/abs/2603.22161"
+   ]
+  ]
+ }
+]

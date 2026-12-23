@@ -109,3 +109,42 @@ def test_three_votes_from_three_answers_is_what_was_seen():
     assert got["lower"] == pytest.approx(0.7, abs=2e-3) and got["upper"] == pytest.approx(
         0.7, abs=2e-3
     )
+
+
+k = engine("credit")
+
+
+def test_credit_estimate_is_unbiased_by_enumeration():
+    """One task, two items, every draw: the mean of z is the effect whatever the baseline."""
+    truth = {(0, 0): 0.2, (1, 0): 0.7, (0, 1): 0.4, (1, 1): 0.7}
+    q = {"a": 0.3, "b": 0.6}
+    past = [{"y": 0.9, "shown": {"a": True, "b": False}, "q": q}]
+    total = {"a": 0.0, "b": 0.0}
+    for (a, b), y in truth.items():
+        weight = (q["a"] if a else 1 - q["a"]) * (q["b"] if b else 1 - q["b"])
+        row = {"y": y, "shown": {"a": bool(a), "b": bool(b)}, "q": q}
+        both, first = (k.credit(x, 0.05)["items"] for x in ([*past, row], past))
+        for i in total:
+            total[i] += weight * (2 * both[i]["effect"] - first[i]["effect"])
+    # a: helps by .5 without b, by .3 with b. b: helps by .2 without a, by 0 with a.
+    assert total["a"] == pytest.approx(0.4 * 0.5 + 0.6 * 0.3)
+    assert total["b"] == pytest.approx(0.7 * 0.2)
+
+
+def test_credit_bounds_hold_at_all_times_under_a_changing_effect():
+    rng, broken = random.Random(9), 0
+    for _ in range(300):
+        side, means = k.Side(0.05), 0.0
+        for t in range(1, 301):
+            mean = 0.2 if t % 100 < 50 else 0.7
+            means += mean
+            side.see(float(rng.random() < mean))
+            if side.bound() > means / t:
+                broken += 1
+                break
+    assert broken / 300 <= 0.05
+
+
+def test_credit_refuses_a_probability_near_zero():
+    with pytest.raises(ValueError):
+        k.credit([{"y": 1, "shown": {"a": True}, "q": 0.95}], 0.05)

@@ -1,0 +1,229 @@
+"""Collects real answers of the local model for sections A3, D and E1 of s3/PROTOCOLE.md. Raw outputs are kept.
+
+python s3/collect_model.py credit | effects | reason | cache <name of the cache type>
+A llama.cpp server must listen on 127.0.0.1:8091. Nothing leaves the computer.
+"""
+
+import json
+import random
+import re
+import subprocess
+import sys
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from itertools import pairwise
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "s2"))
+from collect_model import ask, question
+
+BASE, SEED = "http://127.0.0.1:8091", 730017
+
+
+def post(path, body):
+    call = urllib.request.Request(
+        BASE + path, json.dumps(body).encode(), {"Content-Type": "application/json"}
+    )
+    with urllib.request.urlopen(call, timeout=600) as r:
+        return json.load(r)
+
+
+def write(name, rows):
+    path = ROOT / "data" / f"{name}.json"
+    path.write_text(json.dumps(rows) + "\n", encoding="utf-8", newline="\n")
+
+
+# ---------------------------------------------------------------- E1: memories of a help desk
+DESKS = ("Amber", "Birch", "Cedar", "Delta")
+RULES = {  # service -> how its tickets are routed. Invented: the model cannot know it.
+    "Payroll": ("urgent", "Amber", "Birch"),
+    "Badges": ("urgent", "Cedar", "Amber"),
+    "Network": ("urgent", "Delta", "Cedar"),
+    "Printing": ("urgent", "Birch", "Delta"),
+}
+
+
+def rule(service, swap=False):
+    _, yes, no = RULES[service]
+    return (no, yes) if swap else (yes, no)
+
+
+def notes():
+    out = {}
+    for n, service in enumerate(RULES):
+        yes, no = rule(service)
+        old_yes, old_no = rule(service, swap=True)
+        items = {
+            f"right{n}": f"{service}: urgent tickets go to {yes}, ordinary tickets go to {no}.",
+            f"note{n}": f"{service}: the team meets every Tuesday and answers in writing.",
+        }
+        if n in (0, 1):  # the same knowledge written twice
+            items[f"copy{n}"] = (
+                f"For {service} we send ordinary requests to {no} and urgent ones to {yes}."
+            )
+        if n in (0, 2, 3):  # written before the desks were reorganised
+            items[f"old{n}"] = (
+                f"{service} routing: {old_yes} takes the urgent tickets, {old_no} takes the ordinary ones."
+            )
+        out[service] = items
+    return out
+
+
+NOTES = notes()
+
+
+def route(service, urgent, shown, rng):
+    names = [i for i in NOTES[service] if i in shown]
+    rng.shuffle(names)
+    system = (
+        f"You route help desk tickets. Reply with one word: {', '.join(DESKS[:-1])} or {DESKS[-1]}."
+    )
+    if names:
+        system += "\n\nNotes from past work:\n" + "\n".join("- " + NOTES[service][i] for i in names)
+    text, use = ask(
+        [{"role": "system", "content": system},
+         {"role": "user", "content": f"Service: {service}. Ticket: {'urgent' if urgent else 'ordinary'}. Which desk?"}],
+        6, 1.0, rng.randrange(2**31),
+    )  # fmt: skip
+    found = [d for d in DESKS if d.lower() in text.lower()]
+    yes, no = rule(service)
+    return int(found == [yes if urgent else no]), use["prompt_tokens"] + use["completion_tokens"]
+
+
+def credit(calls=1600):
+    """Ordinary use: each note of the service is shown with probability one half."""
+
+    def one(t):
+        rng = random.Random(f"{SEED}credit{t}")
+        service = rng.choice(list(RULES))
+        shown = {i: rng.random() < 0.5 for i in NOTES[service]}
+        y, tokens = route(service, rng.random() < 0.5, {i for i, a in shown.items() if a}, rng)
+        return {"y": y, "shown": shown, "q": 0.5, "tokens": tokens}
+
+    with ThreadPoolExecutor(4) as pool:
+        write("credit-local", list(pool.map(one, range(calls))))
+
+
+def effects(pairs=60):
+    """Reference measures: for each note, paired replays with everything shown, and with the other notes drawn."""
+    jobs = [(s, i, t) for s in RULES for i in NOTES[s] for t in range(pairs)]
+
+    def one(job):
+        service, item, t = job
+        rng = random.Random(f"{SEED}effects{service}{item}{t}")
+        urgent, others = t % 2 == 0, [i for i in NOTES[service] if i != item]
+        some = {i for i in others if rng.random() < 0.5}
+        score = lambda shown: route(service, urgent, shown, rng)[0]
+        return {
+            "item": item, "all": score({*others, item}), "all_but_it": score(set(others)),
+            "some_and_it": score({*some, item}), "some": score(some),
+        }  # fmt: skip
+
+    with ThreadPoolExecutor(4) as pool:
+        write("credit-effects-local", list(pool.map(one, jobs)))
+
+
+# ---------------------------------------------------------------- D: how much reasoning is useful
+CUTS, LONGEST = (32, 64, 128, 256, 512, 1024), 2048
+
+
+def reason(count=24):
+    families, jobs = ("arithmetic", "letters", "dates", "ranking", "story"), []
+    for family in families:
+        rng = random.Random(f"{SEED}reason{family}")
+        jobs += [(f"{family}-{i}", family, *question(family, rng)) for i in range(count)]
+    random.Random(SEED).shuffle(jobs)
+
+    def one(job):
+        name, family, text, truth = job
+        messages = [{"role": "user", "content": text + " Finish with the number only."}]
+        head = post(
+            "/apply-template",
+            {"messages": messages, "chat_template_kwargs": {"enable_thinking": True}},
+        )["prompt"]
+        body = {"temperature": 0, "cache_prompt": True, "return_tokens": True}
+        full = post("/completion", body | {"prompt": head, "n_predict": LONGEST})
+        tokens, closed = full["tokens"], "</think>" in full["content"]
+        words, _, tail = full["content"].partition("</think>")
+        thought = post("/tokenize", {"content": words})["tokens"]
+        answers = {}
+        for cut in CUTS:
+            if cut >= len(thought):
+                break
+            part = post("/detokenize", {"tokens": thought[:cut]})["content"]
+            got = post(
+                "/completion",
+                body | {"prompt": head + part + "\n</think>\n\nThe answer is", "n_predict": 16},
+            )
+            answers[cut] = {
+                "said": number(got["content"], first=True),
+                "tokens": got["tokens_predicted"],
+            }
+        return {
+            "id": name, "family": family, "truth": str(truth), "thinking": len(thought), "total": len(tokens),
+            "closed": closed, "final": number(tail) if closed else "none", "cuts": answers,
+        }  # fmt: skip
+
+    path = ROOT / "data" / "reason-local.jsonl"
+    with ThreadPoolExecutor(4) as pool, path.open("w", encoding="utf-8", newline="\n") as f:
+        for row in pool.map(one, jobs):
+            f.write(json.dumps(row) + "\n")
+            f.flush()
+
+
+def number(text, first=False):
+    found = re.findall(r"-?\d+", text.replace(",", ""))
+    return "none" if not found else found[0 if first else -1]
+
+
+# ---------------------------------------------------------------- A3: cache types on the large model
+def cache(kind, count=60, size=2000):
+    """A real source file, then: which function is defined right after this one? One right answer, read in the file."""
+    root, jobs = ROOT.parents[1], []
+    names = subprocess.run(
+        ["git", "ls-files", "*.py"], cwd=root, capture_output=True, text=True, check=True
+    ).stdout.split()
+    random.Random(SEED).shuffle(names)
+    for name in names:
+        text = root.joinpath(name).read_text(encoding="utf-8", errors="ignore")
+        ids = post("/tokenize", {"content": text})["tokens"]
+        if len(ids) < size:
+            continue
+        text = post("/detokenize", {"tokens": ids[:size]})["content"]
+        found = re.findall(r"^\s*def (\w+)\(", text, re.MULTILINE)
+        rng = random.Random(f"{SEED}{name}")
+        pairs = [(a, b) for a, b in pairwise(found) if found.count(a) == 1 and a != b]
+        if len(found) >= 5 and pairs:
+            a, b = rng.choice(pairs)
+            jobs.append((name, text, a, b))
+        if len(jobs) == count:
+            break
+
+    def one(job):
+        name, text, a, b = job
+        said, use = ask(
+            [{"role": "user", "content": f"```python\n{text}\n```\nWhich function is defined immediately after `{a}` in this file? Reply with its name only."}],
+            24, 0, 1,
+        )  # fmt: skip
+        return {
+            "file": name,
+            "after": a,
+            "truth": b,
+            "said": said.strip().strip("`").removesuffix("()"),
+            "prompt": use["prompt_tokens"],
+        }
+
+    start = time.time()
+    with ThreadPoolExecutor(4) as pool:
+        rows = list(pool.map(one, jobs))
+    write(
+        f"cache-{kind}-local",
+        {"kind": kind, "seconds": round(time.time() - start, 1), "rows": rows},
+    )
+
+
+if __name__ == "__main__":
+    globals()[sys.argv[1]](*sys.argv[2:])

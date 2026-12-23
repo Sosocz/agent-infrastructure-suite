@@ -91,6 +91,25 @@ def registry():
     ]
 
 
+STATES = {"untested", "being_tested", "supported", "refuted"}
+
+
+def hypotheses(known, skipped):
+    """Statements that are not established, each with the experiment that would refute it."""
+    path, kept = HERE / "hypotheses.json", []
+    for h in json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []:
+        fields = set(h) - {"page"} == {"id", "state", "claim", "why", "test", "sources"}
+        if (
+            fields
+            and h["state"] in STATES
+            and all(u.startswith("https://") for _, u in h["sources"])
+        ):
+            kept.append({k: v for k, v in h.items() if k != "page" or v in known})
+        else:
+            skipped.append({"id": str(h.get("id")), "why": "invalid_hypothesis"})
+    return kept
+
+
 def build():
     raw = {p.stem: p.read_text(encoding="utf-8") for p in sorted((HERE / "results").glob("*.json"))}
     results, pages, skipped = {k: json.loads(v) for k, v in raw.items()}, [], []
@@ -127,6 +146,7 @@ def build():
         "pages": pages,
         "skipped": skipped,
         "registry": registry(),
+        "hypotheses": hypotheses({p["id"] for p in pages}, skipped),
         "results": {
             k: {"sha256": host.sha(v.encode()), "text": v} for k, v in raw.items() if k in shown
         },
