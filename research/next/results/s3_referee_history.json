@@ -1,0 +1,20 @@
+{
+ "alpha": 0.05,
+ "data": "real",
+ "with_history": {
+  "decided": 1,
+  "runs_saved": 0.4554,
+  "wrong_verdict": 0.0023
+ },
+ "with_shuffled_history": {
+  "decided": 1,
+  "runs_saved": 0.4279,
+  "wrong_verdict": 0.0037
+ },
+ "without_history": {
+  "decided": 1,
+  "runs_saved": 0.4353,
+  "wrong_verdict": 0.0032
+ },
+ "wrong_with_history_when_equal": 0.0292
+}

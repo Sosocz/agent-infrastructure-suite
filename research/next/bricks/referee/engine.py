@@ -55,12 +55,15 @@ class Wealth:
         return math.exp(min(700.0, top)) * sum(math.exp(x - top) for x in self.logs) / len(BETS)
 
 
-def compare(new, size, alpha, bar=None, old=None, margin=0.0):
+def compare(new, size, alpha, bar=None, old=None, margin=0.0, history=None):
     """Is the mean of `new` over the suite above or below the target? A wrong verdict has probability <= alpha.
 
     The target is `bar`, or the mean of `old` plus `margin`. `old` holds the known scores of all tasks, in the order
     drawn. Two wealths are then averaged, on the scores and on the paired differences: the first becomes certain
     sooner, the second is less noisy. An average of supermartingales is one, so no choice has to be made.
+
+    `history` may add a third one: a score expected for each task, for instance the mean of earlier agents, fixed
+    before the first run. A wrong expectation makes the referee slower, never wrong.
     """
     if (
         (bar is None) == (old is None)
@@ -69,12 +72,16 @@ def compare(new, size, alpha, bar=None, old=None, margin=0.0):
         or (old and len(old) != size)
     ):
         raise ValueError("invalid_request")
-    if any(not 0 <= x <= 1 for x in [*new, *(old or [bar])]):
+    if history and len(history) != size:
+        raise ValueError("invalid_request")
+    if any(not 0 <= x <= 1 for x in [*new, *(old or [bar]), *(history or [])]):
         raise ValueError("scores_between_0_and_1")
     target = bar if old is None else math.fsum(old) / size + margin
     views = [([2 * x - 1 for x in new], 2 * target - 1)]
     if old:
         views.append(([x - y for x, y in zip(new, old)], margin))
+    if history:
+        views.append(([x - y for x, y in zip(new, history)], target - math.fsum(history) / size))
     above = [Wealth(size, m) for _, m in views]
     below = [Wealth(size, -m) for _, m in views]
     path, verdict, certain = [], "open", False
@@ -144,6 +151,7 @@ def run(payload):
             payload.get("bar"),
             payload.get("old"),
             payload.get("margin", 0),
+            payload.get("history"),
         )
     return out | {
         "assumptions": [

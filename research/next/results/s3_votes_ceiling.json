@@ -1,0 +1,185 @@
+{
+ "alpha": 0.05,
+ "answers_shown": 3,
+ "data": "real, then synthetic coverage",
+ "groups": 6,
+ "inside_certified": 6,
+ "mean_error": {
+  "beta": 0.059,
+  "equal_questions": 0.0771
+ },
+ "real": {
+  "all_questions": {
+   "as_if_all_questions_were_equal": 0.0257,
+   "beta_guess": 0.3312,
+   "certified_9": [
+    0.1084,
+    0.3194
+   ],
+   "certified_99": [
+    0.0939,
+    0.3607
+   ],
+   "majority_of_9_measured": 0.2033,
+   "one_answer": 0.2159,
+   "questions": 300
+  },
+  "arithmetic": {
+   "as_if_all_questions_were_equal": 0.3786,
+   "beta_guess": 0.4837,
+   "certified_9": [
+    0.2464,
+    0.6643
+   ],
+   "certified_99": [
+    0.2285,
+    0.6823
+   ],
+   "majority_of_9_measured": 0.4167,
+   "one_answer": 0.4519,
+   "questions": 60
+  },
+  "dates": {
+   "as_if_all_questions_were_equal": 0.0005,
+   "beta_guess": 0.082,
+   "certified_9": [
+    0.0018,
+    0.2853
+   ],
+   "certified_99": [
+    0.0,
+    0.3432
+   ],
+   "majority_of_9_measured": 0.0667,
+   "one_answer": 0.0907,
+   "questions": 60
+  },
+  "letters": {
+   "as_if_all_questions_were_equal": 0.3526,
+   "beta_guess": 0.4403,
+   "certified_9": [
+    0.1645,
+    0.7293
+   ],
+   "certified_99": [
+    0.1234,
+    0.7932
+   ],
+   "majority_of_9_measured": 0.45,
+   "one_answer": 0.4444,
+   "questions": 60
+  },
+  "ranking": {
+   "as_if_all_questions_were_equal": 0.0002,
+   "beta_guess": 0.2007,
+   "certified_9": [
+    0.0018,
+    0.2352
+   ],
+   "certified_99": [
+    0.0,
+    0.2478
+   ],
+   "majority_of_9_measured": 0.0667,
+   "one_answer": 0.0833,
+   "questions": 60
+  },
+  "story": {
+   "as_if_all_questions_were_equal": 0.0,
+   "beta_guess": 0.0167,
+   "certified_9": [
+    0.0,
+    0.1137
+   ],
+   "certified_99": [
+    0.0,
+    0.1193
+   ],
+   "majority_of_9_measured": 0.0167,
+   "one_answer": 0.0093,
+   "questions": 60
+  }
+ },
+ "synthetic": {
+  "all_equal, 100 tasks, 9 votes": {
+   "coverage": 0.98,
+   "mean_width": 0.3809,
+   "truth": 0.8283
+  },
+  "all_equal, 100 tasks, 99 votes": {
+   "coverage": 0.99,
+   "mean_width": 0.5355,
+   "truth": 0.9989
+  },
+  "all_equal, 400 tasks, 9 votes": {
+   "coverage": 0.96,
+   "mean_width": 0.1781,
+   "truth": 0.8283
+  },
+  "all_equal, 400 tasks, 99 votes": {
+   "coverage": 0.97,
+   "mean_width": 0.3076,
+   "truth": 0.9989
+  },
+  "known_or_unknown, 100 tasks, 9 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.3466,
+   "truth": 0.6
+  },
+  "known_or_unknown, 100 tasks, 99 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.3807,
+   "truth": 0.6
+  },
+  "known_or_unknown, 400 tasks, 9 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.2132,
+   "truth": 0.6
+  },
+  "known_or_unknown, 400 tasks, 99 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.2498,
+   "truth": 0.6
+  },
+  "near_one_half, 100 tasks, 9 votes": {
+   "coverage": 0.97,
+   "mean_width": 0.4705,
+   "truth": 0.5
+  },
+  "near_one_half, 100 tasks, 99 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.9015,
+   "truth": 0.5
+  },
+  "near_one_half, 400 tasks, 9 votes": {
+   "coverage": 0.99,
+   "mean_width": 0.2453,
+   "truth": 0.5
+  },
+  "near_one_half, 400 tasks, 99 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.6866,
+   "truth": 0.5
+  },
+  "spread, 100 tasks, 9 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.5691,
+   "truth": 0.55
+  },
+  "spread, 100 tasks, 99 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.7753,
+   "truth": 0.55
+  },
+  "spread, 400 tasks, 9 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.3523,
+   "truth": 0.55
+  },
+  "spread, 400 tasks, 99 votes": {
+   "coverage": 1.0,
+   "mean_width": 0.645,
+   "truth": 0.55
+  }
+ }
+}

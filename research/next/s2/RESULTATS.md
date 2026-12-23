@@ -35,6 +35,14 @@ Qwen4-35B-A3B, 4 flux de 100 tâches, règle inversée après 50 (`s2_memory.jso
 
 **Les deux critères fixés d'avance sont manqués.** Le contrôle refuse presque toutes les leçons (une promotion en 400 tâches) et ne fait pas mieux après l'inversion. Les épisodes bruts gagnent, comme dans [2605.12978](https://arxiv.org/abs/2605.12978). Limite : les leçons étaient coupées à 260 jetons, certaines sont tronquées, ce qui défavorise les deux bras à leçons. Suite en S3 : savoir quand un épisode est périmé, plutôt que rédiger des leçons.
 
+## Arrêt d'un vote sur modèle local (section 4)
+
+300 questions, 9 réponses chacune (`s2_votes.json`, `data/votes-local.jsonl`).
+
+- Arrêt certain : même décision que le vote complet, 7,25 réponses au lieu de 9. Adaptive-consistency fait aussi bien (7,21), sans changement de décision observé.
+- Promesse de 5 % : 5,94 réponses sur familles connues, soit 34 % d'économie, promesse rompue dans 0,7 % des tirages. **Famille réservée : 8,19 réponses, soit 9 %. Critère de 15 % manqué.**
+- Défaut de collecte : réponses coupées à 12 jetons, dernier nombre lu. Quand le modèle développait son calcul, un nombre intermédiaire a été retenu. Les taux de réussite ne mesurent donc pas le modèle. Les comparaisons entre règles d'arrêt restent valables.
+
 ## Lectures
 
 | Travail | Ce qu'il apporte | Conséquence pour AIS |

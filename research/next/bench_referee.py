@@ -129,6 +129,43 @@ def pairs(rng, orders):
     }
 
 
+def with_history(rng, orders):
+    """The other recorded agents, new version excluded, give the score expected for each task."""
+    rows, noise = [], []
+    for models in suites().values():
+        for a, new in models.items():
+            others = [v for m, v in models.items() if m != a and len(v) == len(new)]
+            for old in others:
+                if len(others) < 2:
+                    continue
+                truth = (
+                    "above"
+                    if sum(new) > sum(old)
+                    else "below"
+                    if sum(new) < sum(old)
+                    else "at_the_target"
+                )
+                n, flat = len(new), level(new, old, rng)
+                past = [mean(v[i] for v in others) for i in range(n)]
+                blind = rng.sample(past, n)
+                for _ in range(orders):
+                    order = rng.sample(range(n), n)
+                    cut = lambda v, order=order: [v[i] for i in order]
+                    got = {
+                        "without_history": e.compare(cut(new), n, ALPHA, old=cut(old)),
+                        "with_history": e.compare(
+                            cut(new), n, ALPHA, old=cut(old), history=cut(past)
+                        ),
+                        "with_shuffled_history": e.compare(
+                            cut(new), n, ALPHA, old=cut(old), history=cut(blind)
+                        ),
+                    }
+                    rows.append((truth, n, {k: (g["verdict"], g["used"]) for k, g in got.items()}))
+                    edge = e.compare(cut(flat), n, ALPHA, old=cut(old), history=cut(past))
+                    noise.append(edge["verdict"] != "at_the_target")
+    return summary(rows) | {"wrong_with_history_when_equal": round(mean(noise), 4)}
+
+
 def halving(table, order, budget):
     alive, spent, done, rounds = sorted(table), 0, 0, math.ceil(math.log2(len(table)))
     for _ in range(rounds):
@@ -184,17 +221,23 @@ def selection(rng, draws):
 
 
 if __name__ == "__main__":
+    import json
     import sys
 
-    rng = random.Random(DEV if "dev" in sys.argv else SEED)
-    result = (
-        {"data": "real", "alpha": ALPHA}
-        | pairs(rng, 8 if "dev" in sys.argv else 60)
-        | {"selection": selection(rng, 10 if "dev" in sys.argv else 60)}
-    )
-    if "dev" in sys.argv:
-        import json
-
+    dev = "dev" in sys.argv
+    if "history" in sys.argv:
+        result = {"data": "real", "alpha": ALPHA} | with_history(
+            random.Random(DEV if dev else SEED), 8 if dev else 60
+        )
+        if dev:
+            print(json.dumps(result, indent=1))
+        else:
+            save("s3_referee_history", result)
+        raise SystemExit
+    rng = random.Random(DEV if dev else SEED)
+    result = {"data": "real", "alpha": ALPHA} | pairs(rng, 8 if dev else 60)
+    result["selection"] = selection(rng, 10 if dev else 60)
+    if dev:
         print(json.dumps(result, indent=1))
     else:
         save("s3_referee", result)

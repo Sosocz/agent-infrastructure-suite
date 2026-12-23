@@ -1,0 +1,125 @@
+{
+ "certified_margin": {
+  "0.05": {
+   "answers": 1,
+   "known_families": {
+    "decision_changed": 0.0047,
+    "promise_broken": 0.0067,
+    "right": 0.2691,
+    "samples": 5.9443
+   },
+   "mean_margin": 2.993,
+   "reserved_family": {
+    "decision_changed": 0,
+    "promise_broken": 0,
+    "right": 0.0167,
+    "samples": 8.1907
+   }
+  },
+  "0.1": {
+   "answers": 1,
+   "known_families": {
+    "decision_changed": 0.0385,
+    "promise_broken": 0,
+    "right": 0.2623,
+    "samples": 4.6015
+   },
+   "mean_margin": 2.28,
+   "reserved_family": {
+    "decision_changed": 0,
+    "promise_broken": 0,
+    "right": 0.0167,
+    "samples": 7.192
+   }
+  }
+ },
+ "completion_tokens": 19840,
+ "data": "real",
+ "model": "Qwen4-35B-A3B, UD-Q4_K_M, llama.cpp b13559, local, reasoning off",
+ "questions": {
+  "known_families": 240,
+  "reserved_family": 60
+ },
+ "right_by_family_full_vote": {
+  "arithmetic": 0.4333,
+  "dates": 0.1,
+  "letters": 0.4667,
+  "ranking": 0.1,
+  "story": 0.0167
+ },
+ "rules": {
+  "adaptive_consistency": {
+   "known_families": {
+    "decision_changed": 0,
+    "right": 0.275,
+    "samples": 7.208
+   },
+   "reserved_family": {
+    "decision_changed": 0,
+    "right": 0.0167,
+    "samples": 8.9
+   }
+  },
+  "certain_stop": {
+   "known_families": {
+    "decision_changed": 0,
+    "right": 0.275,
+    "samples": 7.254
+   },
+   "reserved_family": {
+    "decision_changed": 0,
+    "right": 0.0167,
+    "samples": 8.533
+   }
+  },
+  "fixed_3": {
+   "known_families": {
+    "decision_changed": 0.1958,
+    "right": 0.2708,
+    "samples": 3
+   },
+   "reserved_family": {
+    "decision_changed": 0.55,
+    "right": 0.0167,
+    "samples": 3
+   }
+  },
+  "fixed_5": {
+   "known_families": {
+    "decision_changed": 0.1458,
+    "right": 0.2708,
+    "samples": 5
+   },
+   "reserved_family": {
+    "decision_changed": 0.2833,
+    "right": 0.0167,
+    "samples": 5
+   }
+  },
+  "full_vote_of_9": {
+   "known_families": {
+    "decision_changed": 0,
+    "right": 0.275,
+    "samples": 9
+   },
+   "reserved_family": {
+    "decision_changed": 0,
+    "right": 0.0167,
+    "samples": 9
+   }
+  },
+  "one_answer": {
+   "known_families": {
+    "decision_changed": 0.2125,
+    "right": 0.275,
+    "samples": 1
+   },
+   "reserved_family": {
+    "decision_changed": 0.5667,
+    "right": 0.0167,
+    "samples": 1
+   }
+  }
+ },
+ "samples_per_question": 9
+}

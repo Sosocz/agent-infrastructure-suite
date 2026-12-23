@@ -31,6 +31,27 @@
      "as": "pts"
     }
    ]
+  },
+  {
+   "kind": "result",
+   "text": "The same method says whether asking a model more often can help. From three answers per question, the majority of nine was predicted between {0} and {1} on real answers. Measured: {2}.",
+   "values": [
+    {
+     "result": "s3_votes_ceiling",
+     "at": "/real/all_questions/certified_9/0",
+     "as": "pct"
+    },
+    {
+     "result": "s3_votes_ceiling",
+     "at": "/real/all_questions/certified_9/1",
+     "as": "pct"
+    },
+    {
+     "result": "s3_votes_ceiling",
+     "at": "/real/all_questions/majority_of_9_measured",
+     "as": "pct"
+    }
+   ]
   }
  ],
  "figures": [
@@ -62,6 +83,36 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "interval",
+   "title": "Majority of nine answers, predicted from three",
+   "evidence": "real",
+   "result": "s3_votes_ceiling",
+   "at": "/real",
+   "columns": [
+    {
+     "label": "Certified from",
+     "at": "/certified_9/0",
+     "as": "pct"
+    },
+    {
+     "label": "Certified to",
+     "at": "/certified_9/1",
+     "as": "pct"
+    },
+    {
+     "label": "Measured",
+     "at": "/majority_of_9_measured",
+     "as": "pct"
+    },
+    {
+     "label": "Beta fit",
+     "at": "/beta_guess",
+     "as": "pct"
+    }
+   ],
+   "note": "300 questions to one local model. The answers were cut at 12 tokens: the rates do not measure the level of the model."
   }
  ],
  "form": [
@@ -178,6 +229,7 @@
   ]
  ],
  "bench": [
-  "bench_horizon.py"
+  "bench_horizon.py",
+  "bench_votes_ceiling.py"
  ]
 }
