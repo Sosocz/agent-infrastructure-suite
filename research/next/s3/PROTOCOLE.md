@@ -1,0 +1,40 @@
+# Cycle S3 : protocole figé avant mesure
+
+23 décembre 2026, Claude. Graine de développement 51001, graine de validation 730017. Toute modification postérieure est datée ici. Les résultats négatifs sont publiés comme les autres. Aucun entraînement, aucun téléchargement de modèle.
+
+## A. Cache clé-valeur : quelle façon de comprimer, certifiée, à octets égaux ?
+
+État de l'art lu : KIVI (quantification par canal pour les clés, par jeton pour les valeurs) ; SnapKV ; [protection des bords](https://arxiv.org/abs/2605.18053), qui domine le choix du score ; [couche à mi-profondeur](https://arxiv.org/abs/2611.02230) comme juge des jetons ; [attention quantifiée certifiée](https://arxiv.org/abs/2605.20868), garantie par tête et par pas, sans garantie de bout en bout ; [risque minimax de la compression](https://arxiv.org/abs/2607.01520) ; [banc comparatif](https://arxiv.org/abs/2607.05399), qui conclut que le bon mécanisme dépend de la charge. La sélection certifiée entre familles existe pour l'arrêt du raisonnement ([2606.30852](https://arxiv.org/abs/2606.30852)). Non trouvée pour le cache : absence de résultat de recherche, pas preuve d'absence.
+
+- **A1, petit modèle, accès complet.** Qwen3-0.6B-Base, contextes de 1 024 jetons de vrais fichiers. Familles : quantification (8, 6, 5, 4, 3, 2 bits) ; éviction avec 10 % protégés à chaque bord, score par attention de la dernière fenêtre, score d'une couche à mi-profondeur, récence, hasard ; mixte, moitié des jetons et deux fois plus de bits. Budgets en fraction des octets du cache 16 bits, identiques pour toutes. Perte 1 : le jeton suivant change. Perte 2 : un des 8 jetons suivants (glouton) change.
+- Sélection : une marche Frontier par famille au niveau δ/m, puis la moins chère certifiée. Références : une seule famille fixée d'avance au niveau δ ; choix au taux observé.
+- Critères : promesse rompue dans au plus 5 % des tirages (plus bruit de mesure annoncé) sur fichiers neufs. La sélection doit coûter au plus 10 % d'octets de plus que la meilleure famille connue après coup.
+- **A2, repli par requête.** Cache comprimé d'abord, puis relecture du cache complet si l'écart entre les deux meilleurs jetons passe sous un seuil certifié. Coût compté : octets lus, comprimé plus complet quand il est relu. Le cache complet doit rester en mémoire hôte. Antériorités : QuantSpec (décodage spéculatif, sans perte), 2605.20868. Critère : au moins 15 % d'octets lus en moins que la meilleure configuration fixe certifiée, à promesse égale.
+- **A3, grand modèle.** Qwen4-35B-A3B par llama.cpp, types de cache natifs f16, q8_0, q5_0, q4_0. Contextes longs réels et questions à réponse vérifiable. Témoin obligatoire : f16 contre f16, pour mesurer le bruit du serveur. Critère : même ordre des configurations que sur le petit modèle, ou l'écart est publié.
+
+## B. Arbitre commun d'évaluation (`referee`)
+
+État de l'art lu : [CELEUS](https://arxiv.org/abs/2606.20820), intervalles valides à tout instant par e-processus sur un lot fini ; [AgentAssay](https://arxiv.org/abs/2603.02601), test séquentiel de Wald pour les régressions d'agents ; Waudby-Smith et Ramdas, paris sans remise.
+
+Question : une seule règle peut-elle dire « régression », « pas de régression » ou « verdict certain » en payant le moins d'essais possible, pour deux versions ou pour dix configurations ?
+Méthode : richesse de pari sans remise sur les différences appariées avec l'ancienne version, dont les résultats sont connus. La certitude de `settle` est le cas limite de la même martingale. Pour plusieurs configurations, élimination de toute configuration battue, niveau α/(K−1) par paire ordonnée.
+Données : essais réels tau2, toutes les paires de même domaine et même montage ; dix montages de télécoms pour la sélection. Vérité : le lot complet.
+Références : tout exécuter, `settle`, test de Wald, test z regardé à chaque pas (naïf), partage égal du budget.
+Critères : verdict faux dans au plus 5 % des tirages, y compris sur des lots construits exactement à la frontière ; au moins 10 points d'essais économisés de plus que `settle` ; sélection : la vraie meilleure éliminée dans au plus 5 % des tirages.
+
+## C. Plafond des votes (`horizon`, option `votes`)
+
+Question : interroger plus de fois le même modèle peut-il encore aider, ou faut-il un meilleur modèle ?
+Méthode : à partir de m essais par question, bornes sur la part de questions qu'une majorité stricte de n votes réussirait, toute loi des taux de réussite admise. Même programme linéaire que `horizon`, autre fonction cible.
+Données : votes du modèle local (9 par question), 3 montrés, 9 à prédire ; essais tau2 en complément.
+Critère : couverture d'au moins 95 % en simulation, et sur données réelles la valeur mesurée dans l'intervalle. Références : loi bêta ajustée, extrapolation naïve par le taux moyen.
+
+## D. Budget de raisonnement
+
+État de l'art lu : [Conformal Thinking](https://arxiv.org/abs/2602.03814), [2606.30852](https://arxiv.org/abs/2606.30852). Le second conclut qu'aucune famille ne gagne partout.
+Question : sur le grand modèle local, raisonnement activé, combien de jetons sont inutiles à risque certifié ? Familles : budget fixe ; arrêt quand deux réponses provisoires successives concordent. Coût des sondes compté.
+Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questions réussies par le raisonnement complet. Petit effectif, donc étude exploratoire annoncée comme telle.
+
+## E. Mémoire et apprentissage
+
+Écrit après lecture des résultats S2 section 8, avant toute mesure nouvelle.
