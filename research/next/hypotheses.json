@@ -55,7 +55,7 @@
  },
  {
   "id": "gain_times_need",
-  "state": "being_tested",
+  "state": "supported",
   "claim": "Under a token budget, the memories worth keeping are those with the largest product of measured effect and expected use.",
   "why": "The rule comes from a model of replay in the brain. Its two terms can now be measured for an agent, one by the Credit engine, the other by counting recalls.",
   "test": "Same token budget: gain times need, against recency, similarity and gain alone.",

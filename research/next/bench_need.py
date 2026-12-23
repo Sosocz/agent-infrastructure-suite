@@ -35,10 +35,28 @@ def value(table, need, chosen):
     return total
 
 
+def greedy(table, need, items, budget):
+    best, left = [], list(items)
+    for _ in range(budget):
+        options = [(v, i) for i in left if (v := value(table, need, [*best, i])) is not None]
+        now = value(table, need, best)
+        if not options or (now is not None and max(options)[0] <= now):
+            break
+        best.append(max(options)[1])
+        left.remove(best[-1])
+    return best
+
+
 if __name__ == "__main__":
     log = json.loads((HERE / "data" / "credit-local.json").read_text(encoding="utf-8"))
     e, rng = engine("credit"), random.Random(SEED)
-    got, unseen = {b: {k: [] for k in (*RULES, "best_in_hindsight")} for b in BUDGETS}, 0
+    got, unseen = (
+        {
+            b: {k: [] for k in (*RULES, "sets_compared_exploratory", "best_in_hindsight")}
+            for b in BUDGETS
+        },
+        0,
+    )
     items = sorted({i for r in log for i in r["shown"]})
     for _ in range(PROFILES):
         mix = rng.sample(log, len(log))
@@ -57,14 +75,11 @@ if __name__ == "__main__":
             for k, s in score.items():
                 order = sorted(items, key=s.get, reverse=True)[:b]
                 row[k] = value(test, need, [i for i in order if s[i] > 0])
-            best, left = [], list(items)  # greedy, on the judged half itself
-            for _ in range(b):
-                options = [(v, i) for i in left if (v := value(test, need, [*best, i])) is not None]
-                now = value(test, need, best)
-                if not options or (now is not None and max(options)[0] <= now):
-                    break
-                best.append(max(options)[1])
-                left.remove(best[-1])
+            # added after the first reading, exploratory: whole sets are compared on the learning half, copies are seen
+            row["sets_compared_exploratory"] = value(
+                test, need, greedy(tables(learn), need, items, b)
+            )
+            best = greedy(test, need, items, b)
             row["best_in_hindsight"] = value(test, need, best)
             if None in row.values():
                 unseen += 1

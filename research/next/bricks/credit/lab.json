@@ -36,6 +36,27 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "result",
+   "text": "When only a few notes fit, keeping those with the largest effect times use gives {0} of right answers from a real local model. By effect alone: {1}. By use alone: {2}.",
+   "values": [
+    {
+     "result": "s3_need",
+     "at": "/mean_success/gain_times_need",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/mean_success/gain_only",
+     "as": "pct"
+    },
+    {
+     "result": "s3_need",
+     "at": "/mean_success/need_only",
+     "as": "pct"
+    }
+   ]
   }
  ],
  "figures": [
@@ -63,6 +84,36 @@
     }
    ],
    "note": "Twelve memories: rules, copies, outdated rules, unrelated notes. Same number of calls for each method."
+  },
+  {
+   "kind": "bars",
+   "title": "Right answers by number of notes kept",
+   "evidence": "real",
+   "result": "s3_need",
+   "at": "/success_by_budget",
+   "columns": [
+    {
+     "label": "Effect times use",
+     "at": "/gain_times_need",
+     "as": "pct"
+    },
+    {
+     "label": "Effect alone",
+     "at": "/gain_only",
+     "as": "pct"
+    },
+    {
+     "label": "Use alone",
+     "at": "/need_only",
+     "as": "pct"
+    },
+    {
+     "label": "Best, known afterwards",
+     "at": "/best_in_hindsight",
+     "as": "pct"
+    }
+   ],
+   "note": "1,200 routing tasks answered by one local model, invented rules. Effects measured on one half, choices judged on the other. The best known afterwards is optimistic."
   }
  ],
  "form": [
@@ -4279,9 +4330,14 @@
   [
    "MemAudit, 2026",
    "https://arxiv.org/abs/2605.23723"
+  ],
+  [
+   "Prioritized memory access, Mattar and Daw 2018",
+   "https://www.nature.com/articles/s41593-018-0232-z"
   ]
  ],
  "bench": [
-  "bench_credit.py"
+  "bench_credit.py",
+  "bench_need.py"
  ]
 }
