@@ -1,0 +1,191 @@
+{
+ "lab": 1,
+ "order": 30,
+ "question": "An optimiser tries many versions on the same tests. Is the winner better, or lucky?",
+ "summary": "Promotes a candidate only when its gain holds, however many candidates were tried.",
+ "equation": "P(some promoted candidate is not better) ≤ α,   with weights w(g) = 1 / (g (g + 1))",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On identical real agents, “best score wins” made a false promotion in {0} of {1} streams, the gate in {2}.",
+   "values": [
+    {
+     "result": "adaptive_gate",
+     "at": "/real_same_agent/streams_with_false_promotion/greedy",
+     "as": "int"
+    },
+    {
+     "result": "adaptive_gate",
+     "at": "/real_same_agent/streams",
+     "as": "int"
+    },
+    {
+     "result": "adaptive_gate",
+     "at": "/real_same_agent/streams_with_false_promotion/gate",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Caution costs progress. In the mixed simulation the gate ends at {0} true success, against {1} for “best score wins”.",
+   "values": [
+    {
+     "result": "adaptive_gate",
+     "at": "/synthetic_mixed_stream_400_tasks_40_candidates/gate/final_true_rate",
+     "as": "pct"
+    },
+    {
+     "result": "adaptive_gate",
+     "at": "/synthetic_mixed_stream_400_tasks_40_candidates/greedy/final_true_rate",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "False promotions between identical agents",
+   "evidence": "real",
+   "result": "adaptive_gate",
+   "at": "/real_same_agent/streams_with_false_promotion",
+   "columns": [
+    {
+     "label": "Streams",
+     "at": "",
+     "as": "int"
+    }
+   ],
+   "note": "104 streams. Every promotion here is a mistake."
+  },
+  {
+   "kind": "bars",
+   "title": "True success at the end of a long search",
+   "evidence": "synthetic",
+   "result": "adaptive_gate",
+   "at": "/synthetic_mixed_stream_400_tasks_40_candidates",
+   "columns": [
+    {
+     "label": "Success",
+     "at": "/final_true_rate",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "form": [
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Risk",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  },
+  {
+   "at": "/candidates",
+   "control": "json",
+   "label": "Candidates, one list of 0/1 per version"
+  },
+  {
+   "at": "/incumbent",
+   "control": "json",
+   "label": "Current version, same tasks"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Lucky then better",
+   "payload": {
+    "incumbent": [
+     0,
+     1,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     1,
+     0,
+     0,
+     1,
+     0,
+     0
+    ],
+    "candidates": [
+     [
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ]
+    ],
+    "alpha": 0.05
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Promoted, in order",
+   "at": "/promoted",
+   "as": "list"
+  },
+  {
+   "label": "Tasks counted",
+   "at": "/independent_units",
+   "as": "int"
+  },
+  {
+   "label": "Level of the next test",
+   "at": "/next_level",
+   "as": "num"
+  }
+ ],
+ "limits": [
+  "Outcomes must be 0 or 1: graded scores break the guarantee.",
+  "A task counted several times breaks it too."
+ ],
+ "prior": [
+  [
+   "The Ladder",
+   "https://arxiv.org/abs/1502.04585"
+  ]
+ ],
+ "bench": [
+  "bench_gate.py"
+ ]
+}

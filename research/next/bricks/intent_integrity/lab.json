@@ -1,0 +1,465 @@
+{
+ "lab": 1,
+ "order": 100,
+ "question": "Does the published figure still answer the question that was asked?",
+ "summary": "Recomputes a figure from an independent register and names the change of definition that explains the difference.",
+ "equation": "verdict ∈ { kept, changed, undetermined }",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On a register of {0} real trial outcomes, the {1} figures quietly computed on the last trial only were all caught, as were six other kinds of change. None of the {2} honest figures raised an alarm.",
+   "values": [
+    {
+     "result": "s2_intent",
+     "at": "/register_rows",
+     "as": "int"
+    },
+    {
+     "result": "s2_intent",
+     "at": "/alarms_per_kind/last_trial_only/recount",
+     "as": "int"
+    },
+    {
+     "result": "s2_intent",
+     "at": "/alarms_per_kind/same_question/cases",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "The detection is a plain recount: any versioned query would do the same. When two filters change together, no explanation is found ({0} of {1}). The list of explanations was extended after seeing these cases.",
+   "values": [
+    {
+     "result": "s2_intent",
+     "at": "/alarms_per_kind/other_domain/explained",
+     "as": "int"
+    },
+    {
+     "result": "s2_intent",
+     "at": "/alarms_per_kind/other_domain/cases",
+     "as": "int"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Changes detected and explained",
+   "evidence": "real",
+   "result": "s2_intent",
+   "at": "/alarms_per_kind",
+   "columns": [
+    {
+     "label": "Detected",
+     "at": "/recount",
+     "as": "int"
+    },
+    {
+     "label": "Explained",
+     "at": "/explained",
+     "as": "int"
+    }
+   ],
+   "note": "11 cases of each kind."
+  }
+ ],
+ "form": [
+  {
+   "at": "/reported/rate",
+   "control": "slider",
+   "label": "Published rate",
+   "min": 0,
+   "max": 1,
+   "step": 0.01
+  },
+  {
+   "at": "/missing",
+   "control": "slider",
+   "label": "Records missing from the register",
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/question",
+   "control": "json",
+   "label": "The question"
+  },
+  {
+   "at": "/records",
+   "control": "json",
+   "label": "The register"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Expired records dropped",
+   "payload": {
+    "records": [
+     {
+      "id": 0,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 1,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 2,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 3,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 4,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 5,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 6,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 7,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 8,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 9,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 10,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 11,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 12,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 13,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 14,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 15,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 16,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 17,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 18,
+      "status": "expired",
+      "team": "B"
+     },
+     {
+      "id": 19,
+      "status": "expired",
+      "team": "B"
+     }
+    ],
+    "question": {
+     "success": {
+      "status": [
+       "ok"
+      ]
+     },
+     "unit": "id"
+    },
+    "reported": {
+     "rate": 1.0
+    },
+    "missing": 0
+   }
+  },
+  {
+   "name": "Honest figure",
+   "payload": {
+    "records": [
+     {
+      "id": 0,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 1,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 2,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 3,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 4,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 5,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 6,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 7,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 8,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 9,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 10,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 11,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 12,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 13,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 14,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 15,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 16,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 17,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 18,
+      "status": "expired",
+      "team": "B"
+     },
+     {
+      "id": 19,
+      "status": "expired",
+      "team": "B"
+     }
+    ],
+    "question": {
+     "success": {
+      "status": [
+       "ok"
+      ]
+     },
+     "unit": "id"
+    },
+    "reported": {
+     "rate": 0.9
+    },
+    "missing": 0
+   }
+  },
+  {
+   "name": "Five records missing",
+   "payload": {
+    "records": [
+     {
+      "id": 0,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 1,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 2,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 3,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 4,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 5,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 6,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 7,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 8,
+      "status": "ok",
+      "team": "A"
+     },
+     {
+      "id": 9,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 10,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 11,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 12,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 13,
+      "status": "ok",
+      "team": "B"
+     },
+     {
+      "id": 14,
+      "status": "ok",
+      "team": "B"
+     }
+    ],
+    "question": {
+     "success": {
+      "status": [
+       "ok"
+      ]
+     },
+     "unit": "id"
+    },
+    "reported": {
+     "rate": 0.9
+    },
+    "missing": 5
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Verdict",
+   "at": "/verdict",
+   "as": "text"
+  },
+  {
+   "label": "Recomputed rate",
+   "at": "/recomputed/rate",
+   "as": "pct"
+  },
+  {
+   "label": "Explained by",
+   "at": "/explained_by",
+   "as": "table"
+  },
+  {
+   "label": "Other definitions that agree",
+   "at": "/also_explains",
+   "as": "table"
+  }
+ ],
+ "limits": [
+  "Without an independent register nothing can be said.",
+  "A rate alone can agree by coincidence."
+ ],
+ "prior": [
+  [
+   "Goodhart's law, a taxonomy",
+   "https://arxiv.org/abs/1803.04585"
+  ]
+ ],
+ "bench": [
+  "bench_s2.py"
+ ]
+}

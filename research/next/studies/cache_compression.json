@@ -1,0 +1,84 @@
+{
+ "lab": 1,
+ "order": 210,
+ "id": "cache_compression",
+ "title": "Cache compression",
+ "question": "How small can a model’s working memory get before its next word changes?",
+ "summary": "Quantises the key-value cache of a real local model and asks Frontier for a setting that holds.",
+ "equation": "loss = [ next token with b bits ≠ next token at full precision ]",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "At 4 bits instead of 16, the next token of Qwen3-0.6B changes in {0} of {1} real files. For a promise of 10%, choosing by observed rate breaks it in {2} of draws, Frontier in {3}.",
+   "values": [
+    {
+     "result": "s2_kv",
+     "at": "/changed/home/3",
+     "as": "pct"
+    },
+    {
+     "result": "s2_kv",
+     "at": "/files/home",
+     "as": "int"
+    },
+    {
+     "result": "s2_kv",
+     "at": "/limits/0.1/observed_rate/promise_broken_new_files",
+     "as": "pct"
+    },
+    {
+     "result": "s2_kv",
+     "at": "/limits/0.1/frontier/promise_broken_new_files",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "One small model, one token ahead, 319 tokens of context. Quantisation itself is a published method; only the choice of setting is tested here.",
+   "values": []
+  }
+ ],
+ "figures": [
+  {
+   "kind": "line",
+   "title": "Next token changed, by number of bits",
+   "evidence": "real",
+   "result": "s2_kv",
+   "at": "",
+   "columns": [
+    {
+     "label": "Files of the study",
+     "at": "/changed/home",
+     "as": "pct"
+    },
+    {
+     "label": "Reserved folders",
+     "at": "/changed/reserved",
+     "as": "pct"
+    }
+   ],
+   "x": {
+    "at": "/settings_bits",
+    "label": "Bits per value"
+   }
+  }
+ ],
+ "limits": [
+  "Errors may accumulate over a long answer: not measured.",
+  "Reserved folders are few: 76 files."
+ ],
+ "prior": [
+  [
+   "KIVI",
+   "https://arxiv.org/abs/2402.02750"
+  ],
+  [
+   "KVQuant",
+   "https://arxiv.org/abs/2401.18079"
+  ]
+ ],
+ "bench": [
+  "bench_kv.py"
+ ]
+}

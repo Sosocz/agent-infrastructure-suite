@@ -1,0 +1,483 @@
+{
+ "lab": 1,
+ "order": 90,
+ "question": "An agent wrote itself a lesson. Does it really help, and until when?",
+ "summary": "Tries each lesson against its absence, promotes it on proof, retires it when it starts to hurt.",
+ "equation": "W = 2ⁿ⁺¹ ∫ from ½ to 1 of p^wins (1 − p)^losses dp,   promote when W ≥ 1/α",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "Useless lessons are adopted in {0} of simulated lives, against {1} for “better after 20 tries”. When a good lesson turns bad, it is retired after {2} tasks at the median.",
+   "values": [
+    {
+     "result": "s2_lifecycle",
+     "at": "/worlds/useless/lifecycle_alert/promoted",
+     "as": "pct"
+    },
+    {
+     "result": "s2_lifecycle",
+     "at": "/worlds/useless/best_of_20/promoted",
+     "as": "pct"
+    },
+    {
+     "result": "s2_lifecycle",
+     "at": "/worlds/helpful_then_harmful/lifecycle_alert/median_tasks_to_retire",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Proof costs {0} runs per task on a useless lesson. If the lesson stays good, always keeping it does better: {1} against {2}. A fixed expiry date that happens to be right also does as well.",
+   "values": [
+    {
+     "result": "s2_lifecycle",
+     "at": "/worlds/useless/lifecycle_alert/runs_per_task",
+     "as": "num"
+    },
+    {
+     "result": "s2_lifecycle",
+     "at": "/worlds/helpful/always/success",
+     "as": "pct"
+    },
+    {
+     "result": "s2_lifecycle",
+     "at": "/worlds/helpful/lifecycle_alert/success",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Success when a good lesson turns bad half-way",
+   "evidence": "synthetic",
+   "result": "s2_lifecycle",
+   "at": "/worlds/helpful_then_harmful",
+   "columns": [
+    {
+     "label": "Success",
+     "at": "/success",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "Useless lessons adopted",
+   "evidence": "synthetic",
+   "result": "s2_lifecycle",
+   "at": "/worlds/useless",
+   "columns": [
+    {
+     "label": "Still in use at the end",
+     "at": "/in_use_at_the_end",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "form": [
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Risk of adopting a useless lesson",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  },
+  {
+   "at": "/patience",
+   "control": "slider",
+   "label": "Disagreements before a false retirement",
+   "min": 20,
+   "max": 500,
+   "step": 1
+  },
+  {
+   "at": "/pairs",
+   "control": "json",
+   "label": "Pairs: [with the lesson, without]"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Helps, then hurts",
+   "payload": {
+    "alpha": 0.05,
+    "patience": 100,
+    "pairs": [
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "name": "No clear effect",
+   "payload": {
+    "alpha": 0.05,
+    "patience": 100,
+    "pairs": [
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      0,
+      0
+     ]
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "State",
+   "at": "/state",
+   "as": "text"
+  },
+  {
+   "label": "Events",
+   "at": "/events",
+   "as": "table"
+  },
+  {
+   "label": "Evidence (1 decides)",
+   "at": "/evidence",
+   "as": "num"
+  }
+ ],
+ "trace": {
+  "at": "/trace",
+  "label": "Evidence after each pair",
+  "threshold": 1
+ },
+ "limits": [
+  "Each trial task is run twice.",
+  "Success must be checked by something other than the agent."
+ ],
+ "prior": [
+  [
+   "ReasoningBank",
+   "https://arxiv.org/abs/2509.25140"
+  ],
+  [
+   "E-detectors",
+   "https://arxiv.org/abs/2203.03532"
+  ]
+ ],
+ "bench": [
+  "bench_s2.py"
+ ]
+}

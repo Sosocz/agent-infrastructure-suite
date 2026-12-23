@@ -1,0 +1,286 @@
+{
+ "lab": 1,
+ "order": 130,
+ "question": "Can fixing errors create more work than it removes?",
+ "summary": "Worst total work when agents trigger each other and conditions change, over a fixed number of rounds.",
+ "equation": "v ← 1 + B(r)ᵀ v,   worst order of regimes r₁ … r_H",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "In a declared workflow, normal conditions give {0} tasks for {1}, an outage {2}, and alternating the two {3}. The bound equals exhaustive search on {4} of 400 random fleets.",
+   "values": [
+    {
+     "result": "s2_cascade",
+     "at": "/workflow/normal_only",
+     "as": "num"
+    },
+    {
+     "result": "s2_cascade",
+     "at": "/workflow/tasks",
+     "as": "int"
+    },
+    {
+     "result": "s2_cascade",
+     "at": "/workflow/outage_only",
+     "as": "num"
+    },
+    {
+     "result": "s2_cascade",
+     "at": "/workflow/worst_mean_work",
+     "as": "num"
+    },
+    {
+     "result": "s2_cascade",
+     "at": "/bound_equals_exhaustive_search",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "The surprise is rare: among {0} random fleets where each regime dies out, the worst mix more than doubles the worst regime in {1}. No real fleet has been measured.",
+   "values": [
+    {
+     "result": "s2_cascade",
+     "at": "/fleets_where_every_regime_dies_out",
+     "as": "int"
+    },
+    {
+     "result": "s2_cascade",
+     "at": "/of_which_worst_mix_more_than_doubles_the_worst_regime",
+     "as": "int"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "record",
+   "title": "The workflow, 10 tasks, 12 rounds",
+   "evidence": "synthetic",
+   "result": "s2_cascade",
+   "at": "/workflow",
+   "columns": [
+    {
+     "label": "Normal only",
+     "at": "/normal_only",
+     "as": "num"
+    },
+    {
+     "label": "Outage only",
+     "at": "/outage_only",
+     "as": "num"
+    },
+    {
+     "label": "Worst order",
+     "at": "/worst_mean_work",
+     "as": "num"
+    },
+    {
+     "label": "Worst order, simulated",
+     "at": "/simulated_mean_worst_order",
+     "as": "num"
+    },
+    {
+     "label": "With the limited share, simulated",
+     "at": "/simulated_mean_with_that_share",
+     "as": "num"
+    }
+   ]
+  }
+ ],
+ "form": [
+  {
+   "at": "/horizon",
+   "control": "slider",
+   "label": "Rounds",
+   "min": 1,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/limit",
+   "control": "slider",
+   "label": "Largest total work per task",
+   "min": 1.5,
+   "max": 20,
+   "step": 0.5
+  },
+  {
+   "at": "/regimes/0/1/0",
+   "control": "slider",
+   "label": "Normal: reviews triggered by a task",
+   "min": 0,
+   "max": 2,
+   "step": 0.1
+  },
+  {
+   "at": "/regimes/1/2/1",
+   "control": "slider",
+   "label": "Outage: repairs triggered by a review",
+   "min": 0,
+   "max": 2,
+   "step": 0.1
+  },
+  {
+   "at": "/regimes/1/2/0",
+   "control": "slider",
+   "label": "Outage: repairs triggered by a task",
+   "min": 0,
+   "max": 2,
+   "step": 0.1
+  },
+  {
+   "at": "/regimes",
+   "control": "json",
+   "label": "Regimes"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Task, review, repair",
+   "payload": {
+    "regimes": [
+     [
+      [
+       0,
+       0,
+       0.1
+      ],
+      [
+       0.9,
+       0,
+       0.6
+      ],
+      [
+       0.1,
+       0.2,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0.3,
+       0.2
+      ],
+      [
+       0.2,
+       0,
+       0.2
+      ],
+      [
+       0.8,
+       1.1,
+       0.3
+      ]
+     ]
+    ],
+    "start": [
+     10,
+     0,
+     0
+    ],
+    "horizon": 12,
+    "limit": 4
+   }
+  },
+  {
+   "name": "Two calm regimes that explode",
+   "payload": {
+    "regimes": [
+     [
+      [
+       0,
+       2,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      [
+       0,
+       0,
+       0
+      ],
+      [
+       2,
+       0,
+       0
+      ],
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "start": [
+     1,
+     1,
+     0
+    ],
+    "horizon": 8,
+    "limit": 4
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Total work at worst",
+   "at": "/total_work",
+   "as": "num"
+  },
+  {
+   "label": "Per starting task",
+   "at": "/amplification",
+   "as": "num"
+  },
+  {
+   "label": "Each regime alone",
+   "at": "/each_regime_alone",
+   "as": "list"
+  },
+  {
+   "label": "Share of triggered tasks to let through",
+   "at": "/let_through",
+   "as": "pct"
+  },
+  {
+   "label": "Worst order",
+   "at": "/worst_order",
+   "as": "list"
+  },
+  {
+   "label": "Exact",
+   "at": "/exact",
+   "as": "yes"
+  }
+ ],
+ "limits": [
+  "A bound on the mean, not on every run.",
+  "The numbers of triggered tasks must be known."
+ ],
+ "prior": [
+  [
+   "Addressing cascading failures, Google SRE",
+   "https://sre.google/sre-book/addressing-cascading-failures/"
+  ],
+  [
+   "Joint spectral radius, Jungers 2009",
+   "https://doi.org/10.1007/978-3-540-95980-9"
+  ]
+ ],
+ "bench": [
+  "bench_s2.py"
+ ]
+}

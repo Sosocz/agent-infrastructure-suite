@@ -1,0 +1,169 @@
+{
+ "lab": 1,
+ "order": 60,
+ "question": "A run of 128 steps failed. Where did it go wrong?",
+ "summary": "Finds the decisive step by random replays, with a stated risk.",
+ "equation": "p(s − 1) > c > p(s)",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On 128 steps with unreliable replays, plain bisection finds the step {0} of the time, the crossing method {1}.",
+   "values": [
+    {
+     "result": "blame",
+     "at": "/well_specified/steps=128,success_without_error=0.7,with_error=0.2/bisection_one_replay/correct",
+     "as": "pct"
+    },
+    {
+     "result": "blame",
+     "at": "/well_specified/steps=128,success_without_error=0.7,with_error=0.2/crossing_95/correct",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "It needs {0} replays on average instead of {1}. No real agent has been replayed yet.",
+   "values": [
+    {
+     "result": "blame",
+     "at": "/well_specified/steps=128,success_without_error=0.7,with_error=0.2/crossing_95/mean_replays",
+     "as": "num"
+    },
+    {
+     "result": "blame",
+     "at": "/well_specified/steps=128,success_without_error=0.7,with_error=0.2/bisection_one_replay/mean_replays",
+     "as": "num"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Correct step, 128 steps, unreliable replays",
+   "evidence": "synthetic",
+   "result": "blame",
+   "at": "/well_specified/steps=128,success_without_error=0.7,with_error=0.2",
+   "columns": [
+    {
+     "label": "Correct",
+     "at": "/correct",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "Replays used",
+   "evidence": "synthetic",
+   "result": "blame",
+   "at": "/well_specified/steps=128,success_without_error=0.7,with_error=0.2",
+   "columns": [
+    {
+     "label": "Replays",
+     "at": "/mean_replays",
+     "as": "num"
+    }
+   ]
+  }
+ ],
+ "form": [
+  {
+   "at": "/steps",
+   "control": "slider",
+   "label": "Steps in the run",
+   "min": 2,
+   "max": 128,
+   "step": 1
+  },
+  {
+   "at": "/high",
+   "control": "slider",
+   "label": "Success when restarted before the error",
+   "min": 0.55,
+   "max": 0.99,
+   "step": 0.01
+  },
+  {
+   "at": "/low",
+   "control": "slider",
+   "label": "Success when restarted after it",
+   "min": 0.01,
+   "max": 0.45,
+   "step": 0.01
+  },
+  {
+   "at": "/delta",
+   "control": "slider",
+   "label": "Risk",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  },
+  {
+   "at": "/replays",
+   "control": "json",
+   "label": "Replays: [steps kept, succeeded]"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Three replays so far",
+   "payload": {
+    "steps": 16,
+    "high": 0.9,
+    "low": 0.1,
+    "delta": 0.05,
+    "replays": [
+     [
+      8,
+      false
+     ],
+     [
+      4,
+      true
+     ],
+     [
+      6,
+      true
+     ]
+    ]
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Decisive step",
+   "at": "/step",
+   "as": "text"
+  },
+  {
+   "label": "Confidence so far",
+   "at": "/confidence",
+   "as": "pct"
+  },
+  {
+   "label": "Next restart to try, steps kept",
+   "at": "/replay_from",
+   "as": "text"
+  }
+ ],
+ "limits": [
+  "Simulation only.",
+  "When an error was repaired and another followed, it names one of them, not always the last."
+ ],
+ "prior": [
+  [
+   "Which agent causes failures, and when",
+   "https://arxiv.org/abs/2505.00212"
+  ],
+  [
+   "Noisy binary search, Horstein 1963",
+   "https://doi.org/10.1109/TIT.1963.1057832"
+  ]
+ ],
+ "bench": [
+  "bench_blame.py"
+ ]
+}
