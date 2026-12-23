@@ -6,7 +6,9 @@ Format of the pages: `lab: 1`. A reader ignores a page whose version it does not
 """
 
 import json
+import os
 import re
+from pathlib import Path
 
 import host
 
@@ -77,12 +79,24 @@ def check(page, results):
     return sorted(used)
 
 
+def registry():
+    """Experiments recorded elsewhere, with their own scale. AIS_LAB_REGISTRY points to such an index, read only."""
+    path = os.environ.get("AIS_LAB_REGISTRY")
+    if not path:
+        return []
+    kept = ("id", "hypothese", "nature", "maturite", "limite")
+    return [
+        {k: str(x[k]) for k in kept}
+        for x in json.loads(Path(path).read_text(encoding="utf-8"))["experiences"]
+    ]
+
+
 def build():
     raw = {p.stem: p.read_text(encoding="utf-8") for p in sorted((HERE / "results").glob("*.json"))}
     results, pages, skipped = {k: json.loads(v) for k, v in raw.items()}, [], []
     for folder in sorted(p for p in host.BRICKS.iterdir() if (p / "lab.json").is_file()):
         try:
-            manifest, code = host.load(folder.name)
+            manifest, code = host.load(folder.name, host.BRICKS)
             page = json.loads((folder / "lab.json").read_text(encoding="utf-8"))
             files = check(page, results)
             pages.append(
@@ -112,6 +126,7 @@ def build():
         "catalogue": 1,
         "pages": pages,
         "skipped": skipped,
+        "registry": registry(),
         "results": {
             k: {"sha256": host.sha(v.encode()), "text": v} for k, v in raw.items() if k in shown
         },
