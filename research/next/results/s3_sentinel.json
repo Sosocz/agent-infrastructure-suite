@@ -1,0 +1,44 @@
+{
+ "every": 500,
+ "limit": 0.1,
+ "real_agents": {
+  "5 to 15 points above the promise": {
+   "alarm_before_the_change": 0.0475,
+   "change_found_before_the_end": 0.9525,
+   "median_tasks_to_find_it": 87
+  },
+  "changes": 2,
+  "drawn_streams": 400,
+  "more than 15 points above": null
+ },
+ "stopped_at": 5000,
+ "synthetic": {
+  "mean_tasks_before_a_false_alarm_at_the_limit": {
+   "cusum_told_the_new_rate": 3640.4,
+   "rolling_mean_of_50": 608.7,
+   "sentinel": 918.3
+  },
+  "mean_tasks_to_find_the_change": {
+   "loss rate 15%": {
+    "cusum_told_the_new_rate": 435.3,
+    "rolling_mean_of_50": 116.1,
+    "sentinel": 144.5
+   },
+   "loss rate 20%": {
+    "cusum_told_the_new_rate": 117.9,
+    "rolling_mean_of_50": 52.7,
+    "sentinel": 61.6
+   },
+   "loss rate 30%": {
+    "cusum_told_the_new_rate": 36.3,
+    "rolling_mean_of_50": 29.5,
+    "sentinel": 25.6
+   },
+   "loss rate 50%": {
+    "cusum_told_the_new_rate": 11.6,
+    "rolling_mean_of_50": 16.2,
+    "sentinel": 9.8
+   }
+  }
+ }
+}

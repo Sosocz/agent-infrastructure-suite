@@ -21,6 +21,11 @@ al. 2009). Only the wait before it is paid for.
 Outcomes are 0 or 1. With graded scores a sign test says nothing about the mean. Units must be independent draws: when
 tasks come in families, declare `units` and one task per family, the first one listed, is used.
 
+`allocation` (optional). "gap" is the rule above. "rounds" is the one of REUSE (Sun et al. 2026) for one candidate per
+round: at round t after p promotions, alpha w(t) w(p + 1) / binomial(t - 1, p), whose sum over all histories is at most
+alpha. "both" runs each test at the mean of the two levels. The union bound over topmost bad nodes is linear in the
+levels, so the mean keeps the guarantee, and never loses more than a factor two against the better of the two.
+
 `horizon` (optional) promises at most that many candidates between two promotions: w = 1 / horizon.
 """
 
@@ -41,8 +46,12 @@ def sign_p(wins, losses):
 
 
 class Gate:
-    def __init__(self, incumbent, alpha=0.05, horizon=None, units=None):
-        if not 0 < alpha < 1 or (horizon is not None and horizon < 1):
+    def __init__(self, incumbent, alpha=0.05, horizon=None, units=None, allocation="gap"):
+        if (
+            not 0 < alpha < 1
+            or (horizon is not None and horizon < 1)
+            or allocation not in ("gap", "rounds", "both")
+        ):
             raise ValueError("invalid_gate")
         self.size = len(incumbent)
         units = range(self.size) if units is None else units
@@ -54,6 +63,7 @@ class Gate:
         self.kept = sorted(first.values())
         self.incumbent, self.horizon = self._bits(incumbent), horizon
         self.share, self.gap, self.promotions = alpha, 0, 0
+        self.alpha, self.round, self.allocation = alpha, 0, allocation
 
     def _bits(self, outcomes):
         if len(outcomes) != self.size:
@@ -64,23 +74,32 @@ class Gate:
 
     def level(self):
         """Level of the next test."""
-        return self.share * weight(self.gap + 1, self.horizon)
+        gap = self.share * weight(self.gap + 1, self.horizon)
+        t, p = self.round + 1, self.promotions
+        rounds = self.alpha * weight(t) * weight(p + 1) / comb(t - 1, p)
+        return {"gap": gap, "rounds": rounds, "both": (gap + rounds) / 2}[self.allocation]
 
     def submit(self, candidate):
         candidate, level = self._bits(candidate), self.level()
+        handed = self.share * weight(self.gap + 1, self.horizon)
         self.gap += 1
+        self.round += 1
         wins = sum(c > i for c, i in zip(candidate, self.incumbent))
         losses = sum(c < i for c, i in zip(candidate, self.incumbent))
         if sign_p(wins, losses) > level:
             return False
         self.incumbent = candidate
-        self.share, self.gap, self.promotions = level, 0, self.promotions + 1
+        self.share, self.gap, self.promotions = handed, 0, self.promotions + 1
         return True
 
 
 def run(payload):
     gate = Gate(
-        payload["incumbent"], payload["alpha"], payload.get("horizon"), payload.get("units")
+        payload["incumbent"],
+        payload["alpha"],
+        payload.get("horizon"),
+        payload.get("units"),
+        payload.get("allocation", "gap"),
     )
     return {
         "promoted": [gate.submit(c) for c in payload["candidates"]],

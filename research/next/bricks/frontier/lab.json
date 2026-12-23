@@ -729,6 +729,10 @@
   [
    "Learn then Test",
    "https://arxiv.org/abs/2110.01052"
+  ],
+  [
+   "Risk-controlled KV-cache eviction, 2026",
+   "https://arxiv.org/abs/2609.27981"
   ]
  ],
  "bench": [

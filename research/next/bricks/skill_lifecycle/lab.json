@@ -46,6 +46,27 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "negative",
+   "text": "With a real local model on tasks whose rule is reversed halfway, the controlled lessons solved {0} of the tasks after the change. Uncontrolled lessons: {1}. Simply showing the last ten episodes: {2}, with half as many tokens. Both success criteria set in advance were missed.",
+   "values": [
+    {
+     "result": "s2_memory",
+     "at": "/arms/bank_under_lifecycle/after_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s2_memory",
+     "at": "/arms/reasoning_bank/after_the_change",
+     "as": "pct"
+    },
+    {
+     "result": "s2_memory",
+     "at": "/arms/last_10_episodes/after_the_change",
+     "as": "pct"
+    }
+   ]
   }
  ],
  "figures": [
@@ -76,6 +97,26 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "bars",
+   "title": "Tasks solved by a real local model, by kind of memory",
+   "evidence": "real",
+   "result": "s2_memory",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Before the change",
+     "at": "/before_the_change",
+     "as": "pct"
+    },
+    {
+     "label": "After the change",
+     "at": "/after_the_change",
+     "as": "pct"
+    }
+   ],
+   "note": "400 invented routing tasks, 4 streams, one model of 35 billion parameters. Lessons are written with the official ReasoningBank instructions."
   }
  ],
  "form": [
@@ -475,9 +516,14 @@
   [
    "E-detectors",
    "https://arxiv.org/abs/2203.03532"
+  ],
+  [
+   "Useful memories become faulty, 2026",
+   "https://arxiv.org/abs/2605.12978"
   ]
  ],
  "bench": [
-  "bench_s2.py"
+  "bench_s2.py",
+  "bench_model.py"
  ]
 }

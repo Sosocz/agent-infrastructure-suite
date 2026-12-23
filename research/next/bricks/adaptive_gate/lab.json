@@ -41,6 +41,33 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "result",
+   "text": "Against REUSE, the closest published rule, with the same promise and the same feedback: {0} deserved promotions per run instead of {1}.",
+   "values": [
+    {
+     "result": "s3_gate",
+     "at": "/synthetic/one_good_in_five, 100 candidates/gap/true_promotions",
+     "as": "num"
+    },
+    {
+     "result": "s3_gate",
+     "at": "/synthetic/one_good_in_five, 100 candidates/rounds/true_promotions",
+     "as": "num"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "The advantage ends in long runs. With one promotion every 20 candidates, REUSE keeps the larger risk level from promotion {0} on. The option “both” averages the two rules.",
+   "values": [
+    {
+     "result": "s3_gate",
+     "at": "/crossover/one promotion every 20/promotions_before_reuse_has_the_larger_level",
+     "as": "int"
+    }
+   ]
   }
  ],
  "figures": [
@@ -72,6 +99,31 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "bars",
+   "title": "Deserved promotions per run, same promise",
+   "evidence": "synthetic",
+   "result": "s3_gate",
+   "at": "/synthetic",
+   "columns": [
+    {
+     "label": "Adaptive Gate",
+     "at": "/gap/true_promotions",
+     "as": "num"
+    },
+    {
+     "label": "REUSE",
+     "at": "/rounds/true_promotions",
+     "as": "num"
+    },
+    {
+     "label": "Both",
+     "at": "/both/true_promotions",
+     "as": "num"
+    }
+   ],
+   "note": "400 tasks, 200 runs per line. REUSE is written from the paper, without its progress certificate."
   }
  ],
  "form": [
@@ -183,9 +235,18 @@
   [
    "The Ladder",
    "https://arxiv.org/abs/1502.04585"
+  ],
+  [
+   "PACE, anytime-valid acceptance tests, 2026",
+   "https://arxiv.org/abs/2606.08106"
+  ],
+  [
+   "REUSE, self-improvement on a reused benchmark, 2026",
+   "https://arxiv.org/abs/2609.33180"
   ]
  ],
  "bench": [
-  "bench_gate.py"
+  "bench_gate.py",
+  "bench_gate3.py"
  ]
 }
