@@ -1,0 +1,38 @@
+{
+ "arms": {
+  "all_fields_table": {
+   "opened": 0.9901,
+   "right": 0.9016,
+   "sent": 25.8712,
+   "silent": 0
+  },
+  "contract": {
+   "opened": 0.2164,
+   "right": 0.8919,
+   "sent": 6.6381,
+   "silent": 0.0681
+  },
+  "most_informative_fields": {
+   "opened": 0.2369,
+   "right": 0.9048,
+   "sent": 6.9053,
+   "silent": 0.0469
+  },
+  "tree": {
+   "opened": 0,
+   "right": 0.9016,
+   "sent": 5.95,
+   "silent": null
+  }
+ },
+ "bound_broken_on_all_new_rows": 0,
+ "bound_broken_on_test": 0.04,
+ "data": "real",
+ "fields": 13,
+ "mean_bound_on_silent_errors": 0.1707,
+ "partitions": 200,
+ "proved_minimal": 1,
+ "rows": 178,
+ "seed": 41001,
+ "source": "scikit-learn bundled load_wine, three levels per field, cut points from the learning rows"
+}

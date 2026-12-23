@@ -1,0 +1,38 @@
+{
+ "arms": {
+  "all_fields_table": {
+   "opened": 0.9973,
+   "right": 0.9165,
+   "sent": 59.9198,
+   "silent": 0
+  },
+  "contract": {
+   "opened": 0.2385,
+   "right": 0.9169,
+   "sent": 12.1548,
+   "silent": 0.0453
+  },
+  "most_informative_fields": {
+   "opened": 0.3261,
+   "right": 0.9258,
+   "sent": 14.7825,
+   "silent": 0.0211
+  },
+  "tree": {
+   "opened": 0,
+   "right": 0.9165,
+   "sent": 11.51,
+   "silent": null
+  }
+ },
+ "bound_broken_on_all_new_rows": 0,
+ "bound_broken_on_test": 0.045,
+ "data": "real",
+ "fields": 30,
+ "mean_bound_on_silent_errors": 0.0879,
+ "partitions": 200,
+ "proved_minimal": 0.97,
+ "rows": 569,
+ "seed": 41001,
+ "source": "scikit-learn bundled load_breast_cancer, three levels per field, cut points from the learning rows"
+}

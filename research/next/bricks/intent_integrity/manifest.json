@@ -1,0 +1,22 @@
+{
+ "id": "intent_integrity",
+ "version": "0.1.0",
+ "title": "Does the figure still answer the question",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "records",
+  "question",
+  "reported"
+ ],
+ "output": [
+  "verdict",
+  "recomputed",
+  "explained_by"
+ ],
+ "guarantee": "deterministic, conditional on an independent register",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

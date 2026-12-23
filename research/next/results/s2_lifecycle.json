@@ -1,0 +1,190 @@
+{
+ "audited_share": 0.2,
+ "change_at": 400,
+ "data": "synthetic",
+ "mean_disagreements_before_false_retirement": {
+  "observed": 240.0,
+  "promised": 200
+ },
+ "repeats": 600,
+ "seed": 41001,
+ "tasks": 800,
+ "worlds": {
+  "harmful": {
+   "always": {
+    "in_use_at_the_end": 1,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.3504
+   },
+   "best_of_20": {
+    "in_use_at_the_end": 0.1267,
+    "median_tasks_to_retire": null,
+    "promoted": 0.1267,
+    "runs_per_task": 1.025,
+    "success": 0.4819
+   },
+   "expires_after_200": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.4632
+   },
+   "lifecycle": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.5,
+    "success": 0.5
+   },
+   "lifecycle_alert": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.5,
+    "success": 0.5
+   },
+   "never": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.5008
+   }
+  },
+  "helpful": {
+   "always": {
+    "in_use_at_the_end": 1,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.7005
+   },
+   "best_of_20": {
+    "in_use_at_the_end": 0.8783,
+    "median_tasks_to_retire": null,
+    "promoted": 0.8783,
+    "runs_per_task": 1.025,
+    "success": 0.6718
+   },
+   "expires_after_200": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.5495
+   },
+   "lifecycle": {
+    "in_use_at_the_end": 0.9767,
+    "median_tasks_to_retire": 274,
+    "promoted": 0.98,
+    "runs_per_task": 1.31,
+    "success": 0.6709
+   },
+   "lifecycle_alert": {
+    "in_use_at_the_end": 0.9783,
+    "median_tasks_to_retire": 220,
+    "promoted": 0.98,
+    "runs_per_task": 1.333,
+    "success": 0.6706
+   },
+   "never": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.4997
+   }
+  },
+  "helpful_then_harmful": {
+   "always": {
+    "in_use_at_the_end": 1,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.5003
+   },
+   "best_of_20": {
+    "in_use_at_the_end": 0.8783,
+    "median_tasks_to_retire": null,
+    "promoted": 0.8783,
+    "runs_per_task": 1.025,
+    "success": 0.4954
+   },
+   "expires_after_200": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.5485
+   },
+   "lifecycle": {
+    "in_use_at_the_end": 0.2133,
+    "median_tasks_to_retire": 203,
+    "promoted": 0.9767,
+    "runs_per_task": 1.451,
+    "success": 0.5098
+   },
+   "lifecycle_alert": {
+    "in_use_at_the_end": 0.0033,
+    "median_tasks_to_retire": 92,
+    "promoted": 0.9767,
+    "runs_per_task": 1.632,
+    "success": 0.5457
+   },
+   "never": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.4987
+   }
+  },
+  "useless": {
+   "always": {
+    "in_use_at_the_end": 1,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.499
+   },
+   "best_of_20": {
+    "in_use_at_the_end": 0.4383,
+    "median_tasks_to_retire": null,
+    "promoted": 0.4383,
+    "runs_per_task": 1.025,
+    "success": 0.4997
+   },
+   "expires_after_200": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.5002
+   },
+   "lifecycle": {
+    "in_use_at_the_end": 0.0133,
+    "median_tasks_to_retire": 111,
+    "promoted": 0.0217,
+    "runs_per_task": 1.497,
+    "success": 0.4995
+   },
+   "lifecycle_alert": {
+    "in_use_at_the_end": 0.005,
+    "median_tasks_to_retire": 164,
+    "promoted": 0.01,
+    "runs_per_task": 1.505,
+    "success": 0.5003
+   },
+   "never": {
+    "in_use_at_the_end": 0,
+    "median_tasks_to_retire": null,
+    "promoted": 0,
+    "runs_per_task": 1.0,
+    "success": 0.501
+   }
+  }
+ }
+}
