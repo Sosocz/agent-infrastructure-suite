@@ -1,0 +1,22 @@
+{
+  "id": "forget",
+  "version": "0.1.0",
+  "title": "What can be forgotten",
+  "status": "experimental",
+  "contract": 1,
+  "input": [
+    "episodes",
+    "ask"
+  ],
+  "output": [
+    "keep",
+    "delete",
+    "answers",
+    "answers_after_deletion"
+  ],
+  "guarantee": "exact, for the declared family of rules and questions",
+  "dependencies": [],
+  "timeout_seconds": 20,
+  "data_access": "none",
+  "can_execute": false
+}

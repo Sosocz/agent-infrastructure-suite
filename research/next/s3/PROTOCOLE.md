@@ -60,3 +60,24 @@ Critère : économie d'au moins 20 % des jetons, perte d'au plus 10 % des questi
 ## F. Adaptive Gate contre REUSE (ajouté le 23 décembre, écrit après la mesure)
 
 Même garantie, même retour d'un bit. Seule la répartition du risque change. Flux simulés à effet connu, 400 tâches, 20 et 100 candidats, trois proportions de bons candidats, puis agents réels tau2. Critère : au plus 5 % de parcours avec une fausse promotion pour toute règle ; la règle qui fait le plus de vraies promotions est annoncée, même si ce n'est pas la nôtre. Comme ce texte vient après les chiffres, cette comparaison est exploratoire : elle demande une confirmation par un autre agent, avec d'autres flux.
+
+## G. Doute déclaré contre votes (écrit avant mesure)
+
+Question : une fois connues cinq réponses répétées, la probabilité que le modèle attribue à sa propre réponse apprend-elle encore quelque chose ? Antériorité : P(True), [Kadavath et al. 2022](https://arxiv.org/abs/2207.05221), compare déjà les deux signaux ; ici on mesure l'apport du second sachant le premier.
+Données : modèle local, 160 questions neuves des cinq familles, cinq réponses de 40 jetons au plus, puis une question « cette réponse est-elle juste ? » lue sur les probabilités du premier jeton.
+Méthode : régression logistique en validation croisée par questions, part des votes seule, puis part des votes et doute déclaré. Mesure : perte logarithmique par question, intervalle bootstrap apparié à 95 %.
+Règle : gain d'au moins 0,01 avec borne basse positive, l'hypothèse « le doute n'ajoute rien » est réfutée. Borne haute sous 0,01, elle est soutenue. Sinon, elle reste ouverte.
+
+## H. Gain fois besoin (écrit avant lecture du journal E1)
+
+Question : sous budget de souvenirs, faut-il garder ceux dont le produit effet mesuré par usage attendu est le plus grand ? Origine : [Mattar et Daw 2018](https://www.nature.com/articles/s41593-018-0232-z), modèle du rejeu hippocampique.
+Données : journal E1, aucune mesure nouvelle. Une moitié sert à estimer les effets par `credit`, l'autre à évaluer chaque choix de souvenirs, par la moyenne des tâches où les souvenirs montrés coïncident avec ce choix. Fréquences d'usage inégales entre services, tirées au hasard, 200 profils.
+Références : gain seul, besoin seul, hasard, meilleur choix connu sur la moitié d'évaluation.
+Critère : gain fois besoin fait au moins 2 points de mieux que gain seul et que besoin seul, en moyenne sur les budgets de 1 à 6 souvenirs. Limite connue d'avance : l'additivité des effets est supposée, les copies la violent.
+
+## I. Oublier sans risque (`forget`)
+
+Question : quand peut-on effacer un épisode ? Réponse formelle classique : deux mémoires sont interchangeables si aucune suite d'épisodes et aucune question déclarée ne les distingue (équivalence de Myhill-Nerode, états causaux de [Shalizi et Crutchfield](https://arxiv.org/abs/cond-mat/9907176)). Sans liste de questions déclarée, rien n'est effaçable : la question « quel était cet épisode ? » suffit à réfuter.
+Prototype : questions déclarées de la forme « que donne la règle pour x ? », règles à seuil sur un nombre. Un épisode est effaçable si aucune règle encore possible n'est exclue par lui seul. Pour le changement de règle, la mémoire garde aussi les épisodes nécessaires à toute règle valable depuis une date t, pour chaque t parmi un nombre borné de reculs déclarés.
+Critères : par énumération, mêmes réponses qu'avec tous les épisodes, pour toute suite future ; part d'épisodes gardés publiée ; contre-exemple publié si la règle réelle sort de la famille déclarée.
+Épreuve réelle, ajoutée à E2b avant son lancement : quatrième mémoire, seulement les épisodes que `forget` garde, sans limite de nombre, même texte. Critère : au moins aussi bien que la fenêtre de 30 avant l'inversion et que la fenêtre de 10 après (marge 3 points), avec moins de jetons que la fenêtre de 30.
