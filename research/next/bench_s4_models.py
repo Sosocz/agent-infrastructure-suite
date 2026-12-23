@@ -1,6 +1,6 @@
 """Scores the answers collected by s4/collect.py against s4/PROTOCOLE.md. No model is called. python bench_s4_models.py
 
-T1, L1, E1/E2, C1, R1, one section per model found in data/. Blocks of consecutive tasks are resampled when the tasks
+T1, L1, E1/E2, M1, C1, R1, one section per model found in data/. Blocks of consecutive tasks are resampled when the tasks
 of a run depend on each other.
 """
 
@@ -135,6 +135,23 @@ def selfwritten(d):
     }
 
 
+# ---------------------------------------------------------------- M1
+def policy(d):
+    """Second half of each run. Blocks of 25 tasks are resampled, the same ones for every policy."""
+    runs, block = {(x["policy"], x["verified"]): x["right"] for x in d}, 25
+    out, rng = {}, random.Random(SEED)
+    for v in sorted({x["verified"] for x in d}):
+        half = {w: r[len(r) // 2 :] for (w, u), r in runs.items() if u == v}
+        blocks = {
+            w: [mean(r[i : i + block]) for i in range(0, len(r), block)] for w, r in half.items()
+        }
+        every = range(len(blocks["marked"]))
+        gap = [a - b for a, b in zip(blocks["marked"], blocks["everything"])]
+        draws = [mean(gap[i] for i in rng.choices(every, k=len(every))) for _ in range(DRAWS)]
+        out[f"{v:.0%} checked"] = {w: round(mean(r), 4) for w, r in half.items()} | {"gain": round(mean(gap), 4), "from": low_high(draws)[0], "to": low_high(draws)[1], "p": share([g <= 0.1 for g in draws])}  # fmt: skip
+    return {"by_share": out, "cut": sum(x["cut"] for x in d), "holds": all(r["gain"] >= 0.1 for r in out.values()), "p": max(r["p"] for r in out.values())}  # fmt: skip
+
+
 # ---------------------------------------------------------------- C1
 def chain(d):
     arms, block = {x["arm"]: x["rows"] for x in d}, 25
@@ -253,6 +270,7 @@ def main():
         m: {"success": round(mean(r["y"] for r in x), 4)} for m, x in logs.items()
     }
     for key, function, names in (("L1", stale, {m: f"s4-stale-{m}" for m in MODELS}), ("R1", review, {m: f"s4-review-{m}" for m in MODELS}),
+                                 ("M1", policy, {m: f"s4-policy-{m}-banking77" for m in MODELS}),
                                  ("E2", selfwritten, {m: f"s4-self-{m}-banking77" for m in MODELS}),
                                  ("C1", chain, {f"{m} {s}": f"s4-chain-{m}-{s}-0" for m in MODELS for s in SETS})):  # fmt: skip
         out[key] = {k: function(d) for k, n in names.items() if (d := read(n))}

@@ -188,6 +188,36 @@ def selfwritten(model, name="banking77", memory=150, steps=600, near_shown=8):
     write(f"s4-self-{model}-{name}", {"probes": probes, "loops": loops})
 
 
+# ---------------------------------------------------------------- M1: what to store when few answers are checked
+def policy(model, name="banking77", start=40, room=150, steps=500):
+    """Three ways to store, the same tasks and the same checks. An entry is (code, is it a copy of an own answer)."""
+    texts, truth, codes, near, rng = world(name, "policy")
+    order = rng.sample(range(len(texts)), len(texts))
+    luck = [rng.random() for _ in range(steps)]
+
+    def loop(job):
+        way, v = job
+        stored, rows, cuts = {j: (truth[j], False) for j in order[:start]}, [], 0
+        for t in range(steps):
+            i = order[(start + t) % len(order)]
+            stored.pop(i, None)
+            close = [j for j in near[i] if j in stored][:8]
+            if way == "marked" and any(not stored[j][1] for j in close):
+                close = [j for j in close if not stored[j][1]]
+            said, _, cut = classify(texts, codes, [(j, stored[j][0]) for j in close][::-1], i)
+            cuts += cut
+            rows.append(int(said == truth[i]))
+            if luck[t] < v or (way != "checked only" and said is not None):
+                stored[i] = (truth[i], False) if luck[t] < v else (said, True)
+            if len(stored) > room:
+                copies = [j for j, (_, copy) in stored.items() if copy] if way == "marked" else []
+                stored.pop(copies[0] if copies else next(iter(stored)))
+        return {"policy": way, "verified": v, "right": rows, "cut": cuts}
+
+    ways = ("everything", "marked", "checked only")
+    write(f"s4-policy-{model}-{name}", each(loop, [(w, v) for w in ways for v in (0.05, 0.15)]))
+
+
 # ---------------------------------------------------------------- C1: the whole chain, sixteen ways
 ARMS = [f"{m}{v}{c}{k}" for m in "-M" for v in "-V" for c in "-C" for k in "-K"] + ["MVCK again"]
 
