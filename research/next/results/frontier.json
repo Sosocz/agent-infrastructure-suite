@@ -1,0 +1,1106 @@
+{
+ "compression_real_text_small_reader": {
+  "accuracy_full": 0.6522842639593909,
+  "classes": [
+   "apps",
+   "backend",
+   "docs",
+   "integrations",
+   "research",
+   "scripts",
+   "sdk",
+   "tests"
+  ],
+  "files": 394,
+  "rules_by_limit": {
+   "0.05": {
+    "bonferroni": {
+     "answers": 0.995,
+     "broken": 0.005,
+     "mean_cost": 0.972
+    },
+    "corrected_rate": {
+     "answers": 1.0,
+     "broken": 0.4075,
+     "mean_cost": 0.861
+    },
+    "frontier": {
+     "answers": 1.0,
+     "broken": 0.0225,
+     "mean_cost": 0.944
+    },
+    "observed_rate": {
+     "answers": 1.0,
+     "broken": 0.545,
+     "mean_cost": 0.839
+    }
+   },
+   "0.1": {
+    "bonferroni": {
+     "answers": 1.0,
+     "broken": 0.0,
+     "mean_cost": 0.864
+    },
+    "corrected_rate": {
+     "answers": 1.0,
+     "broken": 0.0,
+     "mean_cost": 0.667
+    },
+    "frontier": {
+     "answers": 1.0,
+     "broken": 0.0,
+     "mean_cost": 0.801
+    },
+    "observed_rate": {
+     "answers": 1.0,
+     "broken": 0.0025,
+     "mean_cost": 0.649
+    }
+   },
+   "0.2": {
+    "bonferroni": {
+     "answers": 1.0,
+     "broken": 0.0,
+     "mean_cost": 0.557
+    },
+    "corrected_rate": {
+     "answers": 1.0,
+     "broken": 0.025,
+     "mean_cost": 0.357
+    },
+    "frontier": {
+     "answers": 1.0,
+     "broken": 0.0,
+     "mean_cost": 0.491
+    },
+    "observed_rate": {
+     "answers": 1.0,
+     "broken": 0.0375,
+     "mean_cost": 0.349
+    }
+   }
+  },
+  "share_kept": [
+   0.9965,
+   0.9828,
+   0.9176,
+   0.7751,
+   0.5546,
+   0.3311,
+   0.1745,
+   0.0872
+  ],
+  "tokens_kept": [
+   3200,
+   1600,
+   800,
+   400,
+   200,
+   100,
+   50,
+   25
+  ],
+  "true_loss": [
+   0.0025,
+   0.0076,
+   0.0228,
+   0.0533,
+   0.099,
+   0.1675,
+   0.2589,
+   0.3198
+  ]
+ },
+ "retries_real_agents": {
+  "runs": {
+   "claude-3-7-sonnet-20250219_airline_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.12,
+     1.78,
+     1.42,
+     1
+    ],
+    "limit": 0.44,
+    "loss_by_retries_4_3_2_1": [
+     0.4,
+     0.42,
+     0.44,
+     0.46
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.0675,
+      "broken": 0.0,
+      "mean_cost": 2.109
+     },
+     "corrected_rate": {
+      "answers": 0.78,
+      "broken": 0.305,
+      "mean_cost": 1.604
+     },
+     "frontier": {
+      "answers": 0.1775,
+      "broken": 0.0125,
+      "mean_cost": 2.08
+     },
+     "observed_rate": {
+      "answers": 0.845,
+      "broken": 0.3525,
+      "mean_cost": 1.541
+     }
+    }
+   },
+   "claude-3-7-sonnet-20250219_retail_default": {
+    "cost_by_retries_4_3_2_1": [
+     1.93,
+     1.64,
+     1.351,
+     1
+    ],
+    "limit": 0.16,
+    "loss_by_retries_4_3_2_1": [
+     0.114,
+     0.1404,
+     0.1404,
+     0.2018
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.165,
+      "broken": 0.0,
+      "mean_cost": 1.895
+     },
+     "corrected_rate": {
+      "answers": 0.9225,
+      "broken": 0.09,
+      "mean_cost": 1.497
+     },
+     "frontier": {
+      "answers": 0.31,
+      "broken": 0.0,
+      "mean_cost": 1.882
+     },
+     "observed_rate": {
+      "answers": 0.955,
+      "broken": 0.1525,
+      "mean_cost": 1.432
+     }
+    }
+   },
+   "claude-3-7-sonnet-20250219_telecom_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.325,
+     1.965,
+     1.561,
+     1
+    ],
+    "limit": 0.38,
+    "loss_by_retries_4_3_2_1": [
+     0.2982,
+     0.3596,
+     0.4035,
+     0.5614
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.335,
+      "broken": 0.005,
+      "mean_cost": 2.309
+     },
+     "corrected_rate": {
+      "answers": 0.9425,
+      "broken": 0.28,
+      "mean_cost": 1.998
+     },
+     "frontier": {
+      "answers": 0.545,
+      "broken": 0.0175,
+      "mean_cost": 2.281
+     },
+     "observed_rate": {
+      "answers": 0.9625,
+      "broken": 0.3425,
+      "mean_cost": 1.946
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_airline_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.22,
+     1.84,
+     1.46,
+     1
+    ],
+    "limit": 0.38,
+    "loss_by_retries_4_3_2_1": [
+     0.4,
+     0.36,
+     0.42,
+     0.42
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.03,
+      "broken": 0.0,
+      "mean_cost": 2.209
+     },
+     "corrected_rate": {
+      "answers": 0.65,
+      "broken": 0.22,
+      "mean_cost": 1.814
+     },
+     "frontier": {
+      "answers": 0.02,
+      "broken": 0.0025,
+      "mean_cost": 2.211
+     },
+     "observed_rate": {
+      "answers": 0.7,
+      "broken": 0.275,
+      "mean_cost": 1.756
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_retail_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.132,
+     1.807,
+     1.447,
+     1
+    ],
+    "limit": 0.195,
+    "loss_by_retries_4_3_2_1": [
+     0.1404,
+     0.1754,
+     0.2018,
+     0.2632
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.2025,
+      "broken": 0.0,
+      "mean_cost": 2.122
+     },
+     "corrected_rate": {
+      "answers": 0.92,
+      "broken": 0.3975,
+      "mean_cost": 1.759
+     },
+     "frontier": {
+      "answers": 0.34,
+      "broken": 0.0125,
+      "mean_cost": 2.095
+     },
+     "observed_rate": {
+      "answers": 0.9625,
+      "broken": 0.5075,
+      "mean_cost": 1.681
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom-workflow_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.193,
+     1.868,
+     1.491,
+     1
+    ],
+    "limit": 0.336,
+    "loss_by_retries_4_3_2_1": [
+     0.2807,
+     0.3158,
+     0.3772,
+     0.4912
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.13,
+      "broken": 0.0,
+      "mean_cost": 2.182
+     },
+     "corrected_rate": {
+      "answers": 0.88,
+      "broken": 0.16,
+      "mean_cost": 1.941
+     },
+     "frontier": {
+      "answers": 0.32,
+      "broken": 0.0025,
+      "mean_cost": 2.155
+     },
+     "observed_rate": {
+      "answers": 0.9225,
+      "broken": 0.2075,
+      "mean_cost": 1.893
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom-workflow_no-user": {
+    "cost_by_retries_4_3_2_1": [
+     1.781,
+     1.561,
+     1.316,
+     1
+    ],
+    "limit": 0.239,
+    "loss_by_retries_4_3_2_1": [
+     0.1754,
+     0.2193,
+     0.2456,
+     0.307
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.235,
+      "broken": 0.0025,
+      "mean_cost": 1.776
+     },
+     "corrected_rate": {
+      "answers": 0.9425,
+      "broken": 0.39,
+      "mean_cost": 1.531
+     },
+     "frontier": {
+      "answers": 0.485,
+      "broken": 0.0325,
+      "mean_cost": 1.746
+     },
+     "observed_rate": {
+      "answers": 0.97,
+      "broken": 0.4575,
+      "mean_cost": 1.483
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom-workflow_no-user-op": {
+    "cost_by_retries_4_3_2_1": [
+     1.509,
+     1.404,
+     1.263,
+     1
+    ],
+    "limit": 0.125,
+    "loss_by_retries_4_3_2_1": [
+     0.0965,
+     0.1053,
+     0.1404,
+     0.2632
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.0525,
+      "broken": 0.0,
+      "mean_cost": 1.505
+     },
+     "corrected_rate": {
+      "answers": 0.8,
+      "broken": 0.2325,
+      "mean_cost": 1.404
+     },
+     "frontier": {
+      "answers": 0.2,
+      "broken": 0.015,
+      "mean_cost": 1.492
+     },
+     "observed_rate": {
+      "answers": 0.87,
+      "broken": 0.3275,
+      "mean_cost": 1.381
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom-workflow_op": {
+    "cost_by_retries_4_3_2_1": [
+     2.044,
+     1.728,
+     1.395,
+     1
+    ],
+    "limit": 0.336,
+    "loss_by_retries_4_3_2_1": [
+     0.2895,
+     0.3158,
+     0.3333,
+     0.3947
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.1025,
+      "broken": 0.0,
+      "mean_cost": 2.027
+     },
+     "corrected_rate": {
+      "answers": 0.825,
+      "broken": 0.085,
+      "mean_cost": 1.659
+     },
+     "frontier": {
+      "answers": 0.24,
+      "broken": 0.0,
+      "mean_cost": 1.987
+     },
+     "observed_rate": {
+      "answers": 0.885,
+      "broken": 0.13,
+      "mean_cost": 1.602
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.728,
+     2.202,
+     1.632,
+     1
+    ],
+    "limit": 0.546,
+    "loss_by_retries_4_3_2_1": [
+     0.5,
+     0.5263,
+     0.5702,
+     0.6316
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.075,
+      "broken": 0.0025,
+      "mean_cost": 2.719
+     },
+     "corrected_rate": {
+      "answers": 0.7875,
+      "broken": 0.2475,
+      "mean_cost": 2.274
+     },
+     "frontier": {
+      "answers": 0.1925,
+      "broken": 0.005,
+      "mean_cost": 2.682
+     },
+     "observed_rate": {
+      "answers": 0.84,
+      "broken": 0.3025,
+      "mean_cost": 2.196
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom_no-user": {
+    "cost_by_retries_4_3_2_1": [
+     2.053,
+     1.763,
+     1.386,
+     1
+    ],
+    "limit": 0.327,
+    "loss_by_retries_4_3_2_1": [
+     0.307,
+     0.307,
+     0.3947,
+     0.4035
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.02,
+      "broken": 0.0025,
+      "mean_cost": 2.047
+     },
+     "corrected_rate": {
+      "answers": 0.6825,
+      "broken": 0.045,
+      "mean_cost": 1.838
+     },
+     "frontier": {
+      "answers": 0.0675,
+      "broken": 0.0025,
+      "mean_cost": 2.034
+     },
+     "observed_rate": {
+      "answers": 0.7525,
+      "broken": 0.0625,
+      "mean_cost": 1.802
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom_no-user-op": {
+    "cost_by_retries_4_3_2_1": [
+     1.535,
+     1.412,
+     1.237,
+     1
+    ],
+    "limit": 0.178,
+    "loss_by_retries_4_3_2_1": [
+     0.1228,
+     0.1579,
+     0.2105,
+     0.2719
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.2425,
+      "broken": 0.0,
+      "mean_cost": 1.53
+     },
+     "corrected_rate": {
+      "answers": 0.935,
+      "broken": 0.16,
+      "mean_cost": 1.43
+     },
+     "frontier": {
+      "answers": 0.435,
+      "broken": 0.0025,
+      "mean_cost": 1.52
+     },
+     "observed_rate": {
+      "answers": 0.955,
+      "broken": 0.2325,
+      "mean_cost": 1.404
+     }
+    }
+   },
+   "gpt-4.1-2025-04-14_telecom_op": {
+    "cost_by_retries_4_3_2_1": [
+     1.632,
+     1.456,
+     1.254,
+     1
+    ],
+    "limit": 0.195,
+    "loss_by_retries_4_3_2_1": [
+     0.1404,
+     0.1754,
+     0.2018,
+     0.2544
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.1875,
+      "broken": 0.005,
+      "mean_cost": 1.624
+     },
+     "corrected_rate": {
+      "answers": 0.9175,
+      "broken": 0.3575,
+      "mean_cost": 1.431
+     },
+     "frontier": {
+      "answers": 0.39,
+      "broken": 0.02,
+      "mean_cost": 1.612
+     },
+     "observed_rate": {
+      "answers": 0.945,
+      "broken": 0.46,
+      "mean_cost": 1.388
+     }
+    }
+   },
+   "gpt-4.1-mini-2025-04-14_airline_base": {
+    "cost_by_retries_4_3_2_1": [
+     2.3,
+     1.9,
+     1.5,
+     1
+    ],
+    "limit": 0.48,
+    "loss_by_retries_4_3_2_1": [
+     0.42,
+     0.46,
+     0.44,
+     0.5
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.1775,
+      "broken": 0.005,
+      "mean_cost": 2.241
+     },
+     "corrected_rate": {
+      "answers": 0.8925,
+      "broken": 0.3575,
+      "mean_cost": 1.469
+     },
+     "frontier": {
+      "answers": 0.335,
+      "broken": 0.0125,
+      "mean_cost": 2.22
+     },
+     "observed_rate": {
+      "answers": 0.8925,
+      "broken": 0.3575,
+      "mean_cost": 1.469
+     }
+    }
+   },
+   "gpt-4.1-mini-2025-04-14_retail_base": {
+    "cost_by_retries_4_3_2_1": [
+     2.175,
+     1.842,
+     1.474,
+     1
+    ],
+    "limit": 0.266,
+    "loss_by_retries_4_3_2_1": [
+     0.2018,
+     0.2456,
+     0.2368,
+     0.3158
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.1925,
+      "broken": 0.0025,
+      "mean_cost": 2.135
+     },
+     "corrected_rate": {
+      "answers": 0.94,
+      "broken": 0.085,
+      "mean_cost": 1.626
+     },
+     "frontier": {
+      "answers": 0.4225,
+      "broken": 0.0075,
+      "mean_cost": 2.117
+     },
+     "observed_rate": {
+      "answers": 0.97,
+      "broken": 0.125,
+      "mean_cost": 1.555
+     }
+    }
+   },
+   "gpt-4.1-mini-2025-04-14_telecom_base": {
+    "cost_by_retries_4_3_2_1": [
+     2.36,
+     2.009,
+     1.57,
+     1
+    ],
+    "limit": 0.371,
+    "loss_by_retries_4_3_2_1": [
+     0.3158,
+     0.3509,
+     0.4386,
+     0.5702
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.115,
+      "broken": 0.0,
+      "mean_cost": 2.352
+     },
+     "corrected_rate": {
+      "answers": 0.895,
+      "broken": 0.05,
+      "mean_cost": 2.123
+     },
+     "frontier": {
+      "answers": 0.295,
+      "broken": 0.0,
+      "mean_cost": 2.325
+     },
+     "observed_rate": {
+      "answers": 0.93,
+      "broken": 0.07,
+      "mean_cost": 2.084
+     }
+    }
+   },
+   "o4-mini-2025-04-16_airline_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.52,
+     2.08,
+     1.58,
+     1
+    ],
+    "limit": 0.36,
+    "loss_by_retries_4_3_2_1": [
+     0.36,
+     0.34,
+     0.34,
+     0.44
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.055,
+      "broken": 0.0,
+      "mean_cost": 2.482
+     },
+     "corrected_rate": {
+      "answers": 0.7925,
+      "broken": 0.0325,
+      "mean_cost": 1.822
+     },
+     "frontier": {
+      "answers": 0.0525,
+      "broken": 0.0,
+      "mean_cost": 2.483
+     },
+     "observed_rate": {
+      "answers": 0.85,
+      "broken": 0.0525,
+      "mean_cost": 1.75
+     }
+    }
+   },
+   "o4-mini-2025-04-16_retail_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.386,
+     1.991,
+     1.544,
+     1
+    ],
+    "limit": 0.195,
+    "loss_by_retries_4_3_2_1": [
+     0.1579,
+     0.1754,
+     0.2368,
+     0.307
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.0975,
+      "broken": 0.0,
+      "mean_cost": 2.367
+     },
+     "corrected_rate": {
+      "answers": 0.85,
+      "broken": 0.0925,
+      "mean_cost": 2.086
+     },
+     "frontier": {
+      "answers": 0.1775,
+      "broken": 0.0025,
+      "mean_cost": 2.368
+     },
+     "observed_rate": {
+      "answers": 0.885,
+      "broken": 0.15,
+      "mean_cost": 2.024
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom-workflow_default": {
+    "cost_by_retries_4_3_2_1": [
+     1.904,
+     1.658,
+     1.404,
+     1
+    ],
+    "limit": 0.266,
+    "loss_by_retries_4_3_2_1": [
+     0.2193,
+     0.2456,
+     0.2544,
+     0.4035
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.115,
+      "broken": 0.0,
+      "mean_cost": 1.891
+     },
+     "corrected_rate": {
+      "answers": 0.8525,
+      "broken": 0.0025,
+      "mean_cost": 1.597
+     },
+     "frontier": {
+      "answers": 0.31,
+      "broken": 0.0,
+      "mean_cost": 1.849
+     },
+     "observed_rate": {
+      "answers": 0.885,
+      "broken": 0.0025,
+      "mean_cost": 1.556
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom-workflow_no-user": {
+    "cost_by_retries_4_3_2_1": [
+     1.632,
+     1.482,
+     1.298,
+     1
+    ],
+    "limit": 0.169,
+    "loss_by_retries_4_3_2_1": [
+     0.1316,
+     0.1491,
+     0.1754,
+     0.2982
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.08,
+      "broken": 0.0,
+      "mean_cost": 1.627
+     },
+     "corrected_rate": {
+      "answers": 0.855,
+      "broken": 0.3525,
+      "mean_cost": 1.465
+     },
+     "frontier": {
+      "answers": 0.2375,
+      "broken": 0.02,
+      "mean_cost": 1.614
+     },
+     "observed_rate": {
+      "answers": 0.9075,
+      "broken": 0.4625,
+      "mean_cost": 1.432
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom-workflow_no-user-op": {
+    "cost_by_retries_4_3_2_1": [
+     1.175,
+     1.167,
+     1.123,
+     1
+    ],
+    "limit": 0.038,
+    "loss_by_retries_4_3_2_1": [
+     0.0175,
+     0.0175,
+     0.0526,
+     0.1316
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.1275,
+      "broken": 0.005,
+      "mean_cost": 1.174
+     },
+     "corrected_rate": {
+      "answers": 0.84,
+      "broken": 0.115,
+      "mean_cost": 1.163
+     },
+     "frontier": {
+      "answers": 0.1275,
+      "broken": 0.005,
+      "mean_cost": 1.174
+     },
+     "observed_rate": {
+      "answers": 0.9425,
+      "broken": 0.24,
+      "mean_cost": 1.157
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom-workflow_op": {
+    "cost_by_retries_4_3_2_1": [
+     1.053,
+     1.044,
+     1.035,
+     1
+    ],
+    "limit": 0.064,
+    "loss_by_retries_4_3_2_1": [
+     0.0351,
+     0.0439,
+     0.0439,
+     0.0702
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.115,
+      "broken": 0.0025,
+      "mean_cost": 1.052
+     },
+     "corrected_rate": {
+      "answers": 0.9,
+      "broken": 0.3325,
+      "mean_cost": 1.027
+     },
+     "frontier": {
+      "answers": 0.2775,
+      "broken": 0.015,
+      "mean_cost": 1.05
+     },
+     "observed_rate": {
+      "answers": 0.96,
+      "broken": 0.4625,
+      "mean_cost": 1.021
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom_default": {
+    "cost_by_retries_4_3_2_1": [
+     2.43,
+     2.009,
+     1.561,
+     1
+    ],
+    "limit": 0.459,
+    "loss_by_retries_4_3_2_1": [
+     0.4123,
+     0.4386,
+     0.4561,
+     0.5702
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.055,
+      "broken": 0.0,
+      "mean_cost": 2.421
+     },
+     "corrected_rate": {
+      "answers": 0.8175,
+      "broken": 0.0025,
+      "mean_cost": 1.99
+     },
+     "frontier": {
+      "answers": 0.2425,
+      "broken": 0.0,
+      "mean_cost": 2.369
+     },
+     "observed_rate": {
+      "answers": 0.8525,
+      "broken": 0.005,
+      "mean_cost": 1.931
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom_no-user": {
+    "cost_by_retries_4_3_2_1": [
+     2.026,
+     1.702,
+     1.36,
+     1
+    ],
+    "limit": 0.345,
+    "loss_by_retries_4_3_2_1": [
+     0.2982,
+     0.3246,
+     0.3246,
+     0.3333
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.08,
+      "broken": 0.0,
+      "mean_cost": 2.009
+     },
+     "corrected_rate": {
+      "answers": 0.8375,
+      "broken": 0.0,
+      "mean_cost": 1.4
+     },
+     "frontier": {
+      "answers": 0.2375,
+      "broken": 0.0,
+      "mean_cost": 1.947
+     },
+     "observed_rate": {
+      "answers": 0.8675,
+      "broken": 0.0,
+      "mean_cost": 1.318
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom_no-user-op": {
+    "cost_by_retries_4_3_2_1": [
+     1.009,
+     1.009,
+     1.009,
+     1
+    ],
+    "limit": 0.02,
+    "loss_by_retries_4_3_2_1": [
+     0,
+     0,
+     0,
+     0.0088
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.0,
+      "broken": 0.0,
+      "mean_cost": 1.009
+     },
+     "corrected_rate": {
+      "answers": 1.0,
+      "broken": 0.0,
+      "mean_cost": 1.002
+     },
+     "frontier": {
+      "answers": 0.0,
+      "broken": 0.0,
+      "mean_cost": 1.009
+     },
+     "observed_rate": {
+      "answers": 1.0,
+      "broken": 0.0,
+      "mean_cost": 1.001
+     }
+    }
+   },
+   "o4-mini-2025-04-16_telecom_op": {
+    "cost_by_retries_4_3_2_1": [
+     1.009,
+     1.009,
+     1.009,
+     1
+    ],
+    "limit": 0.055,
+    "loss_by_retries_4_3_2_1": [
+     0.0351,
+     0.0351,
+     0.0351,
+     0.0351
+    ],
+    "rules": {
+     "bonferroni": {
+      "answers": 0.095,
+      "broken": 0.0,
+      "mean_cost": 1.008
+     },
+     "corrected_rate": {
+      "answers": 0.75,
+      "broken": 0.0,
+      "mean_cost": 1.002
+     },
+     "frontier": {
+      "answers": 0.22,
+      "broken": 0.0,
+      "mean_cost": 1.007
+     },
+     "observed_rate": {
+      "answers": 0.9025,
+      "broken": 0.0,
+      "mean_cost": 1.001
+     }
+    }
+   }
+  },
+  "summary": {
+   "bonferroni": {
+    "mean_answers": 0.1212,
+    "mean_broken": 0.0013,
+    "mean_cost": 1.916,
+    "worst_broken": 0.005
+   },
+   "corrected_rate": {
+    "mean_answers": 0.8541,
+    "mean_broken": 0.1689,
+    "mean_cost": 1.614,
+    "worst_broken": 0.3975
+   },
+   "frontier": {
+    "mean_answers": 0.2561,
+    "mean_broken": 0.0072,
+    "mean_cost": 1.897,
+    "worst_broken": 0.0325
+   },
+   "observed_rate": {
+    "mean_answers": 0.9004,
+    "mean_broken": 0.2207,
+    "mean_cost": 1.569,
+    "worst_broken": 0.5075
+   }
+  }
+ }
+}

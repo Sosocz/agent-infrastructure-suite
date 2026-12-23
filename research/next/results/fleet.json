@@ -1,0 +1,44 @@
+{
+ "data": "real",
+ "domains": {
+  "airline": {
+   "all_fail_if_independent": 0.085,
+   "all_fail_observed": 0.24,
+   "effective_models": 1.66,
+   "mean_correlation_between_models": 0.406,
+   "mean_correlation_same_model": 0.5565,
+   "models": [
+    "claude-3-7-sonnet-20250219",
+    "gpt-4.1-2025-04-14",
+    "o4-mini-2025-04-16"
+   ],
+   "tasks": 50
+  },
+  "retail": {
+   "all_fail_if_independent": 0.0163,
+   "all_fail_observed": 0.0439,
+   "effective_models": 2.05,
+   "mean_correlation_between_models": 0.2301,
+   "mean_correlation_same_model": 0.4341,
+   "models": [
+    "claude-3-7-sonnet-20250219",
+    "gpt-4.1-2025-04-14",
+    "o4-mini-2025-04-16"
+   ],
+   "tasks": 114
+  },
+  "telecom": {
+   "all_fail_if_independent": 0.2022,
+   "all_fail_observed": 0.3947,
+   "effective_models": 1.58,
+   "mean_correlation_between_models": 0.4476,
+   "mean_correlation_same_model": 0.5633,
+   "models": [
+    "claude-3-7-sonnet-20250219",
+    "gpt-4.1-2025-04-14",
+    "o4-mini-2025-04-16"
+   ],
+   "tasks": 114
+  }
+ }
+}

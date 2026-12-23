@@ -256,6 +256,45 @@ def test_labels_release_needs_the_owner_and_the_exact_body():
         e.verify([root, other], public, {"salary": "a"})
 
 
+def test_frontier_error_is_exact_over_every_joint_outcome():
+    """Two configurations, both bad, dependent losses: exact probability of returning a bad one."""
+    e = engine("frontier")
+    for joint in ({(0, 0): 0.6, (1, 1): 0.4}, {(0, 0): 0.2, (1, 0): 0.4, (0, 1): 0.4}):
+        for limit, delta in ((0.39, 0.2), (0.35, 0.1)):
+            wrong = 0.0
+            for units in product(joint, repeat=6):
+                chance = 1.0
+                for u in units:
+                    chance *= joint[u]
+                losses = [[u[i] for u in units] for i in (0, 1)]
+                wrong += chance * (e.frontier(losses, limit, delta)["chosen"] is not None)
+            assert wrong <= delta
+
+
+def test_horizon_matches_the_known_cases_and_contains_every_compatible_law():
+    e = engine("horizon")
+    r = e.horizon([3, 7], 4, 0)  # one trial: Jensen below, all-or-nothing tasks above
+    assert abs(r["lower"] - 0.7**4) < 1e-3 and abs(r["upper"] - 0.7) < 1e-3
+    assert e.horizon([1, 1, 2, 6], 3, 0)["lower"] <= 0.6 <= e.horizon([1, 1, 2, 6], 3, 0)["upper"]
+    from math import comb
+
+    rng = random.Random(4)
+    for _ in range(150):
+        m, k = rng.randint(1, 5), rng.randint(2, 60)
+        rates = [rng.random() ** 0.3 for _ in range(rng.randint(1, 4))]  # off the grid on purpose
+        weights = [rng.random() for _ in rates]
+        weights = [w / sum(weights) for w in weights]
+        moments = [
+            sum(w * comb(m, j) * p**j * (1 - p) ** (m - j) for p, w in zip(rates, weights))
+            for j in range(m + 1)
+        ]
+        truth = sum(w * p**k for p, w in zip(rates, weights))
+        low = e._lowest([x - 1e-9 for x in moments], [x + 1e-9 for x in moments], k, 1)
+        high = -e._lowest([x - 1e-9 for x in moments], [x + 1e-9 for x in moments], k, -1)
+        assert low - 1e-9 <= truth <= high + 1e-9
+        assert low > -0.05 and high < 1.05
+
+
 REQUESTS = {
     "calibrate": {"strata": [{"size": 50, "labelled": 10, "successes": 9}], "alpha": 0.05},
     "adaptive_gate": {
@@ -264,6 +303,8 @@ REQUESTS = {
         "alpha": 0.05,
     },
     "effects": {"strategy": "expiring"},
+    "frontier": {"losses": [[0] * 40, [1] * 40], "limit": 0.2, "delta": 0.05},
+    "horizon": {"counts": [1, 2, 3, 30], "k": 10, "alpha": 0.05},
     "blame": {"steps": 8, "high": 0.9, "low": 0.1, "delta": 0.05, "replays": [[4, True]]},
     "labels": {
         "envelopes": [],

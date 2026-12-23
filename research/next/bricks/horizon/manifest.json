@@ -1,0 +1,21 @@
+{
+ "id": "horizon",
+ "version": "0.1.0",
+ "title": "Reliability over many repetitions from few trials",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "counts",
+  "k",
+  "alpha"
+ ],
+ "output": [
+  "lower",
+  "upper"
+ ],
+ "guarantee": "statistical, finite sample, sharp over all laws",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

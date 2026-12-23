@@ -1,0 +1,21 @@
+{
+ "id": "frontier",
+ "version": "0.1.0",
+ "title": "Cheapest configuration with a certified loss",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "losses",
+  "limit",
+  "delta"
+ ],
+ "output": [
+  "chosen",
+  "tested"
+ ],
+ "guarantee": "statistical, finite sample, exact",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}
