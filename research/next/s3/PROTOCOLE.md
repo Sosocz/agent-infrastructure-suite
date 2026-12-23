@@ -94,3 +94,8 @@ Méthode : un reçu contient l'affirmation, la e-valeur, l'empreinte de chaque t
 Données : essais réels tau2, télécoms, une tâche tirée avec remise pour chaque observation, score recentré à la frontière pour mesurer les fausses preuves. Jusqu'à six équipes de 40 tâches, un tiers de tâches communes avec l'équipe précédente, arrêt dès que la preuve suffit.
 Références : test z refait sur les données réunies à chaque arrivée ; une équipe suffit si son propre test passe à 5 % ; produit qui ignore les tâches communes.
 Critères : au plus 5 % de fausses preuves pour `evidence` ; part de vraies améliorations de 10 points démontrées publiée face aux références, perte comprise.
+
+## K. Seconde réflexion (écrit avant mesure)
+
+Question posée par Dot dans S1 : reconsidérer une réponse aide-t-il, ou dégrade-t-il les bonnes ? Mêmes 160 questions que G. La première réponse est représentée au modèle, avec une consigne neutre de vérification. Comptes : justes devenues fausses, fausses devenues justes. À côté, la majorité de cinq réponses indépendantes, qui coûte plus d'appels.
+Règle : aide si le gain net dépasse 3 points avec intervalle apparié à 95 % positif ; nuit si l'inverse ; sinon indécis.

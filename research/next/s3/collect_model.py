@@ -253,13 +253,18 @@ def doubt(count=32, votes=5):
             for s in range(votes)
         ]
         kept = max(said, key=said.count)
+        again = number(ask([  # section K: the first answer, reconsidered
+            {"role": "user", "content": text + " Answer with the number only."},
+            {"role": "assistant", "content": said[0]},
+            {"role": "user", "content": "Check your answer again. Keep it if it is right, correct it if it is wrong. Answer with the number only."},
+        ], 40, 1.0, SEED + 99)[0])  # fmt: skip
         head = post("/apply-template", {
             "messages": [{"role": "user", "content": f"{text}\nProposed answer: {kept}.\nIs the proposed answer correct? Reply yes or no."}],
             "chat_template_kwargs": {"enable_thinking": False},
         })["prompt"]  # fmt: skip
         got = post("/completion", {"prompt": head, "n_predict": 1, "temperature": 0, "n_probs": 20})
         first = got["completion_probabilities"][0]["top_logprobs"]
-        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept,
+        return {"id": name, "family": family, "truth": str(truth), "said": said, "kept": kept, "again": again,
                 "first": [[t["token"], t["logprob"]] for t in first]}  # fmt: skip
 
     with ThreadPoolExecutor(4) as pool:

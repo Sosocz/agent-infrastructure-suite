@@ -276,7 +276,18 @@ def doubt():
     gain = [a - b for a, b in zip(loss["votes"], loss["votes_and_declared"])]
     draws = sorted(mean(rng.choices(gain, k=len(gain))) for _ in range(4000))
     low, high = draws[100], draws[3899]
+    first = [int(r["said"][0] == r["truth"]) for r in rows]
+    second = [int(r["again"] == r["truth"]) for r in rows]
+    net = [b - a for a, b in zip(first, second)]
+    moves = sorted(mean(rng.choices(net, k=len(net))) for _ in range(4000))
     save("s3_doubt", {
+        "second_thought": {
+            "right_before": round(mean(first), 4), "right_after": round(mean(second), 4),
+            "good_answers_spoiled": sum(a > b for a, b in zip(first, second)), "bad_answers_corrected": sum(a < b for a, b in zip(first, second)),
+            "answers_changed": round(mean(r["again"] != r["said"][0] for r in rows), 4),
+            "net": round(mean(net), 4), "from": round(moves[100], 4), "to": round(moves[3899], 4),
+            "majority_of_5": round(mean(r["kept"] == r["truth"] for r in rows), 4),
+        },
         "data": "real", "model": MODEL + ", reasoning off", "questions": len(rows), "answers_per_question": len(rows[0]["said"]),
         "right": round(mean(d[2] for d in data), 4), "log_loss": {k: round(mean(v), 4) for k, v in loss.items()},
         "gain_of_the_declared_doubt": {"gain": round(mean(gain), 4), "from": round(low, 4), "to": round(high, 4)},
