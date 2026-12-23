@@ -1,0 +1,103 @@
+{
+ "lab": 1,
+ "order": 215,
+ "id": "frontier_calls",
+ "access": "agent",
+ "title": "What frontier agents pay for",
+ "question": "Where do the tokens of frontier agents go?",
+ "summary": "38,052 calls to Claude, GPT, Gemini, Kimi and DeepSeek, recorded and published by others. We counted what is read twice and what follows a failed call.",
+ "equation": "read again = Σ min(in_t, in_{t−1} + out_{t−1}) / Σ in_t",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "{0} of the tokens read had already been read at the call before. An agent on Claude Opus 4.5 reads {1} tokens for each one it writes.",
+   "values": [
+    {
+     "result": "s4_frontier_calls",
+     "at": "/models/all/read_again/value",
+     "as": "pct"
+    },
+    {
+     "result": "s4_frontier_calls",
+     "at": "/models/claude-opus-4-5/tokens_read_per_token_written/value",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "A failed call is rarely followed by another: {0} after a failure, {1} after a success. Trying again once is worth it.",
+   "values": [
+    {
+     "result": "s4_frontier_calls",
+     "at": "/models/all/failed_after_failure/value",
+     "as": "pct"
+    },
+    {
+     "result": "s4_frontier_calls",
+     "at": "/models/all/failed_after_success/value",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "No answer was reported as cut by a token limit, in {0} calls. This defect is ours, not theirs.",
+   "values": [
+    {
+     "result": "s4_frontier_calls",
+     "at": "/models/all/calls",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "interval",
+   "title": "Failed calls, by model",
+   "evidence": "real",
+   "result": "s4_frontier_calls",
+   "at": "/models",
+   "columns": [
+    {
+     "label": "At least",
+     "at": "/failed/from",
+     "as": "pct"
+    },
+    {
+     "label": "At most",
+     "at": "/failed/to",
+     "as": "pct"
+    },
+    {
+     "label": "Seen",
+     "at": "/failed/value",
+     "as": "pct"
+    }
+   ],
+   "note": "95% intervals, whole runs drawn again 1,000 times. A run may hold calls to another model than the first one."
+  }
+ ],
+ "limits": [
+  "The part read again is an upper limit: the traces give sizes, and we did not compare the texts.",
+  "A provider cache makes these tokens cheaper. The traces do not say how much was cached.",
+  "Failures depend on the provider and the day, not only on the model."
+ ],
+ "prior": [
+  [
+   "Exgentic agent traces, CDLA-Permissive-2.0",
+   "https://huggingface.co/datasets/Exgentic/agent-llm-traces"
+  ]
+ ],
+ "bench": [
+  "s4/fetch_exgentic.py",
+  "bench_frontier_calls.py"
+ ]
+}

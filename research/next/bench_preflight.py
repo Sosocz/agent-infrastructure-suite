@@ -94,6 +94,14 @@ def main():
             "data": "real",
             "sample": SIZE,
             "draws": DRAWS,
+            "lost": {
+                "Answers cut by the limit": {
+                    k: chain[k] for k in ("tokens_spent_for_nothing", "tokens_of_the_sample")
+                },
+                "Sums the model got wrong": {
+                    k: locate[k] for k in ("tokens_spent_for_nothing", "tokens_of_the_sample")
+                },
+            },
             "chain_cut_answers": chain,
             "search_without_the_skill": locate,
             "sound_collection": {"sample_verdicts": verdicts(sound)},

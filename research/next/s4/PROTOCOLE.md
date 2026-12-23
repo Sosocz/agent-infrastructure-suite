@@ -92,3 +92,17 @@ E1 est réfutée avec l'agent « vote des plus proches » : écart jusqu'à 48 p
 - Toute collecte passe désormais par `harness.py` : échantillon de qualification, arrêt dès qu'un bras est perdu à coup sûr, reprise exacte.
 - **L3, exploratoire, critères écrits avant mesure.** Mesurer à part la lecture, l'addition et les deux ensemble (tailles 1 à 12, 40 questions par case). Puis chercher les souvenirs périmés avec le calcul confié au code. Succès si au moins 95 % de séries justes et au moins 25 % de questions en moins qu'une par une, sur Granite et sur Gemma. 30 séries par modèle.
 - R1 : Qwen n'est mesuré que si Granite et Gemma se contredisent. C1 : CLINC150 sur Granite seulement, Banking77 sur Granite et Gemma ; C1 ne peut donc pas être confirmée sur trois modèles, seulement réfutée.
+
+**24 décembre, 00 h 45. La préqualification arrête la chaîne sur Granite (Banking77) : consigne sans issue.**
+L'échantillon de 40 tâches (246 748 jetons, 101 s) contient 10 % de réponses coupées à 200 jetons. Lecture des réponses coupées : aucun code montré ne convient, la consigne exige pourtant un code, le modèle argumente. Défaut de la question. Correction avant toute lecture de justesse : « or with the word none if no code fits », dans tous les bras et à la seconde lecture. « none » compte comme une réponse fausse, lisible. M1 et E2 gardent l'ancienne consigne : 9 réponses coupées sur 3 000, sous la limite de 2 %.
+
+**24 décembre, 00 h 46. Quels souvenirs vérifier ? Hypothèses U1 et U2, écrites avant d'ouvrir MASSIVE.**
+Exploration sur Banking77 et CLINC150 (`bench_upkeep.py`, `bench_revision.py`) : la politique adaptative construite ici (échantillonnage de Thompson par type de souvenir, réparation des descendants) perd partout contre une règle simple, ne garder que les réponses vérifiées. Le prototype est conservé dans `s4/upkeep_prototype.py`, il ne devient pas une brique.
+Confirmation sur un troisième jeu jamais lu ici : MASSIVE, anglais (Amazon, données CC-BY-4.0, copie mteb), 16 tirages, famille de Holm séparée de deux hypothèses, test apparié unilatéral sur les tirages.
+- **U1** : 10 % de réponses vérifiées, histoire calme. Ne garder que les réponses vérifiées gagne au moins 10 points sur tout garder.
+- **U2** : 10 % de réponses vérifiées, moyenne des trois histoires. Vérifier d'abord les votes faibles gagne au moins 1 point sur vérifier au hasard.
+Agent sans modèle de langage : une confirmation ici ne vaut que pour ce type d'agent.
+
+**24 décembre, 00 h 51. L3 sur Granite, et correction de l'explication de L1.**
+Lecture juste dans 97,5 à 100 % des cas, addition de nombres donnés juste dans 90 à 100 %, les deux ensemble 100 %, 100 %, 72,5 %, 30 % et 90 % (1, 2, 4, 8, 12 prix). Le modèle sait donc additionner : il annonce le total sans écrire les étapes. À 8 prix, 11 justes sur 11 avec étapes, 1 sur 29 sans. La consigne « briefly » de L1 y poussait. **L'explication donnée le 23 (« ne sait pas additionner ») est fausse.** L1 reste réfutée telle qu'elle était écrite : la question faisait partie de l'expérience.
+Avec le calcul confié au code : 30 séries justes sur 30, 16,5 questions en moyenne au lieu de 24. Critères de L3 atteints sur Granite. Gemma suit.

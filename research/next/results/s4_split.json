@@ -1,0 +1,56 @@
+{
+ "data": "model",
+ "models": {
+  "granite": {
+   "by_size": {
+    "1 prices": {
+     "added": 0.9,
+     "both": 1.0,
+     "read": 0.975
+    },
+    "12 prices": {
+     "added": 0.975,
+     "both": 0.9,
+     "read": 0.975
+    },
+    "2 prices": {
+     "added": 1.0,
+     "both": 1.0,
+     "read": 1.0
+    },
+    "4 prices": {
+     "added": 1.0,
+     "both": 0.725,
+     "read": 1.0
+    },
+    "8 prices": {
+     "added": 0.975,
+     "both": 0.3,
+     "read": 1.0
+    }
+   },
+   "search": {
+    "criterion_met": true,
+    "episodes": 30,
+    "fewer_questions": 0.3125,
+    "one_by_one": 24,
+    "one_by_one_right_sets": 1,
+    "questions": 16.5,
+    "right_sets": 1.0,
+    "right_sets_at_least": 0.905,
+    "tokens_saved": 0.1349
+   },
+   "steps written": {
+    "asked": 49,
+    "right": 47,
+    "success": 0.9592
+   },
+   "total announced": {
+    "asked": 31,
+    "right": 1,
+    "success": 0.0323
+   }
+  }
+ },
+ "source": "invented price lists read by local models"
+}

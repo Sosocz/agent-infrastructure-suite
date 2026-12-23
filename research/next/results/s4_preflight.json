@@ -14,6 +14,16 @@
  },
  "data": "real",
  "draws": 400,
+ "lost": {
+  "Answers cut by the limit": {
+   "tokens_of_the_sample": 207803,
+   "tokens_spent_for_nothing": 1739723
+  },
+  "Sums the model got wrong": {
+   "tokens_of_the_sample": 9395,
+   "tokens_spent_for_nothing": 977090
+  }
+ },
  "sample": 40,
  "search_without_the_skill": {
   "sample_verdicts": {

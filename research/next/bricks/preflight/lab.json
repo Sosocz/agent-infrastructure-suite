@@ -1,0 +1,1600 @@
+{
+ "lab": 1,
+ "order": 95,
+ "access": "text",
+ "question": "Is this experiment worth its cost?",
+ "summary": "Reads a small sample before a long collection. Says go, more or stop, and names what is wrong: cut answers, unreadable format, missing skill, uneven conditions, budget, noise.",
+ "equation": "skill shown when p_low ≥ needed,   stop when P(X ≥ k | n, limit) ≤ 5%",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "We replayed our own lost collection: {0} tokens for nothing, because answers were cut. A sample of 40 tasks stops it and saves {1} of them.",
+   "values": [
+    {
+     "result": "s4_preflight",
+     "at": "/chain_cut_answers/tokens_spent_for_nothing",
+     "as": "int"
+    },
+    {
+     "result": "s4_preflight",
+     "at": "/chain_cut_answers/tokens_saved_by_the_sample",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Another one relied on a sum the model gets wrong when it skips the steps. The sample stops it in {0} of 400 draws, for {1} tokens.",
+   "values": [
+    {
+     "result": "s4_preflight",
+     "at": "/search_without_the_skill/sample_verdicts/stop",
+     "as": "pct"
+    },
+    {
+     "result": "s4_preflight",
+     "at": "/search_without_the_skill/tokens_of_the_sample",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "A sound collection passes in {0} of the draws.",
+   "values": [
+    {
+     "result": "s4_preflight",
+     "at": "/sound_collection/sample_verdicts/go",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "These failures were known when the engine was written. Its first live use then stopped a new collection in 101 seconds: the question gave the model no way to say that no answer fits.",
+   "values": [],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Two lost collections: what they cost, what a sample of 40 costs",
+   "evidence": "real",
+   "result": "s4_preflight",
+   "at": "/lost",
+   "columns": [
+    {
+     "label": "Tokens spent for nothing",
+     "at": "/tokens_spent_for_nothing",
+     "as": "int"
+    },
+    {
+     "label": "Tokens of the sample",
+     "at": "/tokens_of_the_sample",
+     "as": "int"
+    }
+   ],
+   "note": "Two real collections of this laboratory, both unusable in the end."
+  }
+ ],
+ "form": [
+  {
+   "at": "/arms",
+   "control": "json",
+   "label": "Sample of answers, by arm"
+  },
+  {
+   "at": "/planned",
+   "control": "slider",
+   "label": "Tasks planned",
+   "min": 20,
+   "max": 1000,
+   "step": 10
+  }
+ ],
+ "examples": [
+  {
+   "name": "Answers cut by the limit",
+   "payload": {
+    "arms": {
+     "memory": [
+      {
+       "task": 0,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 1,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 2,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 3,
+       "cut": true,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 4,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 5,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 6,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 7,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 8,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 9,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 10,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 11,
+       "cut": true,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 12,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 13,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 14,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 15,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 16,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 17,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 18,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 19,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 20,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 21,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 22,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 23,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 24,
+       "cut": true,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 25,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 26,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 27,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 28,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 29,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 30,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 31,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 32,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 33,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 34,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 35,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 36,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 37,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 38,
+       "cut": true,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 39,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      }
+     ],
+     "no memory": [
+      {
+       "task": 0,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 1,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 2,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 3,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 4,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 5,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 6,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 7,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 8,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 9,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 10,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 11,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 12,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 13,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 14,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 15,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 16,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 17,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 18,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 19,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 20,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 21,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 22,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 23,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 24,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 25,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 26,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 27,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 28,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 29,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 30,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 31,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 32,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 33,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 34,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 35,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 36,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 37,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 38,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 39,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      }
+     ]
+    },
+    "planned": 300
+   }
+  },
+  {
+   "name": "A skill taken for granted",
+   "payload": {
+    "arms": {
+     "grouped search": [
+      {
+       "task": 0,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 1,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 2,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 3,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 4,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 5,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 6,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 7,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 8,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 9,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 10,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 11,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 12,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 13,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 14,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 15,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 16,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 17,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 18,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 19,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 20,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 21,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 22,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 23,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 24,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 25,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 26,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 27,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 28,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 29,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 30,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 31,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 32,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 33,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 34,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 35,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 36,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 37,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 38,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 39,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      }
+     ]
+    },
+    "planned": 300,
+    "skills": {
+     "add eight prices": {
+      "right": 11,
+      "asked": 30,
+      "needed": 0.9
+     }
+    }
+   }
+  },
+  {
+   "name": "Ready to start",
+   "payload": {
+    "arms": {
+     "memory": [
+      {
+       "task": 0,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 1,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 2,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 3,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 4,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 5,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 6,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 7,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 8,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 9,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 10,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 11,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 12,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 13,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 14,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 15,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 16,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 17,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 18,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 19,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 20,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 21,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 22,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 23,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 24,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 25,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 26,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 27,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 28,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 29,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 30,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 31,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 32,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 33,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 34,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 35,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 36,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 37,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 38,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 39,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      }
+     ],
+     "no memory": [
+      {
+       "task": 0,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 1,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 2,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 3,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 4,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 5,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 6,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 7,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 8,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 9,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 10,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 11,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 12,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 13,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 14,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 15,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 16,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 17,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 18,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 19,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 20,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 21,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 22,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 23,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": true
+      },
+      {
+       "task": 24,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 25,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 26,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 27,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 28,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 29,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 30,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 31,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 32,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 33,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 34,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 35,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 36,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 37,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 38,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      },
+      {
+       "task": 39,
+       "cut": false,
+       "unreadable": false,
+       "tokens": 300,
+       "right": false
+      }
+     ]
+    },
+    "planned": 300,
+    "skills": {
+     "use right memories": {
+      "right": 38,
+      "asked": 40,
+      "needed": 0.8
+     }
+    },
+    "repeat": {
+     "asked": 20,
+     "same": 20
+    }
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Verdict",
+   "at": "/verdict",
+   "as": "text"
+  },
+  {
+   "label": "Invalid answers allowed per arm",
+   "at": "/invalid_answers_allowed_per_arm",
+   "as": "int"
+  },
+  {
+   "label": "Tokens expected",
+   "at": "/expected_tokens",
+   "as": "int"
+  }
+ ],
+ "limits": [
+  "A sample of 20 tasks was too small to stop the lost collection.",
+  "It checks what it is told to check: a skill nobody listed is not tested.",
+  "Each check is read alone, so a long list raises some false alarms."
+ ],
+ "prior": [
+  [
+   "Exact binomial bounds, Clopper and Pearson 1934",
+   "https://doi.org/10.1093/biomet/26.4.404"
+  ],
+  [
+   "Best practices for rigorous agentic benchmarks, 2025",
+   "https://arxiv.org/abs/2507.02825"
+  ],
+  [
+   "Inspect AI, UK AI Security Institute, MIT",
+   "https://github.com/UKGovernmentBEIS/inspect_ai"
+  ],
+  [
+   "Language Model Evaluation Harness, MIT",
+   "https://github.com/EleutherAI/lm-evaluation-harness"
+  ]
+ ],
+ "bench": [
+  "bench_preflight.py"
+ ]
+}

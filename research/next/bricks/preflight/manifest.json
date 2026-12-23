@@ -4,7 +4,7 @@
   "title": "Is this experiment worth its cost",
   "status": "experimental",
   "contract": 1,
-  "input": ["arms", "skills", "planned", "settings", "varied"],
+  "input": ["arms", "planned"],
   "output": ["verdict", "checks", "blocking", "invalid_answers_allowed_per_arm"],
   "guarantee": "statistical, each skill shown wrongly with probability at most 5%",
   "dependencies": [],

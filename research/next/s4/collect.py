@@ -143,22 +143,24 @@ def world(name, seed, classes=12):
 
 
 def classify(texts, codes, shown, i, look_again=False, again=0):
-    """shown: [(text number, class)], the most useful last. Returns the class said (or None) and the tokens paid."""
+    """shown: [(text number, class)], the most useful last. Returns the class said (None if no code fits), the tokens paid,
+    and 0 for a usable answer, 1 for one cut by the limit, 2 for one that says neither a code nor none."""
     lines = "\n".join(f"- {texts[j]} => {codes[c]}" for j, c in shown)
-    text = f"Customer messages already handled, each with its routing code:\n{lines or '(none yet)'}\n\nNew message: {texts[i]}\nWhich code fits the new message? Reply with one code only."
+    text = f"Customer messages already handled, each with its routing code:\n{lines or '(none yet)'}\n\nNew message: {texts[i]}\nWhich code fits the new message? Reply with one code only, or with the word none if no code fits."
     g = ask(text, 200, again=again)
     paid, cut = g["in"] + g["out"], g["cut"]
     if look_again:
         before = [{"role": "user", "content": text}, {"role": "assistant", "content": g["text"]}]
         g = ask(
-            "Check your answer again. Keep it if it is right, correct it if it is wrong. Reply with one code only.",
+            "Check your answer again. Keep it if it is right, correct it if it is wrong. Reply with one code only, or with the word none if no code fits.",
             200,
             before=before,
             again=again,
         )
         paid, cut = paid + g["in"] + g["out"], cut or g["cut"]
     found = [c for c in re.findall(r"[A-Z]\d\d", g["text"]) if c in codes]
-    return (codes.index(found[-1]) if found else None), paid, cut
+    unread = not found and "none" not in g["text"].lower()
+    return (codes.index(found[-1]) if found else None), paid, 1 if cut else 2 if unread else 0
 
 
 # ---------------------------------------------------------------- E2: a memory that stores its own answers
@@ -191,7 +193,7 @@ def selfwritten(model, name="banking77", memory=150, steps=600, near_shown=8):
             i = order[(memory + t) % len(order)]
             stored.pop(i, None)
             said, _, cut = classify(texts, codes, recall(stored, i), i)
-            cuts += cut
+            cuts += bool(cut)
             rows.append(int(said == truth[i]))
             stored[i] = truth[i] if rng.random() < v or said is None else said
             while len(stored) > memory:
@@ -220,7 +222,7 @@ def policy(model, name="banking77", start=40, room=150, steps=500):
             if way == "marked" and any(not stored[j][1] for j in close):
                 close = [j for j in close if not stored[j][1]]
             said, _, cut = classify(texts, codes, [(j, stored[j][0]) for j in close][::-1], i)
-            cuts += cut
+            cuts += bool(cut)
             rows.append(int(said == truth[i]))
             if luck[t] < v or (way != "checked only" and said is not None):
                 stored[i] = (truth[i], False) if luck[t] < v else (said, True)
@@ -275,9 +277,9 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
                 said, paid, cut = classify(
                     texts, codes, shown, t, use["V"], again=int("again" in arm)
                 )
-                H.note(arm, cut or (said is None and bool(shown)))
+                H.note(arm, cut)
             good = right_code(t)
-            row = [int(said == good), paid, int(allowed), int(cut), 0, int(said is None)]
+            row = [int(said == good), paid, int(allowed), int(cut == 1), 0, int(cut == 2)]
             if revealed[t]:
                 if sure:
                     past.append(int(top == good))
@@ -300,7 +302,7 @@ def chain(model, name="banking77", seed="0", steps=300, change=150):
     known = each(skill, range(steps, steps + SAMPLE))
     sample = each(lambda arm: run(arm, SAMPLE), ARMS)
     H.qualify({
-        "arms": {x["arm"]: [{"task": t, "cut": r[3], "unreadable": r[5] and t > 8, "tokens": r[1], "right": r[0]} for t, r in enumerate(x["rows"])] for x in sample},
+        "arms": {x["arm"]: [{"task": t, "cut": r[3], "unreadable": r[5], "tokens": r[1], "right": r[0]} for t, r in enumerate(x["rows"])] for x in sample},
         "planned": steps, "max_invalid": 0.02, "skills": {"use right memories": {"right": sum(known), "asked": SAMPLE, "needed": 0.7}},
         "repeat": H.noise([f"Reply with the word {w} only." for w in codes], limit=20),
         "settings": {x["arm"]: {"limit": 200, "temperature": 0.0, "tasks": seed} for x in sample},

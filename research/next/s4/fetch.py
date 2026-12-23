@@ -60,3 +60,20 @@ for name, url, label, licence in (
         if len(t) >= 90
     }
     write(name, {"source": HUB + url.split("/resolve")[0], "license": licence, "texts": kept})
+
+# MASSIVE, English: Amazon, CC-BY-4.0 (the copy read here, by MTEB, is packaged under Apache-2.0)
+url = "mteb/amazon_massive_intent/resolve/main/train/en.json.gz"
+by = {}
+for text, y in db.execute(
+    "select text, label from read_json_auto($1) order by all", [HUB + url]
+).fetchall():
+    by.setdefault(y, []).append(text.strip())
+kept = {y: random.Random(f"4042026massive{y}").sample(t, 90) for y, t in by.items() if len(t) >= 90}
+write(
+    "massive",
+    {
+        "source": "https://huggingface.co/datasets/AmazonScience/massive",
+        "license": "CC-BY-4.0",
+        "texts": kept,
+    },
+)
