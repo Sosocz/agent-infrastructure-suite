@@ -77,6 +77,8 @@ Données : journal E1, aucune mesure nouvelle. Une moitié sert à estimer les e
 Références : gain seul, besoin seul, hasard, meilleur choix connu sur la moitié d'évaluation.
 Critère : gain fois besoin fait au moins 2 points de mieux que gain seul et que besoin seul, en moyenne sur les budgets de 1 à 6 souvenirs. Limite connue d'avance : l'additivité des effets est supposée, les copies la violent.
 
+**Confirmation (écrite après la première lecture, avant collecte).** Première lecture : gain fois besoin 78,3 %, gain seul 71,8 %, besoin seul 40,3 %. Comparer des ensembles entiers, règle ajoutée après coup, donne 85,1 %. On collecte 600 réponses neuves (`confirm-local.json`). Apprentissage sur l'ancien journal, jugement sur le nouveau. Critère : ensembles comparés au moins 2 points au-dessus de gain fois besoin, et gain fois besoin au moins 2 points au-dessus de gain seul.
+
 ## I. Oublier sans risque (`forget`)
 
 Question : quand peut-on effacer un épisode ? Réponse formelle classique : deux mémoires sont interchangeables si aucune suite d'épisodes et aucune question déclarée ne les distingue (équivalence de Myhill-Nerode, états causaux de [Shalizi et Crutchfield](https://arxiv.org/abs/cond-mat/9907176)). Sans liste de questions déclarée, rien n'est effaçable : la question « quel était cet épisode ? » suffit à réfuter.

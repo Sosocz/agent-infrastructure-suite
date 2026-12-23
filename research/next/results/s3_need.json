@@ -7,7 +7,7 @@
   "gain_times_need": 0.7834,
   "need_only": 0.4031,
   "random": 0.3963,
-  "sets_compared_exploratory": 0.8509
+  "sets_compared": 0.8509
  },
  "note": "best_in_hindsight looks at the judged half: it is optimistic",
  "profiles_of_use": 200,
@@ -18,7 +18,7 @@
    "gain_times_need": 0.5399,
    "need_only": 0.3314,
    "random": 0.2665,
-   "sets_compared_exploratory": 0.5682
+   "sets_compared": 0.5682
   },
   "2 notes": {
    "best_in_hindsight": 0.7797,
@@ -26,7 +26,7 @@
    "gain_times_need": 0.6849,
    "need_only": 0.3757,
    "random": 0.3422,
-   "sets_compared_exploratory": 0.7673
+   "sets_compared": 0.7673
   },
   "3 notes": {
    "best_in_hindsight": 0.8846,
@@ -34,7 +34,7 @@
    "gain_times_need": 0.7889,
    "need_only": 0.3685,
    "random": 0.3952,
-   "sets_compared_exploratory": 0.8738
+   "sets_compared": 0.8738
   },
   "4 notes": {
    "best_in_hindsight": 0.9412,
@@ -42,7 +42,7 @@
    "gain_times_need": 0.8589,
    "need_only": 0.4321,
    "random": 0.4234,
-   "sets_compared_exploratory": 0.9402
+   "sets_compared": 0.9402
   },
   "5 notes": {
    "best_in_hindsight": 0.9781,
@@ -50,7 +50,7 @@
    "gain_times_need": 0.899,
    "need_only": 0.4559,
    "random": 0.4658,
-   "sets_compared_exploratory": 0.978
+   "sets_compared": 0.978
   },
   "6 notes": {
    "best_in_hindsight": 0.9781,
@@ -58,7 +58,7 @@
    "gain_times_need": 0.929,
    "need_only": 0.4551,
    "random": 0.4848,
-   "sets_compared_exploratory": 0.978
+   "sets_compared": 0.978
   }
  },
  "tasks": 1200

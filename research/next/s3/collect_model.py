@@ -94,18 +94,23 @@ def route(service, urgent, shown, rng):
     return int(found == [yes if urgent else no]), use["prompt_tokens"] + use["completion_tokens"]
 
 
-def credit(calls=1200):
+def credit(calls=1200, name="credit"):
     """Ordinary use: each note of the service is shown with probability one half."""
 
     def one(t):
-        rng = random.Random(f"{SEED}credit{t}")
+        rng = random.Random(f"{SEED}{name}{t}")
         service = rng.choice(list(RULES))
         shown = {i: rng.random() < 0.5 for i in NOTES[service]}
         y, tokens = route(service, rng.random() < 0.5, {i for i, a in shown.items() if a}, rng)
         return {"y": y, "shown": shown, "q": 0.5, "tokens": tokens}
 
     with ThreadPoolExecutor(4) as pool:
-        write("credit-local", list(pool.map(one, range(calls))))
+        write(f"{name}-local", list(pool.map(one, range(calls))))
+
+
+def confirm():
+    """New draws, for the confirmation of section H."""
+    credit(600, "confirm")
 
 
 def effects(pairs=24):
