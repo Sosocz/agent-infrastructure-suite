@@ -101,16 +101,17 @@
  },
  {
   "id": "slowing_before_failure",
-  "state": "untested",
+  "state": "being_tested",
   "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",
-  "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. It is unknown whether agents do.",
-  "test": "Long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
+  "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. For an agent that stores its own answers, the signals saw nothing: refuted there.",
+  "test": "Still to do, long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
   "sources": [
    [
     "Early-warning signals for critical transitions, 2009",
     "https://www.nature.com/articles/nature08227"
    ]
-  ]
+  ],
+  "page": "equilibrium"
  },
  {
   "id": "doubt_beyond_votes",
@@ -133,5 +134,47 @@
    ]
   ],
   "page": "self_doubt"
+ },
+ {
+  "id": "another_family_after_failure",
+  "state": "supported",
+  "page": "portfolio",
+  "claim": "After a failure, an agent built on another model family solves more of what is left than the same agent trying again.",
+  "why": "Models of one family fail together. Nobody had put a number on it for repeated attempts by full agents, to our knowledge.",
+  "test": "Criterion fixed before measuring: 5 points more at equal mean success. It would be refuted on a second benchmark by a smaller gap.",
+  "sources": [
+   [
+    "Correlated errors in language models, 2025",
+    "https://arxiv.org/abs/2506.07962"
+   ]
+  ]
+ },
+ {
+  "id": "clever_order_beats_retrying",
+  "state": "refuted",
+  "page": "portfolio",
+  "claim": "An order of agents learned from past failures solves at least 3 points more tasks in three attempts than retrying the best one.",
+  "why": "Theory promises a near-optimal order when success rates are known.",
+  "test": "Orders learned on half of the public runs, judged on the other half. The gain was smaller and uncertain.",
+  "sources": [
+   [
+    "Online greedy schedules, Streeter and Golovin 2008",
+    "https://papers.nips.cc/paper/2008/hash/5751ec3e9a4feab575962e78e006250d-Abstract.html"
+   ]
+  ]
+ },
+ {
+  "id": "self_written_memory_law",
+  "state": "refuted",
+  "page": "equilibrium",
+  "claim": "The final success of an agent that stores its own answers follows from its success with randomly spoiled memories.",
+  "why": "A one-dimensional law would let anyone compute how many answers to check.",
+  "test": "Prediction within 5 points for every share checked. It missed widely: errors made by the agent resemble each other.",
+  "sources": [
+   [
+    "Voter model with a zealot, Mobilia 2003",
+    "https://arxiv.org/abs/cond-mat/0304670"
+   ]
+  ]
  }
 ]

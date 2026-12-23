@@ -59,6 +59,24 @@
    ],
    "status": "confirmed",
    "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Fluctuations give no early warning. Variance rises in {0} of the declines, as often as by chance. A plain rolling mean sees {1} of them, late.",
+   "values": [
+    {
+     "result": "s4_slowing",
+     "at": "/sets/banking77/signals/variance/found",
+     "as": "pct"
+    },
+    {
+     "result": "s4_slowing",
+     "at": "/sets/banking77/signals/rolling mean/found",
+     "as": "pct"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
   }
  ],
  "figures": [
@@ -247,6 +265,10 @@
    "https://arxiv.org/abs/cond-mat/0304670"
   ],
   [
+   "Early-warning signals for critical transitions, Scheffer and others 2009",
+   "https://doi.org/10.1038/nature08227"
+  ],
+  [
    "Majority vote model, de Oliveira 1992",
    "https://doi.org/10.1007/BF01060069"
   ],
@@ -258,6 +280,7 @@
  "bench": [
   "s4/fetch.py",
   "bench_equilibrium.py",
-  "bench_memory_policy.py"
+  "bench_memory_policy.py",
+  "bench_slowing.py"
  ]
 }
