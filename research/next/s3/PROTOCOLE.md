@@ -28,6 +28,8 @@ Critères : verdict faux dans au plus 5 % des tirages, y compris sur des lots co
 
 Antériorités trouvées ensuite : [PACE](https://arxiv.org/abs/2606.08106) (e-processus apparié pour accepter une modification d'agent) et [REUSE](https://arxiv.org/abs/2609.33180) (réutilisation d'un banc par un agent qui s'améliore). Ils raisonnent sur la population des tâches ; ici le lot est fini et sans remise. La différence est étroite et se dit ainsi.
 
+**B2, mémoire des évaluations (ajouté avant mesure).** Les résultats d'anciens agents sur les mêmes tâches prédisent-ils assez la difficulté pour payer moins d'essais ? Un troisième pari porte sur l'écart entre le nouveau score et la moyenne des anciens, connue pour tout le lot. Toute prédiction fixée avant les essais garde la garantie, même fausse. C'est une variable de contrôle classique ; CELEUS utilise un prédicteur appris. Critère : au moins 3 points d'essais économisés de plus que `referee` sans historique, et au plus 1 point perdu quand l'historique est tiré au hasard.
+
 ## C. Plafond des votes (`horizon`, option `votes`)
 
 Question : interroger plus de fois le même modèle peut-il encore aider, ou faut-il un meilleur modèle ?

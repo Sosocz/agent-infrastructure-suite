@@ -74,6 +74,22 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "negative",
+   "text": "Using the results of earlier agents to guess the difficulty of each task saves {0} of the runs instead of {1}. That is less than the three points fixed in advance as worth it.",
+   "values": [
+    {
+     "result": "s3_referee_history",
+     "at": "/with_history/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s3_referee_history",
+     "at": "/without_history/runs_saved",
+     "as": "pct"
+    }
+   ]
   }
  ],
  "figures": [
