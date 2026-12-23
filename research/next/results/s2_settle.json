@@ -1,0 +1,67 @@
+{
+ "beats_the_old_version": {
+  "100%_old_failures_first": {
+   "runs_saved": 0.2203,
+   "runs_saved_ignoring_budget": 0.2203,
+   "same_verdict": 1,
+   "settled": 1
+  },
+  "100%_random_order": {
+   "runs_saved": 0.201,
+   "runs_saved_ignoring_budget": 0.201,
+   "same_verdict": 1,
+   "settled": 1
+  },
+  "25%_old_failures_first": {
+   "runs_saved": 0.9382,
+   "runs_saved_ignoring_budget": 0.0366,
+   "same_verdict": 1,
+   "settled": 0.0631
+  },
+  "25%_random_order": {
+   "runs_saved": 0.9376,
+   "runs_saved_ignoring_budget": 0.0262,
+   "same_verdict": 1,
+   "settled": 0.0438
+  },
+  "50%_old_failures_first": {
+   "runs_saved": 0.579,
+   "runs_saved_ignoring_budget": 0.0567,
+   "same_verdict": 1,
+   "settled": 0.0826
+  },
+  "50%_random_order": {
+   "runs_saved": 0.6298,
+   "runs_saved_ignoring_budget": 0.0468,
+   "same_verdict": 1,
+   "settled": 0.08
+  }
+ },
+ "data": "real",
+ "engine_agrees": 96,
+ "fixed_bar": {
+  "100%_random_order": {
+   "runs_saved": 0.2888,
+   "runs_saved_ignoring_budget": 0.2888,
+   "same_verdict": 1,
+   "settled": 1
+  },
+  "25%_random_order": {
+   "runs_saved": 0.8898,
+   "runs_saved_ignoring_budget": 0.0,
+   "same_verdict": 1,
+   "settled": 0
+  },
+  "50%_random_order": {
+   "runs_saved": 0.5054,
+   "runs_saved_ignoring_budget": 0.0281,
+   "same_verdict": 1,
+   "settled": 0.1565
+  }
+ },
+ "orders": 200,
+ "questions": {
+  "beats_the_old_version": 50,
+  "fixed_bar": 78
+ }
+}

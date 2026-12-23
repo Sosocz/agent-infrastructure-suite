@@ -84,8 +84,11 @@ def run(name, payload, root=BRICKS):
         raise Refused("timeout") from None
     if done.returncode or len(done.stdout) > MAX_BYTES:
         raise Refused("brick_failed")
-    result = json.loads(done.stdout)
-    if not set(manifest["output"]) | {"assumptions"} <= set(result):
+    try:
+        result = json.loads(done.stdout)
+    except ValueError:
+        raise Refused("brick_failed") from None
+    if not isinstance(result, dict) or not set(manifest["output"]) | {"assumptions"} <= set(result):
         raise Refused("incomplete_output")
     receipt = {
         "brick": name,

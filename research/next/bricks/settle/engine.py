@@ -8,6 +8,8 @@ The stopping idea is Theorem 3 of Bhargavi and Kurni, arXiv 2612.31172, and curt
 Nothing here is statistical: no assumption on the order of the items or on how they were chosen.
 """
 
+import json
+import sys
 from fractions import Fraction
 
 MAX_ITEMS, MAX_BUDGET = 5000, 20000
@@ -72,8 +74,16 @@ def settle(items, threshold, budget):
         if can_reach or can_fail
         else "out of reach with this budget",
         "most_useful": [] if verdict != "open" or not (can_reach or can_fail) else chosen[:50],
+        "assumptions": [
+            "each_value_stays_within_its_bounds",
+            "the_list_of_items_is_the_whole_question",
+        ],
     }
 
 
 def run(payload):
     return settle(payload["items"], payload["threshold"], payload["budget"])
+
+
+if __name__ == "__main__":
+    json.dump(run(json.load(sys.stdin)), sys.stdout, sort_keys=True)

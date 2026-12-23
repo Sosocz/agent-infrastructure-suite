@@ -59,3 +59,16 @@ def test_decimals_are_exact():
 def test_bad_items(bad):
     with pytest.raises(ValueError):
         e.settle([bad], 1, 1)
+
+
+@pytest.mark.parametrize("code", ["x = 1", "print('not json')", "print('[1]')"])
+def test_host_refuses_a_brick_without_an_answer(tmp_path, code):
+    import host
+
+    brick = tmp_path / "settle"
+    brick.mkdir()
+    (brick / "engine.py").write_text(code, encoding="utf-8")
+    manifest = (host.BRICKS / "settle" / "manifest.json").read_text(encoding="utf-8")
+    (brick / "manifest.json").write_text(manifest, encoding="utf-8")
+    with pytest.raises(host.Refused):
+        host.run("settle", {"items": [], "threshold": 0, "budget": 0}, tmp_path)

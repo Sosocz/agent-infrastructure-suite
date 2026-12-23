@@ -1,0 +1,276 @@
+{
+ "lab": 1,
+ "order": 135,
+ "title": "Stop when no affordable answer can change the verdict",
+ "question": "Is it still worth paying for more test runs?",
+ "summary": "Stops an evaluation as soon as its verdict is certain, or out of reach with the budget that is left.",
+ "equation": "stop if Σ low ≥ τ, or Σ high < τ, or no affordable set S gives Σ low + Σ_S (high − low) ≥ τ or Σ high − Σ_S (high − low) < τ",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On recorded agent runs, {0} of the runs were not needed to tell whether an agent passes a bar, and {1} to tell whether a new version beats the old one. The verdict was the same in {2} of cases.",
+   "values": [
+    {
+     "result": "s2_settle",
+     "at": "/fixed_bar/100%_random_order/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s2_settle",
+     "at": "/beats_the_old_version/100%_random_order/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s2_settle",
+     "at": "/fixed_bar/100%_random_order/same_verdict",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Certainty is expensive. With a quarter of the runs, only {0} of version comparisons can be settled. Running the old version's failures first adds little: {1} saved instead of {2}.",
+   "values": [
+    {
+     "result": "s2_settle",
+     "at": "/beats_the_old_version/25%_random_order/settled",
+     "as": "pct"
+    },
+    {
+     "result": "s2_settle",
+     "at": "/beats_the_old_version/100%_old_failures_first/runs_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s2_settle",
+     "at": "/beats_the_old_version/100%_random_order/runs_saved",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Runs saved, new version against the old one",
+   "evidence": "real",
+   "result": "s2_settle",
+   "at": "/beats_the_old_version",
+   "columns": [
+    {
+     "label": "Budget taken into account",
+     "at": "/runs_saved",
+     "as": "pct"
+    },
+    {
+     "label": "Budget ignored",
+     "at": "/runs_saved_ignoring_budget",
+     "as": "pct"
+    }
+   ],
+   "note": "Share of the allowed runs. Large savings at small budgets mean that the question was hopeless from the start."
+  },
+  {
+   "kind": "bars",
+   "title": "Comparisons settled with certainty",
+   "evidence": "real",
+   "result": "s2_settle",
+   "at": "/beats_the_old_version",
+   "columns": [
+    {
+     "label": "Settled",
+     "at": "/settled",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "form": [
+  {
+   "at": "/threshold",
+   "control": "slider",
+   "label": "Successes needed",
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/budget",
+   "control": "slider",
+   "label": "Runs you can still pay",
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/items",
+   "control": "json",
+   "label": "Items: lowest and highest value, cost"
+  }
+ ],
+ "examples": [
+  {
+   "name": "13 of 20 tests run, 9 passed",
+   "payload": {
+    "items": [
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 1,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 0
+     },
+     {
+      "low": 0,
+      "high": 0
+     },
+     {
+      "low": 0,
+      "high": 0
+     },
+     {
+      "low": 0,
+      "high": 0
+     },
+     {
+      "low": 0,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 1
+     },
+     {
+      "low": 0,
+      "high": 1
+     }
+    ],
+    "threshold": 14,
+    "budget": 3
+   }
+  },
+  {
+   "name": "Tests with different costs",
+   "payload": {
+    "items": [
+     {
+      "low": 2,
+      "high": 2
+     },
+     {
+      "low": 0,
+      "high": 3,
+      "cost": 5
+     },
+     {
+      "low": 0,
+      "high": 2,
+      "cost": 2
+     },
+     {
+      "low": 0,
+      "high": 1,
+      "cost": 1
+     }
+    ],
+    "threshold": 5,
+    "budget": 3
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Stop",
+   "at": "/stop",
+   "as": "yes"
+  },
+  {
+   "label": "Reason",
+   "at": "/reason",
+   "as": "text"
+  },
+  {
+   "label": "Verdict",
+   "at": "/verdict",
+   "as": "text"
+  },
+  {
+   "label": "Total at least",
+   "at": "/at_least",
+   "as": "num"
+  },
+  {
+   "label": "Total at most",
+   "at": "/at_most",
+   "as": "num"
+  },
+  {
+   "label": "Items worth measuring",
+   "at": "/most_useful",
+   "as": "list"
+  }
+ ],
+ "limits": [
+  "The verdict is about this list of tests, not about future tasks.",
+  "Repeated runs of a random agent can give another total: only the recorded suite is judged.",
+  "With unequal costs and a very large budget the exact search refuses instead of approximating."
+ ],
+ "prior": [
+  [
+   "Decision certificates without a shared snapshot, Bhargavi and Kurni 2026",
+   "https://arxiv.org/abs/2612.31172"
+  ]
+ ],
+ "bench": [
+  "bench_settle.py"
+ ]
+}
