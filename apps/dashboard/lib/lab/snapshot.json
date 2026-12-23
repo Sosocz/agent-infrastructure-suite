@@ -8217,9 +8217,14 @@
    "limits": [
     "The order of the tasks must be random and fixed before the first result.",
     "The verdict is about this suite, run once. It says nothing about other tasks.",
-    "The old version must have been run on the whole suite."
+    "The old version must have been run on the whole suite.",
+    "Not new: BranchCert decides a whole batch of candidates with the same guarantee, and its use of past scores saves more than ours."
    ],
    "prior": [
+    [
+     "BranchCert: pay once, certify every round, 2026. Same idea, found after our measures",
+     "https://arxiv.org/abs/2611.41181"
+    ],
     [
      "Confidence sequences for sampling without replacement, Waudby-Smith and Ramdas 2020",
      "https://arxiv.org/abs/2006.04347"
@@ -8264,11 +8269,505 @@
   },
   {
    "lab": 1,
+   "order": 138,
+   "question": "Can several teams add up their proof without sharing their data?",
+   "summary": "Each team sends a number and the fingerprints of its tasks. The engine joins them, and never counts a shared task twice.",
+   "equation": "disjoint tasks: e = e₁ × e₂,   shared tasks: average of the products over disjoint groups,   P(e ≥ 1/α) ≤ α",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "With up to {0} teams that each go on after reading the others, a claim that is false was declared proven in {1} of draws. Redoing the usual test at each arrival: {2}. Accepting the first team that succeeds: {3}.",
+     "values": [
+      {
+       "result": "s3_evidence",
+       "at": "/teams_at_most",
+       "as": "int"
+      },
+      {
+       "result": "s3_evidence",
+       "at": "/false_proof/evidence/proven",
+       "as": "pct"
+      },
+      {
+       "result": "s3_evidence",
+       "at": "/false_proof/test_redone_on_all_data_at_each_arrival/proven",
+       "as": "pct"
+      },
+      {
+       "result": "s3_evidence",
+       "at": "/false_proof/one_team_is_enough/proven",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Safety costs power. A true gain of 10 points is proven in {0} of draws, against {1} if all raw outcomes were shared. Leaving out the tasks already used by others brings it to {2}: a remedy found after the first reading.",
+     "values": [
+      {
+       "result": "s3_evidence",
+       "at": "/true_gain_of_10_points/evidence/proven",
+       "as": "pct"
+      },
+      {
+       "result": "s3_evidence",
+       "at": "/true_gain_of_10_points/one_e_value_on_all_data/proven",
+       "as": "pct"
+      },
+      {
+       "result": "s3_evidence",
+       "at": "/true_gain_of_10_points/evidence_on_new_tasks_only_exploratory/proven",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "False claims declared proven",
+     "evidence": "real",
+     "result": "s3_evidence",
+     "at": "/false_proof",
+     "columns": [
+      {
+       "label": "Average over agents",
+       "at": "/proven",
+       "as": "pct"
+      },
+      {
+       "label": "Worst agent",
+       "at": "/most_for_one_agent",
+       "as": "pct"
+      }
+     ],
+     "note": "Outcomes of four real agents on telecom tasks, drawn again. The teams are ours. Limit: 5%.",
+     "target": 0.05
+    },
+    {
+     "kind": "bars",
+     "title": "True gains of 10 points that were proven",
+     "evidence": "real",
+     "result": "s3_evidence",
+     "at": "/true_gain_of_10_points",
+     "columns": [
+      {
+       "label": "Average over agents",
+       "at": "/proven",
+       "as": "pct"
+      }
+     ],
+     "note": "The three rules without guarantee are above because they also accept false claims."
+    }
+   ],
+   "form": [
+    {
+     "at": "/alpha",
+     "control": "slider",
+     "label": "Accepted risk",
+     "min": 0.01,
+     "max": 0.2,
+     "step": 0.01
+    },
+    {
+     "at": "/receipts",
+     "control": "json",
+     "label": "Receipts"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Three teams, some shared tasks",
+     "payload": {
+      "alpha": 0.05,
+      "receipts": [
+       {
+        "claim": {
+         "agent": "support-v2",
+         "metric": "solved",
+         "above": 0.6
+        },
+        "by": "Lab A",
+        "tasks": [
+         "task-000",
+         "task-001",
+         "task-002",
+         "task-003",
+         "task-004",
+         "task-005",
+         "task-006",
+         "task-007",
+         "task-008",
+         "task-009",
+         "task-010",
+         "task-011",
+         "task-012",
+         "task-013",
+         "task-014",
+         "task-015",
+         "task-016",
+         "task-017",
+         "task-018",
+         "task-019",
+         "task-020",
+         "task-021",
+         "task-022",
+         "task-023",
+         "task-024",
+         "task-025",
+         "task-026",
+         "task-027",
+         "task-028",
+         "task-029",
+         "task-030",
+         "task-031",
+         "task-032",
+         "task-033",
+         "task-034",
+         "task-035",
+         "task-036",
+         "task-037",
+         "task-038",
+         "task-039"
+        ],
+        "e": 6.2
+       },
+       {
+        "claim": {
+         "agent": "support-v2",
+         "metric": "solved",
+         "above": 0.6
+        },
+        "by": "Lab B",
+        "tasks": [
+         "task-030",
+         "task-031",
+         "task-032",
+         "task-033",
+         "task-034",
+         "task-035",
+         "task-036",
+         "task-037",
+         "task-038",
+         "task-039",
+         "task-040",
+         "task-041",
+         "task-042",
+         "task-043",
+         "task-044",
+         "task-045",
+         "task-046",
+         "task-047",
+         "task-048",
+         "task-049",
+         "task-050",
+         "task-051",
+         "task-052",
+         "task-053",
+         "task-054",
+         "task-055",
+         "task-056",
+         "task-057",
+         "task-058",
+         "task-059",
+         "task-060",
+         "task-061",
+         "task-062",
+         "task-063",
+         "task-064",
+         "task-065",
+         "task-066",
+         "task-067",
+         "task-068",
+         "task-069"
+        ],
+        "e": 4.1
+       },
+       {
+        "claim": {
+         "agent": "support-v2",
+         "metric": "solved",
+         "above": 0.6
+        },
+        "by": "Lab C",
+        "tasks": [
+         "task-070",
+         "task-071",
+         "task-072",
+         "task-073",
+         "task-074",
+         "task-075",
+         "task-076",
+         "task-077",
+         "task-078",
+         "task-079",
+         "task-080",
+         "task-081",
+         "task-082",
+         "task-083",
+         "task-084",
+         "task-085",
+         "task-086",
+         "task-087",
+         "task-088",
+         "task-089",
+         "task-090",
+         "task-091",
+         "task-092",
+         "task-093",
+         "task-094",
+         "task-095",
+         "task-096",
+         "task-097",
+         "task-098",
+         "task-099",
+         "task-100",
+         "task-101",
+         "task-102",
+         "task-103",
+         "task-104",
+         "task-105",
+         "task-106",
+         "task-107",
+         "task-108",
+         "task-109"
+        ],
+        "e": 3.5
+       }
+      ]
+     }
+    },
+    {
+     "name": "The same receipt sent twice",
+     "payload": {
+      "alpha": 0.05,
+      "receipts": [
+       {
+        "claim": {
+         "agent": "support-v2",
+         "metric": "solved",
+         "above": 0.6
+        },
+        "by": "Lab A",
+        "tasks": [
+         "task-000",
+         "task-001",
+         "task-002",
+         "task-003",
+         "task-004",
+         "task-005",
+         "task-006",
+         "task-007",
+         "task-008",
+         "task-009",
+         "task-010",
+         "task-011",
+         "task-012",
+         "task-013",
+         "task-014",
+         "task-015",
+         "task-016",
+         "task-017",
+         "task-018",
+         "task-019",
+         "task-020",
+         "task-021",
+         "task-022",
+         "task-023",
+         "task-024",
+         "task-025",
+         "task-026",
+         "task-027",
+         "task-028",
+         "task-029",
+         "task-030",
+         "task-031",
+         "task-032",
+         "task-033",
+         "task-034",
+         "task-035",
+         "task-036",
+         "task-037",
+         "task-038",
+         "task-039"
+        ],
+        "e": 6.2
+       },
+       {
+        "claim": {
+         "agent": "support-v2",
+         "metric": "solved",
+         "above": 0.6
+        },
+        "by": "Lab A again",
+        "tasks": [
+         "task-000",
+         "task-001",
+         "task-002",
+         "task-003",
+         "task-004",
+         "task-005",
+         "task-006",
+         "task-007",
+         "task-008",
+         "task-009",
+         "task-010",
+         "task-011",
+         "task-012",
+         "task-013",
+         "task-014",
+         "task-015",
+         "task-016",
+         "task-017",
+         "task-018",
+         "task-019",
+         "task-020",
+         "task-021",
+         "task-022",
+         "task-023",
+         "task-024",
+         "task-025",
+         "task-026",
+         "task-027",
+         "task-028",
+         "task-029",
+         "task-030",
+         "task-031",
+         "task-032",
+         "task-033",
+         "task-034",
+         "task-035",
+         "task-036",
+         "task-037",
+         "task-038",
+         "task-039"
+        ],
+        "e": 6.2
+       }
+      ]
+     }
+    }
+   ],
+   "show": [
+    {
+     "label": "Proven",
+     "at": "/proven",
+     "as": "yes"
+    },
+    {
+     "label": "Joint evidence",
+     "at": "/e",
+     "as": "num"
+    },
+    {
+     "label": "Needed",
+     "at": "/needed",
+     "as": "num"
+    },
+    {
+     "label": "If shared tasks were ignored",
+     "at": "/product_if_overlap_were_ignored",
+     "as": "num"
+    },
+    {
+     "label": "Distinct tasks",
+     "at": "/distinct_tasks",
+     "as": "int"
+    },
+    {
+     "label": "Tasks counted twice",
+     "at": "/tasks_counted_twice",
+     "as": "int"
+    },
+    {
+     "label": "Parts",
+     "at": "/parts",
+     "as": "table"
+    }
+   ],
+   "limits": [
+    "Nothing proves here that a receipt is honest. Signatures and independent observers are a separate need, covered by AIS certificates.",
+    "A hidden failed attempt is not visible: teams must announce their receipts before running.",
+    "The mathematics are published. The exchange format is ours, and our search for a similar one was short."
+   ],
+   "prior": [
+    [
+     "Safe testing, Grünwald, de Heide and Koolen 2019",
+     "https://arxiv.org/abs/1906.07801"
+    ],
+    [
+     "The only admissible way of merging e-values, Wang 2024",
+     "https://arxiv.org/abs/2409.19888"
+    ],
+    [
+     "Evidence reconstructability, 2026",
+     "https://arxiv.org/abs/2607.12469"
+    ]
+   ],
+   "bench": [
+    "bench_evidence.py"
+   ],
+   "id": "evidence",
+   "title": "Evidence that travels",
+   "engine": {
+    "id": "evidence",
+    "version": "0.1.0",
+    "title": "Evidence that travels",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "receipts",
+     "alpha"
+    ],
+    "output": [
+     "e",
+     "proven",
+     "parts"
+    ],
+    "guarantee": "statistical, whoever continues and whenever, if receipts are honest",
+    "dependencies": [],
+    "timeout_seconds": 20,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s3_evidence"
+   ],
+   "code_sha256": "135b39d185849f4592db8744becdd6c2e910fdafe789e4c8aecb166bdd0b6724"
+  },
+  {
+   "lab": 1,
    "order": 155,
    "question": "Which memory made the agent succeed?",
    "summary": "Shows each remembered item with a known probability during ordinary work, and learns from the outcomes which ones help and which ones harm.",
    "equation": "z = (y − b)·(a/q − (1−a)/(1−q)),   E[z | past] = effect of showing the item",
    "findings": [
+    {
+     "kind": "result",
+     "text": "On {0} real answers of a local model, {1} of the notes were judged as designed, with no wrong verdict, copies included. Removing one note at a time, replayed on {2} calls: {3}.",
+     "values": [
+      {
+       "result": "s3_credit_real",
+       "at": "/tasks",
+       "as": "int"
+      },
+      {
+       "result": "s3_credit_real",
+       "at": "/classified_as_designed/random_showing",
+       "as": "pct"
+      },
+      {
+       "result": "s3_credit_real",
+       "at": "/calls_of_one_removed",
+       "as": "int"
+      },
+      {
+       "result": "s3_credit_real",
+       "at": "/classified_as_designed/one_removed",
+       "as": "pct"
+      }
+     ]
+    },
     {
      "kind": "result",
      "text": "In a simulation with twelve memories, {0} were classified correctly after 3,200 tasks. Removing one memory at a time stops at {1}: when the same rule is written twice, removing either copy changes nothing.",
@@ -8300,9 +8799,86 @@
        "as": "pct"
       }
      ]
+    },
+    {
+     "kind": "result",
+     "text": "When only a few notes fit, comparing whole sets of notes gives {0} of right answers on {4} new tasks. Effect times use: {1}. Effect alone: {2}. Use alone: {3}. The order was fixed in advance after a first study.",
+     "values": [
+      {
+       "result": "s3_need",
+       "at": "/confirmation/mean_success/sets_compared",
+       "as": "pct"
+      },
+      {
+       "result": "s3_need",
+       "at": "/confirmation/mean_success/gain_times_need",
+       "as": "pct"
+      },
+      {
+       "result": "s3_need",
+       "at": "/confirmation/mean_success/gain_only",
+       "as": "pct"
+      },
+      {
+       "result": "s3_need",
+       "at": "/confirmation/mean_success/need_only",
+       "as": "pct"
+      },
+      {
+       "result": "s3_need",
+       "at": "/confirmation/new_tasks",
+       "as": "int"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "It is slow: after 800 answers only {0} of the notes were settled. All notes shown together give {1} of right answers, hardly more than notes drawn at random, {2}: outdated notes undo the good ones.",
+     "values": [
+      {
+       "result": "s3_credit_real",
+       "at": "/classified_as_designed/random_showing_after_800",
+       "as": "pct"
+      },
+      {
+       "result": "s3_credit_real",
+       "at": "/success/all_notes_shown",
+       "as": "pct"
+      },
+      {
+       "result": "s3_credit_real",
+       "at": "/success/notes_drawn_at_random",
+       "as": "pct"
+      }
+     ]
     }
    ],
    "figures": [
+    {
+     "kind": "interval",
+     "title": "Effect of each note on right answers",
+     "evidence": "real",
+     "result": "s3_credit_real",
+     "at": "/items",
+     "columns": [
+      {
+       "label": "At least",
+       "at": "/at_least",
+       "as": "pts"
+      },
+      {
+       "label": "At most",
+       "at": "/at_most",
+       "as": "pts"
+      },
+      {
+       "label": "Replayed separately",
+       "at": "/reference_effect_other_notes_drawn",
+       "as": "pts"
+      }
+     ],
+     "note": "right: correct rule. copy: same rule written twice. old: outdated rule. note: unrelated. One local model, invented rules."
+    },
     {
      "kind": "bars",
      "title": "Memories classified correctly",
@@ -8327,6 +8903,41 @@
       }
      ],
      "note": "Twelve memories: rules, copies, outdated rules, unrelated notes. Same number of calls for each method."
+    },
+    {
+     "kind": "bars",
+     "title": "Right answers by number of notes kept",
+     "evidence": "real",
+     "result": "s3_need",
+     "at": "/confirmation/success_by_budget",
+     "columns": [
+      {
+       "label": "Sets compared",
+       "at": "/sets_compared",
+       "as": "pct"
+      },
+      {
+       "label": "Effect times use",
+       "at": "/gain_times_need",
+       "as": "pct"
+      },
+      {
+       "label": "Effect alone",
+       "at": "/gain_only",
+       "as": "pct"
+      },
+      {
+       "label": "Use alone",
+       "at": "/need_only",
+       "as": "pct"
+      },
+      {
+       "label": "Best, known afterwards",
+       "at": "/best_in_hindsight",
+       "as": "pct"
+      }
+     ],
+     "note": "Chosen on 1,200 answers of one local model, judged on 600 new ones. Invented rules. The best known afterwards is optimistic."
     }
    ],
    "form": [
@@ -8337,6 +8948,14 @@
      "min": 0.01,
      "max": 0.3,
      "step": 0.01
+    },
+    {
+     "at": "/budget",
+     "control": "slider",
+     "label": "Items to keep at most",
+     "min": 1,
+     "max": 6,
+     "step": 1
     },
     {
      "at": "/log",
@@ -11951,7 +12570,8 @@
        }
       ],
       "alpha": 0.05,
-      "floor": 0.5
+      "floor": 0.5,
+      "budget": 2
      }
     },
     {
@@ -12500,7 +13120,8 @@
        }
       ],
       "alpha": 0.05,
-      "floor": 0.5
+      "floor": 0.5,
+      "budget": 2
      }
     }
    ],
@@ -12524,12 +13145,23 @@
      "label": "Effects",
      "at": "/items",
      "as": "table"
+    },
+    {
+     "label": "Best set for this budget",
+     "at": "/best_set/items",
+     "as": "list"
+    },
+    {
+     "label": "Expected outcome with it",
+     "at": "/best_set/expected_on_the_log",
+     "as": "pct"
     }
    ],
    "limits": [
     "The draw must be honest and its probability recorded.",
     "The effect is an average over the tasks where the item was proposed, with the other items drawn at random.",
-    "A memory that has no effect is never proved useless: it stays undecided."
+    "A memory that has no effect is never proved useless: it stays undecided.",
+    "Two copies of the same note share its effect. Comparing whole sets corrects this, but only while few notes compete for the same task."
    ],
    "prior": [
     [
@@ -12543,16 +13175,26 @@
     [
      "MemAudit, 2026",
      "https://arxiv.org/abs/2605.23723"
+    ],
+    [
+     "Prioritized memory access, Mattar and Daw 2018",
+     "https://www.nature.com/articles/s41593-018-0232-z"
+    ],
+    [
+     "MemUse: delivered, not used, 2026",
+     "https://arxiv.org/abs/2611.01718"
     ]
    ],
    "bench": [
-    "bench_credit.py"
+    "bench_credit.py",
+    "bench_need.py",
+    "bench_model3.py"
    ],
    "id": "credit",
    "title": "Which memory causes success",
    "engine": {
     "id": "credit",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "title": "Which memory causes success",
     "status": "experimental",
     "contract": 1,
@@ -12573,9 +13215,11 @@
     "can_execute": false
    },
    "files": [
-    "s3_credit"
+    "s3_credit",
+    "s3_credit_real",
+    "s3_need"
    ],
-   "code_sha256": "92a0dc7787360622803bd920adaeb526a71831167331cbf8495683a0575a5a63"
+   "code_sha256": "76347a6f5c34d501faef83db4c83dfbf9a4eb91fd4e4adf9d920236cf54d1785"
   },
   {
    "lab": 1,
@@ -12584,6 +13228,37 @@
    "summary": "Watches the losses of a system that was certified, and sounds an alarm when the promise no longer fits what is seen.",
    "equation": "M_t = (M_{t−1} + 1)(1 + s (loss_t − r)),   alarm when M_t ≥ A,   E[time to a false alarm] ≥ A",
    "findings": [
+    {
+     "kind": "result",
+     "text": "A real local model with 30 past episodes solves {0} of the tasks, then {1} once the rule changes. Emptying that memory when the alarm sounds gives {2} and {3}. The change was noticed in all {4} streams.",
+     "values": [
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_30/before_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_30/after_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_30_with_alarm/before_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_30_with_alarm/after_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/streams",
+       "as": "int"
+      }
+     ]
+    },
     {
      "kind": "result",
      "text": "Asked for at most one false alarm every {0} tasks, it gave one every {1} at the exact limit. When losses jump from 5% to 30%, it takes {2} tasks to say so.",
@@ -12620,9 +13295,50 @@
        "as": "num"
       }
      ]
+    },
+    {
+     "kind": "negative",
+     "text": "Against a plain window of ten episodes, the gain of {0} is not certain: between {1} and {2}. One alarm sounded before any change.",
+     "values": [
+      {
+       "result": "s3_windows",
+       "at": "/difference_with_last_10/last_30_with_alarm/gap",
+       "as": "pts"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/difference_with_last_10/last_30_with_alarm/from",
+       "as": "pts"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/difference_with_last_10/last_30_with_alarm/to",
+       "as": "pts"
+      }
+     ]
     }
    ],
    "figures": [
+    {
+     "kind": "bars",
+     "title": "Tasks solved by a real local model, by kind of memory",
+     "evidence": "real",
+     "result": "s3_windows",
+     "at": "/arms",
+     "columns": [
+      {
+       "label": "Before the rule changes",
+       "at": "/before_the_change",
+       "as": "pct"
+      },
+      {
+       "label": "After",
+       "at": "/after_the_change",
+       "as": "pct"
+      }
+     ],
+     "note": "400 invented routing tasks, 4 streams, rule reversed after 50 tasks. last 10 or 30: raw episodes shown. live episodes: only those that Forget keeps."
+    },
     {
      "kind": "bars",
      "title": "Tasks needed to notice the change",
@@ -13030,7 +13746,8 @@
     ]
    ],
    "bench": [
-    "bench_sentinel.py"
+    "bench_sentinel.py",
+    "bench_model3.py"
    ],
    "id": "sentinel",
    "title": "Alarm for a promise that no longer holds",
@@ -13056,9 +13773,500 @@
     "can_execute": false
    },
    "files": [
-    "s3_sentinel"
+    "s3_sentinel",
+    "s3_windows"
    ],
    "code_sha256": "7df387444414911ed0c9b8ba81df0d17f7ad2ecf4ca7dad92bd774e32645d5bb"
+  },
+  {
+   "lab": 1,
+   "order": 158,
+   "question": "Which episodes can be deleted without changing any future answer?",
+   "summary": "Keeps only the episodes that can still matter for a declared kind of rule and question, even if the rule changes later.",
+   "equation": "delete e  ⟺  for every future F and declared question q:  A(E ∪ F, q) = A(E \\ e ∪ F, q)",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "Out of {0} episodes, {1} are enough on average. {2} answers compared, {3} changed, even when the rule is reversed halfway.",
+     "values": [
+      {
+       "result": "s3_forget",
+       "at": "/cases/rule reversed halfway/episodes_seen",
+       "as": "int"
+      },
+      {
+       "result": "s3_forget",
+       "at": "/cases/rule reversed halfway/mean_kept",
+       "as": "num"
+      },
+      {
+       "result": "s3_forget",
+       "at": "/cases/rule reversed halfway/answers_compared",
+       "as": "int"
+      },
+      {
+       "result": "s3_forget",
+       "at": "/cases/rule reversed halfway/answers_changed_by_deletion",
+       "as": "int"
+      }
+     ]
+    },
+    {
+     "kind": "result",
+     "text": "Given only these episodes, a real local model solves {0} of the tasks after the rule changes, against {1} with the last ten, for {2} tokens per task instead of {3}.",
+     "values": [
+      {
+       "result": "s3_windows",
+       "at": "/arms/live_episodes/after_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_10/after_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/live_episodes/tokens_per_task",
+       "as": "int"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_10/tokens_per_task",
+       "as": "int"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Before the change it stays below a memory of thirty episodes: {0} against {1}. Target missed. What is enough for a perfect reasoner is not what helps this model most.",
+     "values": [
+      {
+       "result": "s3_windows",
+       "at": "/arms/live_episodes/before_the_change",
+       "as": "pct"
+      },
+      {
+       "result": "s3_windows",
+       "at": "/arms/last_30/before_the_change",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "It protects the answers, not their truth. When the real rule is outside the declared family, the next task is answered right {0} of the time, and what was deleted can no longer correct that. With 5% of wrong labels: {1}, against {2}.",
+     "values": [
+      {
+       "result": "s3_forget",
+       "at": "/cases/true rule outside the declared family/next_task_answered_right",
+       "as": "pct"
+      },
+      {
+       "result": "s3_forget",
+       "at": "/cases/5% of wrong labels/next_task_answered_right",
+       "as": "pct"
+      },
+      {
+       "result": "s3_forget",
+       "at": "/cases/one rule/next_task_answered_right",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Tasks solved by a real local model, by kind of memory",
+     "evidence": "real",
+     "result": "s3_windows",
+     "at": "/arms",
+     "columns": [
+      {
+       "label": "Before the rule changes",
+       "at": "/before_the_change",
+       "as": "pct"
+      },
+      {
+       "label": "After",
+       "at": "/after_the_change",
+       "as": "pct"
+      }
+     ],
+     "note": "400 invented routing tasks, 4 streams, rule reversed after 50 tasks. last 10 or 30: raw episodes shown. live episodes: only those that Forget keeps."
+    },
+    {
+     "kind": "bars",
+     "title": "Episodes kept, out of 200",
+     "evidence": "synthetic",
+     "result": "s3_forget",
+     "at": "/cases",
+     "columns": [
+      {
+       "label": "Average",
+       "at": "/mean_kept",
+       "as": "num"
+      },
+      {
+       "label": "Largest memory",
+       "at": "/most_kept",
+       "as": "num"
+      }
+     ],
+     "note": "The memory is purged after every task."
+    }
+   ],
+   "form": [
+    {
+     "at": "/episodes",
+     "control": "json",
+     "label": "Episodes: number, and whether the first choice was right (1 or 0)"
+    },
+    {
+     "at": "/ask",
+     "control": "json",
+     "label": "Numbers to ask about"
+    }
+   ],
+   "examples": [
+    {
+     "name": "The rule is reversed after 18 episodes",
+     "payload": {
+      "episodes": [
+       [
+        31,
+        0
+       ],
+       [
+        39,
+        0
+       ],
+       [
+        14,
+        0
+       ],
+       [
+        93,
+        1
+       ],
+       [
+        51,
+        1
+       ],
+       [
+        62,
+        1
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        9,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        52,
+        1
+       ],
+       [
+        71,
+        1
+       ],
+       [
+        38,
+        0
+       ],
+       [
+        98,
+        1
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        29,
+        0
+       ],
+       [
+        67,
+        1
+       ],
+       [
+        69,
+        1
+       ],
+       [
+        47,
+        0
+       ],
+       [
+        36,
+        1
+       ],
+       [
+        100,
+        0
+       ],
+       [
+        23,
+        1
+       ],
+       [
+        14,
+        1
+       ],
+       [
+        34,
+        1
+       ],
+       [
+        28,
+        1
+       ],
+       [
+        4,
+        1
+       ],
+       [
+        83,
+        0
+       ],
+       [
+        34,
+        1
+       ],
+       [
+        35,
+        1
+       ],
+       [
+        25,
+        1
+       ]
+      ],
+      "ask": [
+       10,
+       40,
+       45,
+       90
+      ]
+     }
+    },
+    {
+     "name": "One stable rule",
+     "payload": {
+      "episodes": [
+       [
+        31,
+        0
+       ],
+       [
+        39,
+        0
+       ],
+       [
+        14,
+        0
+       ],
+       [
+        93,
+        1
+       ],
+       [
+        51,
+        1
+       ],
+       [
+        62,
+        1
+       ],
+       [
+        20,
+        0
+       ],
+       [
+        12,
+        0
+       ],
+       [
+        9,
+        0
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        52,
+        1
+       ],
+       [
+        71,
+        1
+       ],
+       [
+        38,
+        0
+       ],
+       [
+        98,
+        1
+       ],
+       [
+        8,
+        0
+       ],
+       [
+        29,
+        0
+       ],
+       [
+        67,
+        1
+       ],
+       [
+        69,
+        1
+       ],
+       [
+        47,
+        1
+       ],
+       [
+        36,
+        0
+       ],
+       [
+        100,
+        1
+       ],
+       [
+        23,
+        0
+       ],
+       [
+        14,
+        0
+       ],
+       [
+        34,
+        0
+       ],
+       [
+        28,
+        0
+       ],
+       [
+        4,
+        0
+       ],
+       [
+        83,
+        1
+       ],
+       [
+        34,
+        0
+       ],
+       [
+        35,
+        0
+       ],
+       [
+        25,
+        0
+       ]
+      ],
+      "ask": [
+       10,
+       40,
+       45,
+       90
+      ]
+     }
+    }
+   ],
+   "show": [
+    {
+     "label": "Share kept",
+     "at": "/share_kept",
+     "as": "pct"
+    },
+    {
+     "label": "Episodes to keep",
+     "at": "/keep",
+     "as": "list"
+    },
+    {
+     "label": "Answers with everything",
+     "at": "/answers",
+     "as": "list"
+    },
+    {
+     "label": "Answers after deletion",
+     "at": "/answers_after_deletion",
+     "as": "list"
+    }
+   ],
+   "limits": [
+    "One declared family: a threshold on one number, in either direction.",
+    "Undeclared questions are lost. “How many episodes?” is enough to show it.",
+    "No protection against wrong labels."
+   ],
+   "prior": [
+    [
+     "Causal states, Shalizi and Crutchfield 1999",
+     "https://arxiv.org/abs/cond-mat/9907176"
+    ],
+    [
+     "Useful memories become faulty, 2026",
+     "https://arxiv.org/abs/2605.12978"
+    ]
+   ],
+   "bench": [
+    "bench_forget.py",
+    "bench_model3.py"
+   ],
+   "id": "forget",
+   "title": "What can be forgotten",
+   "engine": {
+    "id": "forget",
+    "version": "0.1.0",
+    "title": "What can be forgotten",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "episodes",
+     "ask"
+    ],
+    "output": [
+     "keep",
+     "delete",
+     "answers",
+     "answers_after_deletion"
+    ],
+    "guarantee": "exact, for the declared family of rules and questions",
+    "dependencies": [],
+    "timeout_seconds": 20,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s3_forget",
+    "s3_windows"
+   ],
+   "code_sha256": "ec9d940e762b21442c810ff41405cb0fa3ce2c865a626ef3d809fd9a5208d46c"
   },
   {
    "lab": 1,
@@ -13140,8 +14348,8 @@
    "order": 210,
    "id": "cache_compression",
    "title": "Cache compression",
-   "question": "How small can a model’s working memory get before its next word changes?",
-   "summary": "Quantises the key-value cache of a real local model and asks Frontier for a setting that holds.",
+   "question": "How small can a model’s working memory get before its answers change?",
+   "summary": "Quantises the key-value cache of a real local model, or drops part of it, at equal size, and asks Frontier for a setting that holds.",
    "equation": "loss = [ next token with b bits ≠ next token at full precision ]",
    "findings": [
     {
@@ -13171,8 +14379,98 @@
      ]
     },
     {
+     "kind": "result",
+     "text": "At one eighth of the size, keeping half of the tokens at twice the precision changes the next token in {0} of files. Low precision alone: {1}. Dropping tokens alone, by the attention of their own layer: {2}.",
+     "values": [
+      {
+       "result": "s3_kv",
+       "at": "/changed/next_token/12.50% of the bytes/half_and_bits",
+       "as": "pct"
+      },
+      {
+       "result": "s3_kv",
+       "at": "/changed/next_token/12.50% of the bytes/bits",
+       "as": "pct"
+      },
+      {
+       "result": "s3_kv",
+       "at": "/changed/next_token/12.50% of the bytes/own_layer",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "result",
+     "text": "For a promise of 5%, reading the full cache again only when the compressed one hesitates reads {0} of the bytes, against {1} for the best single method that keeps the promise.",
+     "values": [
+      {
+       "result": "s3_kv",
+       "at": "/choices/next_token/0.05/certified_fallback/bytes_read",
+       "as": "pct"
+      },
+      {
+       "result": "s3_kv",
+       "at": "/choices/next_token/0.05/only_bits/bytes_read",
+       "as": "pct"
+      }
+     ]
+    },
+    {
      "kind": "negative",
-     "text": "One small model, one token ahead, 319 tokens of context. Quantisation itself is a published method; only the choice of setting is tested here.",
+     "text": "Certifying six families at once costs too much: {0} of the bytes for a promise of 5%, when one family fixed in advance needs {1}. The target was at most a tenth more. Missed.",
+     "values": [
+      {
+       "result": "s3_kv",
+       "at": "/choices/next_token/0.05/certified_choice/bytes_read",
+       "as": "pct"
+      },
+      {
+       "result": "s3_kv",
+       "at": "/choices/next_token/0.05/only_bits/bytes_read",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Over the next eight tokens the same compression changes far more: {0} of files at half the size, with quantisation. No setting could be certified at 10%.",
+     "values": [
+      {
+       "result": "s3_kv",
+       "at": "/changed/next_8_tokens/50.00% of the bytes/bits",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "On a model of 35 billion parameters, nothing can be concluded: at 4 bits, {0} of the answers change, but {1} already change when the same uncompressed setting is run twice. Good answers: {2} at 4 bits, {3} without compression.",
+     "values": [
+      {
+       "result": "s3_cache_large",
+       "at": "/types/q4_0/answer_changed",
+       "as": "pct"
+      },
+      {
+       "result": "s3_cache_large",
+       "at": "/types/f16b/answer_changed",
+       "as": "pct"
+      },
+      {
+       "result": "s3_cache_large",
+       "at": "/types/q4_0/right",
+       "as": "pct"
+      },
+      {
+       "result": "s3_cache_large",
+       "at": "/types/f16/right",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "One small model. Certifying a compressed cache with a fallback was already published for eviction in September 2026: only the comparison between families is ours.",
      "values": []
     }
    ],
@@ -13199,11 +14497,88 @@
       "at": "/settings_bits",
       "label": "Bits per value"
      }
+    },
+    {
+     "kind": "bars",
+     "title": "Next token changed, by method, at equal size",
+     "evidence": "real",
+     "result": "s3_kv",
+     "at": "/changed/next_token",
+     "columns": [
+      {
+       "label": "Low precision",
+       "at": "/bits",
+       "as": "pct"
+      },
+      {
+       "label": "Half the tokens, twice the bits",
+       "at": "/half_and_bits",
+       "as": "pct"
+      },
+      {
+       "label": "Drop, own attention",
+       "at": "/own_layer",
+       "as": "pct"
+      },
+      {
+       "label": "Drop, middle layer",
+       "at": "/mid_depth",
+       "as": "pct"
+      },
+      {
+       "label": "Drop, oldest first",
+       "at": "/recent",
+       "as": "pct"
+      }
+     ],
+     "note": "Qwen3-0.6B, contexts of 1,023 tokens from real files. The mix was not measured above a quarter of the size. Random dropping is in the data file."
+    },
+    {
+     "kind": "bars",
+     "title": "Bytes read to keep a promise of 5%",
+     "evidence": "real",
+     "result": "s3_kv",
+     "at": "/choices/next_token/0.05",
+     "columns": [
+      {
+       "label": "Share of the full cache",
+       "at": "/bytes_read",
+       "as": "pct"
+      },
+      {
+       "label": "Promise broken on new files",
+       "at": "/promise_broken_new_files",
+       "as": "pct"
+      }
+     ],
+     "note": "pilot_then_one_walk was added after the first reading of these results: exploratory."
+    },
+    {
+     "kind": "bars",
+     "title": "Large model: right answers by cache type",
+     "evidence": "real",
+     "result": "s3_cache_large",
+     "at": "/types",
+     "columns": [
+      {
+       "label": "Right",
+       "at": "/right",
+       "as": "pct"
+      },
+      {
+       "label": "Answer changed from the first 16-bit run",
+       "at": "/answer_changed",
+       "as": "pct"
+      }
+     ],
+     "note": "60 real files of 2,049 tokens, one question each. f16b repeats f16: it measures the noise of the server. No gain of time was seen."
     }
    ],
    "limits": [
-    "Errors may accumulate over a long answer: not measured.",
-    "Reserved folders are few: 76 files."
+    "Eight tokens ahead at most. Longer answers are not measured.",
+    "Reserved folders are few: 28 files. The promise does not cover them.",
+    "The scales of the quantiser and the list of kept tokens are not counted.",
+    "Large model: 60 files only, too few to see a loss below about ten points."
    ],
    "prior": [
     [
@@ -13213,14 +14588,239 @@
     [
      "KVQuant",
      "https://arxiv.org/abs/2401.18079"
+    ],
+    [
+     "Risk-controlled KV-cache eviction, 2026",
+     "https://arxiv.org/abs/2609.27981"
+    ],
+    [
+     "Layer at mid-depth as judge, 2026",
+     "https://arxiv.org/abs/2611.02230"
     ]
    ],
    "bench": [
-    "bench_kv.py"
+    "bench_kv.py",
+    "bench_kv2.py",
+    "bench_model3.py"
    ],
    "engine": null,
    "files": [
-    "s2_kv"
+    "s2_kv",
+    "s3_cache_large",
+    "s3_kv"
+   ],
+   "code_sha256": null
+  },
+  {
+   "lab": 1,
+   "order": 215,
+   "id": "reasoning_budget",
+   "title": "Reasoning budget",
+   "question": "How much reasoning can be cut without losing the answer?",
+   "summary": "Stops the reasoning of a real local model early, by a fixed budget or when two provisional answers agree, and certifies the loss.",
+   "equation": "loss = [ full reasoning right, shortened reasoning wrong ],   P(loss rate > r) ≤ 5%",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "With {0} tokens of reasoning on average, the model answers all {1} questions right. On other questions of the same kinds, a vote of five direct answers was right in {2} of cases.",
+     "values": [
+      {
+       "result": "s3_reason",
+       "at": "/full_reasoning/mean_tokens",
+       "as": "int"
+      },
+      {
+       "result": "s3_reason",
+       "at": "/questions",
+       "as": "int"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/majority_of_5",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Cutting is hardly worth it: {0} of the tokens saved for a certified loss of at most 10%. The target was a fifth. This model already stops by itself when it is done.",
+     "values": [
+      {
+       "result": "s3_reason",
+       "at": "/certified/at most 10% lost/certified_choice/tokens_saved",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Asking for provisional answers costs more than it saves: with three answers in agreement, {0} of the tokens. Stopping after 64 tokens loses {1} of the good answers.",
+     "values": [
+      {
+       "result": "s3_reason",
+       "at": "/rules/agreement:3/tokens_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s3_reason",
+       "at": "/rules/budget:64/lost",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Tokens saved and good answers lost, by rule",
+     "evidence": "real",
+     "result": "s3_reason",
+     "at": "/rules",
+     "columns": [
+      {
+       "label": "Tokens saved",
+       "at": "/tokens_saved",
+       "as": "pct"
+      },
+      {
+       "label": "Good answers lost",
+       "at": "/lost",
+       "as": "pct"
+      }
+     ],
+     "note": "budget: tokens of reasoning allowed. agreement: provisional answers that must agree, asked at 32, 64, 128… tokens, their cost included."
+    }
+   ],
+   "limits": [
+    "One model, 120 short exact questions, all solved by full reasoning: harder tasks may waste more.",
+    "Provisional answers could be cheaper with a server that keeps the state of the model.",
+    "A first collection was thrown away: it lost the final answer."
+   ],
+   "prior": [
+    [
+     "Conformal thinking, 2026",
+     "https://arxiv.org/abs/2602.03814"
+    ],
+    [
+     "Certified choice between stopping rules, 2026",
+     "https://arxiv.org/abs/2606.30852"
+    ]
+   ],
+   "bench": [
+    "bench_model3.py"
+   ],
+   "engine": null,
+   "files": [
+    "s3_doubt",
+    "s3_reason"
+   ],
+   "code_sha256": null
+  },
+  {
+   "lab": 1,
+   "order": 220,
+   "id": "self_doubt",
+   "title": "What a model says of its own doubt",
+   "question": "Does asking a model if it is sure teach anything?",
+   "summary": "Compares two signs of error on a real local model: how often its answers agree, and how likely it says its answer is right.",
+   "equation": "gain = log loss(votes) − log loss(votes and declared doubt)",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "Once five repeated answers are known, the declared doubt adds nothing: a gain of {0} per question, between {1} and {2}. The votes alone predict errors: {3}, against {4} for the average rate.",
+     "values": [
+      {
+       "result": "s3_doubt",
+       "at": "/gain_of_the_declared_doubt/gain",
+       "as": "num"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/gain_of_the_declared_doubt/from",
+       "as": "num"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/gain_of_the_declared_doubt/to",
+       "as": "num"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/log_loss/votes",
+       "as": "num"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/log_loss/average_rate",
+       "as": "num"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Asking it to check its answer changed {0} of the answers, corrected {1} and spoiled {2}. No certain gain.",
+     "values": [
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/answers_changed",
+       "as": "pct"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/bad_answers_corrected",
+       "as": "int"
+      },
+      {
+       "result": "s3_doubt",
+       "at": "/second_thought/good_answers_spoiled",
+       "as": "int"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Error of each predictor, lower is better",
+     "evidence": "real",
+     "result": "s3_doubt",
+     "at": "/log_loss",
+     "columns": [
+      {
+       "label": "Log loss per question",
+       "at": "",
+       "as": "num"
+      }
+     ],
+     "note": "160 questions with a computable answer, five answers each, reasoning off, ten-fold cross-validation."
+    }
+   ],
+   "limits": [
+    "One model, without reasoning, on short exact questions that it often misses.",
+    "Answers were cut at 40 tokens and the last number was read. When the model explained instead of answering, a middle number was kept.",
+    "A small difference, under one hundredth, cannot be excluded.",
+    "A model with reasoning may judge itself better."
+   ],
+   "prior": [
+    [
+     "Language models (mostly) know what they know, 2022",
+     "https://arxiv.org/abs/2207.05221"
+    ],
+    [
+     "Evidence for limited metacognition in language models",
+     "https://arxiv.org/abs/2509.21545"
+    ],
+    [
+     "Causal evidence for confidence-driven abstention, 2026",
+     "https://arxiv.org/abs/2603.22161"
+    ]
+   ],
+   "bench": [
+    "bench_model3.py"
+   ],
+   "engine": null,
+   "files": [
+    "s3_doubt"
    ],
    "code_sha256": null
   }
@@ -13230,8 +14830,8 @@
  "hypotheses": [
   {
    "id": "one_guarantee_many_compressors",
-   "state": "being_tested",
-   "page": "frontier",
+   "state": "refuted",
+   "page": "cache_compression",
    "claim": "One promise of quality can cover the choice between quantised, evicted and mixed key-value caches at almost no extra cost.",
    "why": "Published certificates choose the setting of one compressor. Choosing between compressors spends the same calibration files again.",
    "test": "Same bytes, same files, several families: broken promises on new files, bytes lost against the best family known afterwards.",
@@ -13248,7 +14848,7 @@
   },
   {
    "id": "cause_of_success",
-   "state": "being_tested",
+   "state": "supported",
    "page": "credit",
    "claim": "Showing each memory with a known probability is enough to learn which ones help, from ordinary use.",
    "why": "A memory is recalled when the task resembles it. Success with and without it then compares different tasks.",
@@ -13266,8 +14866,8 @@
   },
   {
    "id": "safe_forgetting",
-   "state": "untested",
-   "claim": "There is a checkable condition under which raw episodes can be deleted once a lesson has been written from them.",
+   "state": "being_tested",
+   "claim": "There is a checkable condition under which raw episodes can be deleted: no future and no declared question can tell the two memories apart.",
    "why": "Lessons rewritten again and again become worse than the episodes they came from. No published rule says when an episode is no longer needed.",
    "test": "Delete only what the condition allows, then ask questions unknown at that time. One wrong answer that the episodes would have prevented refutes the condition.",
    "sources": [
@@ -13279,11 +14879,12 @@
      "Agentic memory is a memo, 2026",
      "https://arxiv.org/abs/2604.27707"
     ]
-   ]
+   ],
+   "page": "forget"
   },
   {
    "id": "gain_times_need",
-   "state": "untested",
+   "state": "supported",
    "claim": "Under a token budget, the memories worth keeping are those with the largest product of measured effect and expected use.",
    "why": "The rule comes from a model of replay in the brain. Its two terms can now be measured for an agent, one by the Credit engine, the other by counting recalls.",
    "test": "Same token budget: gain times need, against recency, similarity and gain alone.",
@@ -13292,7 +14893,8 @@
      "Prioritized memory access explains planning and hippocampal replay, 2018",
      "https://www.nature.com/articles/s41593-018-0232-z"
     ]
-   ]
+   ],
+   "page": "credit"
   },
   {
    "id": "certificate_under_change",
@@ -13314,7 +14916,7 @@
   },
   {
    "id": "ceiling_of_repetition",
-   "state": "being_tested",
+   "state": "supported",
    "page": "horizon",
    "claim": "Three answers per question are enough to know whether asking the same model more often can still help.",
    "why": "Majority voting only helps on questions that the model solves more than half of the time. The share of such questions is not visible in the average score.",
@@ -13341,7 +14943,7 @@
   },
   {
    "id": "doubt_beyond_votes",
-   "state": "untested",
+   "state": "supported",
    "claim": "What a model says about its own doubt adds nothing once its repeated answers are known.",
    "why": "Both signals predict errors. Whether the second brings new information decides if a metacognitive module is worth its tokens.",
    "test": "Error prediction from votes alone, then from votes and declared doubt, on new questions.",
@@ -13353,8 +14955,13 @@
     [
      "Causal evidence for confidence-driven abstention, 2026",
      "https://arxiv.org/abs/2603.22161"
+    ],
+    [
+     "Language models (mostly) know what they know, 2022",
+     "https://arxiv.org/abs/2207.05221"
     ]
-   ]
+   ],
+   "page": "self_doubt"
   }
  ],
  "results": {
@@ -13430,13 +15037,45 @@
    "sha256": "fff16d8102bb8977a1eb63079970e37cfbf4e25a0262d6998021476c4f580c82",
    "text": "{\n \"certified_margin\": {\n  \"0.05\": {\n   \"answers\": 1,\n   \"known_families\": {\n    \"decision_changed\": 0.0047,\n    \"promise_broken\": 0.0067,\n    \"right\": 0.2691,\n    \"samples\": 5.9443\n   },\n   \"mean_margin\": 2.993,\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"promise_broken\": 0,\n    \"right\": 0.0167,\n    \"samples\": 8.1907\n   }\n  },\n  \"0.1\": {\n   \"answers\": 1,\n   \"known_families\": {\n    \"decision_changed\": 0.0385,\n    \"promise_broken\": 0,\n    \"right\": 0.2623,\n    \"samples\": 4.6015\n   },\n   \"mean_margin\": 2.28,\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"promise_broken\": 0,\n    \"right\": 0.0167,\n    \"samples\": 7.192\n   }\n  }\n },\n \"completion_tokens\": 19840,\n \"data\": \"real\",\n \"model\": \"Qwen4-35B-A3B, UD-Q4_K_M, llama.cpp b13559, local, reasoning off\",\n \"questions\": {\n  \"known_families\": 240,\n  \"reserved_family\": 60\n },\n \"right_by_family_full_vote\": {\n  \"arithmetic\": 0.4333,\n  \"dates\": 0.1,\n  \"letters\": 0.4667,\n  \"ranking\": 0.1,\n  \"story\": 0.0167\n },\n \"rules\": {\n  \"adaptive_consistency\": {\n   \"known_families\": {\n    \"decision_changed\": 0,\n    \"right\": 0.275,\n    \"samples\": 7.208\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"right\": 0.0167,\n    \"samples\": 8.9\n   }\n  },\n  \"certain_stop\": {\n   \"known_families\": {\n    \"decision_changed\": 0,\n    \"right\": 0.275,\n    \"samples\": 7.254\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"right\": 0.0167,\n    \"samples\": 8.533\n   }\n  },\n  \"fixed_3\": {\n   \"known_families\": {\n    \"decision_changed\": 0.1958,\n    \"right\": 0.2708,\n    \"samples\": 3\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0.55,\n    \"right\": 0.0167,\n    \"samples\": 3\n   }\n  },\n  \"fixed_5\": {\n   \"known_families\": {\n    \"decision_changed\": 0.1458,\n    \"right\": 0.2708,\n    \"samples\": 5\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0.2833,\n    \"right\": 0.0167,\n    \"samples\": 5\n   }\n  },\n  \"full_vote_of_9\": {\n   \"known_families\": {\n    \"decision_changed\": 0,\n    \"right\": 0.275,\n    \"samples\": 9\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0,\n    \"right\": 0.0167,\n    \"samples\": 9\n   }\n  },\n  \"one_answer\": {\n   \"known_families\": {\n    \"decision_changed\": 0.2125,\n    \"right\": 0.275,\n    \"samples\": 1\n   },\n   \"reserved_family\": {\n    \"decision_changed\": 0.5667,\n    \"right\": 0.0167,\n    \"samples\": 1\n   }\n  }\n },\n \"samples_per_question\": 9\n}\n"
   },
+  "s3_cache_large": {
+   "sha256": "5bebe11873731c2d35a79122708897ef8a272d47ee9a863e543c2efab58c6dcd",
+   "text": "{\n \"data\": \"real\",\n \"files\": 60,\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local\",\n \"prompt_tokens\": 2049,\n \"question\": \"which function is defined right after this one\",\n \"types\": {\n  \"f16\": {\n   \"answer_changed\": 0,\n   \"good_answers_lost\": 0,\n   \"right\": 0.7167,\n   \"seconds\": 241.6\n  },\n  \"f16b\": {\n   \"answer_changed\": 0.1167,\n   \"good_answers_lost\": 1,\n   \"right\": 0.7,\n   \"seconds\": 240.2\n  },\n  \"q4_0\": {\n   \"answer_changed\": 0.1833,\n   \"good_answers_lost\": 3,\n   \"right\": 0.6833,\n   \"seconds\": 244.4\n  },\n  \"q5_0\": {\n   \"answer_changed\": 0.1333,\n   \"good_answers_lost\": 0,\n   \"right\": 0.7167,\n   \"seconds\": 240.9\n  },\n  \"q8_0\": {\n   \"answer_changed\": 0.0833,\n   \"good_answers_lost\": 0,\n   \"right\": 0.75,\n   \"seconds\": 240.6\n  }\n }\n}\n"
+  },
   "s3_credit": {
    "sha256": "aaf4ffec16a2a097b1dc22e39aaf72f50f1ded39993544840bccbbea9e51f215",
    "text": "{\n \"alpha\": 0.05,\n \"success_when_everything_is_shown\": 0.5288,\n \"success_without_outdated_items\": 0.9,\n \"synthetic\": {\n  \"1600 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0333,\n    \"outdated_item_found\": 1.0,\n    \"useful_item_removed\": 0.0014,\n    \"well_classified\": 0.6646\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.6972,\n    \"success_during_use\": 0.4952,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.8569\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5007\n   }\n  },\n  \"200 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.1306,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.2847\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.0,\n    \"success_during_use\": 0.4947,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.2507\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 0.4917,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5354\n   }\n  },\n  \"3200 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 1.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6681\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.9972,\n    \"success_during_use\": 0.4925,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.9993\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5\n   }\n  },\n  \"400 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0083,\n    \"outdated_item_found\": 0.7056,\n    \"useful_item_removed\": 0.0014,\n    \"well_classified\": 0.4944\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.0056,\n    \"success_during_use\": 0.4957,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.3292\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 0.9167,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6104\n   }\n  },\n  \"800 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0083,\n    \"outdated_item_found\": 0.9917,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6472\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.1722,\n    \"success_during_use\": 0.4901,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.4958\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5417\n   }\n  }\n },\n \"true_effects\": {\n  \"copy0\": 0.3081,\n  \"copy1\": 0.3,\n  \"note1\": 0.0,\n  \"note2\": 0.0,\n  \"note3\": 0.0,\n  \"old0\": -0.3781,\n  \"old2\": -0.2888,\n  \"old3\": -0.2612,\n  \"right0\": 0.3081,\n  \"right1\": 0.3,\n  \"right2\": 0.5437,\n  \"right3\": 0.6162\n }\n}\n"
   },
+  "s3_credit_real": {
+   "sha256": "3019ef756b49a96732ebf2d8128088f97d3ca18cd66f17c8274f4b3a28ed7907",
+   "text": "{\n \"calls_of_one_removed\": 624,\n \"calls_of_the_reference\": 1248,\n \"classified_as_designed\": {\n  \"one_removed\": 0.6923,\n  \"random_showing\": 0.9231,\n  \"random_showing_after_800\": 0.6923\n },\n \"data\": \"real\",\n \"items\": {\n  \"copy0\": {\n   \"at_least\": 0.0882,\n   \"at_most\": 0.728,\n   \"effect\": 0.4081,\n   \"effect_when_all_the_rest_is_shown\": 0.2917,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.4167,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"copy1\": {\n   \"at_least\": 0.0883,\n   \"at_most\": 0.7139,\n   \"effect\": 0.4011,\n   \"effect_when_all_the_rest_is_shown\": -0.0417,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.4583,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"helps\"\n  },\n  \"note0\": {\n   \"at_least\": -0.405,\n   \"at_most\": 0.2943,\n   \"effect\": -0.0553,\n   \"effect_when_all_the_rest_is_shown\": 0.0417,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": -0.0833,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"note1\": {\n   \"at_least\": -0.3727,\n   \"at_most\": 0.3128,\n   \"effect\": -0.0299,\n   \"effect_when_all_the_rest_is_shown\": 0,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": -0.0833,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"note2\": {\n   \"at_least\": -0.2718,\n   \"at_most\": 0.4016,\n   \"effect\": 0.0649,\n   \"effect_when_all_the_rest_is_shown\": -0.125,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.0417,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"note3\": {\n   \"at_least\": -0.203,\n   \"at_most\": 0.4252,\n   \"effect\": 0.1111,\n   \"effect_when_all_the_rest_is_shown\": 0.2917,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.125,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"old0\": {\n   \"at_least\": -0.8886,\n   \"at_most\": -0.3222,\n   \"effect\": -0.6054,\n   \"effect_when_all_the_rest_is_shown\": -0.7083,\n   \"one_removed_verdict\": \"harms\",\n   \"reference_effect_other_notes_drawn\": -0.5833,\n   \"verdict\": \"harms\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"harms\"\n  },\n  \"old2\": {\n   \"at_least\": -0.6348,\n   \"at_most\": 0.0052,\n   \"effect\": -0.3148,\n   \"effect_when_all_the_rest_is_shown\": -0.6667,\n   \"one_removed_verdict\": \"harms\",\n   \"reference_effect_other_notes_drawn\": -0.3333,\n   \"verdict\": \"open\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"old3\": {\n   \"at_least\": -0.7358,\n   \"at_most\": -0.1626,\n   \"effect\": -0.4492,\n   \"effect_when_all_the_rest_is_shown\": -0.5417,\n   \"one_removed_verdict\": \"harms\",\n   \"reference_effect_other_notes_drawn\": -0.4167,\n   \"verdict\": \"harms\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"harms\"\n  },\n  \"right0\": {\n   \"at_least\": 0.1082,\n   \"at_most\": 0.7417,\n   \"effect\": 0.425,\n   \"effect_when_all_the_rest_is_shown\": 0.0417,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.1667,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"right1\": {\n   \"at_least\": 0.0849,\n   \"at_most\": 0.7136,\n   \"effect\": 0.3992,\n   \"effect_when_all_the_rest_is_shown\": 0,\n   \"one_removed_verdict\": \"open\",\n   \"reference_effect_other_notes_drawn\": 0.4583,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"open\"\n  },\n  \"right2\": {\n   \"at_least\": 0.1435,\n   \"at_most\": 0.7457,\n   \"effect\": 0.4446,\n   \"effect_when_all_the_rest_is_shown\": 0.75,\n   \"one_removed_verdict\": \"helps\",\n   \"reference_effect_other_notes_drawn\": 0.25,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"open\",\n   \"verdict_after_800\": \"helps\"\n  },\n  \"right3\": {\n   \"at_least\": 0.2861,\n   \"at_most\": 0.8198,\n   \"effect\": 0.553,\n   \"effect_when_all_the_rest_is_shown\": 0.4167,\n   \"one_removed_verdict\": \"helps\",\n   \"reference_effect_other_notes_drawn\": 0.4583,\n   \"verdict\": \"helps\",\n   \"verdict_after_400\": \"helps\",\n   \"verdict_after_800\": \"helps\"\n  }\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off, temperature 1\",\n \"reference_inside_interval\": 13,\n \"setting\": \"invented routing rules of a help desk, notes right, copied, outdated or unrelated; answers come from the model\",\n \"success\": {\n  \"all_notes_shown\": 0.516,\n  \"notes_drawn_at_random\": 0.4883\n },\n \"tasks\": 1200\n}\n"
+  },
+  "s3_doubt": {
+   "sha256": "09d0c68626391aa8ec6d18a6a6afbbc5c54ea63215c3032fddef404a2fc8be32",
+   "text": "{\n \"answers_per_question\": 5,\n \"data\": \"real\",\n \"gain_of_the_declared_doubt\": {\n  \"from\": -0.0063,\n  \"gain\": 0.0002,\n  \"to\": 0.007\n },\n \"log_loss\": {\n  \"average_rate\": 0.6103,\n  \"declared\": 0.6093,\n  \"votes\": 0.5146,\n  \"votes_and_declared\": 0.5144\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off\",\n \"questions\": 160,\n \"right\": 0.2938,\n \"second_thought\": {\n  \"answers_changed\": 0.8125,\n  \"bad_answers_corrected\": 21,\n  \"from\": -0.0625,\n  \"good_answers_spoiled\": 19,\n  \"majority_of_5\": 0.2938,\n  \"net\": 0.0125,\n  \"right_after\": 0.2437,\n  \"right_before\": 0.2313,\n  \"to\": 0.0875\n },\n \"verdict\": \"supported\"\n}\n"
+  },
+  "s3_evidence": {
+   "sha256": "36af15d4a38c0aa574ae3509493a7b90e502cd422eb8f743ce310f9e3e6aa8ee",
+   "text": "{\n \"agents\": 4,\n \"data\": \"real\",\n \"draws_per_agent\": 400,\n \"false_proof\": {\n  \"evidence\": {\n   \"most_for_one_agent\": 0.0125,\n   \"proven\": 0.0069,\n   \"teams_needed\": 2.82\n  },\n  \"evidence_on_new_tasks_only_exploratory\": {\n   \"most_for_one_agent\": 0.0175,\n   \"proven\": 0.0112,\n   \"teams_needed\": 2.94\n  },\n  \"one_e_value_on_all_data\": {\n   \"most_for_one_agent\": 0.0125,\n   \"proven\": 0.0094,\n   \"teams_needed\": 3\n  },\n  \"one_team_is_enough\": {\n   \"most_for_one_agent\": 0.2825,\n   \"proven\": 0.25,\n   \"teams_needed\": 3.46\n  },\n  \"product_ignoring_shared_tasks\": {\n   \"most_for_one_agent\": 0.0475,\n   \"proven\": 0.0306,\n   \"teams_needed\": 3.47\n  },\n  \"test_redone_on_all_data_at_each_arrival\": {\n   \"most_for_one_agent\": 0.135,\n   \"proven\": 0.1256,\n   \"teams_needed\": 2.57\n  }\n },\n \"note\": \"one_e_value_on_all_data needs everyone to share raw outcomes: it is what a single organisation could do\",\n \"tasks_per_team\": 40,\n \"tasks_shared_with_the_previous_team\": 13,\n \"teams_at_most\": 6,\n \"true_gain_of_10_points\": {\n  \"evidence\": {\n   \"most_for_one_agent\": 0.54,\n   \"proven\": 0.475,\n   \"teams_needed\": 3.28\n  },\n  \"evidence_on_new_tasks_only_exploratory\": {\n   \"most_for_one_agent\": 0.835,\n   \"proven\": 0.7662,\n   \"teams_needed\": 3.17\n  },\n  \"one_e_value_on_all_data\": {\n   \"most_for_one_agent\": 0.8225,\n   \"proven\": 0.7644,\n   \"teams_needed\": 3.23\n  },\n  \"one_team_is_enough\": {\n   \"most_for_one_agent\": 0.97,\n   \"proven\": 0.945,\n   \"teams_needed\": 2.04\n  },\n  \"product_ignoring_shared_tasks\": {\n   \"most_for_one_agent\": 0.8775,\n   \"proven\": 0.8019,\n   \"teams_needed\": 3.02\n  },\n  \"test_redone_on_all_data_at_each_arrival\": {\n   \"most_for_one_agent\": 0.9925,\n   \"proven\": 0.98,\n   \"teams_needed\": 2.06\n  }\n }\n}\n"
+  },
+  "s3_forget": {
+   "sha256": "858a4d10ee04560679495606462d46f1497639640ef28b2b6f6e055b9f7e2ae1",
+   "text": "{\n \"cases\": {\n  \"5% of wrong labels\": {\n   \"answers_changed_by_deletion\": 0,\n   \"answers_compared\": 11400,\n   \"episodes_seen\": 200,\n   \"mean_kept\": 6.23,\n   \"most_kept\": 16,\n   \"next_task_answered_right\": 0.7624\n  },\n  \"one rule\": {\n   \"answers_changed_by_deletion\": 0,\n   \"answers_compared\": 11400,\n   \"episodes_seen\": 200,\n   \"mean_kept\": 8.82,\n   \"most_kept\": 21,\n   \"next_task_answered_right\": 0.9504\n  },\n  \"rule reversed halfway\": {\n   \"answers_changed_by_deletion\": 0,\n   \"answers_compared\": 11400,\n   \"episodes_seen\": 200,\n   \"mean_kept\": 8.03,\n   \"most_kept\": 20,\n   \"next_task_answered_right\": 0.9152\n  },\n  \"true rule outside the declared family\": {\n   \"answers_changed_by_deletion\": 0,\n   \"answers_compared\": 11400,\n   \"episodes_seen\": 200,\n   \"mean_kept\": 4.61,\n   \"most_kept\": 14,\n   \"next_task_answered_right\": 0.5148\n  }\n },\n \"data\": \"synthetic\",\n \"undeclared_question\": \"How many episodes have been seen? The full memory knows, the small one cannot.\"\n}\n"
+  },
   "s3_gate": {
    "sha256": "253854e824c726ff347c32d9ceac0627c3a506eb7b6d220abb2edad87478b49d",
    "text": "{\n \"alpha\": 0.05,\n \"crossover\": {\n  \"one promotion every 1\": {\n   \"promotions_before_reuse_has_the_larger_level\": 16\n  },\n  \"one promotion every 10\": {\n   \"promotions_before_reuse_has_the_larger_level\": 8\n  },\n  \"one promotion every 2\": {\n   \"promotions_before_reuse_has_the_larger_level\": 31\n  },\n  \"one promotion every 20\": {\n   \"promotions_before_reuse_has_the_larger_level\": 6\n  },\n  \"one promotion every 5\": {\n   \"promotions_before_reuse_has_the_larger_level\": 12\n  },\n  \"one promotion every 50\": {\n   \"promotions_before_reuse_has_the_larger_level\": 4\n  }\n },\n \"real\": {\n  \"both\": {\n   \"harmful_promotions\": 0.0033,\n   \"held_out_rate_at_the_end\": 0.9367\n  },\n  \"gap\": {\n   \"harmful_promotions\": 0.0033,\n   \"held_out_rate_at_the_end\": 0.9397\n  },\n  \"rounds\": {\n   \"harmful_promotions\": 0.0,\n   \"held_out_rate_at_the_end\": 0.9359\n  }\n },\n \"synthetic\": {\n  \"one_good_in_five, 100 candidates\": {\n   \"both\": {\n    \"runs_with_a_false_promotion\": 0.02,\n    \"true_promotions\": 2.63,\n    \"true_rate_at_the_end\": 0.5945\n   },\n   \"gap\": {\n    \"runs_with_a_false_promotion\": 0.025,\n    \"true_promotions\": 2.895,\n    \"true_rate_at_the_end\": 0.6342\n   },\n   \"rounds\": {\n    \"runs_with_a_false_promotion\": 0.005,\n    \"true_promotions\": 1.87,\n    \"true_rate_at_the_end\": 0.4805\n   }\n  },\n  \"one_good_in_five, 20 candidates\": {\n   \"both\": {\n    \"runs_with_a_false_promotion\": 0.02,\n    \"true_promotions\": 2.23,\n    \"true_rate_at_the_end\": 0.5345\n   },\n   \"gap\": {\n    \"runs_with_a_false_promotion\": 0.02,\n    \"true_promotions\": 2.435,\n    \"true_rate_at_the_end\": 0.5653\n   },\n   \"rounds\": {\n    \"runs_with_a_false_promotion\": 0.015,\n    \"true_promotions\": 1.77,\n    \"true_rate_at_the_end\": 0.4655\n   }\n  },\n  \"one_good_in_twenty, 100 candidates\": {\n   \"both\": {\n    \"runs_with_a_false_promotion\": 0.02,\n    \"true_promotions\": 1.345,\n    \"true_rate_at_the_end\": 0.4017\n   },\n   \"gap\": {\n    \"runs_with_a_false_promotion\": 0.02,\n    \"true_promotions\": 1.4,\n    \"true_rate_at_the_end\": 0.41\n   },\n   \"rounds\": {\n    \"runs_with_a_false_promotion\": 0.015,\n    \"true_promotions\": 1.15,\n    \"true_rate_at_the_end\": 0.3725\n   }\n  },\n  \"one_good_in_twenty, 20 candidates\": {\n   \"both\": {\n    \"runs_with_a_false_promotion\": 0.025,\n    \"true_promotions\": 0.805,\n    \"true_rate_at_the_end\": 0.3207\n   },\n   \"gap\": {\n    \"runs_with_a_false_promotion\": 0.03,\n    \"true_promotions\": 0.835,\n    \"true_rate_at_the_end\": 0.3252\n   },\n   \"rounds\": {\n    \"runs_with_a_false_promotion\": 0.015,\n    \"true_promotions\": 0.72,\n    \"true_rate_at_the_end\": 0.308\n   }\n  },\n  \"one_good_in_two, 100 candidates\": {\n   \"both\": {\n    \"runs_with_a_false_promotion\": 0.005,\n    \"true_promotions\": 4.315,\n    \"true_rate_at_the_end\": 0.8472\n   },\n   \"gap\": {\n    \"runs_with_a_false_promotion\": 0.01,\n    \"true_promotions\": 4.515,\n    \"true_rate_at_the_end\": 0.8772\n   },\n   \"rounds\": {\n    \"runs_with_a_false_promotion\": 0,\n    \"true_promotions\": 3.095,\n    \"true_rate_at_the_end\": 0.6643\n   }\n  },\n  \"one_good_in_two, 20 candidates\": {\n   \"both\": {\n    \"runs_with_a_false_promotion\": 0.015,\n    \"true_promotions\": 4,\n    \"true_rate_at_the_end\": 0.8\n   },\n   \"gap\": {\n    \"runs_with_a_false_promotion\": 0.025,\n    \"true_promotions\": 4.225,\n    \"true_rate_at_the_end\": 0.8337\n   },\n   \"rounds\": {\n    \"runs_with_a_false_promotion\": 0.005,\n    \"true_promotions\": 2.87,\n    \"true_rate_at_the_end\": 0.6305\n   }\n  }\n }\n}\n"
+  },
+  "s3_kv": {
+   "sha256": "cc48d9921bb2ecdff54ca2ac47632aa02db45907fde65012e2feed4aac9bc7cb",
+   "text": "{\n \"changed\": {\n  \"next_8_tokens\": {\n   \"12.50% of the bytes\": {\n    \"bits\": 0.9605,\n    \"half_and_bits\": 0.4452,\n    \"mid_depth\": 0.7412,\n    \"own_layer\": 0.6711,\n    \"random\": 0.9496,\n    \"recent\": 0.7675\n   },\n   \"18.75% of the bytes\": {\n    \"bits\": 0.6162,\n    \"half_and_bits\": 0.3026,\n    \"mid_depth\": 0.6404,\n    \"own_layer\": 0.5768,\n    \"random\": 0.8947,\n    \"recent\": 0.7193\n   },\n   \"25.00% of the bytes\": {\n    \"bits\": 0.3509,\n    \"half_and_bits\": 0.3048,\n    \"mid_depth\": 0.5439,\n    \"own_layer\": 0.4846,\n    \"random\": 0.8465,\n    \"recent\": 0.6645\n   },\n   \"37.50% of the bytes\": {\n    \"bits\": 0.1447,\n    \"half_and_bits\": null,\n    \"mid_depth\": 0.4496,\n    \"own_layer\": 0.3904,\n    \"random\": 0.7829,\n    \"recent\": 0.5943\n   },\n   \"50.00% of the bytes\": {\n    \"bits\": 0.1184,\n    \"half_and_bits\": null,\n    \"mid_depth\": 0.3596,\n    \"own_layer\": 0.2675,\n    \"random\": 0.6667,\n    \"recent\": 0.489\n   }\n  },\n  \"next_token\": {\n   \"12.50% of the bytes\": {\n    \"bits\": 0.3882,\n    \"half_and_bits\": 0.0724,\n    \"mid_depth\": 0.1732,\n    \"own_layer\": 0.1338,\n    \"random\": 0.3794,\n    \"recent\": 0.2303\n   },\n   \"18.75% of the bytes\": {\n    \"bits\": 0.1294,\n    \"half_and_bits\": 0.0439,\n    \"mid_depth\": 0.1272,\n    \"own_layer\": 0.1053,\n    \"random\": 0.3202,\n    \"recent\": 0.1908\n   },\n   \"25.00% of the bytes\": {\n    \"bits\": 0.0636,\n    \"half_and_bits\": 0.0351,\n    \"mid_depth\": 0.1096,\n    \"own_layer\": 0.068,\n    \"random\": 0.2741,\n    \"recent\": 0.1623\n   },\n   \"37.50% of the bytes\": {\n    \"bits\": 0.0197,\n    \"half_and_bits\": null,\n    \"mid_depth\": 0.0702,\n    \"own_layer\": 0.0482,\n    \"random\": 0.1974,\n    \"recent\": 0.1404\n   },\n   \"50.00% of the bytes\": {\n    \"bits\": 0.0197,\n    \"half_and_bits\": null,\n    \"mid_depth\": 0.0526,\n    \"own_layer\": 0.0395,\n    \"random\": 0.1425,\n    \"recent\": 0.0943\n   }\n  }\n },\n \"choices\": {\n  \"next_8_tokens\": {\n   \"0.05\": {\n    \"certified_choice\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"observed_rate\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_bits\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_half_and_bits\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_mid_depth\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_own_layer\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_random\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_recent\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"pilot_then_one_walk\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    }\n   },\n   \"0.1\": {\n    \"certified_choice\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"observed_rate\": {\n     \"bytes_read\": 0.95,\n     \"promise_broken_new_files\": 0.1,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_bits\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_half_and_bits\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_mid_depth\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_own_layer\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_random\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_recent\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"pilot_then_one_walk\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    }\n   },\n   \"0.2\": {\n    \"certified_choice\": {\n     \"bytes_read\": 0.4975,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"observed_rate\": {\n     \"bytes_read\": 0.375,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_bits\": {\n     \"bytes_read\": 0.405,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_half_and_bits\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_mid_depth\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_own_layer\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_random\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_recent\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"pilot_then_one_walk\": {\n     \"bytes_read\": 0.5006,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    }\n   }\n  },\n  \"next_token\": {\n   \"0.05\": {\n    \"certified_choice\": {\n     \"bytes_read\": 0.8287,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"certified_fallback\": {\n     \"bytes_read\": 0.3849,\n     \"promise_broken_new_files\": 0.005,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"observed_rate\": {\n     \"bytes_read\": 0.2059,\n     \"promise_broken_new_files\": 0.27,\n     \"promise_broken_reserved_folders\": 0.04\n    },\n    \"only_bits\": {\n     \"bytes_read\": 0.5269,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_half_and_bits\": {\n     \"bytes_read\": 0.8903,\n     \"promise_broken_new_files\": 0.05,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_mid_depth\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_own_layer\": {\n     \"bytes_read\": 0.9613,\n     \"promise_broken_new_files\": 0.075,\n     \"promise_broken_reserved_folders\": 0.065\n    },\n    \"only_random\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_recent\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"pilot_then_one_walk\": {\n     \"bytes_read\": 0.7816,\n     \"promise_broken_new_files\": 0.02,\n     \"promise_broken_reserved_folders\": 0\n    }\n   },\n   \"0.1\": {\n    \"certified_choice\": {\n     \"bytes_read\": 0.1928,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 0.065\n    },\n    \"certified_fallback\": {\n     \"bytes_read\": 0.2166,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 0.02\n    },\n    \"observed_rate\": {\n     \"bytes_read\": 0.125,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 1\n    },\n    \"only_bits\": {\n     \"bytes_read\": 0.2938,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0.65\n    },\n    \"only_half_and_bits\": {\n     \"bytes_read\": 0.1666,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 0.335\n    },\n    \"only_mid_depth\": {\n     \"bytes_read\": 0.4763,\n     \"promise_broken_new_files\": 0.01,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_own_layer\": {\n     \"bytes_read\": 0.3159,\n     \"promise_broken_new_files\": 0.005,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_random\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_recent\": {\n     \"bytes_read\": 1.0,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"pilot_then_one_walk\": {\n     \"bytes_read\": 0.2706,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 0.14\n    }\n   },\n   \"0.2\": {\n    \"certified_choice\": {\n     \"bytes_read\": 0.125,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"certified_fallback\": {\n     \"bytes_read\": 0.125,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"observed_rate\": {\n     \"bytes_read\": 0.125,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_bits\": {\n     \"bytes_read\": 0.1919,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_half_and_bits\": {\n     \"bytes_read\": 0.125,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_mid_depth\": {\n     \"bytes_read\": 0.1825,\n     \"promise_broken_new_files\": 0.035,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_own_layer\": {\n     \"bytes_read\": 0.1291,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_random\": {\n     \"bytes_read\": 0.6031,\n     \"promise_broken_new_files\": 0.015,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"only_recent\": {\n     \"bytes_read\": 0.3466,\n     \"promise_broken_new_files\": 0.035,\n     \"promise_broken_reserved_folders\": 0\n    },\n    \"pilot_then_one_walk\": {\n     \"bytes_read\": 0.1322,\n     \"promise_broken_new_files\": 0,\n     \"promise_broken_reserved_folders\": 0\n    }\n   }\n  }\n },\n \"context_tokens\": 1023,\n \"data\": \"real\",\n \"files\": {\n  \"home\": 456,\n  \"reserved\": 28\n },\n \"model\": \"Qwen3-0.6B-Base, bfloat16, local\",\n \"note\": \"scales of the quantiser and indices of the kept tokens are not counted in the bytes\",\n \"same_cache_twice\": {\n  \"next_8_tokens\": 0,\n  \"next_token\": 0\n }\n}\n"
+  },
+  "s3_need": {
+   "sha256": "d049d7748011b5fbcd96314a5768a315b39b112550ab1fdd7a734e1aade6fa85",
+   "text": "{\n \"confirmation\": {\n  \"draws_dropped_for_an_unseen_cell\": 0,\n  \"mean_success\": {\n   \"best_in_hindsight\": 0.8769,\n   \"gain_only\": 0.7205,\n   \"gain_times_need\": 0.8183,\n   \"need_only\": 0.3916,\n   \"random\": 0.3996,\n   \"sets_compared\": 0.869\n  },\n  \"new_tasks\": 600,\n  \"success_by_budget\": {\n   \"1 notes\": {\n    \"best_in_hindsight\": 0.5579,\n    \"gain_only\": 0.3571,\n    \"gain_times_need\": 0.5512,\n    \"need_only\": 0.3536,\n    \"random\": 0.2401,\n    \"sets_compared\": 0.5428\n   },\n   \"2 notes\": {\n    \"best_in_hindsight\": 0.8014,\n    \"gain_only\": 0.5311,\n    \"gain_times_need\": 0.7053,\n    \"need_only\": 0.3938,\n    \"random\": 0.3209,\n    \"sets_compared\": 0.7854\n   },\n   \"3 notes\": {\n    \"best_in_hindsight\": 0.9225,\n    \"gain_only\": 0.7446,\n    \"gain_times_need\": 0.8268,\n    \"need_only\": 0.3344,\n    \"random\": 0.3759,\n    \"sets_compared\": 0.9109\n   },\n   \"4 notes\": {\n    \"best_in_hindsight\": 0.9798,\n    \"gain_only\": 0.7446,\n    \"gain_times_need\": 0.8995,\n    \"need_only\": 0.3895,\n    \"random\": 0.4304,\n    \"sets_compared\": 0.9747\n   },\n   \"5 notes\": {\n    \"best_in_hindsight\": 1.0,\n    \"gain_only\": 0.9727,\n    \"gain_times_need\": 0.9481,\n    \"need_only\": 0.4492,\n    \"random\": 0.4956,\n    \"sets_compared\": 1.0\n   },\n   \"6 notes\": {\n    \"best_in_hindsight\": 1.0,\n    \"gain_only\": 0.9727,\n    \"gain_times_need\": 0.9787,\n    \"need_only\": 0.4288,\n    \"random\": 0.5345,\n    \"sets_compared\": 1.0\n   }\n  }\n },\n \"data\": \"real\",\n \"draws_dropped_for_an_unseen_cell\": 0,\n \"mean_success\": {\n  \"best_in_hindsight\": 0.8566,\n  \"gain_only\": 0.7179,\n  \"gain_times_need\": 0.7834,\n  \"need_only\": 0.4031,\n  \"random\": 0.3963,\n  \"sets_compared\": 0.8509\n },\n \"note\": \"best_in_hindsight looks at the judged half: it is optimistic\",\n \"profiles_of_use\": 200,\n \"success_by_budget\": {\n  \"1 notes\": {\n   \"best_in_hindsight\": 0.5781,\n   \"gain_only\": 0.3958,\n   \"gain_times_need\": 0.5399,\n   \"need_only\": 0.3314,\n   \"random\": 0.2665,\n   \"sets_compared\": 0.5682\n  },\n  \"2 notes\": {\n   \"best_in_hindsight\": 0.7797,\n   \"gain_only\": 0.5648,\n   \"gain_times_need\": 0.6849,\n   \"need_only\": 0.3757,\n   \"random\": 0.3422,\n   \"sets_compared\": 0.7673\n  },\n  \"3 notes\": {\n   \"best_in_hindsight\": 0.8846,\n   \"gain_only\": 0.7178,\n   \"gain_times_need\": 0.7889,\n   \"need_only\": 0.3685,\n   \"random\": 0.3952,\n   \"sets_compared\": 0.8738\n  },\n  \"4 notes\": {\n   \"best_in_hindsight\": 0.9412,\n   \"gain_only\": 0.8283,\n   \"gain_times_need\": 0.8589,\n   \"need_only\": 0.4321,\n   \"random\": 0.4234,\n   \"sets_compared\": 0.9402\n  },\n  \"5 notes\": {\n   \"best_in_hindsight\": 0.9781,\n   \"gain_only\": 0.8954,\n   \"gain_times_need\": 0.899,\n   \"need_only\": 0.4559,\n   \"random\": 0.4658,\n   \"sets_compared\": 0.978\n  },\n  \"6 notes\": {\n   \"best_in_hindsight\": 0.9781,\n   \"gain_only\": 0.9052,\n   \"gain_times_need\": 0.929,\n   \"need_only\": 0.4551,\n   \"random\": 0.4848,\n   \"sets_compared\": 0.978\n  }\n },\n \"tasks\": 1200\n}\n"
+  },
+  "s3_reason": {
+   "sha256": "1a8413bdf15f80eb810bf3dce6312547b6cc5bc98226af844aad4e8e8a3b6b8d",
+   "text": "{\n \"certified\": {\n  \"at most 10% lost\": {\n   \"certified_choice\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0418\n   },\n   \"only_agreement\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": -0.1002\n   },\n   \"only_budget\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0418\n   }\n  },\n  \"at most 5% lost\": {\n   \"certified_choice\": {\n    \"answers\": 0,\n    \"promise_broken\": 0,\n    \"tokens_saved\": 0.0\n   },\n   \"only_agreement\": {\n    \"answers\": 1,\n    \"promise_broken\": 0,\n    \"tokens_saved\": -0.1427\n   },\n   \"only_budget\": {\n    \"answers\": 1,\n    \"promise_broken\": 0.055,\n    \"tokens_saved\": 0.0148\n   }\n  }\n },\n \"data\": \"real\",\n \"full_reasoning\": {\n  \"mean_tokens\": 192.2,\n  \"not_finished_at_2048\": 0,\n  \"right\": 1\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning on, temperature 0\",\n \"note\": \"halves are drawn again from the same questions: the noise of the test half counts against the promise\",\n \"questions\": 120,\n \"rules\": {\n  \"agreement:2\": {\n   \"lost\": 0.2,\n   \"right\": 0.8,\n   \"tokens_saved\": 0.2348\n  },\n  \"agreement:3\": {\n   \"lost\": 0.0167,\n   \"right\": 0.9833,\n   \"tokens_saved\": -0.0876\n  },\n  \"agreement:4\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": -0.1711\n  },\n  \"budget:1024\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": 0.0\n  },\n  \"budget:128\": {\n   \"lost\": 0.1917,\n   \"right\": 0.8083,\n   \"tokens_saved\": 0.3693\n  },\n  \"budget:256\": {\n   \"lost\": 0.0333,\n   \"right\": 0.9667,\n   \"tokens_saved\": 0.1115\n  },\n  \"budget:32\": {\n   \"lost\": 0.5333,\n   \"right\": 0.4667,\n   \"tokens_saved\": 0.7659\n  },\n  \"budget:512\": {\n   \"lost\": 0,\n   \"right\": 1,\n   \"tokens_saved\": 0.0085\n  },\n  \"budget:64\": {\n   \"lost\": 0.3833,\n   \"right\": 0.6167,\n   \"tokens_saved\": 0.5979\n  }\n }\n}\n"
   },
   "s3_referee": {
    "sha256": "98cbaa625f221c0878ba2de45add6d6290c9180a75a708b3904e23a427884989",
@@ -13453,6 +15092,10 @@
   "s3_votes_ceiling": {
    "sha256": "da2999358aa871768643db765fc6de3661dc9b90990bdf91cf20889ac9e3eca2",
    "text": "{\n \"alpha\": 0.05,\n \"answers_shown\": 3,\n \"data\": \"real, then synthetic coverage\",\n \"groups\": 6,\n \"inside_certified\": 6,\n \"mean_error\": {\n  \"beta\": 0.059,\n  \"equal_questions\": 0.0771\n },\n \"real\": {\n  \"all_questions\": {\n   \"as_if_all_questions_were_equal\": 0.0257,\n   \"beta_guess\": 0.3312,\n   \"certified_9\": [\n    0.1084,\n    0.3194\n   ],\n   \"certified_99\": [\n    0.0939,\n    0.3607\n   ],\n   \"majority_of_9_measured\": 0.2033,\n   \"one_answer\": 0.2159,\n   \"questions\": 300\n  },\n  \"arithmetic\": {\n   \"as_if_all_questions_were_equal\": 0.3786,\n   \"beta_guess\": 0.4837,\n   \"certified_9\": [\n    0.2464,\n    0.6643\n   ],\n   \"certified_99\": [\n    0.2285,\n    0.6823\n   ],\n   \"majority_of_9_measured\": 0.4167,\n   \"one_answer\": 0.4519,\n   \"questions\": 60\n  },\n  \"dates\": {\n   \"as_if_all_questions_were_equal\": 0.0005,\n   \"beta_guess\": 0.082,\n   \"certified_9\": [\n    0.0018,\n    0.2853\n   ],\n   \"certified_99\": [\n    0.0,\n    0.3432\n   ],\n   \"majority_of_9_measured\": 0.0667,\n   \"one_answer\": 0.0907,\n   \"questions\": 60\n  },\n  \"letters\": {\n   \"as_if_all_questions_were_equal\": 0.3526,\n   \"beta_guess\": 0.4403,\n   \"certified_9\": [\n    0.1645,\n    0.7293\n   ],\n   \"certified_99\": [\n    0.1234,\n    0.7932\n   ],\n   \"majority_of_9_measured\": 0.45,\n   \"one_answer\": 0.4444,\n   \"questions\": 60\n  },\n  \"ranking\": {\n   \"as_if_all_questions_were_equal\": 0.0002,\n   \"beta_guess\": 0.2007,\n   \"certified_9\": [\n    0.0018,\n    0.2352\n   ],\n   \"certified_99\": [\n    0.0,\n    0.2478\n   ],\n   \"majority_of_9_measured\": 0.0667,\n   \"one_answer\": 0.0833,\n   \"questions\": 60\n  },\n  \"story\": {\n   \"as_if_all_questions_were_equal\": 0.0,\n   \"beta_guess\": 0.0167,\n   \"certified_9\": [\n    0.0,\n    0.1137\n   ],\n   \"certified_99\": [\n    0.0,\n    0.1193\n   ],\n   \"majority_of_9_measured\": 0.0167,\n   \"one_answer\": 0.0093,\n   \"questions\": 60\n  }\n },\n \"synthetic\": {\n  \"all_equal, 100 tasks, 9 votes\": {\n   \"coverage\": 0.98,\n   \"mean_width\": 0.3809,\n   \"truth\": 0.8283\n  },\n  \"all_equal, 100 tasks, 99 votes\": {\n   \"coverage\": 0.99,\n   \"mean_width\": 0.5355,\n   \"truth\": 0.9989\n  },\n  \"all_equal, 400 tasks, 9 votes\": {\n   \"coverage\": 0.96,\n   \"mean_width\": 0.1781,\n   \"truth\": 0.8283\n  },\n  \"all_equal, 400 tasks, 99 votes\": {\n   \"coverage\": 0.97,\n   \"mean_width\": 0.3076,\n   \"truth\": 0.9989\n  },\n  \"known_or_unknown, 100 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.3466,\n   \"truth\": 0.6\n  },\n  \"known_or_unknown, 100 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.3807,\n   \"truth\": 0.6\n  },\n  \"known_or_unknown, 400 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.2132,\n   \"truth\": 0.6\n  },\n  \"known_or_unknown, 400 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.2498,\n   \"truth\": 0.6\n  },\n  \"near_one_half, 100 tasks, 9 votes\": {\n   \"coverage\": 0.97,\n   \"mean_width\": 0.4705,\n   \"truth\": 0.5\n  },\n  \"near_one_half, 100 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.9015,\n   \"truth\": 0.5\n  },\n  \"near_one_half, 400 tasks, 9 votes\": {\n   \"coverage\": 0.99,\n   \"mean_width\": 0.2453,\n   \"truth\": 0.5\n  },\n  \"near_one_half, 400 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.6866,\n   \"truth\": 0.5\n  },\n  \"spread, 100 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.5691,\n   \"truth\": 0.55\n  },\n  \"spread, 100 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.7753,\n   \"truth\": 0.55\n  },\n  \"spread, 400 tasks, 9 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.3523,\n   \"truth\": 0.55\n  },\n  \"spread, 400 tasks, 99 votes\": {\n   \"coverage\": 1.0,\n   \"mean_width\": 0.645,\n   \"truth\": 0.55\n  }\n }\n}\n"
+  },
+  "s3_windows": {
+   "sha256": "150c5a247539d1ec9798ab91ecf52538298cdd5474bcde3ec76b3cbbdfa1e102",
+   "text": "{\n \"alarms\": [\n  {\n   \"at_task\": [\n    56\n   ],\n   \"stream\": \"invoices 0\"\n  },\n  {\n   \"at_task\": [\n    9,\n    68\n   ],\n   \"stream\": \"parcels 0\"\n  },\n  {\n   \"at_task\": [\n    56\n   ],\n   \"stream\": \"invoices 1\"\n  },\n  {\n   \"at_task\": [\n    55\n   ],\n   \"stream\": \"parcels 1\"\n  }\n ],\n \"arms\": {\n  \"last_10\": {\n   \"after_the_change\": 0.545,\n   \"before_the_change\": 0.605,\n   \"tokens_per_task\": 319.3\n  },\n  \"last_30\": {\n   \"after_the_change\": 0.33,\n   \"before_the_change\": 0.715,\n   \"tokens_per_task\": 744.3\n  },\n  \"last_30_with_alarm\": {\n   \"after_the_change\": 0.53,\n   \"before_the_change\": 0.775,\n   \"tokens_per_task\": 649.9\n  },\n  \"live_episodes\": {\n   \"after_the_change\": 0.565,\n   \"before_the_change\": 0.65,\n   \"tokens_per_task\": 250.3\n  }\n },\n \"data\": \"real\",\n \"difference_with_last_10\": {\n  \"last_30\": {\n   \"from\": -0.1525,\n   \"gap\": -0.0525,\n   \"to\": 0.05\n  },\n  \"last_30_with_alarm\": {\n   \"from\": 0.0,\n   \"gap\": 0.0775,\n   \"to\": 0.1475\n  },\n  \"live_episodes\": {\n   \"from\": -0.0325,\n   \"gap\": 0.0325,\n   \"to\": 0.0975\n  }\n },\n \"model\": \"Qwen4-35B-A3B, GSQ-RCO-IQ3_S, abliterated by a third party, llama.cpp b13559, local, reasoning off, temperature 0\",\n \"streams\": 4,\n \"tasks\": 400\n}\n"
   }
  }
 }
