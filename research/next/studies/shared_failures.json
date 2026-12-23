@@ -1,0 +1,70 @@
+{
+ "lab": 1,
+ "order": 200,
+ "id": "shared_failures",
+ "title": "Shared failures",
+ "question": "Three models check each other. Is that three opinions?",
+ "summary": "Measures how often different models fail on the same tasks.",
+ "equation": "k_eff = k / (1 + (k − 1) φ)",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "Three models count as {0} on airline tasks, {1} on retail, {2} on telecom.",
+   "values": [
+    {
+     "result": "fleet",
+     "at": "/domains/airline/effective_models",
+     "as": "num"
+    },
+    {
+     "result": "fleet",
+     "at": "/domains/retail/effective_models",
+     "as": "num"
+    },
+    {
+     "result": "fleet",
+     "at": "/domains/telecom/effective_models",
+     "as": "num"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Three models and three domains, one trial each, without confidence interval. It says nothing about other models.",
+   "values": []
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "All three models fail together",
+   "evidence": "real",
+   "result": "fleet",
+   "at": "/domains",
+   "columns": [
+    {
+     "label": "Observed",
+     "at": "/all_fail_observed",
+     "as": "pct"
+    },
+    {
+     "label": "If independent",
+     "at": "/all_fail_if_independent",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "limits": [
+  "Correlation also contains the difficulty of the task, which no model choice removes."
+ ],
+ "prior": [
+  [
+   "Nine judges, two effective votes",
+   "https://arxiv.org/abs/2605.29800"
+  ]
+ ],
+ "bench": [
+  "bench_fleet.py"
+ ]
+}

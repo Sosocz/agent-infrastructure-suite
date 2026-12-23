@@ -1,0 +1,111 @@
+{
+ "lab": 1,
+ "order": 70,
+ "question": "An untrusted document entered the chain. Who may still act on the result?",
+ "summary": "Carries trust and secrecy labels from one agent to the next, signed.",
+ "equation": "label(y) = ⋃ label(x)  over everything read to produce y",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "When labels are lost between organisations, {0} of {1} attacks pass. With signed labels, {2}.",
+   "values": [
+    {
+     "result": "labels",
+     "at": "/policies/local_context/attacks_passed",
+     "as": "int"
+    },
+    {
+     "result": "labels",
+     "at": "/policies/local_context/attacks",
+     "as": "int"
+    },
+    {
+     "result": "labels",
+     "at": "/policies/signed_context/attacks_passed",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "A signature does not prove honesty. Something read in one session and written in another is never caught: {0} of {1} refused.",
+   "values": [
+    {
+     "result": "labels",
+     "at": "/observed_sessions/4/lies/read_in_a_previous_session/refused",
+     "as": "int"
+    },
+    {
+     "result": "labels",
+     "at": "/observed_sessions/4/lies/read_in_a_previous_session/tried",
+     "as": "int"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Attacks passed and legitimate actions blocked",
+   "evidence": "synthetic",
+   "result": "labels",
+   "at": "/policies",
+   "columns": [
+    {
+     "label": "Attacks passed",
+     "at": "/attacks_passed",
+     "as": "int"
+    },
+    {
+     "label": "Legitimate blocked",
+     "at": "/legitimate_blocked",
+     "as": "int"
+    }
+   ],
+   "note": "2280 attacks and 1720 legitimate actions."
+  }
+ ],
+ "form": [],
+ "examples": [
+  {
+   "name": "No input",
+   "payload": {
+    "envelopes": [],
+    "keys": {},
+    "owners": {},
+    "subject": "x",
+    "max_secrets": [],
+    "accept_taint": []
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Allowed",
+   "at": "/allowed",
+   "as": "yes"
+  },
+  {
+   "label": "Reason",
+   "at": "/reason",
+   "as": "text"
+  }
+ ],
+ "limits": [
+  "The reference is the same graph rule as the method, so the zero on attacks checks the code more than the world.",
+  "An observer outside the producer is required."
+ ],
+ "prior": [
+  [
+   "FIDES",
+   "https://arxiv.org/abs/2505.23643"
+  ],
+  [
+   "Myers and Liskov, 1997",
+   "https://doi.org/10.1145/268998.266669"
+  ]
+ ],
+ "bench": [
+  "bench_labels.py"
+ ]
+}

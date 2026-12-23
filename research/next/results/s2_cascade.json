@@ -1,0 +1,74 @@
+{
+ "bound_equals_exhaustive_search": 400,
+ "data": "synthetic",
+ "fleets_where_every_regime_dies_out": 48,
+ "largest_ratio_bound_over_truth": 1.0,
+ "of_which_worst_mix_more_than_doubles_the_worst_regime": 3,
+ "random_fleets": 400,
+ "seed": 910023,
+ "workflow": {
+  "exact": true,
+  "horizon": 12,
+  "normal_only": 24.88,
+  "outage_only": 75.76,
+  "radius": {
+   "normal": 0.416,
+   "outage": 0.889
+  },
+  "regimes": {
+   "normal": [
+    [
+     0,
+     0,
+     0.1
+    ],
+    [
+     0.9,
+     0,
+     0.6
+    ],
+    [
+     0.1,
+     0.2,
+     0
+    ]
+   ],
+   "outage": [
+    [
+     0,
+     0.3,
+     0.2
+    ],
+    [
+     0.2,
+     0,
+     0.2
+    ],
+    [
+     0.8,
+     1.1,
+     0.3
+    ]
+   ]
+  },
+  "share_let_through_for_4x": 0.728,
+  "simulated_mean_with_that_share": 40.57,
+  "simulated_mean_worst_order": 151.15,
+  "tasks": 10,
+  "worst_mean_work": 151.42,
+  "worst_order": [
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   1
+  ]
+ }
+}

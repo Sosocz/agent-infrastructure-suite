@@ -1,0 +1,204 @@
+{
+ "lab": 1,
+ "order": 20,
+ "question": "A cheap judge scored every run. How far can its number be trusted?",
+ "summary": "A guaranteed success rate for a finished batch, from a judge that makes mistakes and a few exact labels.",
+ "equation": "C = { K : max over ν of p(K, ν) > α },   P(K ∈ C) ≥ 1 − α",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "Calibrate covers the truth in {0} of draws with intervals {1} wide on average, against {2} for labels alone.",
+   "values": [
+    {
+     "result": "calibrate",
+     "at": "/summary/calibrate_joint/mean_coverage",
+     "as": "pct"
+    },
+    {
+     "result": "calibrate",
+     "at": "/summary/calibrate_joint/mean_width",
+     "as": "pts"
+    },
+    {
+     "result": "calibrate",
+     "at": "/summary/labels_only_exact/mean_width",
+     "as": "pts"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Two published shortcuts are narrower but cover the truth only {0} and {1} of the time on these small batches. Calibrate is wider than labels alone when the judge is often wrong.",
+   "values": [
+    {
+     "result": "calibrate",
+     "at": "/summary/prediction_powered_clt/mean_coverage",
+     "as": "pct"
+    },
+    {
+     "result": "calibrate",
+     "at": "/summary/noisy_ht_batch/mean_coverage",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "How often the interval contains the truth",
+   "evidence": "real",
+   "result": "calibrate",
+   "at": "/summary",
+   "columns": [
+    {
+     "label": "Coverage",
+     "at": "/mean_coverage",
+     "as": "pct"
+    }
+   ],
+   "target": 0.95,
+   "note": "Promise: 95%. Real agent runs, labels drawn again."
+  },
+  {
+   "kind": "bars",
+   "title": "Mean width of the interval",
+   "evidence": "real",
+   "result": "calibrate",
+   "at": "/summary",
+   "columns": [
+    {
+     "label": "Width",
+     "at": "/mean_width",
+     "as": "pts"
+    }
+   ],
+   "note": "Shorter is better, only for methods that keep the promise."
+  }
+ ],
+ "form": [
+  {
+   "at": "/strata/0/size",
+   "control": "slider",
+   "label": "Runs the judge accepted",
+   "min": 20,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "at": "/strata/0/labelled",
+   "control": "slider",
+   "label": "… of which checked",
+   "min": 1,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/strata/0/successes",
+   "control": "slider",
+   "label": "… of which really good",
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/strata/1/size",
+   "control": "slider",
+   "label": "Runs the judge rejected",
+   "min": 20,
+   "max": 200,
+   "step": 1
+  },
+  {
+   "at": "/strata/1/labelled",
+   "control": "slider",
+   "label": "… of which checked",
+   "min": 1,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/strata/1/successes",
+   "control": "slider",
+   "label": "… of which really good",
+   "min": 0,
+   "max": 20,
+   "step": 1
+  },
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Risk",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  }
+ ],
+ "examples": [
+  {
+   "name": "A useful judge",
+   "payload": {
+    "strata": [
+     {
+      "size": 80,
+      "labelled": 20,
+      "successes": 19
+     },
+     {
+      "size": 40,
+      "labelled": 20,
+      "successes": 1
+     }
+    ],
+    "alpha": 0.05
+   }
+  },
+  {
+   "name": "A useless judge",
+   "payload": {
+    "strata": [
+     {
+      "size": 80,
+      "labelled": 20,
+      "successes": 11
+     },
+     {
+      "size": 40,
+      "labelled": 20,
+      "successes": 10
+     }
+    ],
+    "alpha": 0.05
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "At least",
+   "at": "/lower",
+   "as": "pct"
+  },
+  {
+   "label": "At most",
+   "at": "/upper",
+   "as": "pct"
+  }
+ ],
+ "limits": [
+  "No test yet with a language-model judge and human labels.",
+  "The guarantee concerns the finished batch, not future runs."
+ ],
+ "prior": [
+  [
+   "Noisy but Valid",
+   "https://arxiv.org/abs/2601.20913"
+  ],
+  [
+   "Prediction-powered inference",
+   "https://arxiv.org/abs/2301.09633"
+  ]
+ ],
+ "bench": [
+  "bench_calibrate.py"
+ ]
+}

@@ -1,0 +1,195 @@
+{
+ "lab": 1,
+ "order": 120,
+ "question": "Some results are missing. What can still be claimed?",
+ "summary": "Bounds a success rate whatever hides behind missing outcomes and untried kinds of task, and says what to measure next.",
+ "equation": "low = Σ w·CP₋(S, n),   high = Σ w·CP₊(S + U, n),   untried kind: [0, 1]",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "When failures hide and one kind of task was never tried, the usual interval contains the truth {0} of the time. The boundary: {1}.",
+   "values": [
+    {
+     "result": "s2_epistemic",
+     "at": "/cases/failures_hidden, hard_kind_never_tried/observed_only/covered",
+     "as": "pct"
+    },
+    {
+     "result": "s2_epistemic",
+     "at": "/cases/failures_hidden, hard_kind_never_tried/boundary/covered",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "It is very cautious: {0} wide in that case, and wider than needed when nothing is hidden on purpose ({1} against {2}).",
+   "values": [
+    {
+     "result": "s2_epistemic",
+     "at": "/cases/failures_hidden, hard_kind_never_tried/boundary/mean_width",
+     "as": "pts"
+    },
+    {
+     "result": "s2_epistemic",
+     "at": "/cases/hidden_at_random, all_kinds_tried/boundary/mean_width",
+     "as": "pts"
+    },
+    {
+     "result": "s2_epistemic",
+     "at": "/cases/hidden_at_random, all_kinds_tried/observed_only/mean_width",
+     "as": "pts"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "How often the interval contains the truth",
+   "evidence": "synthetic",
+   "result": "s2_epistemic",
+   "at": "/cases",
+   "columns": [
+    {
+     "label": "Observed only",
+     "at": "/observed_only/covered",
+     "as": "pct"
+    },
+    {
+     "label": "Boundary",
+     "at": "/boundary/covered",
+     "as": "pct"
+    }
+   ],
+   "target": 0.95
+  }
+ ],
+ "form": [
+  {
+   "at": "/strata/0/successes",
+   "control": "slider",
+   "label": "Common tasks: successes",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "at": "/strata/0/failures",
+   "control": "slider",
+   "label": "… failures",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "at": "/strata/0/missing",
+   "control": "slider",
+   "label": "… missing outcomes",
+   "min": 0,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "at": "/strata/1/successes",
+   "control": "slider",
+   "label": "Rare tasks: successes",
+   "min": 0,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "at": "/strata/1/failures",
+   "control": "slider",
+   "label": "… failures",
+   "min": 0,
+   "max": 50,
+   "step": 1
+  },
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Risk",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  }
+ ],
+ "examples": [
+  {
+   "name": "Rare tasks never tried",
+   "payload": {
+    "strata": [
+     {
+      "weight": 0.8,
+      "successes": 70,
+      "failures": 10,
+      "missing": 5
+     },
+     {
+      "weight": 0.2,
+      "successes": 0,
+      "failures": 0,
+      "missing": 0
+     }
+    ],
+    "alpha": 0.05
+   }
+  },
+  {
+   "name": "Many missing outcomes",
+   "payload": {
+    "strata": [
+     {
+      "weight": 0.8,
+      "successes": 60,
+      "failures": 5,
+      "missing": 30
+     },
+     {
+      "weight": 0.2,
+      "successes": 12,
+      "failures": 6,
+      "missing": 0
+     }
+    ],
+    "alpha": 0.05
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "At least",
+   "at": "/low",
+   "as": "pct"
+  },
+  {
+   "label": "At most",
+   "at": "/high",
+   "as": "pct"
+  },
+  {
+   "label": "Measure next",
+   "at": "/buy_next",
+   "as": "text"
+  },
+  {
+   "label": "Width from",
+   "at": "/width_from",
+   "as": "table"
+  }
+ ],
+ "limits": [
+  "Every attempt must be registered, even without an outcome.",
+  "Strata share the risk, so many small strata widen the result."
+ ],
+ "prior": [
+  [
+   "Partial identification, Manski 2003",
+   "https://doi.org/10.1007/b97478"
+  ]
+ ],
+ "bench": [
+  "bench_s2.py"
+ ]
+}

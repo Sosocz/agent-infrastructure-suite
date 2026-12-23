@@ -1,0 +1,22 @@
+{
+ "id": "cascade",
+ "version": "0.1.0",
+ "title": "Worst-case work triggered by corrections",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "regimes",
+  "start",
+  "horizon"
+ ],
+ "output": [
+  "total_work",
+  "amplification",
+  "exact"
+ ],
+ "guarantee": "deterministic bound on the mean, conditional on the regimes",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

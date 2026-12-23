@@ -1,0 +1,23 @@
+{
+ "id": "semantic_contract",
+ "version": "0.1.0",
+ "title": "Fewest fields that keep every decision",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "fields",
+  "rows",
+  "decisions"
+ ],
+ "output": [
+  "fields",
+  "cost",
+  "optimal",
+  "calibration"
+ ],
+ "guarantee": "exact on listed rows, statistical on new rows",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

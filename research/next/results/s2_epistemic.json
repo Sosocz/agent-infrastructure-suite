@@ -1,0 +1,88 @@
+{
+ "cases": {
+  "failures_hidden, all_kinds_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.5321
+   },
+   "observed_only": {
+    "covered": 0.9975,
+    "mean_width": 0.4037
+   }
+  },
+  "failures_hidden, hard_kind_never_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.5565
+   },
+   "observed_only": {
+    "covered": 0.64,
+    "mean_width": 0.313
+   }
+  },
+  "hidden_at_random, all_kinds_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.569
+   },
+   "observed_only": {
+    "covered": 1.0,
+    "mean_width": 0.431
+   }
+  },
+  "hidden_at_random, hard_kind_never_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.6162
+   },
+   "observed_only": {
+    "covered": 0.9875,
+    "mean_width": 0.3687
+   }
+  },
+  "nothing_hidden, all_kinds_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.3889
+   },
+   "observed_only": {
+    "covered": 1.0,
+    "mean_width": 0.3889
+   }
+  },
+  "nothing_hidden, hard_kind_never_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.4653
+   },
+   "observed_only": {
+    "covered": 0.9685,
+    "mean_width": 0.3316
+   }
+  },
+  "successes_hidden, all_kinds_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.6356
+   },
+   "observed_only": {
+    "covered": 0.9965,
+    "mean_width": 0.4644
+   }
+  },
+  "successes_hidden, hard_kind_never_tried": {
+   "boundary": {
+    "covered": 1.0,
+    "mean_width": 0.7013
+   },
+   "observed_only": {
+    "covered": 0.9995,
+    "mean_width": 0.4256
+   }
+  }
+ },
+ "data": "synthetic",
+ "repeats": 2000,
+ "seed": 910023,
+ "true_rate": 0.665
+}

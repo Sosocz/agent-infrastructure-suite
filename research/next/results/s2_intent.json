@@ -1,0 +1,76 @@
+{
+ "alarms_per_kind": {
+  "all_domains": {
+   "cases": 11,
+   "explained": 11,
+   "explanations": 11,
+   "material": true,
+   "rate_only": 11,
+   "recount": 11
+  },
+  "all_models": {
+   "cases": 11,
+   "explained": 11,
+   "explanations": 11,
+   "material": true,
+   "rate_only": 11,
+   "recount": 11
+  },
+  "best_of_all_trials": {
+   "cases": 11,
+   "explained": 11,
+   "explanations": 11,
+   "material": true,
+   "rate_only": 11,
+   "recount": 11
+  },
+  "first_trial_dropped": {
+   "cases": 11,
+   "explained": 11,
+   "explanations": 12,
+   "material": true,
+   "rate_only": 10,
+   "recount": 11
+  },
+  "last_trial_only": {
+   "cases": 11,
+   "explained": 11,
+   "explanations": 13,
+   "material": true,
+   "rate_only": 11,
+   "recount": 11
+  },
+  "other_domain": {
+   "cases": 11,
+   "explained": 0,
+   "explanations": 0,
+   "material": true,
+   "rate_only": 11,
+   "recount": 11
+  },
+  "same_question": {
+   "cases": 11,
+   "explained": 0,
+   "explanations": 0,
+   "material": false,
+   "rate_only": 0,
+   "recount": 0
+  },
+  "unsolved_tasks_dropped": {
+   "cases": 11,
+   "explained": 11,
+   "explanations": 11,
+   "material": true,
+   "rate_only": 11,
+   "recount": 11
+  }
+ },
+ "data": "real",
+ "declared_contract_comparison": {
+  "undeclared_changes_detected": 0,
+  "why": "the author does not declare them, so both contracts are identical"
+ },
+ "note": "the list of simple changes was extended after a first run on these same cases: `explained` is not an independent validation; `other_domain` sums two filters and stays unexplained when two domains remain",
+ "register_rows": 4248,
+ "source": "tau2-bench published trajectories, reference outcomes"
+}

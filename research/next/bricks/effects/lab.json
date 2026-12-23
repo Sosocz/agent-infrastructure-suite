@@ -1,0 +1,145 @@
+{
+ "lab": 1,
+ "order": 10,
+ "question": "An agent crashed while paying, booking or writing. Can it retry safely?",
+ "summary": "Compares recovery strategies for one external effect by exploring every history of a small model.",
+ "equation": "for every reachable history h:  effects(h) ≤ 1",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "{0} of {1} effects were doubled by a plain replay after a crash, {2} by a write conditioned on the version.",
+   "values": [
+    {
+     "result": "effects_crash",
+     "at": "/runs/replay/duplicated",
+     "as": "int"
+    },
+    {
+     "result": "effects_crash",
+     "at": "/runs/replay/effects_wanted",
+     "as": "int"
+    },
+    {
+     "result": "effects_crash",
+     "at": "/runs/versioned/duplicated",
+     "as": "int"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Reading before retrying is not enough: {0} duplicates. A deadline fails too when reads are out of date: {1}.",
+   "values": [
+    {
+     "result": "effects_crash",
+     "at": "/runs/lookup/duplicated",
+     "as": "int"
+    },
+    {
+     "result": "effects_crash",
+     "at": "/runs/expiring_stale_reads/duplicated",
+     "as": "int"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Duplicated effects after real process crashes",
+   "evidence": "fault",
+   "result": "effects_crash",
+   "at": "/runs",
+   "columns": [
+    {
+     "label": "Duplicated",
+     "at": "/duplicated",
+     "as": "int"
+    },
+    {
+     "label": "Ended in doubt",
+     "at": "/ended_unknown",
+     "as": "int"
+    }
+   ],
+   "note": "Real worker processes and a real database. The crashes were caused by the harness."
+  }
+ ],
+ "form": [
+  {
+   "at": "/strategy",
+   "control": "choice",
+   "label": "Strategy",
+   "options": [
+    "replay",
+    "record_unknown",
+    "key",
+    "key_forever",
+    "lookup",
+    "expiring",
+    "versioned"
+   ]
+  },
+  {
+   "at": "/stale",
+   "control": "toggle",
+   "label": "Reads may be out of date"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Read then retry",
+   "payload": {
+    "strategy": "lookup",
+    "stale": false
+   }
+  },
+  {
+   "name": "Deadline, stale reads",
+   "payload": {
+    "strategy": "expiring",
+    "stale": true
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Effects at worst",
+   "at": "/max_effects",
+   "as": "int"
+  },
+  {
+   "label": "Can end in doubt",
+   "at": "/can_end_unknown",
+   "as": "yes"
+  },
+  {
+   "label": "Histories explored",
+   "at": "/states",
+   "as": "int"
+  },
+  {
+   "label": "A history that duplicates",
+   "at": "/duplicate_history",
+   "as": "list"
+  }
+ ],
+ "limits": [
+  "A destination that only accepts blind writes cannot be made exact by any client.",
+  "The model allows three attempts and one other writer."
+ ],
+ "prior": [
+  [
+   "Stripe, idempotent requests",
+   "https://docs.stripe.com/api/idempotent_requests"
+  ],
+  [
+   "RFC 9110, If-Match",
+   "https://www.rfc-editor.org/rfc/rfc9110#name-if-match"
+  ]
+ ],
+ "bench": [
+  "bench_effects.py",
+  "crash_effects.py"
+ ]
+}

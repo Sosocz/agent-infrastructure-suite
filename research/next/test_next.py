@@ -296,24 +296,8 @@ def test_horizon_matches_the_known_cases_and_contains_every_compatible_law():
 
 
 REQUESTS = {
-    "calibrate": {"strata": [{"size": 50, "labelled": 10, "successes": 9}], "alpha": 0.05},
-    "adaptive_gate": {
-        "incumbent": [0] * 9,
-        "candidates": [[1] * 9],
-        "alpha": 0.05,
-    },
-    "effects": {"strategy": "expiring"},
-    "frontier": {"losses": [[0] * 40, [1] * 40], "limit": 0.2, "delta": 0.05},
-    "horizon": {"counts": [1, 2, 3, 30], "k": 10, "alpha": 0.05},
-    "blame": {"steps": 8, "high": 0.9, "low": 0.1, "delta": 0.05, "replays": [[4, True]]},
-    "labels": {
-        "envelopes": [],
-        "keys": {},
-        "owners": {},
-        "subject": "x",
-        "max_secrets": [],
-        "accept_taint": [],
-    },
+    p.parent.name: json.loads(p.read_text(encoding="utf-8"))["examples"][0]["payload"]
+    for p in host.BRICKS.glob("*/lab.json")
 }
 
 

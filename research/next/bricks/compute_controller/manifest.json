@@ -1,0 +1,22 @@
+{
+ "id": "compute_controller",
+ "version": "0.1.0",
+ "title": "When to stop asking again",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "past",
+  "limit",
+  "delta"
+ ],
+ "output": [
+  "certified_margin",
+  "stop",
+  "decision"
+ ],
+ "guarantee": "certain stop: exact; margin stop: statistical, finite sample",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

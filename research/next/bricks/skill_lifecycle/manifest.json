@@ -1,0 +1,20 @@
+{
+ "id": "skill_lifecycle",
+ "version": "0.1.0",
+ "title": "Promote and retire a lesson on evidence",
+ "status": "experimental",
+ "contract": 1,
+ "input": [
+  "pairs"
+ ],
+ "output": [
+  "state",
+  "events",
+  "evidence"
+ ],
+ "guarantee": "statistical, valid at any time",
+ "dependencies": [],
+ "timeout_seconds": 20,
+ "data_access": "none",
+ "can_execute": false
+}

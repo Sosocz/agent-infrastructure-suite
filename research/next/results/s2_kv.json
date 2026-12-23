@@ -1,0 +1,81 @@
+{
+ "changed": {
+  "home": [
+   0.0082,
+   0.0069,
+   0.0234,
+   0.0316,
+   0.1016,
+   0.2981
+  ],
+  "reserved": [
+   0.0132,
+   0,
+   0.0263,
+   0.0263,
+   0.0658,
+   0.2237
+  ]
+ },
+ "context_tokens": 319,
+ "data": "real",
+ "files": {
+  "home": 728,
+  "reserved": 76
+ },
+ "limits": {
+  "0.05": {
+   "frontier": {
+    "answers": 1.0,
+    "mean_bits": 4.59,
+    "promise_broken_new_files": 0.005,
+    "promise_broken_reserved_folders": 0.0
+   },
+   "observed_rate": {
+    "answers": 1.0,
+    "mean_bits": 4.0,
+    "promise_broken_new_files": 0.0,
+    "promise_broken_reserved_folders": 0.0
+   }
+  },
+  "0.1": {
+   "frontier": {
+    "answers": 1.0,
+    "mean_bits": 4,
+    "promise_broken_new_files": 0.0,
+    "promise_broken_reserved_folders": 0.0
+   },
+   "observed_rate": {
+    "answers": 1.0,
+    "mean_bits": 3.5,
+    "promise_broken_new_files": 0.4975,
+    "promise_broken_reserved_folders": 0.0
+   }
+  },
+  "0.2": {
+   "frontier": {
+    "answers": 1.0,
+    "mean_bits": 3,
+    "promise_broken_new_files": 0.0,
+    "promise_broken_reserved_folders": 0.0
+   },
+   "observed_rate": {
+    "answers": 1.0,
+    "mean_bits": 3,
+    "promise_broken_new_files": 0.0,
+    "promise_broken_reserved_folders": 0.0
+   }
+  }
+ },
+ "loss": "the next token differs from the one chosen with the uncompressed cache",
+ "model": "Qwen3-0.6B-Base, bfloat16, local",
+ "note": "halves are drawn again from the same files: the new-file rate is measured on a finite half, its own noise is counted against the promise",
+ "settings_bits": [
+  8,
+  6,
+  5,
+  4,
+  3,
+  2
+ ]
+}

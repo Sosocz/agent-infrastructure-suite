@@ -1,0 +1,183 @@
+{
+ "lab": 1,
+ "order": 40,
+ "question": "It worked three times. Will it work a hundred times in a row?",
+ "summary": "Bounds the chance of k successes in a row from a few trials per task, for every possible law of difficulty.",
+ "equation": "E[p^k] ≥ (E[p])^k,   L = min over laws F of E[p^k]",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "From three trials on real agents, guessing independence misses the fourth-trial rate by {0} on average.",
+   "values": [
+    {
+     "result": "horizon",
+     "at": "/real_first_trials_against_the_fourth/trials_shown=3/mean_error_independent",
+     "as": "pts"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "A simple Beta fit is much closer ({0}), without any guarantee. The certified interval is {1} wide.",
+   "values": [
+    {
+     "result": "horizon",
+     "at": "/real_first_trials_against_the_fourth/trials_shown=3/mean_error_beta",
+     "as": "pts"
+    },
+    {
+     "result": "horizon",
+     "at": "/real_first_trials_against_the_fourth/trials_shown=3/mean_width_confidence",
+     "as": "pts"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "interval",
+   "title": "Four successes in a row, predicted from three trials",
+   "evidence": "real",
+   "result": "horizon",
+   "at": "/real_first_trials_against_the_fourth/trials_shown=3/runs",
+   "columns": [
+    {
+     "label": "Certified from",
+     "at": "/confidence_95/0",
+     "as": "pct"
+    },
+    {
+     "label": "Certified to",
+     "at": "/confidence_95/1",
+     "as": "pct"
+    },
+    {
+     "label": "Observed",
+     "at": "/observed_4_of_4",
+     "as": "pct"
+    },
+    {
+     "label": "If independent",
+     "at": "/independent_guess",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "form": [
+  {
+   "at": "/k",
+   "control": "slider",
+   "label": "Repetitions in a row",
+   "min": 1,
+   "max": 100,
+   "step": 1
+  },
+  {
+   "at": "/alpha",
+   "control": "slider",
+   "label": "Risk",
+   "min": 0.01,
+   "max": 0.3,
+   "step": 0.01
+  },
+  {
+   "at": "/counts",
+   "control": "json",
+   "label": "Tasks with 0, 1, 2, 3… successes"
+  }
+ ],
+ "examples": [
+  {
+   "name": "Mostly reliable",
+   "payload": {
+    "counts": [
+     4,
+     3,
+     8,
+     85
+    ],
+    "k": 10,
+    "alpha": 0.05
+   }
+  },
+  {
+   "name": "Few tasks",
+   "payload": {
+    "counts": [
+     1,
+     2,
+     3,
+     14
+    ],
+    "k": 10,
+    "alpha": 0.05
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "At least",
+   "at": "/lower",
+   "as": "pct"
+  },
+  {
+   "label": "At most",
+   "at": "/upper",
+   "as": "pct"
+  },
+  {
+   "label": "If trials were independent",
+   "at": "/independent_guess",
+   "as": "pct"
+  }
+ ],
+ "sweep": {
+  "at": "/k",
+  "values": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8,
+   12,
+   16,
+   24,
+   32,
+   48,
+   64
+  ],
+  "label": "Repetitions in a row",
+  "lines": [
+   {
+    "label": "At least",
+    "at": "/lower",
+    "as": "pct"
+   },
+   {
+    "label": "At most",
+    "at": "/upper",
+    "as": "pct"
+   },
+   {
+    "label": "If independent",
+    "at": "/independent_guess",
+    "as": "pct"
+   }
+  ]
+ },
+ "limits": [
+  "Far horizons stay almost unknown whatever the method: few trials cannot tell.",
+  "The success rate of a task must not drift."
+ ],
+ "prior": [
+  [
+   "Moment problem, Karlin and Studden 1966",
+   "https://www.ams.org/journals/bull/1968-74-03/S0002-9904-1968-11958-1/"
+  ]
+ ],
+ "bench": [
+  "bench_horizon.py"
+ ]
+}

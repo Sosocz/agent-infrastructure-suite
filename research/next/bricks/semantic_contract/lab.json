@@ -1,0 +1,355 @@
+{
+ "lab": 1,
+ "order": 80,
+ "question": "What must a message keep so that no decision changes?",
+ "summary": "Finds the cheapest set of fields that preserves every decision of a declared list, and bounds the silent errors on new cases.",
+ "equation": "min Σ cost(f)  subject to: every pair of cases with different decisions differs on a kept field",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "On real medical records, {0} fields are sent instead of {1}, source re-reads included. The promised limit on silent errors was broken on {2} of random splits.",
+   "values": [
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/arms/contract/sent",
+     "as": "num"
+    },
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/fields",
+     "as": "int"
+    },
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/bound_broken_on_test",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "It does not beat a plain decision tree: {0} correct with {1} fields, against {2} with {3} for the tree. On handwritten digits it reopens the source {4} of the time.",
+   "values": [
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/arms/contract/right",
+     "as": "pct"
+    },
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/arms/contract/sent",
+     "as": "num"
+    },
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/arms/tree/right",
+     "as": "pct"
+    },
+    {
+     "result": "s2_semantic_cancer",
+     "at": "/arms/tree/sent",
+     "as": "num"
+    },
+    {
+     "result": "s2_semantic_digits",
+     "at": "/arms/contract/opened",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Correct decisions, medical records",
+   "evidence": "real",
+   "result": "s2_semantic_cancer",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Correct",
+     "at": "/right",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "bars",
+   "title": "Fields sent, medical records",
+   "evidence": "real",
+   "result": "s2_semantic_cancer",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Fields",
+     "at": "/sent",
+     "as": "num"
+    }
+   ],
+   "note": "Includes the full record each time the source is reopened."
+  }
+ ],
+ "form": [
+  {
+   "at": "/rows",
+   "control": "json",
+   "label": "Cases"
+  },
+  {
+   "at": "/decisions",
+   "control": "json",
+   "label": "Decisions, one list per task"
+  },
+  {
+   "at": "/costs",
+   "control": "json",
+   "label": "Cost of each field"
+  }
+ ],
+ "examples": [
+  {
+   "name": "One task",
+   "payload": {
+    "fields": [
+     "temperature",
+     "duration",
+     "place"
+    ],
+    "rows": [
+     [
+      "cold",
+      "short",
+      "home"
+     ],
+     [
+      "cold",
+      "short",
+      "work"
+     ],
+     [
+      "cold",
+      "long",
+      "home"
+     ],
+     [
+      "cold",
+      "long",
+      "work"
+     ],
+     [
+      "warm",
+      "short",
+      "home"
+     ],
+     [
+      "warm",
+      "short",
+      "work"
+     ],
+     [
+      "warm",
+      "long",
+      "home"
+     ],
+     [
+      "warm",
+      "long",
+      "work"
+     ],
+     [
+      "hot",
+      "short",
+      "home"
+     ],
+     [
+      "hot",
+      "short",
+      "work"
+     ],
+     [
+      "hot",
+      "long",
+      "home"
+     ],
+     [
+      "hot",
+      "long",
+      "work"
+     ]
+    ],
+    "decisions": {
+     "alarm": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    "costs": {
+     "temperature": 1,
+     "duration": 1,
+     "place": 1
+    }
+   }
+  },
+  {
+   "name": "A second task needs one more field",
+   "payload": {
+    "fields": [
+     "temperature",
+     "duration",
+     "place"
+    ],
+    "rows": [
+     [
+      "cold",
+      "short",
+      "home"
+     ],
+     [
+      "cold",
+      "short",
+      "work"
+     ],
+     [
+      "cold",
+      "long",
+      "home"
+     ],
+     [
+      "cold",
+      "long",
+      "work"
+     ],
+     [
+      "warm",
+      "short",
+      "home"
+     ],
+     [
+      "warm",
+      "short",
+      "work"
+     ],
+     [
+      "warm",
+      "long",
+      "home"
+     ],
+     [
+      "warm",
+      "long",
+      "work"
+     ],
+     [
+      "hot",
+      "short",
+      "home"
+     ],
+     [
+      "hot",
+      "short",
+      "work"
+     ],
+     [
+      "hot",
+      "long",
+      "home"
+     ],
+     [
+      "hot",
+      "long",
+      "work"
+     ]
+    ],
+    "decisions": {
+     "alarm": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+     ],
+     "discard": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+     ]
+    },
+    "costs": {
+     "temperature": 1,
+     "duration": 1,
+     "place": 1
+    }
+   }
+  }
+ ],
+ "show": [
+  {
+   "label": "Fields to keep",
+   "at": "/fields",
+   "as": "list"
+  },
+  {
+   "label": "Cost",
+   "at": "/cost",
+   "as": "num"
+  },
+  {
+   "label": "Cost of everything",
+   "at": "/full_cost",
+   "as": "num"
+  },
+  {
+   "label": "Proved minimal",
+   "at": "/optimal",
+   "as": "yes"
+  },
+  {
+   "label": "Pairs no field separates",
+   "at": "/inseparable_pairs",
+   "as": "int"
+  }
+ ],
+ "limits": [
+  "Only the declared decisions are protected. A new task may need a field that was dropped.",
+  "The exact search is exponential at worst; past its budget it returns the best cover found and a lower bound."
+ ],
+ "prior": [
+  [
+   "Decision reducts, Skowron and Rauszer 1992",
+   "https://doi.org/10.1007/978-94-015-7975-9_21"
+  ],
+  [
+   "DynaCAST",
+   "https://arxiv.org/abs/2612.30799"
+  ]
+ ],
+ "bench": [
+  "bench_s2.py"
+ ]
+}
