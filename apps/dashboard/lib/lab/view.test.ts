@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { at, put, readCatalogue, rows, sentence, show } from "./view.ts";
+import { at, put, readCatalogue, rows, sentence, show, stage } from "./view.ts";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 const snapshot = readCatalogue(JSON.parse(read("./snapshot.json")));
@@ -24,6 +24,15 @@ test("every finding and every figure can be drawn", () => {
       assert.ok(drawn.length > 1 && drawn.every(r => r.cells.some(v => v !== null)), p.id + f.title);
     }
   }
+});
+
+test("hypotheses are never shown as results, and stages come from the measurements", () => {
+  assert.ok(snapshot.hypotheses.length >= 8);
+  for (const h of snapshot.hypotheses) assert.ok(h.test && h.why && h.sources.length && (!h.page || snapshot.pages.some(p => p.id === h.page)), h.id);
+  const [page] = snapshot.pages, figure = page.figures[0];
+  assert.match(stage({ ...page, figures: [{ ...figure, evidence: "synthetic" }] }).label, /not measured on real data/);
+  assert.match(stage({ ...page, figures: [{ ...figure, evidence: "real" }] }).label, /^Prototype, measured/);
+  assert.equal(stage({ ...page, engine: null }).label, "Study");
 });
 
 test("pointers read and change one place", () => {

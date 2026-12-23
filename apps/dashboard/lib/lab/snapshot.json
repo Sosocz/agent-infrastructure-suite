@@ -828,7 +828,7 @@
    "files": [
     "horizon"
    ],
-   "code_sha256": "da2ea41eb49a53a866735decab0f80d089315323721d2857f77d221c7cc3035a"
+   "code_sha256": "4bf1c65872e502b7164a64d674228f413939e69ea4dab1f820398f98e3f29819"
   },
   {
    "lab": 1,
@@ -7295,6 +7295,5056 @@
   },
   {
    "lab": 1,
+   "order": 135,
+   "title": "Stop when no affordable answer can change the verdict",
+   "question": "Is it still worth paying for more test runs?",
+   "summary": "Stops an evaluation as soon as its verdict is certain, or out of reach with the budget that is left.",
+   "equation": "stop if Σ low ≥ τ, or Σ high < τ, or no affordable set S gives Σ low + Σ_S (high − low) ≥ τ or Σ high − Σ_S (high − low) < τ",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "On recorded agent runs, {0} of the runs were not needed to tell whether an agent passes a bar, and {1} to tell whether a new version beats the old one. The verdict was the same in {2} of cases.",
+     "values": [
+      {
+       "result": "s2_settle",
+       "at": "/fixed_bar/100%_random_order/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s2_settle",
+       "at": "/beats_the_old_version/100%_random_order/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s2_settle",
+       "at": "/fixed_bar/100%_random_order/same_verdict",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Certainty is expensive. With a quarter of the runs, only {0} of version comparisons can be settled. Running the old version's failures first adds little: {1} saved instead of {2}.",
+     "values": [
+      {
+       "result": "s2_settle",
+       "at": "/beats_the_old_version/25%_random_order/settled",
+       "as": "pct"
+      },
+      {
+       "result": "s2_settle",
+       "at": "/beats_the_old_version/100%_old_failures_first/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s2_settle",
+       "at": "/beats_the_old_version/100%_random_order/runs_saved",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Runs saved, new version against the old one",
+     "evidence": "real",
+     "result": "s2_settle",
+     "at": "/beats_the_old_version",
+     "columns": [
+      {
+       "label": "Budget taken into account",
+       "at": "/runs_saved",
+       "as": "pct"
+      },
+      {
+       "label": "Budget ignored",
+       "at": "/runs_saved_ignoring_budget",
+       "as": "pct"
+      }
+     ],
+     "note": "Share of the allowed runs. Large savings at small budgets mean that the question was hopeless from the start."
+    },
+    {
+     "kind": "bars",
+     "title": "Comparisons settled with certainty",
+     "evidence": "real",
+     "result": "s2_settle",
+     "at": "/beats_the_old_version",
+     "columns": [
+      {
+       "label": "Settled",
+       "at": "/settled",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "form": [
+    {
+     "at": "/threshold",
+     "control": "slider",
+     "label": "Successes needed",
+     "min": 0,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "at": "/budget",
+     "control": "slider",
+     "label": "Runs you can still pay",
+     "min": 0,
+     "max": 20,
+     "step": 1
+    },
+    {
+     "at": "/items",
+     "control": "json",
+     "label": "Items: lowest and highest value, cost"
+    }
+   ],
+   "examples": [
+    {
+     "name": "13 of 20 tests run, 9 passed",
+     "payload": {
+      "items": [
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 1,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 0
+       },
+       {
+        "low": 0,
+        "high": 0
+       },
+       {
+        "low": 0,
+        "high": 0
+       },
+       {
+        "low": 0,
+        "high": 0
+       },
+       {
+        "low": 0,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 1
+       },
+       {
+        "low": 0,
+        "high": 1
+       }
+      ],
+      "threshold": 14,
+      "budget": 3
+     }
+    },
+    {
+     "name": "Tests with different costs",
+     "payload": {
+      "items": [
+       {
+        "low": 2,
+        "high": 2
+       },
+       {
+        "low": 0,
+        "high": 3,
+        "cost": 5
+       },
+       {
+        "low": 0,
+        "high": 2,
+        "cost": 2
+       },
+       {
+        "low": 0,
+        "high": 1,
+        "cost": 1
+       }
+      ],
+      "threshold": 5,
+      "budget": 3
+     }
+    }
+   ],
+   "show": [
+    {
+     "label": "Stop",
+     "at": "/stop",
+     "as": "yes"
+    },
+    {
+     "label": "Reason",
+     "at": "/reason",
+     "as": "text"
+    },
+    {
+     "label": "Verdict",
+     "at": "/verdict",
+     "as": "text"
+    },
+    {
+     "label": "Total at least",
+     "at": "/at_least",
+     "as": "num"
+    },
+    {
+     "label": "Total at most",
+     "at": "/at_most",
+     "as": "num"
+    },
+    {
+     "label": "Items worth measuring",
+     "at": "/most_useful",
+     "as": "list"
+    }
+   ],
+   "limits": [
+    "The verdict is about this list of tests, not about future tasks.",
+    "Repeated runs of a random agent can give another total: only the recorded suite is judged.",
+    "With unequal costs and a very large budget the exact search refuses instead of approximating."
+   ],
+   "prior": [
+    [
+     "Decision certificates without a shared snapshot, Bhargavi and Kurni 2026",
+     "https://arxiv.org/abs/2612.31172"
+    ]
+   ],
+   "bench": [
+    "bench_settle.py"
+   ],
+   "id": "settle",
+   "engine": {
+    "id": "settle",
+    "version": "0.1.0",
+    "title": "Stop when no affordable answer can change the verdict",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "items",
+     "threshold",
+     "budget"
+    ],
+    "output": [
+     "verdict",
+     "stop",
+     "reason"
+    ],
+    "guarantee": "deterministic, conditional on the bounds of each item",
+    "dependencies": [],
+    "timeout_seconds": 20,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s2_settle"
+   ],
+   "code_sha256": "0fb0bf18c79f7ac2e91dc6426d95062805bbff29bb993d4e89a09310eab02fc1"
+  },
+  {
+   "lab": 1,
+   "order": 137,
+   "title": "One stopping rule for comparing versions of an agent",
+   "question": "Is the new version better, worse, or is one more run needed?",
+   "summary": "Watches the runs of an evaluation one by one and stops at the first moment a verdict is safe, for two versions or for many configurations.",
+   "equation": "W_t = Π (1 + b (x_i − m_i)),   stop when W_t ≥ 2/α,   P(wrong verdict) ≤ α",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "On real agent runs, comparing two versions took {0} fewer runs. Waiting for certainty saves {1}. The verdict was wrong in {2} of cases.",
+     "values": [
+      {
+       "result": "s3_referee",
+       "at": "/real_pairs/referee/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s3_referee",
+       "at": "/real_pairs/certain_only/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s3_referee",
+       "at": "/real_pairs/referee/wrong_verdict",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "result",
+     "text": "When the two versions are truly equal, looking at a usual test after every run announces a difference in {0} of cases. This rule does so in {1}.",
+     "values": [
+      {
+       "result": "s3_referee",
+       "at": "/no_true_difference/z_test_looked_at_each_run/wrong_verdict",
+       "as": "pct"
+      },
+      {
+       "result": "s3_referee",
+       "at": "/no_true_difference/referee/wrong_verdict",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "Equal versions remain expensive: only {0} of the runs are saved. Under five points of difference, {1}.",
+     "values": [
+      {
+       "result": "s3_referee",
+       "at": "/no_true_difference/referee/runs_saved",
+       "as": "pct"
+      },
+      {
+       "result": "s3_referee",
+       "at": "/by_gap/under_5_points/referee/runs_saved",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "To pick the best of eight configurations, plain successive halving with the same number of runs finds it as often: {0} against {1}. The gain here is the guarantee, not the choice.",
+     "values": [
+      {
+       "result": "s3_referee",
+       "at": "/selection/telecom_setups_gpt-4.1/halving_same_budget/best_chosen",
+       "as": "pct"
+      },
+      {
+       "result": "s3_referee",
+       "at": "/selection/telecom_setups_gpt-4.1/best_kept",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Runs saved on real pairs of versions",
+     "evidence": "real",
+     "result": "s3_referee",
+     "at": "/real_pairs",
+     "columns": [
+      {
+       "label": "Runs saved",
+       "at": "/runs_saved",
+       "as": "pct"
+      },
+      {
+       "label": "Verdict reached",
+       "at": "/decided",
+       "as": "pct"
+      }
+     ],
+     "note": "The probability ratio test saves more but often ends without a verdict."
+    },
+    {
+     "kind": "bars",
+     "title": "False alarms when both versions are equal",
+     "evidence": "real",
+     "result": "s3_referee",
+     "at": "/no_true_difference",
+     "columns": [
+      {
+       "label": "Wrong verdict",
+       "at": "/wrong_verdict",
+       "as": "pct"
+      }
+     ],
+     "note": "Real runs, changed at random places until both versions have the same total. Allowed: 5%."
+    }
+   ],
+   "form": [
+    {
+     "at": "/alpha",
+     "control": "slider",
+     "label": "Risk",
+     "min": 0.01,
+     "max": 0.3,
+     "step": 0.01
+    },
+    {
+     "at": "/new",
+     "control": "json",
+     "label": "New version, results so far"
+    },
+    {
+     "at": "/old",
+     "control": "json",
+     "label": "Old version, all results in the same order"
+    }
+   ],
+   "examples": [
+    {
+     "name": "32 of 60 runs, clear progress",
+     "payload": {
+      "size": 60,
+      "alpha": 0.05,
+      "new": [
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1
+      ],
+      "old": [
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "name": "32 of 60 runs, nothing clear",
+     "payload": {
+      "size": 60,
+      "alpha": 0.05,
+      "new": [
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       0,
+       1,
+       0
+      ],
+      "old": [
+       1,
+       1,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       1,
+       1,
+       0,
+       0,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       0,
+       0,
+       1,
+       1,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       0,
+       0,
+       1,
+       1,
+       0,
+       1,
+       0,
+       1,
+       1,
+       0,
+       0,
+       1
+      ]
+     }
+    }
+   ],
+   "show": [
+    {
+     "label": "Stop",
+     "at": "/stop",
+     "as": "yes"
+    },
+    {
+     "label": "New version against the target",
+     "at": "/verdict",
+     "as": "text"
+    },
+    {
+     "label": "Certain",
+     "at": "/certain",
+     "as": "yes"
+    },
+    {
+     "label": "Runs used",
+     "at": "/used",
+     "as": "int"
+    },
+    {
+     "label": "Target",
+     "at": "/target",
+     "as": "pct"
+    },
+    {
+     "label": "Evidence that it is above",
+     "at": "/evidence_above",
+     "as": "num"
+    },
+    {
+     "label": "Evidence that it is below",
+     "at": "/evidence_below",
+     "as": "num"
+    }
+   ],
+   "trace": {
+    "at": "/path",
+    "label": "Share of the evidence needed, run after run",
+    "threshold": 1
+   },
+   "limits": [
+    "The order of the tasks must be random and fixed before the first result.",
+    "The verdict is about this suite, run once. It says nothing about other tasks.",
+    "The old version must have been run on the whole suite."
+   ],
+   "prior": [
+    [
+     "Confidence sequences for sampling without replacement, Waudby-Smith and Ramdas 2020",
+     "https://arxiv.org/abs/2006.04347"
+    ],
+    [
+     "CELEUS, e-processes for model evaluation, 2026",
+     "https://arxiv.org/abs/2606.20820"
+    ],
+    [
+     "AgentAssay, regression testing for agents, 2026",
+     "https://arxiv.org/abs/2603.02601"
+    ]
+   ],
+   "bench": [
+    "bench_referee.py"
+   ],
+   "id": "referee",
+   "engine": {
+    "id": "referee",
+    "version": "0.1.0",
+    "title": "One stopping rule for comparing versions of an agent",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "size",
+     "alpha"
+    ],
+    "output": [
+     "stop"
+    ],
+    "guarantee": "statistical, valid whenever one stops, without replacement",
+    "dependencies": [],
+    "timeout_seconds": 20,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s3_referee"
+   ],
+   "code_sha256": "ff1ebf25e8ec8770da3bd945b6dd151af2d56bc7bfe0570028ed61c04ac37da7"
+  },
+  {
+   "lab": 1,
+   "order": 155,
+   "question": "Which memory made the agent succeed?",
+   "summary": "Shows each remembered item with a known probability during ordinary work, and learns from the outcomes which ones help and which ones harm.",
+   "equation": "z = (y − b)·(a/q − (1−a)/(1−q)),   E[z | past] = effect of showing the item",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "In a simulation with twelve memories, {0} were classified correctly after 3,200 tasks. Removing one memory at a time stops at {1}: when the same rule is written twice, removing either copy changes nothing.",
+     "values": [
+      {
+       "result": "s3_credit",
+       "at": "/synthetic/3200 calls/random_showing/well_classified",
+       "as": "pct"
+      },
+      {
+       "result": "s3_credit",
+       "at": "/synthetic/3200 calls/leave_one_out_replay/well_classified",
+       "as": "pct"
+      }
+     ]
+    },
+    {
+     "kind": "negative",
+     "text": "It is slow. After 800 tasks only {0} of the outdated memories were found, against {1} when one memory is removed at a time. While it learns, some useful memories are hidden.",
+     "values": [
+      {
+       "result": "s3_credit",
+       "at": "/synthetic/800 calls/random_showing/outdated_item_found",
+       "as": "pct"
+      },
+      {
+       "result": "s3_credit",
+       "at": "/synthetic/800 calls/leave_one_out_replay/outdated_item_found",
+       "as": "pct"
+      }
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Memories classified correctly",
+     "evidence": "synthetic",
+     "result": "s3_credit",
+     "at": "/synthetic",
+     "columns": [
+      {
+       "label": "Shown at random",
+       "at": "/random_showing/well_classified",
+       "as": "pct"
+      },
+      {
+       "label": "One removed at a time",
+       "at": "/leave_one_out_replay/well_classified",
+       "as": "pct"
+      },
+      {
+       "label": "Success rate when shown",
+       "at": "/success_rate_when_shown/well_classified",
+       "as": "pct"
+      }
+     ],
+     "note": "Twelve memories: rules, copies, outdated rules, unrelated notes. Same number of calls for each method."
+    }
+   ],
+   "form": [
+    {
+     "at": "/alpha",
+     "control": "slider",
+     "label": "Risk",
+     "min": 0.01,
+     "max": 0.3,
+     "step": 0.01
+    },
+    {
+     "at": "/log",
+     "control": "json",
+     "label": "Tasks: outcome, memories shown, probability"
+    }
+   ],
+   "examples": [
+    {
+     "name": "Three memories, 400 tasks",
+     "payload": {
+      "log": [
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       }
+      ],
+      "alpha": 0.05,
+      "floor": 0.5
+     }
+    },
+    {
+     "name": "The first 60 tasks only",
+     "payload": {
+      "log": [
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": false,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 0,
+        "shown": {
+         "payroll rule": true,
+         "meeting note": true,
+         "old payroll rule": true
+        },
+        "q": 0.5
+       },
+       {
+        "y": 1,
+        "shown": {
+         "payroll rule": false,
+         "meeting note": false,
+         "old payroll rule": false
+        },
+        "q": 0.5
+       }
+      ],
+      "alpha": 0.05,
+      "floor": 0.5
+     }
+    }
+   ],
+   "show": [
+    {
+     "label": "Keep",
+     "at": "/keep",
+     "as": "list"
+    },
+    {
+     "label": "Remove",
+     "at": "/remove",
+     "as": "list"
+    },
+    {
+     "label": "Undecided",
+     "at": "/undecided",
+     "as": "list"
+    },
+    {
+     "label": "Effects",
+     "at": "/items",
+     "as": "table"
+    }
+   ],
+   "limits": [
+    "The draw must be honest and its probability recorded.",
+    "The effect is an average over the tasks where the item was proposed, with the other items drawn at random.",
+    "A memory that has no effect is never proved useless: it stays undecided."
+   ],
+   "prior": [
+    [
+     "Data Banzhaf, Wang and Jia 2022",
+     "https://arxiv.org/abs/2205.15466"
+    ],
+    [
+     "ContextCite, Cohen-Wang et al. 2024",
+     "https://arxiv.org/abs/2409.00729"
+    ],
+    [
+     "MemAudit, 2026",
+     "https://arxiv.org/abs/2605.23723"
+    ]
+   ],
+   "bench": [
+    "bench_credit.py"
+   ],
+   "id": "credit",
+   "title": "Which memory causes success",
+   "engine": {
+    "id": "credit",
+    "version": "0.1.0",
+    "title": "Which memory causes success",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "log",
+     "alpha"
+    ],
+    "output": [
+     "items",
+     "keep",
+     "remove",
+     "undecided"
+    ],
+    "guarantee": "statistical, all items together, at every time",
+    "dependencies": [],
+    "timeout_seconds": 20,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s3_credit"
+   ],
+   "code_sha256": "92a0dc7787360622803bd920adaeb526a71831167331cbf8495683a0575a5a63"
+  },
+  {
+   "lab": 1,
    "order": 200,
    "id": "shared_failures",
    "title": "Shared failures",
@@ -7460,6 +12510,131 @@
  ],
  "skipped": [],
  "registry": [],
+ "hypotheses": [
+  {
+   "id": "one_guarantee_many_compressors",
+   "state": "being_tested",
+   "page": "frontier",
+   "claim": "One promise of quality can cover the choice between quantised, evicted and mixed key-value caches at almost no extra cost.",
+   "why": "Published certificates choose the setting of one compressor. Choosing between compressors spends the same calibration files again.",
+   "test": "Same bytes, same files, several families: broken promises on new files, bytes lost against the best family known afterwards.",
+   "sources": [
+    [
+     "Risk-controlled KV-cache eviction, 2026",
+     "https://arxiv.org/abs/2609.27981"
+    ],
+    [
+     "Benchmark of KV-cache methods, 2026",
+     "https://arxiv.org/abs/2607.05399"
+    ]
+   ]
+  },
+  {
+   "id": "cause_of_success",
+   "state": "being_tested",
+   "page": "credit",
+   "claim": "Showing each memory with a known probability is enough to learn which ones help, from ordinary use.",
+   "why": "A memory is recalled when the task resembles it. Success with and without it then compares different tasks.",
+   "test": "Memories with known effects given to a real local model, against replays with one memory removed.",
+   "sources": [
+    [
+     "Always-on agents, survey, 2026",
+     "https://arxiv.org/abs/2606.30306"
+    ],
+    [
+     "MemAudit, 2026",
+     "https://arxiv.org/abs/2605.23723"
+    ]
+   ]
+  },
+  {
+   "id": "safe_forgetting",
+   "state": "untested",
+   "claim": "There is a checkable condition under which raw episodes can be deleted once a lesson has been written from them.",
+   "why": "Lessons rewritten again and again become worse than the episodes they came from. No published rule says when an episode is no longer needed.",
+   "test": "Delete only what the condition allows, then ask questions unknown at that time. One wrong answer that the episodes would have prevented refutes the condition.",
+   "sources": [
+    [
+     "Useful memories become faulty, 2026",
+     "https://arxiv.org/abs/2605.12978"
+    ],
+    [
+     "Agentic memory is a memo, 2026",
+     "https://arxiv.org/abs/2604.27707"
+    ]
+   ]
+  },
+  {
+   "id": "gain_times_need",
+   "state": "untested",
+   "claim": "Under a token budget, the memories worth keeping are those with the largest product of measured effect and expected use.",
+   "why": "The rule comes from a model of replay in the brain. Its two terms can now be measured for an agent, one by the Credit engine, the other by counting recalls.",
+   "test": "Same token budget: gain times need, against recency, similarity and gain alone.",
+   "sources": [
+    [
+     "Prioritized memory access explains planning and hippocampal replay, 2018",
+     "https://www.nature.com/articles/s41593-018-0232-z"
+    ]
+   ]
+  },
+  {
+   "id": "certificate_under_change",
+   "state": "untested",
+   "claim": "A certificate can carry its own alarm: a cheap signal that says when the tasks have changed too much for it to hold.",
+   "why": "Certified stopping rules exceeded their risk in 18 of 44 task changes. Recalibration works, but nobody is told when to do it.",
+   "test": "Move from one task family to another. The alarm must sound before the promised loss is exceeded, and stay silent otherwise.",
+   "sources": [
+    [
+     "When does learning to stop help, 2026",
+     "https://arxiv.org/abs/2606.30852"
+    ]
+   ]
+  },
+  {
+   "id": "ceiling_of_repetition",
+   "state": "being_tested",
+   "page": "horizon",
+   "claim": "Three answers per question are enough to know whether asking the same model more often can still help.",
+   "why": "Majority voting only helps on questions that the model solves more than half of the time. The share of such questions is not visible in the average score.",
+   "test": "Predict the majority of nine from three answers of a real model, without assuming how difficulty is spread.",
+   "sources": [
+    [
+     "Moment problem, Karlin and Studden 1966",
+     "https://www.ams.org/journals/bull/1968-74-03/S0002-9904-1968-11958-1/"
+    ]
+   ]
+  },
+  {
+   "id": "slowing_before_failure",
+   "state": "untested",
+   "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",
+   "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. It is unknown whether agents do.",
+   "test": "Long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
+   "sources": [
+    [
+     "Early-warning signals for critical transitions, 2009",
+     "https://www.nature.com/articles/nature08227"
+    ]
+   ]
+  },
+  {
+   "id": "doubt_beyond_votes",
+   "state": "untested",
+   "claim": "What a model says about its own doubt adds nothing once its repeated answers are known.",
+   "why": "Both signals predict errors. Whether the second brings new information decides if a metacognitive module is worth its tokens.",
+   "test": "Error prediction from votes alone, then from votes and declared doubt, on new questions.",
+   "sources": [
+    [
+     "Evidence for limited metacognition in language models, 2026",
+     "https://arxiv.org/abs/2509.21545"
+    ],
+    [
+     "Causal evidence for confidence-driven abstention, 2026",
+     "https://arxiv.org/abs/2603.22161"
+    ]
+   ]
+  }
+ ],
  "results": {
   "adaptive_gate": {
    "sha256": "49a133c003b9d33e175db20e71ec184e440ce4724b4906e0434b9209c9820522",
@@ -7520,6 +12695,18 @@
   "s2_semantic_digits": {
    "sha256": "5cf8585dcce7bb100ef4a4d4a8c76501ae113318ba92a9e43bea2a8f38e1e710",
    "text": "{\n \"arms\": {\n  \"all_fields_table\": {\n   \"opened\": 1,\n   \"right\": 0.6048,\n   \"sent\": 128,\n   \"silent\": 0\n  },\n  \"contract\": {\n   \"opened\": 0.716,\n   \"right\": 0.5995,\n   \"sent\": 51.8271,\n   \"silent\": 0.0989\n  },\n  \"most_informative_fields\": {\n   \"opened\": 0.6514,\n   \"right\": 0.5969,\n   \"sent\": 47.6867,\n   \"silent\": 0.1115\n  },\n  \"tree\": {\n   \"opened\": 0,\n   \"right\": 0.6048,\n   \"sent\": 21.35,\n   \"silent\": null\n  }\n },\n \"bound_broken_on_all_new_rows\": 0,\n \"bound_broken_on_test\": 0.15,\n \"data\": \"real\",\n \"fields\": 64,\n \"mean_bound_on_silent_errors\": 0.1194,\n \"partitions\": 20,\n \"proved_minimal\": 0,\n \"rows\": 1797,\n \"seed\": 910023,\n \"source\": \"scikit-learn bundled load_digits, three levels per field, cut points from the learning rows\"\n}\n"
+  },
+  "s2_settle": {
+   "sha256": "9d21b8bd0090264360bcdaa60f7bbcb8ed6a9eba0dee2d0204798cd2e87e27bd",
+   "text": "{\n \"beats_the_old_version\": {\n  \"100%_old_failures_first\": {\n   \"runs_saved\": 0.2203,\n   \"runs_saved_ignoring_budget\": 0.2203,\n   \"same_verdict\": 1,\n   \"settled\": 1\n  },\n  \"100%_random_order\": {\n   \"runs_saved\": 0.201,\n   \"runs_saved_ignoring_budget\": 0.201,\n   \"same_verdict\": 1,\n   \"settled\": 1\n  },\n  \"25%_old_failures_first\": {\n   \"runs_saved\": 0.9382,\n   \"runs_saved_ignoring_budget\": 0.0366,\n   \"same_verdict\": 1,\n   \"settled\": 0.0631\n  },\n  \"25%_random_order\": {\n   \"runs_saved\": 0.9376,\n   \"runs_saved_ignoring_budget\": 0.0262,\n   \"same_verdict\": 1,\n   \"settled\": 0.0438\n  },\n  \"50%_old_failures_first\": {\n   \"runs_saved\": 0.579,\n   \"runs_saved_ignoring_budget\": 0.0567,\n   \"same_verdict\": 1,\n   \"settled\": 0.0826\n  },\n  \"50%_random_order\": {\n   \"runs_saved\": 0.6298,\n   \"runs_saved_ignoring_budget\": 0.0468,\n   \"same_verdict\": 1,\n   \"settled\": 0.08\n  }\n },\n \"data\": \"real\",\n \"engine_agrees\": 96,\n \"fixed_bar\": {\n  \"100%_random_order\": {\n   \"runs_saved\": 0.2888,\n   \"runs_saved_ignoring_budget\": 0.2888,\n   \"same_verdict\": 1,\n   \"settled\": 1\n  },\n  \"25%_random_order\": {\n   \"runs_saved\": 0.8898,\n   \"runs_saved_ignoring_budget\": 0.0,\n   \"same_verdict\": 1,\n   \"settled\": 0\n  },\n  \"50%_random_order\": {\n   \"runs_saved\": 0.5054,\n   \"runs_saved_ignoring_budget\": 0.0281,\n   \"same_verdict\": 1,\n   \"settled\": 0.1565\n  }\n },\n \"orders\": 200,\n \"questions\": {\n  \"beats_the_old_version\": 50,\n  \"fixed_bar\": 78\n }\n}\n"
+  },
+  "s3_credit": {
+   "sha256": "aaf4ffec16a2a097b1dc22e39aaf72f50f1ded39993544840bccbbea9e51f215",
+   "text": "{\n \"alpha\": 0.05,\n \"success_when_everything_is_shown\": 0.5288,\n \"success_without_outdated_items\": 0.9,\n \"synthetic\": {\n  \"1600 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0333,\n    \"outdated_item_found\": 1.0,\n    \"useful_item_removed\": 0.0014,\n    \"well_classified\": 0.6646\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.6972,\n    \"success_during_use\": 0.4952,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.8569\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5007\n   }\n  },\n  \"200 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.1306,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.2847\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.0,\n    \"success_during_use\": 0.4947,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.2507\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 0.4917,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5354\n   }\n  },\n  \"3200 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 1.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6681\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.9972,\n    \"success_during_use\": 0.4925,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.9993\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5\n   }\n  },\n  \"400 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0083,\n    \"outdated_item_found\": 0.7056,\n    \"useful_item_removed\": 0.0014,\n    \"well_classified\": 0.4944\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.0056,\n    \"success_during_use\": 0.4957,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.3292\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 0.9167,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6104\n   }\n  },\n  \"800 calls\": {\n   \"leave_one_out_replay\": {\n    \"any_false_verdict\": 0.0083,\n    \"outdated_item_found\": 0.9917,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.6472\n   },\n   \"random_showing\": {\n    \"all_intervals_right\": 1.0,\n    \"any_false_verdict\": 0.0,\n    \"outdated_item_found\": 0.1722,\n    \"success_during_use\": 0.4901,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.4958\n   },\n   \"success_rate_when_shown\": {\n    \"any_false_verdict\": 1.0,\n    \"outdated_item_found\": 0.0,\n    \"useful_item_removed\": 0.0,\n    \"well_classified\": 0.5417\n   }\n  }\n },\n \"true_effects\": {\n  \"copy0\": 0.3081,\n  \"copy1\": 0.3,\n  \"note1\": 0.0,\n  \"note2\": 0.0,\n  \"note3\": 0.0,\n  \"old0\": -0.3781,\n  \"old2\": -0.2888,\n  \"old3\": -0.2612,\n  \"right0\": 0.3081,\n  \"right1\": 0.3,\n  \"right2\": 0.5437,\n  \"right3\": 0.6162\n }\n}\n"
+  },
+  "s3_referee": {
+   "sha256": "98cbaa625f221c0878ba2de45add6d6290c9180a75a708b3904e23a427884989",
+   "text": "{\n \"alpha\": 0.05,\n \"by_gap\": {\n  \"5_to_15_points\": {\n   \"certain_only\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.1506,\n    \"wrong_verdict\": 0\n   },\n   \"referee\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.5227,\n    \"wrong_verdict\": 0\n   },\n   \"wald_gap_10\": {\n    \"decided\": 0.7699,\n    \"runs_saved\": 0.485,\n    \"wrong_verdict\": 0\n   },\n   \"z_test_looked_at_each_run\": {\n    \"decided\": 0.9179,\n    \"runs_saved\": 0.6578,\n    \"wrong_verdict\": 0.0359\n   }\n  },\n  \"over_15_points\": {\n   \"certain_only\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.4377,\n    \"wrong_verdict\": 0\n   },\n   \"referee\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.9078,\n    \"wrong_verdict\": 0\n   },\n   \"wald_gap_10\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.9132,\n    \"wrong_verdict\": 0\n   },\n   \"z_test_looked_at_each_run\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.9453,\n    \"wrong_verdict\": 0.0014\n   }\n  },\n  \"under_5_points\": {\n   \"certain_only\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.0582,\n    \"wrong_verdict\": 0\n   },\n   \"referee\": {\n    \"decided\": 1,\n    \"runs_saved\": 0.1798,\n    \"wrong_verdict\": 0.0028\n   },\n   \"wald_gap_10\": {\n    \"decided\": 0.1056,\n    \"runs_saved\": 0.4097,\n    \"wrong_verdict\": 0.0014\n   },\n   \"z_test_looked_at_each_run\": {\n    \"decided\": 0.4778,\n    \"runs_saved\": 0.353,\n    \"wrong_verdict\": 0.0903\n   }\n  }\n },\n \"data\": \"real\",\n \"no_true_difference\": {\n  \"certain_only\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.0,\n   \"wrong_verdict\": 0\n  },\n  \"referee\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.0189,\n   \"wrong_verdict\": 0.025\n  },\n  \"wald_gap_10\": {\n   \"decided\": 0.0343,\n   \"runs_saved\": 0.5126,\n   \"wrong_verdict\": 0.0343\n  },\n  \"z_test_looked_at_each_run\": {\n   \"decided\": 0.3113,\n   \"runs_saved\": 0.2829,\n   \"wrong_verdict\": 0.3113\n  }\n },\n \"real_pairs\": {\n  \"certain_only\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.1973,\n   \"wrong_verdict\": 0\n  },\n  \"referee\": {\n   \"decided\": 1,\n   \"runs_saved\": 0.5328,\n   \"wrong_verdict\": 0.0007\n  },\n  \"wald_gap_10\": {\n   \"decided\": 0.6657,\n   \"runs_saved\": 0.5697,\n   \"wrong_verdict\": 0.0003\n  },\n  \"z_test_looked_at_each_run\": {\n   \"decided\": 0.832,\n   \"runs_saved\": 0.6536,\n   \"wrong_verdict\": 0.0407\n  }\n },\n \"selection\": {\n  \"telecom_setups_gpt-4.1\": {\n   \"best_kept\": 0.9833333333333333,\n   \"configurations\": 8,\n   \"halving_same_budget\": {\n    \"best_chosen\": 0.95,\n    \"points_lost\": 0.001,\n    \"runs_saved\": 0.5578\n   },\n   \"left_at_the_end\": 1,\n   \"rates\": {\n    \"telecom-workflow_default\": 0.518,\n    \"telecom-workflow_no-user\": 0.684,\n    \"telecom-workflow_no-user-op\": 0.748,\n    \"telecom-workflow_op\": 0.566,\n    \"telecom_default\": 0.342,\n    \"telecom_no-user\": 0.515,\n    \"telecom_no-user-op\": 0.721,\n    \"telecom_op\": 0.728\n   },\n   \"runs_saved\": 0.5262,\n   \"suite\": 456\n  },\n  \"telecom_setups_o4-mini\": {\n   \"best_kept\": 1,\n   \"configurations\": 8,\n   \"halving_same_budget\": {\n    \"best_chosen\": 1,\n    \"points_lost\": 0.0,\n    \"runs_saved\": 0.7505\n   },\n   \"left_at_the_end\": 1,\n   \"rates\": {\n    \"telecom-workflow_default\": 0.594,\n    \"telecom-workflow_no-user\": 0.721,\n    \"telecom-workflow_no-user-op\": 0.904,\n    \"telecom-workflow_op\": 0.879,\n    \"telecom_default\": 0.421,\n    \"telecom_no-user\": 0.673,\n    \"telecom_no-user-op\": 0.989,\n    \"telecom_op\": 0.963\n   },\n   \"runs_saved\": 0.7487,\n   \"suite\": 456\n  }\n }\n}\n"
   }
  }
 }

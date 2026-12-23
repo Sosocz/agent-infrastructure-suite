@@ -19,7 +19,9 @@ export type Page = {
 };
 export type Results = Record<string, { sha256: string; text: string }>;
 export type Entry = { id: string; hypothese: string; nature: string; maturite: string; limite: string };
-export type Catalogue = { catalogue: 1; pages: Page[]; skipped: { id: string; why: string }[]; registry: Entry[]; results: Results };
+export type State = "untested" | "being_tested" | "supported" | "refuted";
+export type Hypothesis = { id: string; state: State; page?: string; claim: string; why: string; test: string; sources: [string, string][] };
+export type Catalogue = { catalogue: 1; pages: Page[]; hypotheses: Hypothesis[]; skipped: { id: string; why: string }[]; registry: Entry[]; results: Results };
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
 
 export const EVIDENCE: Record<Kind, { label: string; tone: string; means: string }> = {
@@ -28,6 +30,19 @@ export const EVIDENCE: Record<Kind, { label: string; tone: string; means: string
   model: { label: "Exhaustive model", tone: "info", means: "Every history of a small declared model was explored. True inside the model only." },
   synthetic: { label: "Simulation", tone: "warn", means: "Random numbers from a known law. Shows how a method behaves, not how agents behave." },
 };
+
+export const STATES: Record<State, { label: string; tone: string }> = {
+  untested: { label: "Not tested", tone: "warn" }, being_tested: { label: "Test under way", tone: "info" },
+  supported: { label: "Supported so far", tone: "ok" }, refuted: { label: "Refuted", tone: "bad" },
+};
+
+/** How far a page is from a product. Read from what was measured, never declared by the engine itself. */
+export function stage(page: Page): { label: string; means: string } {
+  const real = page.figures.some(f => f.evidence === "real" || f.evidence === "fault");
+  if (!page.engine) return { label: "Study", means: "A measurement without a reusable engine." };
+  return real ? { label: "Prototype, measured on real data", means: "The engine runs and was compared with usual methods on recorded data. It is not part of any product." }
+    : { label: "Prototype, not measured on real data", means: "The engine runs. Its behaviour is only known in simulation or inside a declared model." };
+}
 
 const parts = (pointer: string) => pointer.split("/").slice(1).map(p => p.replaceAll("~1", "/").replaceAll("~0", "~"));
 
@@ -110,5 +125,6 @@ export function readCatalogue(value: unknown): Catalogue {
   const c = value as Catalogue;
   if (c?.catalogue !== 1 || !Array.isArray(c.pages) || typeof c.results !== "object") throw new Error("unknown catalogue");
   const known = c.pages.filter(p => p.lab === 1 && /^[a-z][a-z0-9_]*$/.test(p.id) && p.prior.every(([, url]) => url.startsWith("https://")));
-  return { ...c, pages: known, registry: c.registry ?? [], skipped: c.skipped ?? [] };
+  const open = (c.hypotheses ?? []).filter(h => Object.hasOwn(STATES, h.state) && h.sources.every(([, url]) => url.startsWith("https://")));
+  return { ...c, pages: known, hypotheses: open, registry: c.registry ?? [], skipped: c.skipped ?? [] };
 }

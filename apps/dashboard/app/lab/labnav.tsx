@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const ITEMS: [string, string][] = [["/lab", "Experiments"], ["/lab/compare", "Compare"], ["/lab/maths", "Mathematics"], ["/lab/library", "Publications"]];
+const ITEMS: [string, string][] = [["/lab", "Experiments"], ["/lab/open", "Open questions"], ["/lab/compare", "Compare"], ["/lab/maths", "Mathematics"], ["/lab/library", "Publications"]];
 
 export function LabNav() {
   const path = usePathname(), others = ITEMS.slice(1).map(([href]) => href);

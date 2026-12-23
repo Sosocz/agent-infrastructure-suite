@@ -13,6 +13,16 @@ main:has(> .lab) { padding: 0; }
 .lab .page-head { padding: 40px 0 0; }
 .lab h2 { font-size: 20px; }
 
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 32px; padding: 0 0 28px; }
+.tiers dt { font-weight: 600; } .tiers dd { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.stage { color: var(--muted); font-size: 13.5px; } .stage strong { color: var(--text); font-weight: 600; }
+.lab-list .stage { margin-top: 8px; }
+.open-list { list-style: none; padding: 0; margin: 24px 0 0; border-top: 1px solid var(--line); }
+.open-list > li { border-bottom: 1px solid var(--line); padding: 28px 0; display: grid; grid-template-columns: 5fr 7fr; gap: 10px 40px; }
+.open-list h2 { margin: 0; line-height: 1.35; } .open-list > li > p { margin: 0; grid-column: 1; }
+.open-list dl { margin: 0; grid-column: 2; grid-row: 1 / span 2; display: grid; gap: 14px; align-content: start; }
+.open-list dt { font-size: 13px; color: var(--muted); } .open-list dd { margin: 2px 0 0; }
+
 .chips { display: flex; gap: 8px; flex-wrap: wrap; }
 .chips a { padding: 5px 12px; border: 1px solid var(--line-strong); border-radius: 999px; text-decoration: none; font-size: 13.5px; background: var(--panel); }
 .chips a:hover { border-color: var(--faint); }
@@ -110,7 +120,8 @@ i.s0, u.s0 { background: var(--s0); } i.s1, u.s1 { background: var(--s1); } i.s2
 @media (max-width: 820px) {
   .lab-bar { padding: 10px 20px; }
   .lab > :not(.lab-bar) { margin-left: 20px; margin-right: 20px; }
-  .lab-list a, .findings, .runner, .compare, .lab-page .split { grid-template-columns: minmax(0, 1fr); }
+  .lab-list a, .findings, .runner, .compare, .lab-page .split, .tiers, .open-list > li { grid-template-columns: minmax(0, 1fr); }
+  .open-list dl { grid-column: 1; grid-row: auto; }
   .findings section + section { border-left: 0; border-top: 1px solid var(--line); }
   .inputs { border-right: 0; border-bottom: 1px solid var(--line); }
 }

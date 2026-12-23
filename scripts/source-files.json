@@ -53,6 +53,7 @@
   "apps/dashboard/app/lab/library/page.tsx",
   "apps/dashboard/app/lab/maths.tsx",
   "apps/dashboard/app/lab/maths/page.tsx",
+  "apps/dashboard/app/lab/open/page.tsx",
   "apps/dashboard/app/lab/page.tsx",
   "apps/dashboard/app/lab/runner.tsx",
   "apps/dashboard/app/lab/widgets.tsx",
