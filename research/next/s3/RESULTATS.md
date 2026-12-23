@@ -21,6 +21,7 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 | `evidence`, preuve entre organisations | Au plus 5 % de fausses preuves | Tenu : 0,7 %, contre 12,6 % pour le test habituel | **À poursuivre** |
 | Doute déclaré contre votes | Gain d'au moins 0,01 pour réfuter | Gain 0,0002, de −0,006 à 0,007 : le doute déclaré n'ajoute rien ici | Ne pas payer ce module |
 | Seconde réflexion | Gain net au-dessus de 3 points | **Non concluant** : 21 corrigées, 19 gâchées sur 160 | Préférer des réponses indépendantes |
+| Couper le raisonnement | 20 % de jetons économisés, 10 % de perte | **Manqué** : 4 % | Sans intérêt pour ce modèle |
 | Adaptive Gate contre REUSE | Exploratoire | 2,9 vraies promotions contre 1,9, l'inverse quand les bons candidats sont rares | À confirmer par un autre agent |
 
 ## Mémoire sous changement de règle, modèle local (E2b et I)
@@ -36,6 +37,14 @@ Modèle local : Qwen4-35B-A3B, version GSQ-RCO-IQ3_S déjà installée, modifié
 
 - `sentinel` : critère tenu. Changement vu 5 à 18 tâches après, dans les 4 flux ; une alarme avant tout changement. Face à la fenêtre de 10, gain moyen de 7,8 points, intervalle de 0 à 14,8 : non concluant.
 - `forget` : **critère manqué** avant l'inversion (65 % contre 71,5 % pour 30 épisodes). Tenu après, et avec trois fois moins de jetons. Ce qui suffit à un raisonneur parfait n'est pas ce qui aide le plus ce modèle.
+
+## Budget de raisonnement (D)
+
+120 questions, raisonnement activé (`s3_reason.json`).
+
+- Réflexion complète : 120 réponses justes sur 120, 192 jetons en moyenne. Sur d'autres questions des mêmes familles, le vote de cinq réponses directes donne 29 %. Mieux vaut laisser réfléchir une fois que répéter.
+- **Critère manqué** : 4 % de jetons économisés à perte certifiée de 10 %, pour 20 % visés. À 5 %, 1,5 %. Ce modèle s'arrête déjà de lui-même.
+- Les sondes coûtent plus qu'elles n'économisent : trois réponses concordantes, 9 % de jetons en plus.
 
 <!-- SUITE -->
 ## Ce qui a changé d'avis en route

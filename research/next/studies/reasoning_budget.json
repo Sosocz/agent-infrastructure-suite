@@ -1,0 +1,99 @@
+{
+ "lab": 1,
+ "order": 215,
+ "id": "reasoning_budget",
+ "title": "Reasoning budget",
+ "question": "How much reasoning can be cut without losing the answer?",
+ "summary": "Stops the reasoning of a real local model early, by a fixed budget or when two provisional answers agree, and certifies the loss.",
+ "equation": "loss = [ full reasoning right, shortened reasoning wrong ],   P(loss rate > r) ≤ 5%",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "With {0} tokens of reasoning on average, the model answers all {1} questions right. On other questions of the same kinds, a vote of five direct answers was right in {2} of cases.",
+   "values": [
+    {
+     "result": "s3_reason",
+     "at": "/full_reasoning/mean_tokens",
+     "as": "int"
+    },
+    {
+     "result": "s3_reason",
+     "at": "/questions",
+     "as": "int"
+    },
+    {
+     "result": "s3_doubt",
+     "at": "/second_thought/majority_of_5",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Cutting is hardly worth it: {0} of the tokens saved for a certified loss of at most 10%. The target was a fifth. This model already stops by itself when it is done.",
+   "values": [
+    {
+     "result": "s3_reason",
+     "at": "/certified/at most 10% lost/certified_choice/tokens_saved",
+     "as": "pct"
+    }
+   ]
+  },
+  {
+   "kind": "negative",
+   "text": "Asking for provisional answers costs more than it saves: with three answers in agreement, {0} of the tokens. Stopping after 64 tokens loses {1} of the good answers.",
+   "values": [
+    {
+     "result": "s3_reason",
+     "at": "/rules/agreement:3/tokens_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s3_reason",
+     "at": "/rules/budget:64/lost",
+     "as": "pct"
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Tokens saved and good answers lost, by rule",
+   "evidence": "real",
+   "result": "s3_reason",
+   "at": "/rules",
+   "columns": [
+    {
+     "label": "Tokens saved",
+     "at": "/tokens_saved",
+     "as": "pct"
+    },
+    {
+     "label": "Good answers lost",
+     "at": "/lost",
+     "as": "pct"
+    }
+   ],
+   "note": "budget: tokens of reasoning allowed. agreement: provisional answers that must agree, asked at 32, 64, 128… tokens, their cost included."
+  }
+ ],
+ "limits": [
+  "One model, 120 short exact questions, all solved by full reasoning: harder tasks may waste more.",
+  "Provisional answers could be cheaper with a server that keeps the state of the model.",
+  "A first collection was thrown away: it lost the final answer."
+ ],
+ "prior": [
+  [
+   "Conformal thinking, 2026",
+   "https://arxiv.org/abs/2602.03814"
+  ],
+  [
+   "Certified choice between stopping rules, 2026",
+   "https://arxiv.org/abs/2606.30852"
+  ]
+ ],
+ "bench": [
+  "bench_model3.py"
+ ]
+}
