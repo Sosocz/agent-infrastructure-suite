@@ -28,3 +28,15 @@ Trois bras, 200 propositions chacun, 5 répétitions : évolution avec Gemma (le
 - **D2.** L'évolution avec modèle bat le tirage indépendant avec modèle.
 - **D3.** Au moins une expression trouvée bat « la boîte la plus juste » (best fit) sur les instances neuves, sans correction par un humain.
 Critère : 5 répétitions sur 5 dans le bon sens (p = 0,031 au test des signes). Pas de confirmation à attendre d'un test si petit : exploratoire, il dit seulement où creuser.
+
+## 24 décembre, 03 h 16 : F et G tranchés
+
+- **F1 et F2 manquées.** 20 tâches par tranche de difficulté : erreur −20 % (17 à 24), pour 30 % annoncés ; il faut environ 30 tâches au hasard pour la même erreur, pas 40. Méthode connue, à réutiliser telle quelle, pas un moteur.
+- **G1 tenue** : 74 outils sur 173 acceptés partout tels quels (43 %). Claude 78, GPT 101, Gemini 173, mais Gemini en ignore une règle en silence dans 10 outils et Claude dans 2.
+- **G2 tenue** : après réécriture, 173 sur 173, zéro remarque du vérificateur d'OpenAI (il en refusait 72 avant).
+- **G3 : manquée au premier passage** (7 désaccords sur nos outils, 506 sur des schémas aléatoires). Trois causes corrigées dans le moteur : champs libres perdus, unions ambiguës, `null` interdit pris pour « absent ». Au second passage, 0 désaccord sur 10 380 valeurs. Sur les schémas aléatoires, 2 sur 24 000, dus à une limite connue : un champ facultatif nul et un champ absent s'envoient de la même façon. Le moteur ayant été corrigé en voyant les cas, G3 est un test réussi, pas une confirmation indépendante.
+
+## 24 décembre, 03 h 17 : confirmation de G3 sur des outils écrits par d'autres (avant ouverture)
+
+Moteur gelé, SHA-256 `d0ecce4c49c14223…`. Schémas : fichiers publiés par le serveur MCP officiel de GitHub (dépôt `github/github-mcp-server`, dossier `__toolsnaps__`), jamais ouverts ici. Autre graine, valeurs neuves.
+- **G4.** Tous les outils se réécrivent ; zéro remarque de nos règles et du vérificateur d'OpenAI ; zéro désaccord et zéro valeur perdue. Un outil que le moteur refuse compte comme un échec.

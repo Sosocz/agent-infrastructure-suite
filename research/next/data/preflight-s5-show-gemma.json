@@ -1,0 +1,64 @@
+{
+ "verdict": "go",
+ "checks": [
+  {
+   "check": "answers cut by the limit, words",
+   "state": "ok",
+   "seen": "0 of 43",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, words",
+   "state": "ok",
+   "seen": "0 of 43",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "skill, use right memories",
+   "state": "ok",
+   "seen": "38 of 40, between 85% and 99%",
+   "wanted": "at least 70% shown"
+  },
+  {
+   "check": "same question asked twice",
+   "state": "ok",
+   "seen": "0 of 12 answers changed",
+   "wanted": "none, or measure this noise with a repeated arm"
+  },
+  {
+   "check": "same conditions in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "only nothing may differ"
+  },
+  {
+   "check": "same tasks in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "same tasks, same order"
+  },
+  {
+   "check": "enough tasks to see the effect",
+   "state": "warn",
+   "seen": "1200 planned",
+   "wanted": "about 1563 for 5%"
+  },
+  {
+   "check": "room for the effect",
+   "state": "ok",
+   "seen": "best arm at 58%",
+   "wanted": "95% or less"
+  }
+ ],
+ "blocking": [],
+ "invalid_answers_allowed_per_arm": 24,
+ "expected_tokens": 3188260,
+ "assumptions": [
+  "the sample is drawn from the tasks to come",
+  "the skills listed are those the experiment relies on",
+  "each check is read alone: with many checks, some alarms are false"
+ ],
+ "model": "gemma",
+ "experiment": "s5-show",
+ "tokens_spent": 136514
+}

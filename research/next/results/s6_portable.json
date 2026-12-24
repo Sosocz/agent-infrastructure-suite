@@ -1,0 +1,67 @@
+{
+ "G1": {
+  "holds": true,
+  "share": 0.4277
+ },
+ "G2": {
+  "holds": true
+ },
+ "G3": {
+  "holds": true
+ },
+ "after": {
+  "random schemas": {
+   "changed_values": 0,
+   "disagreements": 2,
+   "lost_values": 2,
+   "official_checker_refuses": 0,
+   "own_rules_refuse": 0,
+   "right_values": 12382,
+   "tools": 400,
+   "values": 24000
+  },
+  "tools of AIS": {
+   "changed_values": 0,
+   "disagreements": 0,
+   "lost_values": 0,
+   "official_checker_refuses": 0,
+   "own_rules_refuse": 0,
+   "right_values": 6975,
+   "tools": 173,
+   "values": 10380
+  }
+ },
+ "before": {
+  "accepted_as_is": {
+   "claude": 78,
+   "gemini": 173,
+   "openai": 101
+  },
+  "accepted_everywhere_as_is": 74,
+  "enforced_everywhere_as_is": 74,
+  "portable": 173,
+  "tools": 173,
+  "with_a_rule_ignored_in_silence": {
+   "claude": 2,
+   "gemini": 10,
+   "openai": 0
+  }
+ },
+ "by_provider": {
+  "Claude": {
+   "accepted": 0.4508670520231214,
+   "rule_ignored": 0.011560693641618497
+  },
+  "GPT": {
+   "accepted": 0.5838150289017341,
+   "rule_ignored": 0.0
+  },
+  "Gemini": {
+   "accepted": 1.0,
+   "rule_ignored": 0.057803468208092484
+  }
+ },
+ "data": "real",
+ "official_checker_refuses_before": 72,
+ "source": "MCP tools of AIS; rules read in three official documentations on 2026-12-24"
+}
