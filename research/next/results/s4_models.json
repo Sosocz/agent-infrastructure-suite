@@ -1,5 +1,169 @@
 {
  "C1": {
+  "gemma banking77": {
+   "arms": {
+    "----": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.4033,
+     "tokens_per_right_task": 483
+    },
+    "---K": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.4033,
+     "tokens_per_right_task": 483
+    },
+    "--C-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.4033,
+     "tokens_per_right_task": 483
+    },
+    "--CK": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.4033,
+     "tokens_per_right_task": 483
+    },
+    "-V--": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.37,
+     "tokens_per_right_task": 1181
+    },
+    "-V-K": {
+     "alarms": 8,
+     "answered_without_model": 0,
+     "success": 0.37,
+     "tokens_per_right_task": 1181
+    },
+    "-VC-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.37,
+     "tokens_per_right_task": 1181
+    },
+    "-VCK": {
+     "alarms": 8,
+     "answered_without_model": 0,
+     "success": 0.37,
+     "tokens_per_right_task": 1181
+    },
+    "M---": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6167,
+     "tokens_per_right_task": 317
+    },
+    "M--K": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.6767,
+     "tokens_per_right_task": 298
+    },
+    "M-C-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 315
+    },
+    "M-CK": {
+     "alarms": 2,
+     "answered_without_model": 0,
+     "success": 0.6633,
+     "tokens_per_right_task": 304
+    },
+    "M-Ck": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6167,
+     "tokens_per_right_task": 317
+    },
+    "MV--": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6067,
+     "tokens_per_right_task": 723
+    },
+    "MV-K": {
+     "alarms": 3,
+     "answered_without_model": 0,
+     "success": 0.5967,
+     "tokens_per_right_task": 750
+    },
+    "MVC-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 715
+    },
+    "MVCK": {
+     "alarms": 3,
+     "answered_without_model": 0,
+     "success": 0.6,
+     "tokens_per_right_task": 746
+    },
+    "MVCK again": {
+     "alarms": 3,
+     "answered_without_model": 0,
+     "success": 0.6,
+     "tokens_per_right_task": 746
+    },
+    "MVCk": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6067,
+     "tokens_per_right_task": 723
+    }
+   },
+   "cheapest": "M--K",
+   "cut": 0,
+   "effect_of_each_piece": {
+    "learned rule": {
+     "success": -0.0,
+     "tokens": 0
+    },
+    "nearest memories": {
+     "success": 0.2375,
+     "tokens": 5
+    },
+    "second look": {
+     "success": -0.0367,
+     "tokens": 243
+    },
+    "sentinel": {
+     "success": 0.01,
+     "tokens": 4
+    }
+   },
+   "full_against_each_piece": {
+    "learned rule": {
+     "p": 1.0,
+     "success_gained": 0.1967,
+     "tokens_saved_per_right_task": -262
+    },
+    "nearest memories": {
+     "p": 1.0,
+     "success_gained": -0.0167,
+     "tokens_saved_per_right_task": -429
+    },
+    "second look": {
+     "p": 0.0005,
+     "success_gained": 0.23,
+     "tokens_saved_per_right_task": 435
+    },
+    "sentinel": {
+     "p": 1.0,
+     "success_gained": 0.1967,
+     "tokens_saved_per_right_task": -262
+    }
+   },
+   "holds": false,
+   "most_right": "M--K",
+   "noise_of_the_server": 0.0,
+   "p": 1.0
+  },
   "granite banking77": {
    "arms": {
     "----": {
@@ -314,6 +478,36 @@
  },
  "R1": {},
  "T1": {
+  "gemma reads, chosen with granite": {
+   "effects_of_the_other": 0.878,
+   "interval": [
+    -0.0201,
+    0.0478
+   ],
+   "lost": 0.0038,
+   "own_effects": 0.8817,
+   "p_lost_more_than_3_points": 0.0864
+  },
+  "gemma reads, chosen with qwen": {
+   "effects_of_the_other": 0.8644,
+   "interval": [
+    -0.0189,
+    0.0627
+   ],
+   "lost": 0.0174,
+   "own_effects": 0.8817,
+   "p_lost_more_than_3_points": 0.2359
+  },
+  "granite reads, chosen with gemma": {
+   "effects_of_the_other": 0.881,
+   "interval": [
+    -0.0265,
+    0.0146
+   ],
+   "lost": -0.003,
+   "own_effects": 0.878,
+   "p_lost_more_than_3_points": 0.0133
+  },
   "granite reads, chosen with qwen": {
    "effects_of_the_other": 0.8615,
    "interval": [
@@ -323,6 +517,16 @@
    "lost": 0.0165,
    "own_effects": 0.878,
    "p_lost_more_than_3_points": 0.2259
+  },
+  "qwen reads, chosen with gemma": {
+   "effects_of_the_other": 0.7795,
+   "interval": [
+    -0.0522,
+    0.0946
+   ],
+   "lost": 0.008,
+   "own_effects": 0.7875,
+   "p_lost_more_than_3_points": 0.1827
   },
   "qwen reads, chosen with granite": {
    "effects_of_the_other": 0.7678,
@@ -336,6 +540,9 @@
   }
  },
  "T1_success_by_model": {
+  "gemma": {
+   "success": 0.6158
+  },
   "granite": {
    "success": 0.6525
   },
@@ -403,11 +610,12 @@
    "confirmed": false,
    "criterion_met": true,
    "limit": 0.00625,
-   "p": 0.2259
+   "p": 0.2359
   }
  },
  "models": {
   "C1": [
+   "gemma",
    "granite"
   ],
   "E2": [

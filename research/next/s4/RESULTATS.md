@@ -17,9 +17,9 @@ Correction de Holm sur les dix. L'absence de troisième modèle n'est jamais com
 | E2 | Même mémoire, encadrée par la loi de lignée, trois modèles | 6 cas sur 8 dans l'encadrement sur Granite | Réfuté |
 | M1 | Marquer ses copies : 10 points de mieux, trois modèles | 0 et −6,4 points sur Granite | Réfuté |
 | L1 | `locate` avec un modèle : 40 % de questions en moins | 0 série aboutie sur 40 sur Granite | Réfuté |
-| C1 | Chaîne complète moins chère par tâche juste que chaque pièce | 669 jetons contre 316 pour la mémoire seule | Réfuté |
+| C1 | Chaîne complète moins chère par tâche juste que chaque pièce | 669 jetons contre 316 sur Granite, 746 contre 317 sur Gemma | Réfuté |
 | R1 | Seconde lecture meilleure que la majorité, à jetons égaux | @R1 | @R1S |
-| T1 | Souvenirs choisis avec les effets d'un autre modèle : 3 points perdus au plus | @T1 | @T1S |
+| T1 | Souvenirs choisis avec les effets d'un autre modèle : 3 points perdus au plus | 1,7 point perdu par Granite et par Gemma avec les effets de Qwen (jusqu'à 6,3 à 95 %) | Critère atteint, **non confirmé** : incertitude trop large, p = 0,24 |
 
 Hors de cette famille, famille séparée de deux, sur MASSIVE, jamais ouvert auparavant :
 
@@ -59,24 +59,25 @@ Granite, 40 questions par case (`s4_split.json`).
 | 12 | 97,5 % | 97,5 % | 90 % |
 
 - **Correction d'une conclusion du 23.** « Ce modèle ne sait pas additionner » était faux. À 8 et 12 prix : 96 % de justes quand il écrit ses additions, 3 % quand il annonce un total. Notre consigne disait d'être bref.
-- **Calcul confié au code** (exploratoire) : 30 séries justes sur 30, 16,5 questions au lieu de 24, 13 % de jetons en moins.@L3
+- **Calcul confié au code** (exploratoire) : 30 séries justes sur 30, 16,5 questions au lieu de 24, 13 % de jetons en moins. Répliqué sur Gemma : 30 sur 30, 14,7 questions, 21 % de jetons en moins. Gemma saute aussi les étapes : à 12 prix, 0 juste sur 37 quand il annonce un total.
 - Règle pratique : mesurer chaque capacité à part, puis ensemble. Bonnes séparément ne veut pas dire bonnes ensemble.
 
 ## Composition : ajouter des moteurs n'aide pas toujours
 
-Granite, Banking77, seize combinaisons, 300 tâches (`s4_activation.json`).
+Banking77, seize combinaisons, 300 tâches par modèle (`s4_activation.json`).
 
-| Pièce | Effet moyen sur la réussite | Jetons par tâche |
-|---|---:|---:|
-| Souvenirs proches | **+25,7 points** (16,3 à 35,8) | +5 |
-| Alarme | +2,5 (−0,5 à 5,7) | +4 |
-| Seconde lecture | +0,3 (−0,2 à 0,8) | **+244** |
-| Règle apprise | +0,3 (0 à 0,6) | 0 |
+| Pièce | Granite | Gemma | Jetons par tâche |
+|---|---:|---:|---:|
+| Souvenirs proches | **+25,7 points** (16,3 à 35,8) | **+23,8** (14,9 à 32,8) | +5 |
+| Alarme | +2,5 (−0,5 à 5,7) | +1,0 (−2,1 à 4,3) | +4 |
+| Règle apprise | +0,3 (0 à 0,6) | 0 (−0,3 à 0,3) | 0 |
+| Seconde lecture | +0,3 (−0,2 à 0,8) | **−3,7** (−5,4 à −2,1) | **+243** |
 
-- Bruit : même chaîne lancée deux fois, 2,3 points d'écart. Les trois derniers effets ne se distinguent pas de zéro.
-- **Activation conditionnelle A1 manquée** : 57 % de jetons en moins, mais 5,7 points perdus pour 2 permis. L'alarme n'a jamais obtenu le droit de s'armer.
-- Seconde lecture seulement quand les souvenirs se contredisent : aucun gain non plus.
-- **D'où viennent les échecs** : code jamais vu 26 %, en mémoire mais pas montré 18 %, souvenirs périmés 32 %, bon code montré mais mal utilisé 24 %. Chaque cause appelle un moteur différent ; relire n'en répare aucune des trois premières.@A1
+- **Une pièce fait tout le travail.** La seconde lecture double le coût ; elle n'apporte rien à Granite et nuit à Gemma.
+- Bruit : même chaîne lancée deux fois, 2,3 points d'écart sur Granite, 0 sur Gemma.
+- **Activation conditionnelle A1 manquée** : 57 % et 56 % de jetons en moins. 5,7 points perdus sur Granite pour 2 permis, aucun sur Gemma. L'alarme n'a jamais obtenu le droit de s'armer, la règle apprise non plus : la chaîne « conditionnelle » s'est réduite à la mémoire seule.
+- Seconde lecture seulement quand les souvenirs se contredisent : aucun gain non plus. Ils se contredisent dans 89 % des tâches, le signal ne trie rien.
+- **D'où viennent les échecs** : code jamais vu 26 %, en mémoire mais pas montré 18 %, souvenirs périmés 32 %, bon code montré mais mal utilisé 24 %. Chaque cause appelle un moteur différent ; relire n'en répare aucune des trois premières. Répartition de Gemma identique à un point près.
 - Évaluation (C2, exploratoire) : `referee` apporte la qualité de l'agent gardé (78,4 % contre 68,2 %), `adaptive_gate` n'apporte alors que la garantie (0,1 % de séries fausses contre 1,9 %).
 
 ## Traces publiques de modèles propriétaires

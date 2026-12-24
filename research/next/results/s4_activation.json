@@ -1,6 +1,166 @@
 {
  "data": "model",
  "series": {
+  "gemma, banking77": {
+   "A1": {
+    "criterion_met": true
+   },
+   "arms": {
+    "Each engine when needed": {
+     "success": 0.6167,
+     "tokens_per_right_task": 316.7,
+     "tokens_per_task": 195.3
+    },
+    "Every engine, always": {
+     "success": 0.6,
+     "tokens_per_right_task": 745.8,
+     "tokens_per_task": 447.5
+    },
+    "Full chain, repeated": {
+     "success": 0.6,
+     "tokens_per_right_task": 745.8,
+     "tokens_per_task": 447.5
+    },
+    "Memories only": {
+     "success": 0.6167,
+     "tokens_per_right_task": 316.7,
+     "tokens_per_task": 195.3
+    }
+   },
+   "conditional_against_full": {
+    "success_lost": {
+     "from": -0.09,
+     "to": 0.0567,
+     "value": -0.0167
+    },
+    "tokens_saved": 0.5636
+   },
+   "cut_or_unread": 19,
+   "interactions": {
+    "learned rule and alarm": {
+     "from": -0.0125,
+     "to": 0.0033,
+     "value": -0.005
+    },
+    "nearest memories and alarm": {
+     "from": -0.0417,
+     "to": 0.0867,
+     "value": 0.02
+    },
+    "nearest memories and learned rule": {
+     "from": -0.0067,
+     "to": 0.0067,
+     "value": 0.0
+    },
+    "nearest memories and second look": {
+     "from": -0.0317,
+     "to": 0.0183,
+     "value": -0.0067
+    },
+    "second look and alarm": {
+     "from": -0.0575,
+     "to": -0.0117,
+     "value": -0.0317
+    },
+    "second look and learned rule": {
+     "from": -0.0033,
+     "to": 0.0142,
+     "value": 0.005
+    }
+   },
+   "pieces": {
+    "alarm": {
+     "success": {
+      "from": -0.0208,
+      "to": 0.0433,
+      "value": 0.01
+     },
+     "tokens": {
+      "from": 0.3917,
+      "to": 7.4867,
+      "value": 3.9
+     }
+    },
+    "learned rule": {
+     "success": {
+      "from": -0.0033,
+      "to": 0.0033,
+      "value": 0.0
+     },
+     "tokens": {
+      "from": -0.1017,
+      "to": 0.1379,
+      "value": 0.0
+     }
+    },
+    "nearest memories": {
+     "success": {
+      "from": 0.1492,
+      "to": 0.3283,
+      "value": 0.2375
+     },
+     "tokens": {
+      "from": 0.1554,
+      "to": 9.0767,
+      "value": 4.7
+     }
+    },
+    "second look": {
+     "success": {
+      "from": -0.0542,
+      "to": -0.0213,
+      "value": -0.0367
+     },
+     "tokens": {
+      "from": 233.2012,
+      "to": 250.375,
+      "value": 243.3
+     }
+    }
+   },
+   "second_look": {
+    "always": {
+     "success": 0.6067,
+     "tokens": 438.3
+    },
+    "never": {
+     "success": 0.6167,
+     "tokens": 195.3
+    },
+    "when memories disagree": {
+     "success": 0.6033,
+     "tokens": 412.7
+    }
+   },
+   "tasks_where_memories_agree": 0.1067,
+   "where_was_the_right_code": {
+    "in memory, not shown": {
+     "share_of_failures": 0.1826,
+     "success": 0,
+     "tasks": 21
+    },
+    "never seen": {
+     "share_of_failures": 0.2609,
+     "success": 0,
+     "tasks": 30
+    },
+    "only outdated ones shown": {
+     "share_of_failures": 0.0957,
+     "success": 0,
+     "tasks": 11
+    },
+    "shown": {
+     "share_of_failures": 0.2348,
+     "success": 0.8702,
+     "tasks": 208
+    },
+    "shown, with outdated ones": {
+     "share_of_failures": 0.2261,
+     "success": 0.1333,
+     "tasks": 30
+    }
+   }
+  },
   "granite, banking77": {
    "A1": {
     "criterion_met": false

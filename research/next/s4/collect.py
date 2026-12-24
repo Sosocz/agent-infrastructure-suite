@@ -56,27 +56,28 @@ def reader(model):
 
 
 # ---------------------------------------------------------------- R1: a second look, or more answers, for the same tokens
-VOTES, LONGEST = 4, 1500
+VOTES, LONGEST = 4, 1000
 
 
 def last_value(text):
-    """What follows the last "Answer:", without decoration."""
+    """The number after the last "Answer:", written one way only."""
     found = re.findall(r"answer\s*:?\**\s*:?\s*(.+)", text, re.IGNORECASE)
-    return re.sub(r"\s+", "", found[-1].strip().strip("`*. ")).replace('"', "'") if found else None
+    number = re.search(r"-?\d[\d,]*(?:\.\d+)?", found[-1].replace("$", "")) if found else None
+    return f"{float(number[0].replace(',', '')):.4f}" if number else None
 
 
 def review(model):
-    tasks = json.loads((ROOT / "data/cruxeval.json").read_text("utf-8"))["tasks"]
+    tasks = json.loads((ROOT / "data/gsm8k.json").read_text("utf-8"))["tasks"]
 
     def one(t):
-        text = f"```python\n{t['code']}\n```\nWhat does `{t['call']}` return? Work it out step by step, briefly. Finish with one line: Answer: <the exact Python value>"
+        text = f"{t['question']}\n\nWork it out step by step, briefly. Finish with one line: Answer: <number>"
         got = [ask(text, LONGEST, 0.7, SEED + s) for s in range(VOTES)]
         first = [
             {"role": "user", "content": text},
             {"role": "assistant", "content": got[0]["text"]},
         ]
         again = ask(
-            "Check your answer again. Keep it if it is right, correct it if it is wrong. Finish with one line: Answer: <the exact Python value>",
+            "Check your answer again. Keep it if it is right, correct it if it is wrong. Finish with one line: Answer: <number>",
             LONGEST,
             0.7,
             SEED + 99,
@@ -94,7 +95,7 @@ def review(model):
         }
         return {
             "id": t["id"],
-            "truth": re.sub(r"\s+", "", t["answer"]).replace('"', "'"),
+            "truth": f"{float(t['answer']):.4f}",
             "votes": [row(g) for g in got],
             "again": row(again),
             "sample": got[0]["text"][-200:],

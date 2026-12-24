@@ -1,0 +1,67 @@
+{
+ "verdict": "stop",
+ "checks": [
+  {
+   "check": "answers cut by the limit, second look",
+   "state": "stop",
+   "seen": "3 of 16",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers cut by the limit, more answers",
+   "state": "warn",
+   "seen": "1 of 16",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, second look",
+   "state": "stop",
+   "seen": "3 of 16",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, more answers",
+   "state": "warn",
+   "seen": "1 of 16",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "same conditions in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "only nothing may differ"
+  },
+  {
+   "check": "same tasks in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "same tasks, same order"
+  },
+  {
+   "check": "enough tasks to see the effect",
+   "state": "warn",
+   "seen": "200 planned",
+   "wanted": "about 294 for 10%"
+  },
+  {
+   "check": "room for the effect",
+   "state": "ok",
+   "seen": "best arm at 75%",
+   "wanted": "90% or less"
+  }
+ ],
+ "blocking": [
+  "answers cut by the limit, second look",
+  "answers in an unknown format, second look"
+ ],
+ "invalid_answers_allowed_per_arm": 4,
+ "expected_tokens": 829900,
+ "assumptions": [
+  "the sample is drawn from the tasks to come",
+  "the skills listed are those the experiment relies on",
+  "each check is read alone: with many checks, some alarms are false"
+ ],
+ "model": "gemma",
+ "experiment": "review",
+ "tokens_spent": 56995
+}
