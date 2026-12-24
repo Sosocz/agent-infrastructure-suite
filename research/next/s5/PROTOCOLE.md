@@ -47,3 +47,5 @@ Exploration sur Banking77 et CLINC150, 12 séries de 600 tâches par case, envir
 Critère atteint : seuil sur l'estimation **et** borne basse à 95 % au-dessus de zéro. Holm sur les cinq. Un bras à plus de 2 % de réponses inutilisables annule la série. Ce qui serait exploratoire : « chosen » avec consigne, tâches avant et après séparées, coût en jetons.
 
 **24 décembre, 02 h 43. V1, V2, V3 manquées** (`../results/s5_views.json`). V1 : +0,4 point. V2 : +17,9 points après, mais 1,08 perdu avant pour 1 permis. V3 : +1,6 point pour 2 demandés. Le gain vient presque tout de l'âge, méthode connue. Méthode inchangée pour la suite.
+
+**24 décembre, 03 h 29. V4 manquée, V5 confirmée** (`../results/s5_show.json`, 1 200 clauses par modèle et par bras, aucun bras annulé). V4 : +5,8 points sur Granite (3,0 à 8,7), +4,9 sur Gemma (2,2 à 7,8), pour 10 exigés. V5 : +9,8 (6,9 à 12,8) et +9,8 (7,2 à 12,8), pour 3 exigés ; tient après Holm sur les cinq. **Réserve ajoutée après lecture** : la consigne datée fait *perdre* 4,2 points sur chaque modèle, donc V5 bat un adversaire affaibli. Contre le sens seul, sans consigne, le gain est de 5,6 et 5,7 points (exploratoire).

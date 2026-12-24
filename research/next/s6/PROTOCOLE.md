@@ -63,3 +63,14 @@ Trois verdicts : refusé (erreur claire), tenu, **ignoré en silence** (réponse
 - **I1.** Au moins trois réglages documentés sont ignorés en silence.
 - **I2.** Un réglage inventé (`made_up_setting`) est accepté sans un mot.
 Portée : un serveur, une version. Exploratoire.
+
+## 24 décembre, 03 h 27 : test J, écrit avant mesure
+
+### J. Verdict certain avec moins de tâches (optimisation, catégorie 1)
+
+Question réelle d'un acheteur : « cet agent atteint-il le seuil ? », pas « quelle est sa note au dixième ». On s'arrête dès que les tâches restantes ne peuvent plus changer la réponse : verdict toujours exact. Reste l'**ordre** des tâches. Théorème connu (test d'un système « k parmi n », Ben-Dov 1981) : à coût égal, si les chances de réussite sont connues et indépendantes, l'ordre optimal est de tester la tâche classée k-ième par chance de réussite parmi les restantes, k étant le nombre de réussites encore nécessaires.
+Ici les chances viennent des autres familles d'agents : ni exactes, ni indépendantes. Terminal-Bench 2.0, 55 agents, seuil = note médiane des agents.
+- **J1.** Au moins 15 % de tâches en moins que l'ordre au hasard avec le même arrêt, borne basse à 95 % au-dessus de zéro (familles tirées à nouveau).
+- **J2.** Verdict identique à celui des 89 tâches dans tous les cas (vérification du code, pas une découverte).
+
+**24 décembre, 03 h 29. J1 et J2 tenues.** 53,6 tâches en moyenne au lieu de 70,5 au hasard : −24 % (19 à 30), et 89 sans arrêt. Zéro verdict changé sur 44 000 passages. La règle de 1981 égale le meilleur ordre possible sur 40 petites listes où tous les ordres ont été essayés. Une seule source de données : exploratoire. Rangée dans `settle` (0.2.0, champ `ask_first`).

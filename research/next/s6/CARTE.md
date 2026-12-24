@@ -25,8 +25,9 @@
 
 - **1.** Cache d'un serveur pour agents : bien résolu ([CacheWise](https://arxiv.org/abs/2606.16824), [CacheTTL](https://arxiv.org/abs/2511.02230), [SAGA](https://arxiv.org/abs/2605.00528)). Rien à refaire. Réglages : [Optuna](https://github.com/optuna/optuna) (MIT).
 - **1, mesuré aujourd'hui.** Noter un agent avec 20 tâches tirées par tranche de difficulté : erreur −20 %. Objectif de −30 % manqué. Méthode de sondage ordinaire, à utiliser telle quelle.
-- **2.** Arrêter une évaluation dès que la réponse est sûre (`settle`, `referee`). Croiser les deux : tranches de difficulté et arrêt anticipé.
-- **Prochain test** : ce croisement sur les mêmes 55 agents, sans GPU.
+- **1, mesuré aujourd'hui.** Savoir avec certitude si un agent atteint un seuil : 54 tâches au lieu de 89, et 71 au hasard, en choisissant la suivante par sa difficulté connue. Règle de [Ben-Dov, 1981](https://doi.org/10.1287/mnsc.27.12.1410), ajoutée à `settle`.
+- **2.** Coûts inégaux entre tâches et chances mal connues : la règle n'est plus garantie optimale.
+- **Prochain test** : même mesure avec le vrai prix de chaque tâche.
 
 ## 4. Mathématiques et nouveaux algorithmes
 
@@ -94,4 +95,4 @@
 
 ## Ordre proposé
 
-Par information gagnée sur temps dépensé, tous sans dépense : règles ignorées par le serveur local (minutes), tranches de difficulté avec arrêt anticipé (minutes, sans GPU), spécification faible (sans GPU), mémoire d'un outil changé (petit GPU), effacement réel (petit GPU). Le reste ensuite.
+Par information gagnée sur temps dépensé, tous sans dépense : règles ignorées par le serveur local (minutes), spécification faible (sans GPU), mémoire d'un outil changé (petit GPU), effacement réel (petit GPU). Le reste ensuite.

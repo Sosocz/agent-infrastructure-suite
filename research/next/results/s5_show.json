@@ -1,0 +1,228 @@
+{
+ "data": "real",
+ "hypotheses": {
+  "V1": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.05,
+   "p": 0.03799
+  },
+  "V2": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.01,
+   "p": 0.00025
+  },
+  "V3": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.0125,
+   "p": 0.00025
+  },
+  "V4": {
+   "confirmed": false,
+   "criterion_met": false,
+   "limit": 0.025,
+   "p": 0.00075
+  },
+  "V5": {
+   "confirmed": true,
+   "criterion_met": true,
+   "limit": 0.0167,
+   "p": 0.00025
+  }
+ },
+ "models": {
+  "gemma": {
+   "V4": {
+    "from": 0.0217,
+    "gain": 0.0492,
+    "p": 0.00075,
+    "to": 0.0783
+   },
+   "V5": {
+    "from": 0.0717,
+    "gain": 0.0983,
+    "p": 0.00025,
+    "to": 0.1275
+   },
+   "V5_after_the_change": {
+    "from": 0.096,
+    "gain": 0.1417,
+    "p": 0.00025,
+    "to": 0.1867
+   },
+   "both_against_notice": {
+    "from": 0.0283,
+    "gain": 0.0533,
+    "p": 0.00025,
+    "to": 0.0808
+   },
+   "chosen_before_the_change": {
+    "from": -0.0152,
+    "gain": 0.0033,
+    "p": 0.39015,
+    "to": 0.02
+   },
+   "chosen_without_any_notice": {
+    "from": 0.0308,
+    "gain": 0.0567,
+    "p": 0.00025,
+    "to": 0.0842
+   },
+   "notice_alone": {
+    "from": -0.0558,
+    "gain": -0.0417,
+    "p": 1.0,
+    "to": -0.0275
+   },
+   "notice_alone_before": {
+    "from": -0.0724,
+    "gain": -0.0517,
+    "p": 1.0,
+    "to": -0.0314
+   },
+   "notice_on_chosen": {
+    "from": -0.0608,
+    "gain": -0.045,
+    "p": 1.0,
+    "to": -0.0275
+   },
+   "tasks": 1200,
+   "void": false,
+   "ways": {
+    "chosen": {
+     "after": 0.5817,
+     "before": 0.6283,
+     "lost": 0,
+     "success": 0.605,
+     "tokens": 505.0
+    },
+    "chosen, dated": {
+     "after": 0.5533,
+     "before": 0.5667,
+     "lost": 0.0017,
+     "success": 0.56,
+     "tokens": 534.8
+    },
+    "meaning": {
+     "after": 0.4717,
+     "before": 0.625,
+     "lost": 0,
+     "success": 0.5483,
+     "tokens": 506.4
+    },
+    "meaning, dated": {
+     "after": 0.44,
+     "before": 0.5733,
+     "lost": 0.0008,
+     "success": 0.5067,
+     "tokens": 536.2
+    },
+    "words": {
+     "after": 0.475,
+     "before": 0.6367,
+     "lost": 0,
+     "success": 0.5558,
+     "tokens": 509.3
+    }
+   }
+  },
+  "granite": {
+   "V4": {
+    "from": 0.03,
+    "gain": 0.0583,
+    "p": 0.00025,
+    "to": 0.0867
+   },
+   "V5": {
+    "from": 0.0692,
+    "gain": 0.0975,
+    "p": 0.00025,
+    "to": 0.1283
+   },
+   "V5_after_the_change": {
+    "from": 0.0783,
+    "gain": 0.1283,
+    "p": 0.00025,
+    "to": 0.1815
+   },
+   "both_against_notice": {
+    "from": 0.025,
+    "gain": 0.05,
+    "p": 0.00025,
+    "to": 0.0775
+   },
+   "chosen_before_the_change": {
+    "from": -0.0133,
+    "gain": 0.0,
+    "p": 0.54586,
+    "to": 0.0133
+   },
+   "chosen_without_any_notice": {
+    "from": 0.0292,
+    "gain": 0.0558,
+    "p": 0.00025,
+    "to": 0.085
+   },
+   "notice_alone": {
+    "from": -0.0617,
+    "gain": -0.0417,
+    "p": 1.0,
+    "to": -0.0233
+   },
+   "notice_alone_before": {
+    "from": -0.0948,
+    "gain": -0.0667,
+    "p": 1.0,
+    "to": -0.0414
+   },
+   "notice_on_chosen": {
+    "from": -0.0633,
+    "gain": -0.0475,
+    "p": 1.0,
+    "to": -0.0325
+   },
+   "tasks": 1200,
+   "void": false,
+   "ways": {
+    "chosen": {
+     "after": 0.565,
+     "before": 0.5333,
+     "lost": 0,
+     "success": 0.5492,
+     "tokens": 512.4
+    },
+    "chosen, dated": {
+     "after": 0.5317,
+     "before": 0.4717,
+     "lost": 0.0033,
+     "success": 0.5017,
+     "tokens": 543.0
+    },
+    "meaning": {
+     "after": 0.4533,
+     "before": 0.5333,
+     "lost": 0.0008,
+     "success": 0.4933,
+     "tokens": 514.4
+    },
+    "meaning, dated": {
+     "after": 0.4367,
+     "before": 0.4667,
+     "lost": 0.005,
+     "success": 0.4517,
+     "tokens": 545.2
+    },
+    "words": {
+     "after": 0.4467,
+     "before": 0.535,
+     "lost": 0,
+     "success": 0.4908,
+     "tokens": 515.9
+    }
+   }
+  }
+ },
+ "source": "LEDGAR in LexGLUE, CC-BY-4.0; codes drawn at random and changed half of the way"
+}

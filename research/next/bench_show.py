@@ -36,7 +36,7 @@ def study(rows):
         "tasks": len(tasks), "void": max(lost.values()) > 0.02,
         "ways": {w: {"success": share(w, lambda t: True), "before": share(w, early), "after": share(w, late), "tokens": round(mean(r["tokens"] for r in by[w].values()), 1), "lost": lost[w]} for w in ways},
         "V4": gap("chosen", "words"), "V5": gap("chosen", "meaning, dated"),
-        "V5_after_the_change": gap("chosen", "meaning, dated", late),
+        "chosen_without_any_notice": gap("chosen", "meaning"), "V5_after_the_change": gap("chosen", "meaning, dated", late),
         "notice_alone": gap("meaning, dated", "meaning"), "notice_alone_before": gap("meaning, dated", "meaning", early),
         "notice_on_chosen": gap("chosen, dated", "chosen"), "both_against_notice": gap("chosen, dated", "meaning, dated"),
         "chosen_before_the_change": gap("chosen", "meaning", early),

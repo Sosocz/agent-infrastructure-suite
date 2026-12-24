@@ -29,6 +29,34 @@
    ]
   },
   {
+   "kind": "result",
+   "text": "The order matters. To know for certain whether an agent reaches a bar on {0} real tasks, {1} are enough on average when the next one is chosen by its known difficulty, against {2} in random order. No verdict changed in {3} runs.",
+   "values": [
+    {
+     "result": "s6_order",
+     "at": "/tasks",
+     "as": "int"
+    },
+    {
+     "result": "s6_order",
+     "at": "/orders/k-th easiest/tasks_run",
+     "as": "num"
+    },
+    {
+     "result": "s6_order",
+     "at": "/orders/at random/tasks_run",
+     "as": "num"
+    },
+    {
+     "result": "s6_order",
+     "at": "/J2/runs",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
    "kind": "negative",
    "text": "Certainty is expensive. With a quarter of the runs, only {0} of version comparisons can be settled. Running the old version's failures first adds little: {1} saved instead of {2}.",
    "values": [
@@ -84,6 +112,21 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "bars",
+   "title": "Tasks run before the verdict is certain, out of 89",
+   "evidence": "real",
+   "result": "s6_order",
+   "at": "/orders",
+   "columns": [
+    {
+     "label": "Tasks run",
+     "at": "/tasks_run",
+     "as": "num"
+    }
+   ],
+   "note": "55 public agents on Terminal-Bench 2.0, bar set at the median agent. The difficulty of a task comes from other families of agents. The rule, from 1981: run the task ranked k-th by chance of success, k being the successes still needed."
   }
  ],
  "form": [
@@ -226,6 +269,45 @@
     "threshold": 5,
     "budget": 3
    }
+  },
+  {
+   "name": "Which test next? 3 successes still needed",
+   "payload": {
+    "items": [
+     {
+      "low": 0,
+      "high": 1,
+      "chance": 0.95
+     },
+     {
+      "low": 0,
+      "high": 1,
+      "chance": 0.9
+     },
+     {
+      "low": 0,
+      "high": 1,
+      "chance": 0.7
+     },
+     {
+      "low": 0,
+      "high": 1,
+      "chance": 0.5
+     },
+     {
+      "low": 0,
+      "high": 1,
+      "chance": 0.3
+     },
+     {
+      "low": 0,
+      "high": 1,
+      "chance": 0.1
+     }
+    ],
+    "threshold": 3,
+    "budget": 6
+   }
   }
  ],
  "show": [
@@ -258,20 +340,31 @@
    "label": "Items worth measuring",
    "at": "/most_useful",
    "as": "list"
+  },
+  {
+   "label": "Observe this one first",
+   "at": "/ask_first",
+   "as": "num"
   }
  ],
  "limits": [
   "The verdict is about this list of tests, not about future tasks.",
   "Repeated runs of a random agent can give another total: only the recorded suite is judged.",
-  "With unequal costs and a very large budget the exact search refuses instead of approximating."
+  "With unequal costs and a very large budget the exact search refuses instead of approximating.",
+  "The advice on the next test needs a chance for each one, taken from other agents. If those chances are wrong, the verdict stays certain and only the saving shrinks."
  ],
  "prior": [
   [
    "Decision certificates without a shared snapshot, Bhargavi and Kurni 2026",
    "https://arxiv.org/abs/2612.31172"
+  ],
+  [
+   "Optimal testing procedures for coherent systems, Ben-Dov 1981",
+   "https://doi.org/10.1287/mnsc.27.12.1410"
   ]
  ],
  "bench": [
-  "bench_settle.py"
+  "bench_settle.py",
+  "bench_order.py"
  ]
 }

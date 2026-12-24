@@ -1,6 +1,7 @@
 """S6: the portable engine, and the closed grammar of the discovery test."""
 
 import json
+import random
 
 import pytest
 from common import HERE, engine
@@ -95,6 +96,22 @@ def test_what_it_cannot_promise_it_refuses(schema):
 
 def test_true_is_not_one():
     assert P.errors(True, {"enum": [1]}) and P.errors(1, {"const": True})
+
+
+def test_the_next_test_is_the_best_one_and_the_verdict_stays_certain():
+    from bench_order import exact, expected
+
+    e, rng = engine("settle"), random.Random(3)
+
+    def pick(left, need):
+        items = [{"low": 0, "high": 1, "chance": p[i]} for i in left]
+        return left[e.settle(items, need, len(left))["ask_first"]]
+
+    for _ in range(15):
+        p = [rng.random() for _ in range(5)]
+        k = rng.randint(1, 5)
+        assert expected(p, k, pick) == pytest.approx(exact(p, k))
+    assert e.settle([{"low": 0, "high": 1}], 1, 1)["ask_first"] is None
 
 
 def test_hidden_schemas_result_is_the_one_shown():
