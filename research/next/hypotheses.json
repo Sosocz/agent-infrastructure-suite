@@ -123,11 +123,11 @@
  },
  {
   "id": "another_family_after_failure",
-  "state": "supported",
+  "state": "refuted",
   "page": "portfolio",
-  "claim": "After a failure, an agent built on another model family solves more of what is left than the same agent trying again.",
+  "claim": "After a failure, an agent built on another model family succeeds at least 5 points more often than the same agent trying again.",
   "why": "Models of one family fail together. Nobody had put a number on it for repeated attempts by full agents, to our knowledge.",
-  "test": "Criterion fixed before measuring: 5 points more at equal mean success. It would be refuted on a second benchmark by a smaller gap.",
+  "test": "Criterion fixed before measuring. First count: 6.5 points, called supported. An independent review found the two sides were not read on the same failures. Corrected: 4.8 points, between 3.8 and 6.0. The effect is real, smaller than announced.",
   "sources": [
    [
     "Correlated errors in language models, 2025",

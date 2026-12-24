@@ -1,0 +1,124 @@
+{
+ "P2": {
+  "failures": 18027,
+  "from": 0.0381,
+  "gap": 0.048,
+  "holds": false,
+  "same_agent_again": 0.1176,
+  "this_one": 0.1656,
+  "to": 0.0601
+ },
+ "after_a_failure": {
+  "Claude fails, then GPT agent": {
+   "failures": 3212,
+   "from": 0.0312,
+   "gap": 0.0668,
+   "same_agent_again": 0.1288,
+   "this_one": 0.1957,
+   "to": 0.1069
+  },
+  "Claude fails, then Gemini agent": {
+   "failures": 3237,
+   "from": 0.0442,
+   "gap": 0.0736,
+   "same_agent_again": 0.1362,
+   "this_one": 0.2098,
+   "to": 0.1054
+  },
+  "Claude fails, then another Claude agent": {
+   "failures": 2830,
+   "from": 0.0272,
+   "gap": 0.0406,
+   "same_agent_again": 0.1326,
+   "this_one": 0.1732,
+   "to": 0.057
+  },
+  "GPT fails, then Claude agent": {
+   "failures": 3578,
+   "from": 0.0226,
+   "gap": 0.0558,
+   "same_agent_again": 0.133,
+   "this_one": 0.1888,
+   "to": 0.0944
+  },
+  "GPT fails, then Gemini agent": {
+   "failures": 3486,
+   "from": 0.0216,
+   "gap": 0.0587,
+   "same_agent_again": 0.1405,
+   "this_one": 0.1992,
+   "to": 0.0961
+  },
+  "GPT fails, then another GPT agent": {
+   "failures": 4961,
+   "from": 0.0187,
+   "gap": 0.0277,
+   "same_agent_again": 0.1188,
+   "this_one": 0.1465,
+   "to": 0.0382
+  },
+  "Gemini fails, then Claude agent": {
+   "failures": 3011,
+   "from": 0.0002,
+   "gap": 0.0298,
+   "same_agent_again": 0.1159,
+   "this_one": 0.1457,
+   "to": 0.0613
+  },
+  "Gemini fails, then GPT agent": {
+   "failures": 1974,
+   "from": -0.0137,
+   "gap": 0.0136,
+   "same_agent_again": 0.1126,
+   "this_one": 0.1263,
+   "to": 0.0428
+  },
+  "Gemini fails, then another Gemini agent": {
+   "failures": 1848,
+   "from": 0.0062,
+   "gap": 0.0142,
+   "same_agent_again": 0.0843,
+   "this_one": 0.0985,
+   "to": 0.0235
+  }
+ },
+ "agents": 55,
+ "data": "real",
+ "found_by": "Codex3, independent review",
+ "other_ways_to_match_the_agents": {
+  "0.02": {
+   "failures": 16272,
+   "from": 0.0376,
+   "gap": 0.0484,
+   "same_agent_again": 0.1205,
+   "this_one": 0.1689,
+   "to": 0.0609
+  },
+  "0.03": {
+   "failures": 17627,
+   "from": 0.0365,
+   "gap": 0.0466,
+   "same_agent_again": 0.119,
+   "this_one": 0.1656,
+   "to": 0.0575
+  },
+  "0.1": {
+   "failures": 19007,
+   "from": 0.0404,
+   "gap": 0.0525,
+   "same_agent_again": 0.1154,
+   "this_one": 0.1679,
+   "to": 0.0652
+  }
+ },
+ "same_family_other_agent": {
+  "failures": 16231,
+  "from": 0.0223,
+  "gap": 0.0297,
+  "same_agent_again": 0.1003,
+  "this_one": 0.13,
+  "to": 0.0388
+ },
+ "source": "Terminal-Bench 2.0, public leaderboard runs, Apache-2.0",
+ "tasks": 89
+}

@@ -138,3 +138,7 @@ CRUXEval arrêté par la préqualification sur les deux modèles : 26 réponses 
 **Fin des collectes de S4.**
 
 **24 décembre, 02 h 39. Correction d'une note.** La page de la chaîne annonçait 20 sens : c'était 12, dont 6 codes échangés à mi-parcours. Aucun chiffre ne change.
+
+## Correction datée du 24 décembre, 09 h 17 : P2
+
+Trouvée par Codex3 en relisant `bench_portfolio.py`. Les deux côtés de P2 ne portaient pas sur les mêmes échecs, et le poids d'un échec dépendait du nombre de rivaux. Critère inchangé (au moins 5 points). Calcul refait dans `bench_second_chance.py` : +4,8 points (de 3,8 à 6,0). **P2 passe de confirmée à réfutée.** `bench_families.py` avait le second défaut : ses neuf paires sont recalculées, leur classement n'est plus cité.

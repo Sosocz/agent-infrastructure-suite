@@ -1,7 +1,7 @@
 """What public traces of frontier agents say about calls: cut answers, failures that follow failures, text read again.
 
 37,000 calls to Claude, GPT, Gemini, Kimi and DeepSeek recorded by others (Exgentic, CDLA-Permissive-2.0).
-Exploratory: no hypothesis was written before. Intervals: whole runs drawn again, 1,000 times.
+Exploratory: no hypothesis was written before. Intervals: whole runs drawn again, 1,000 times (300 for all runs together).
 """
 
 import itertools

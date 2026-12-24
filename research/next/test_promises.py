@@ -66,9 +66,9 @@ def test_what_one_answer_cannot_show_is_said():
 
 def test_an_empty_answer_is_not_a_refusal():
     for nothing in ("", "data: [DONE]\n", {"choices": []}):
-        r = run({}, nothing)
+        r = read({}, nothing)
         assert (r["empty"], r["refused"], r["all_kept"]) == (True, False, False)
-    r = run({}, {"error": {"code": 400}})
+    r = read({}, {"error": {"code": 400}})
     assert (r["empty"], r["refused"], r["all_kept"]) == (False, True, False)
 
 
@@ -83,6 +83,37 @@ def test_a_stream_is_put_back_together():
     half = read(asked | {"tool_choice": "required"}, "\n\n".join(lines[:1]))
     assert (half["broken"], half["cannot_tell"][-1]["why"]) == ([], "the answer was cut short")
     assert read(asked, 'data: {"error": {"message": "busy"}}')["refused"]
+
+
+def test_what_an_independent_reader_found():
+    """Codex2 wrote its own judge from the public standards, without reading these tests: five disagreements, all ours."""
+    fit = lambda rule, text, **more: read({"tools": [{"type": "function", "function": {"name": "a", "parameters": {"properties": {"x": rule}} | more}}]}, answer(calls=[("a", text)]))["unfit_calls"]  # fmt: skip
+    assert fit({"maximum": 1}, '{"x":1.00000000000000001}') and not fit({"maximum": 1}, '{"x":1.0}')
+    union = {"$defs": {"U": {"anyOf": [{"type": "number"}, {"type": "string"}]}}}
+    to = {"$ref": "#/$defs/U/anyOf/1"}
+    assert fit(to, '{"x":11}', **union) and not fit(to, '{"x":"11"}', **union)
+    assert fit({"format": "date-time"}, '{"x":"2024-02-29T12:30:00+00:60"}')
+    split = 'data: {"choices":[{"index":0,"finish_reason":"stop",\ndata: "delta":{"content":"a\u2028b"}}]}\n\ndata: [DONE]\n\n'
+    whole = E.assemble(split)
+    assert (whole["choices"][0]["message"]["content"], whole["ended"]) == ("a\u2028b", True)
+    begun = 'data: {"choices":[{"index":0,"delta":{"content":"a"}}]}\n\n'
+    assert read({"n": 2}, begun)["cannot_tell"] == [
+        {"setting": "n", "why": "the answer was cut short"}
+    ]
+    assert [b["setting"] for b in read({"n": 2}, begun + "data: [DONE]\n\n")["broken"]] == ["n"]
+    two = lambda used: {"choices": answer("x")["choices"] * 2, "usage": {"completion_tokens": used}}
+    assert [("max_tokens" in read({"n": 2, "max_tokens": 3}, two(u))["kept"]) for u in (3, 5)] == [
+        True,
+        False,
+    ]
+    assert read({"n": 2, "max_tokens": 3}, two(7))["broken"]
+
+
+def test_numbers_a_float_cannot_hold():
+    big = answer("1e400")
+    assert read(schema({"type": "integer", "minimum": 3}), big)["all_kept"]
+    assert read(schema({"enum": [0.1]}), answer("0.10"))["all_kept"]
+    assert read(schema({"type": "number"}), answer("NaN"))["broken"]
 
 
 def test_a_refusal_is_not_a_broken_promise():

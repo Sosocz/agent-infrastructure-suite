@@ -8,8 +8,11 @@ import json
 import re
 import sys
 from datetime import date, datetime, time
+from decimal import Decimal
 from fractions import Fraction
 from ipaddress import IPv4Address, IPv6Address
+from math import isinf
+from urllib.parse import unquote
 from uuid import UUID
 
 # Fields of the format whose effect cannot be read in a single answer.
@@ -40,7 +43,7 @@ def parses(reader):
 
 
 LABEL = r"[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?"
-DAY, HOUR = r"\d{4}-\d\d-\d\d", r"\d\d:\d\d:\d\d(\.\d+)?([Zz]|[+-]\d\d:\d\d)"
+DAY, HOUR = r"\d{4}-\d\d-\d\d", r"\d\d:\d\d:\d\d(\.\d+)?([Zz]|[+-]([01]\d|2[0-3]):[0-5]\d)"
 
 
 def moment(shape, reader):
@@ -70,11 +73,35 @@ FORMATS = {
     "ipv6": parses(IPv6Address),
     "uuid": lambda s: len(s) == 36 and parses(UUID)(s),
 }
+
+
+def decimal(text):
+    """The number as written: a float would read 1.00000000000000001 as 1. Beyond 1e±400, a float is enough."""
+    d = Decimal(text)
+    return d if not d or abs(d.adjusted()) < 400 else float(text)
+
+
+def no_constant(name):
+    raise ValueError(f"{name} is not JSON")
+
+
+def loads(text):
+    return json.loads(text, parse_float=decimal, parse_constant=no_constant)
+
+
+def exact(x):
+    return Decimal(repr(x)) if isinstance(x, float) else x
+
+
+def is_number(v):
+    return isinstance(v, (int, float, Decimal)) and not isinstance(v, bool)
+
+
 NAMES = {
     "object": lambda v: isinstance(v, dict), "array": lambda v: isinstance(v, list), "string": lambda v: isinstance(v, str),
     "boolean": lambda v: isinstance(v, bool), "null": lambda v: v is None,
-    "number": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool),
-    "integer": lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v == int(v),
+    "number": is_number,
+    "integer": lambda v: is_number(v) and (isinf(v) or v == int(v)),
 }  # fmt: skip
 
 
@@ -86,7 +113,7 @@ def same(a, b):
         return len(a) == len(b) and all(map(same, a, b))
     if isinstance(a, dict) and isinstance(b, dict):
         return a.keys() == b.keys() and all(same(a[k], b[k]) for k in a)
-    return a == b
+    return exact(a) == exact(b)
 
 
 class Reader:
@@ -99,8 +126,11 @@ class Reader:
         if not ref.startswith("#"):
             return None
         node = self.root
-        for part in ref[1:].split("/")[1:]:
+        for part in unquote(ref[1:]).split("/")[1:]:
             part = part.replace("~1", "/").replace("~0", "~")
+            if isinstance(node, list) and part.isdecimal() and int(part) < len(node):
+                node = node[int(part)]
+                continue
             if not isinstance(node, dict) or part not in node:
                 return None
             node = node[part]
@@ -126,12 +156,13 @@ class Reader:
             bad("enum")
         if "const" in s and not same(v, s["const"]):
             bad("const")
-        number = NAMES["number"](v)
+        number = is_number(v)
+        x = exact(v)
         size = len(v) if isinstance(v, (str, list, dict)) else None
         for word, applies, broken in (
-            ("minimum", number, lambda b: v < b), ("maximum", number, lambda b: v > b),
-            ("exclusiveMinimum", number, lambda b: v <= b), ("exclusiveMaximum", number, lambda b: v >= b),
-            ("multipleOf", number, lambda b: Fraction(str(v)) % Fraction(str(b)) != 0),
+            ("minimum", number, lambda b: x < exact(b)), ("maximum", number, lambda b: x > exact(b)),
+            ("exclusiveMinimum", number, lambda b: x <= exact(b)), ("exclusiveMaximum", number, lambda b: x >= exact(b)),
+            ("multipleOf", number and not isinf(v), lambda b: Fraction(str(v)) % Fraction(str(b)) != 0),
             ("minLength", isinstance(v, str), lambda b: size < b), ("maxLength", isinstance(v, str), lambda b: size > b),
             ("pattern", isinstance(v, str), lambda b: not re.search(b, v)),
             ("minItems", isinstance(v, list), lambda b: size < b), ("maxItems", isinstance(v, list), lambda b: size > b),
@@ -167,14 +198,24 @@ class Reader:
         return out
 
 
+def events(raw):
+    """The data of each server-sent event: an empty line ends it, and its data may span several lines."""
+    data = []
+    for line in [*re.split(r"\r\n|\r|\n", raw), ""]:
+        if line.startswith("data:"):
+            data.append(line[5:].removeprefix(" "))
+        elif not line and data:
+            yield "\n".join(data)
+            data = []
+
+
 def assemble(raw):
     """A streamed answer, as the text of its events, put back together. No end seen: the answer counts as cut."""
-    answers, usage, error = {}, None, None
-    for line in raw.splitlines():
-        if not line.startswith("data:") or line[5:].strip() in ("", "[DONE]"):
-            continue
+    answers, usage, error, ended = {}, None, None, False
+    for data in events(raw):
+        ended = ended or data.strip() == "[DONE]"
         try:
-            event = json.loads(line[5:])
+            event = json.loads(data)
         except ValueError:
             continue
         error = event.get("error") or error
@@ -199,7 +240,7 @@ def assemble(raw):
         calls = one.pop("calls")
         if calls:
             one["message"]["tool_calls"] = [calls[i] for i in sorted(calls)]
-    return {"choices": [answers[i] for i in sorted(answers)], "usage": usage}
+    return {"choices": [answers[i] for i in sorted(answers)], "usage": usage, "ended": ended}
 
 
 def study(request, response):
@@ -225,8 +266,13 @@ def study(request, response):
             shrug(limit, "the answer gives no token count")
         else:
             most = asked[limit] * asked.get("n", 1)
-            rule(limit, used <= most, f"{used} tokens for {most} at most")
-    if "n" in asked:
+            if asked[limit] < used <= most:
+                shrug(limit, "only the total of all answers is given")
+            else:
+                rule(limit, used <= most, f"{used} tokens for {most} at most")
+    if "n" in asked and len(choices) < asked["n"] and not response.get("ended", True):
+        shrug("n", "the answer was cut short")
+    elif "n" in asked:
         rule("n", len(choices) == asked["n"], f"{len(choices)} answers for {asked['n']}")
 
     tools = {t["function"]["name"]: t["function"] for t in asked.get("tools") or [] if t.get("type") == "function"}  # fmt: skip
@@ -304,7 +350,7 @@ def study(request, response):
 def misfit(text, schema):
     """Arguments that break the schema of their own tool. Without `strict` nobody promised otherwise, but the call will fail."""
     try:
-        value = json.loads(text)
+        value = loads(text)
     except ValueError:
         return "not JSON"
     errors = Reader(schema).errors(value, schema)
@@ -313,7 +359,7 @@ def misfit(text, schema):
 
 def check(setting, text, schema, cut, rule, shrug, where):
     try:
-        value = json.loads(text)
+        value = loads(text)
     except ValueError:
         if cut:
             return shrug(setting, "the answer was cut short")

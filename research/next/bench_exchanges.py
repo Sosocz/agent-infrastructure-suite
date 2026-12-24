@@ -16,14 +16,15 @@ E = engine("promises")
 
 
 def official(raw):
-    """The same stream, put back together by OpenAI's own library."""
+    """The same stream, cut into events and put back together by OpenAI's own library."""
+    from openai._streaming import SSEDecoder
     from openai.lib.streaming.chat import ChatCompletionStreamState
     from openai.types.chat import ChatCompletionChunk
 
     state = ChatCompletionStreamState()
-    for line in raw.splitlines():
-        if line.startswith("data:") and line[5:].strip() not in ("", "[DONE]"):
-            event = json.loads(line[5:])
+    for sent in SSEDecoder().iter_bytes(iter([raw.encode()])):
+        if sent.data and sent.data.strip() != "[DONE]":
+            event = sent.json()
             if "choices" in event:
                 state.handle_chunk(ChatCompletionChunk.model_validate(event))
     return json.loads(state.current_completion_snapshot.model_dump_json())
