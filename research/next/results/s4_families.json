@@ -1,0 +1,71 @@
+{
+ "after_a_failure": {
+  "Claude fails, then GPT agent": {
+   "from": 0.0439,
+   "gap": 0.0806,
+   "same_agent_again": 0.1288,
+   "this_one": 0.2094,
+   "to": 0.1207
+  },
+  "Claude fails, then Gemini agent": {
+   "from": 0.0003,
+   "gap": 0.027,
+   "same_agent_again": 0.1362,
+   "this_one": 0.1632,
+   "to": 0.0558
+  },
+  "Claude fails, then another Claude agent": {
+   "from": 0.0338,
+   "gap": 0.0474,
+   "same_agent_again": 0.1326,
+   "this_one": 0.18,
+   "to": 0.0621
+  },
+  "GPT fails, then Claude agent": {
+   "from": 0.0447,
+   "gap": 0.082,
+   "same_agent_again": 0.133,
+   "this_one": 0.215,
+   "to": 0.1215
+  },
+  "GPT fails, then Gemini agent": {
+   "from": 0.0005,
+   "gap": 0.0342,
+   "same_agent_again": 0.1405,
+   "this_one": 0.1747,
+   "to": 0.0693
+  },
+  "GPT fails, then another GPT agent": {
+   "from": 0.0177,
+   "gap": 0.0267,
+   "same_agent_again": 0.1188,
+   "this_one": 0.1455,
+   "to": 0.0361
+  },
+  "Gemini fails, then Claude agent": {
+   "from": 0.0224,
+   "gap": 0.0561,
+   "same_agent_again": 0.1159,
+   "this_one": 0.172,
+   "to": 0.0951
+  },
+  "Gemini fails, then GPT agent": {
+   "from": 0.0336,
+   "gap": 0.0666,
+   "same_agent_again": 0.1126,
+   "this_one": 0.1793,
+   "to": 0.1037
+  },
+  "Gemini fails, then another Gemini agent": {
+   "from": 0.0063,
+   "gap": 0.0142,
+   "same_agent_again": 0.0843,
+   "this_one": 0.0985,
+   "to": 0.0232
+  }
+ },
+ "agents": 40,
+ "data": "real",
+ "source": "Terminal-Bench 2.0, public leaderboard runs, Apache-2.0",
+ "tasks": 89
+}
