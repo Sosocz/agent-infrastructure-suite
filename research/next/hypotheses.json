@@ -285,11 +285,11 @@
  },
  {
   "id": "read_the_answer",
-  "state": "being_tested",
+  "state": "refuted",
   "page": "promises",
   "claim": "To know whether a setting was applied, reading each answer is enough, whatever the server and the model.",
   "why": "Three free servers break different promises without an error, and one of them changes with the model. The engine named these breaks from the request and the answer alone.",
-  "test": "To do: run it on real exchanges of agents and count false alarms. Settings such as temperature stay out of reach.",
+  "test": "Criteria fixed before, two closed sets of real agent exchanges recorded by others. No false alarm in 5,038 answers whose whole request was captured; 2.0 per thousand on traces that keep only part of the offered tools, for a threshold of 1. The engine is only as good as its view of the request.",
   "sources": [
    [
     "am-i-openai-compatible",
@@ -298,6 +298,10 @@
    [
     "llama.cpp, fix under way",
     "https://github.com/ggml-org/llama.cpp/pull/35231"
+   ],
+   [
+    "Exgentic agent traces v2",
+    "https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2"
    ]
   ]
  }
