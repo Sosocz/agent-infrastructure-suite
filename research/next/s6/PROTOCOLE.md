@@ -40,3 +40,8 @@ Critère : 5 répétitions sur 5 dans le bon sens (p = 0,031 au test des signes)
 
 Moteur gelé, SHA-256 `d0ecce4c49c14223…`. Schémas : fichiers publiés par le serveur MCP officiel de GitHub (dépôt `github/github-mcp-server`, dossier `__toolsnaps__`), jamais ouverts ici. Autre graine, valeurs neuves.
 - **G4.** Tous les outils se réécrivent ; zéro remarque de nos règles et du vérificateur d'OpenAI ; zéro désaccord et zéro valeur perdue. Un outil que le moteur refuse compte comme un échec.
+
+## 24 décembre, 03 h 19 : G4 manquée, puis nouveau jeu caché
+
+- **G4 manquée.** 159 outils de GitHub (7 fichiers écartés : ils ne contiennent pas d'entrée d'outil), tous réécrits et acceptés, mais 39 valeurs justes perdues sur 6 323, toutes dans un seul outil, `get_me` : il ne nomme aucun champ et accepte tout, je le réduisais à « rien ». Avant réécriture, 11 outils sur 159 passaient partout ; le vérificateur d'OpenAI en refusait 148. Moteur corrigé ; G4 rejouée passe, mais ce n'est plus un jeu caché.
+- **G5 (avant ouverture), moteur gelé `947907793bab95bd…`.** JSONSchemaBench (MIT, révision 5bd0f464), parties « test » de Glaiveai2K (fonctions d'outils), Github_easy et Github_medium (schémas réels). Le moteur a le droit de refuser un schéma s'il dit pourquoi, jamais de planter. **G5a** : au moins 95 % des fonctions Glaive réécrites. **G5b** : sur tout schéma réécrit, zéro désaccord et zéro valeur perdue, hors le cas déclaré « facultatif nul = absent », compté à part.

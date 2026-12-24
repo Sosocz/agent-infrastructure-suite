@@ -9,6 +9,9 @@
  "G3": {
   "holds": true
  },
+ "G4": {
+  "holds": true
+ },
  "after": {
   "random schemas": {
    "changed_values": 0,
@@ -29,6 +32,16 @@
    "right_values": 6975,
    "tools": 173,
    "values": 10380
+  },
+  "tools of GitHub": {
+   "changed_values": 0,
+   "disagreements": 0,
+   "lost_values": 0,
+   "official_checker_refuses": 0,
+   "own_rules_refuse": 0,
+   "right_values": 6323,
+   "tools": 159,
+   "values": 9540
   }
  },
  "before": {
@@ -47,6 +60,22 @@
    "openai": 0
   }
  },
+ "before_github": {
+  "accepted_as_is": {
+   "claude": 13,
+   "gemini": 159,
+   "openai": 11
+  },
+  "accepted_everywhere_as_is": 11,
+  "enforced_everywhere_as_is": 11,
+  "portable": 159,
+  "tools": 159,
+  "with_a_rule_ignored_in_silence": {
+   "claude": 17,
+   "gemini": 19,
+   "openai": 0
+  }
+ },
  "by_provider": {
   "Claude": {
    "accepted": 0.4508670520231214,
@@ -62,6 +91,8 @@
   }
  },
  "data": "real",
+ "github_refused_by_the_engine": [],
+ "github_refused_by_the_official_checker_before": 148,
  "official_checker_refuses_before": 72,
  "source": "MCP tools of AIS; rules read in three official documentations on 2026-12-24"
 }

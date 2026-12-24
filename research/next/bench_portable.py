@@ -112,8 +112,8 @@ def judge(tools, rng, official):
             v = value(whole, rng)
             truth = old.is_valid(v)
             try:
-                sent = P.encode(v, whole) if whole.get("properties") else v
-                back = P.decode(sent, whole) if whole.get("properties") else sent
+                sent = P.send(v, whole)
+                back = P.receive(sent, whole)
                 said = new.is_valid(sent) and not P.errors(back, whole)
                 out["changed_values"] += said and not P.same(bare(back), bare(v))
             except (ValueError, TypeError, KeyError, AttributeError):
@@ -136,15 +136,23 @@ def main():
     before = P.run({"tools": ours})["summary"]
     a, wrong = judge(ours, rng, official)
     b, wrong2 = judge(harsh, rng, official)
-    for w in (wrong + wrong2)[:6]:
+    theirs = [{"name": n, "schema": t} for n, t in json.loads((HERE / "data/github-mcp-tools.json").read_text("utf-8"))["tools"].items()]  # fmt: skip
+    seen = P.run({"tools": theirs})
+    refused = [t["name"] for t in seen["tools"] if not t["portable"]]
+    c, wrong3 = judge(
+        [t for t in theirs if t["name"] not in refused], random.Random(SEED + 4), official
+    )
+    for w in (wrong3 + wrong + wrong2)[:6]:
         print(json.dumps(w)[:900], file=sys.stderr)
     clean = lambda r: not r["official_checker_refuses"] and not r["own_rules_refuse"]
     save("s6_portable", {
         "data": "real", "source": "MCP tools of AIS; rules read in three official documentations on 2026-12-24", "before": before,
         "by_provider": {n: {"accepted": before["accepted_as_is"][p] / len(ours), "rule_ignored": before["with_a_rule_ignored_in_silence"][p] / len(ours)} for p, n in (("claude", "Claude"), ("openai", "GPT"), ("gemini", "Gemini"))},
         "official_checker_refuses_before": sum(bool(official(t["schema"])) for t in ours),
-        "after": {"tools of AIS": a, "random schemas": b},
+        "after": {"tools of AIS": a, "random schemas": b, "tools of GitHub": c},
+        "before_github": seen["summary"], "github_refused_by_the_engine": refused, "github_refused_by_the_official_checker_before": sum(bool(official(t["schema"])) for t in theirs),
         "G1": {"share": round(before["accepted_everywhere_as_is"] / len(ours), 4), "holds": before["accepted_everywhere_as_is"] < len(ours) / 2},
+        "G4": {"holds": clean(c) and not refused and c["disagreements"] == c["changed_values"] == 0},
         "G2": {"holds": clean(a)}, "G3": {"holds": a["disagreements"] == a["changed_values"] == 0},
     })  # fmt: skip
 

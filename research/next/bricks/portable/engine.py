@@ -109,6 +109,10 @@ def inspect(schema):
             for outcome, words in rules.items():
                 for w in sorted(words & node.keys()):
                     add(p, outcome, path, w)
+        for w in sorted(k for k in node if k.startswith("x-")):
+            add("claude", "refused", path, w)
+            add("gemini", "unstated", path, w)
+            add("openai", "unstated", path, w)
         if is_object(node):
             if node.get("additionalProperties") is not False:
                 for p in ("claude", "openai"):
@@ -203,7 +207,11 @@ def rewrite(node, path="", checks=None):
         note = "List of keys and values, each key once."
     else:
         note, out = "", {k: v for k, v in node.items() if k in KEPT and k not in ("properties", "items", "anyOf", "required", "additionalProperties")}  # fmt: skip
-        left = {k: v for k, v in node.items() if k not in KEPT and k not in ("default", "examples")}
+        left = {
+            k: v
+            for k, v in node.items()
+            if k not in KEPT and k not in ("default", "examples") and not k.startswith("x-")
+        }
         if "const" in left:
             c = left["const"]
             if isinstance(c, (str, int)) and not isinstance(c, bool):
@@ -326,6 +334,30 @@ def decode(value, node):
     return value
 
 
+def free_root(node):
+    """A tool that names no field but accepts any: its input must stay an object, so all goes into `_more`."""
+    if node.get("properties") or node.get("additionalProperties") is False:
+        return None
+    return {"type": "object", "additionalProperties": node.get("additionalProperties", True)}
+
+
+def send(value, root):
+    """What a model should answer for this input of the tool. `receive` is the reverse."""
+    if free_root(root):
+        if kind(value) != {"object"}:
+            raise TypeError("the input of a tool is an object")
+        return {"_more": encode(value, free_root(root)) if value else None}
+    return encode(value, root) if root.get("properties") else value
+
+
+def receive(sent, root):
+    if free_root(root):
+        if set(sent) != {"_more"}:
+            raise KeyError("_more")
+        return {} if sent["_more"] is None else decode(sent["_more"], free_root(root))
+    return decode(sent, root) if root.get("properties") else sent
+
+
 def kind(v):
     if isinstance(v, bool):
         return {"boolean"}
@@ -409,6 +441,8 @@ def known(node):
 def study(tool):
     out = {"name": tool["name"]}
     try:
+        if not isinstance(tool["schema"], dict):
+            raise NotPortable("no input schema")
         whole = resolve(tool["schema"], tool["schema"])
         known(whole)
         if types(whole) != ["object"]:
@@ -420,16 +454,13 @@ def study(tool):
             "schema": rewrite(whole, "", checks),
             "check_yourself": checks,
         }
-        if not whole.get("properties"):  # the root must stay an object
-            out["schema"] = {
-                "type": "object",
-                "properties": {},
-                "required": [],
-                "additionalProperties": False,
-            }
+        if not whole.get("properties"):
+            inner = free_root(whole)
+            more_ = {"_more": optional(rewrite(inner))} if inner else {}
+            out["schema"] = {"type": "object", "properties": more_, "required": list(more_), "additionalProperties": False}  # fmt: skip
         if "answer" in tool:
             try:
-                value = decode(tool["answer"], whole) if whole.get("properties") else tool["answer"]
+                value = receive(tool["answer"], whole)
                 out |= {"value": value, "errors": errors(value, whole)}
             except (ValueError, TypeError, KeyError) as e:
                 out |= {"value": None, "errors": [["/", f"cannot be decoded: {type(e).__name__}"]]}
