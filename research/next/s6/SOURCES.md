@@ -1,0 +1,18 @@
+# Sources de S5 et S6 : licences des données, du code et des poids, séparément
+
+Relevé du 24 décembre 2026, dans les dépôts eux-mêmes.
+
+| Élément | Nature | Licence | Usage ici |
+|---|---|---|---|
+| [LEDGAR, dans LexGLUE](https://huggingface.co/datasets/coastalcph/lex_glue) | Données | CC-BY-4.0 | S5. 64 types, 90 clauses de 400 caractères au plus chacun, dans `../data/ledgar.json` |
+| [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | Poids | Apache-2.0 | S5. Déjà présent sur ce PC. Poids non copiés dans le dépôt |
+| [Terminal-Bench 2.0](https://github.com/harbor-framework/terminal-bench-2), scores publics | Données | Apache-2.0 | Test F, déjà utilisé en S4 |
+| [Serveur MCP de GitHub](https://github.com/github/github-mcp-server), commit abadc771 | Schémas d'outils | MIT | G4. 159 schémas dans `../data/github-mcp-tools.json`, mention de droits conservée |
+| [JSONSchemaBench](https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench), révision 5bd0f464 | Données | MIT sur la fiche | G5, G6. Fichiers non copiés dans le dépôt. Les schémas viennent de dépôts tiers : raison de ne publier que les totaux |
+| [Vérificateur hors ligne d'OpenAI](https://github.com/openai/openai-python/tree/main/examples), commit 222b5549 | Code | Apache-2.0 | Juge extérieur. Fonction utilisée lue ligne à ligne ; ni réseau, ni processus, ni accès disque hors son fichier de règles ; non copié |
+| [jsonschema](https://github.com/python-jsonschema/jsonschema) | Code | MIT | Juge extérieur, dans l'environnement jetable des mesures |
+| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) et [Granite 4.2 8B](https://huggingface.co/ibm-granite) | Poids | Apache-2.0 | Instruments de mesure, déjà présents |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Code | MIT | Serveur local |
+
+Aucun de ces éléments n'entre dans le cœur d'AIS. Aucune API payante appelée : les règles des trois fournisseurs sont lues dans leurs documentations, pas essayées chez eux.
+Composants repérés mais non utilisés : voir `CARTE.md`.

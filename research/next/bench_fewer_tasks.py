@@ -68,7 +68,7 @@ def main():
         "data": "real", "source": "Terminal-Bench 2.0, public leaderboard runs, Apache-2.0", "agents": len(cells), "tasks": len(tasks),
         "families": len({family(a) for a in cells}),
         "mean_error": {str(k): {m: round(whole[m, k], 4) for m in ("at random", "at random, corrected", "by difficulty", best)} for k in SIZES},
-        "F1": f1 | {"holds": f1["less_error"] >= 0.3 and f1["from"] > 0}, "F2": f2 | {"holds": f2["less_error"] >= 0},
+        "F1": f1 | {"announced": 0.3, "holds": f1["less_error"] >= 0.3 and f1["from"] > 0}, "F2": f2 | {"holds": f2["less_error"] >= 0},
     })  # fmt: skip
 
 
