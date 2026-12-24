@@ -4740,6 +4740,97 @@
      ],
      "status": "exploratory",
      "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "On {0} real answers of agents recorded by others, the engine raised {1} alarms. {2} were false: the trace kept only part of the tools offered, and the agent called one that existed. Counting the doubtful ones too, {3} false alarms per thousand, at most {4}. We had announced one at most: missed.",
+     "values": [
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/answers_read",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/alarms",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/false_alarms_sure",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/per_thousand",
+       "as": "num"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/per_thousand_upper_95",
+       "as": "num"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "result",
+     "text": "Where the whole request was captured, no false alarm in {0} answers, at most {1} per thousand. The engine is as good as its view of the request.",
+     "values": [
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/code_only/read",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/code_only/per_thousand_upper_95",
+       "as": "num"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "result",
+     "text": "Real breaks: {0} calls of a tool the environment itself did not know. Streams put back together like OpenAI's own library: {1} of {2}. Faults we planted: {3} found, {4} missed.",
+     "values": [
+      {
+       "result": "s6_exchanges",
+       "at": "/L3/found",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/streams_like_openai",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/closed/streams",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/L4/found",
+       "as": "int"
+      },
+      {
+       "result": "s6_exchanges",
+       "at": "/L4/missed",
+       "as": "int"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "Before the closed sets, Codex2 wrote its own judge from the standards without reading our tests, and found 5 disagreements in 16 cases: all were our mistakes, now fixed. A reader the engine never saw is worth more than a hundred of our own tests.",
+     "values": [],
+     "status": "exploratory",
+     "origin": "ais"
     }
    ],
    "figures": [
@@ -4955,8 +5046,9 @@
     "Three servers, one version each, one evening. Ollama’s own documentation lists tool choice and several answers as not supported; what we measured is that nothing says so when you ask.",
     "A kept promise may be luck. Only the comparison with the same request without the rule tells, and that takes several requests.",
     "Temperature, seed and penalties cannot be judged on one answer: the engine lists them.",
-    "One format, chat completions, once the answer is complete. Streaming is not covered.",
-    "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality."
+    "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality.",
+    "One format, chat completions, whole or streamed. Traces must say whether their list of tools is complete: otherwise the engine cries wolf.",
+    "Real agents send almost nothing it can check beyond tools: no strict, no n, no response_format in 248,113 answers."
    ],
    "prior": [
     [
@@ -4982,17 +5074,27 @@
     [
      "Ekka: silent errors in inference, 2026",
      "https://arxiv.org/abs/2606.04594"
+    ],
+    [
+     "agentcap, Hugging Face",
+     "https://github.com/huggingface/agentcap"
+    ],
+    [
+     "Exgentic agent traces v2",
+     "https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2"
     ]
    ],
    "bench": [
     "s6/promises.py",
-    "bench_promises.py"
+    "bench_promises.py",
+    "s6/fetch_exchanges.py",
+    "bench_exchanges.py"
    ],
    "id": "promises",
    "title": "Read the answer",
    "engine": {
     "id": "promises",
-    "version": "0.1.0",
+    "version": "0.2.2",
     "title": "Read the answer",
     "status": "experimental",
     "contract": 1,
@@ -5004,7 +5106,8 @@
      "broken",
      "kept",
      "cannot_tell",
-     "unknown"
+     "unknown",
+     "unfit_calls"
     ],
     "guarantee": "a promise is called broken only when this answer itself contradicts the request",
     "dependencies": [],
@@ -5013,9 +5116,10 @@
     "can_execute": false
    },
    "files": [
+    "s6_exchanges",
     "s6_promises"
    ],
-   "code_sha256": "60b4525516553023895b9a4c21959d8af9c98295d5eda0448987a1d1799dc40a"
+   "code_sha256": "ab37dec07b74873c5449fc1dc6736207efdcadba30ed6daa30f27a5720c7f08e"
   },
   {
    "lab": 1,
@@ -18139,31 +18243,31 @@
    "equation": "next = argmax_a (1/c_a) Σ_t U_t p_{a,t},   U_t ← U_t (1 − p_{a,t})",
    "findings": [
     {
-     "kind": "result",
-     "text": "After a failure, giving the task to an agent from another model family solves {0} of the time, against {1} for the same agent again: {2} more, between {3} and {4}.",
+     "kind": "negative",
+     "text": "We had announced at least 5 points more for an agent of another model family after a failure. On the same failures, it solves {0}, the same agent again {1}: {2} more, between {3} and {4}. The effect is there, the threshold is missed.",
      "values": [
       {
-       "result": "s4_portfolio",
-       "at": "/P2/another_family",
+       "result": "s4_second_chance",
+       "at": "/P2/this_one",
        "as": "pct"
       },
       {
-       "result": "s4_portfolio",
+       "result": "s4_second_chance",
        "at": "/P2/same_agent_again",
        "as": "pct"
       },
       {
-       "result": "s4_portfolio",
+       "result": "s4_second_chance",
        "at": "/P2/gap",
        "as": "pts"
       },
       {
-       "result": "s4_portfolio",
+       "result": "s4_second_chance",
        "at": "/P2/from",
        "as": "pts"
       },
       {
-       "result": "s4_portfolio",
+       "result": "s4_second_chance",
        "at": "/P2/to",
        "as": "pts"
       }
@@ -18172,41 +18276,36 @@
      "origin": "ais"
     },
     {
-     "kind": "result",
-     "text": "After a failure of Claude, a GPT agent of the same level succeeds {0} of the time, Claude again {1}. The other way round, {2} against {3}. Gemini in second place adds less.",
+     "kind": "negative",
+     "text": "We first published {0} and called it confirmed. An independent review found that the two sides were not read on the same failures. The page, the status and the figure are corrected.",
      "values": [
       {
-       "result": "s4_families",
-       "at": "/after_a_failure/Claude fails, then GPT agent/this_one",
-       "as": "pct"
-      },
-      {
-       "result": "s4_families",
-       "at": "/after_a_failure/Claude fails, then GPT agent/same_agent_again",
-       "as": "pct"
-      },
-      {
-       "result": "s4_families",
-       "at": "/after_a_failure/GPT fails, then Claude agent/this_one",
-       "as": "pct"
-      },
-      {
-       "result": "s4_families",
-       "at": "/after_a_failure/GPT fails, then Claude agent/same_agent_again",
-       "as": "pct"
+       "result": "s4_portfolio",
+       "at": "/P2/gap",
+       "as": "pts"
       }
      ],
-     "status": "exploratory",
+     "status": "confirmed",
      "origin": "ais"
     },
     {
      "kind": "result",
-     "text": "Another agent of the same family helps little: {0}. Changing the family matters, not changing the version.",
+     "text": "Another agent of the same family helps less: {0} more than the same agent, between {1} and {2}. Which family helps which is not settled: the ranking changes with the way of counting.",
      "values": [
       {
-       "result": "s4_portfolio",
-       "at": "/P2/same_family_other_agent",
-       "as": "pct"
+       "result": "s4_second_chance",
+       "at": "/same_family_other_agent/gap",
+       "as": "pts"
+      },
+      {
+       "result": "s4_second_chance",
+       "at": "/same_family_other_agent/from",
+       "as": "pts"
+      },
+      {
+       "result": "s4_second_chance",
+       "at": "/same_family_other_agent/to",
+       "as": "pts"
       }
      ],
      "status": "exploratory",
@@ -18299,7 +18398,7 @@
      "kind": "bars",
      "title": "Who should try after a failure of Claude, GPT or Gemini?",
      "evidence": "real",
-     "result": "s4_families",
+     "result": "s4_second_chance",
      "at": "/after_a_failure",
      "columns": [
       {
@@ -18313,7 +18412,7 @@
        "as": "pct"
       }
      ],
-     "note": "40 public agents on the 89 tasks of Terminal-Bench 2.0. Agents compared have the same mean success, 5 points apart at most. Exploratory."
+     "note": "40 public agents on the 89 tasks of Terminal-Bench 2.0, same failures on both sides. Agents compared have the same mean success, 5 points apart at most. Exploratory: do not read a ranking in it."
     }
    ],
    "form": [
@@ -18956,6 +19055,7 @@
    "bench": [
     "s4/fetch.py",
     "bench_portfolio.py",
+    "bench_second_chance.py",
     "bench_families.py"
    ],
    "id": "portfolio",
@@ -18982,8 +19082,8 @@
     "can_execute": false
    },
    "files": [
-    "s4_families",
-    "s4_portfolio"
+    "s4_portfolio",
+    "s4_second_chance"
    ],
    "code_sha256": "5cb1ad32b1fc38662ef189c0a48c0a6ee275b64825b81275ecab1e23ab58d041"
   },
@@ -20619,11 +20719,11 @@
   },
   {
    "id": "another_family_after_failure",
-   "state": "supported",
+   "state": "refuted",
    "page": "portfolio",
-   "claim": "After a failure, an agent built on another model family solves more of what is left than the same agent trying again.",
+   "claim": "After a failure, an agent built on another model family succeeds at least 5 points more often than the same agent trying again.",
    "why": "Models of one family fail together. Nobody had put a number on it for repeated attempts by full agents, to our knowledge.",
-   "test": "Criterion fixed before measuring: 5 points more at equal mean success. It would be refuted on a second benchmark by a smaller gap.",
+   "test": "Criterion fixed before measuring. First count: 6.5 points, called supported. An independent review found the two sides were not read on the same failures. Corrected: 4.8 points, between 3.8 and 6.0. The effect is real, smaller than announced.",
    "sources": [
     [
      "Correlated errors in language models, 2025",
@@ -20781,11 +20881,11 @@
   },
   {
    "id": "read_the_answer",
-   "state": "being_tested",
+   "state": "refuted",
    "page": "promises",
    "claim": "To know whether a setting was applied, reading each answer is enough, whatever the server and the model.",
    "why": "Three free servers break different promises without an error, and one of them changes with the model. The engine named these breaks from the request and the answer alone.",
-   "test": "To do: run it on real exchanges of agents and count false alarms. Settings such as temperature stay out of reach.",
+   "test": "Criteria fixed before, two closed sets of real agent exchanges recorded by others. No false alarm in 5,038 answers whose whole request was captured; 2.0 per thousand on traces that keep only part of the offered tools, for a threshold of 1. The engine is only as good as its view of the request.",
    "sources": [
     [
      "am-i-openai-compatible",
@@ -20794,6 +20894,10 @@
     [
      "llama.cpp, fix under way",
      "https://github.com/ggml-org/llama.cpp/pull/35231"
+    ],
+    [
+     "Exgentic agent traces v2",
+     "https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2"
     ]
    ]
   }
@@ -20943,10 +21047,6 @@
    "sha256": "870d3c08e2aa7ee8c4b4f757cb448da18a74664c7379072d1586e5db5d3deafc",
    "text": "{\n \"E1\": {\n  \"holds\": false\n },\n \"agent\": \"vote of the 8 nearest messages, no language model\",\n \"classes\": 20,\n \"data\": \"real\",\n \"memory\": 300,\n \"repeats\": 8,\n \"sets\": {\n  \"banking77\": {\n   \"curve\": {\n    \"0.0\": {\n     \"success\": 0.0146\n    },\n    \"0.1\": {\n     \"success\": 0.0927\n    },\n    \"0.2\": {\n     \"success\": 0.205\n    },\n    \"0.3\": {\n     \"success\": 0.3229\n    },\n    \"0.4\": {\n     \"success\": 0.4406\n    },\n    \"0.5\": {\n     \"success\": 0.5248\n    },\n    \"0.6\": {\n     \"success\": 0.6083\n    },\n    \"0.7\": {\n     \"success\": 0.6554\n    },\n    \"0.8\": {\n     \"success\": 0.69\n    },\n    \"0.9\": {\n     \"success\": 0.7163\n    },\n    \"1.0\": {\n     \"success\": 0.7448\n    }\n   },\n   \"ends\": {\n    \"start 100%, verified 0%\": {\n     \"gap\": -0.2248,\n     \"highest\": 0.5275,\n     \"lowest\": 0.335,\n     \"observed\": 0.3909,\n     \"predicted\": 0.6157\n    },\n    \"start 100%, verified 10%\": {\n     \"gap\": -0.2381,\n     \"highest\": 0.51,\n     \"lowest\": 0.275,\n     \"observed\": 0.4091,\n     \"predicted\": 0.6471\n    },\n    \"start 100%, verified 2%\": {\n     \"gap\": -0.2809,\n     \"highest\": 0.515,\n     \"lowest\": 0.275,\n     \"observed\": 0.3416,\n     \"predicted\": 0.6225\n    },\n    \"start 100%, verified 20%\": {\n     \"gap\": -0.1683,\n     \"highest\": 0.635,\n     \"lowest\": 0.41,\n     \"observed\": 0.4988,\n     \"predicted\": 0.6671\n    },\n    \"start 100%, verified 40%\": {\n     \"gap\": -0.0584,\n     \"highest\": 0.7475,\n     \"lowest\": 0.595,\n     \"observed\": 0.6359,\n     \"predicted\": 0.6944\n    },\n    \"start 100%, verified 5%\": {\n     \"gap\": -0.2534,\n     \"highest\": 0.56,\n     \"lowest\": 0.2925,\n     \"observed\": 0.3788,\n     \"predicted\": 0.6321\n    },\n    \"start 20%, verified 0%\": {\n     \"gap\": -0.4826,\n     \"highest\": 0.195,\n     \"lowest\": 0.0725,\n     \"observed\": 0.1331,\n     \"predicted\": 0.6157\n    },\n    \"start 20%, verified 10%\": {\n     \"gap\": -0.4518,\n     \"highest\": 0.33,\n     \"lowest\": 0.13,\n     \"observed\": 0.1953,\n     \"predicted\": 0.6471\n    },\n    \"start 20%, verified 2%\": {\n     \"gap\": -0.4843,\n     \"highest\": 0.2125,\n     \"lowest\": 0.08,\n     \"observed\": 0.1381,\n     \"predicted\": 0.6225\n    },\n    \"start 20%, verified 20%\": {\n     \"gap\": -0.2871,\n     \"highest\": 0.535,\n     \"lowest\": 0.295,\n     \"observed\": 0.38,\n     \"predicted\": 0.6671\n    },\n    \"start 20%, verified 40%\": {\n     \"gap\": -0.0665,\n     \"highest\": 0.75,\n     \"lowest\": 0.5425,\n     \"observed\": 0.6278,\n     \"predicted\": 0.6944\n    },\n    \"start 20%, verified 5%\": {\n     \"gap\": -0.4831,\n     \"highest\": 0.2225,\n     \"lowest\": 0.05,\n     \"observed\": 0.1491,\n     \"predicted\": 0.6321\n    }\n   },\n   \"largest_gap\": 0.4843\n  },\n  \"clinc150\": {\n   \"curve\": {\n    \"0.0\": {\n     \"success\": 0.0104\n    },\n    \"0.1\": {\n     \"success\": 0.1035\n    },\n    \"0.2\": {\n     \"success\": 0.2556\n    },\n    \"0.3\": {\n     \"success\": 0.4048\n    },\n    \"0.4\": {\n     \"success\": 0.5506\n    },\n    \"0.5\": {\n     \"success\": 0.6637\n    },\n    \"0.6\": {\n     \"success\": 0.7252\n    },\n    \"0.7\": {\n     \"success\": 0.7842\n    },\n    \"0.8\": {\n     \"success\": 0.8213\n    },\n    \"0.9\": {\n     \"success\": 0.8296\n    },\n    \"1.0\": {\n     \"success\": 0.8523\n    }\n   },\n   \"ends\": {\n    \"start 100%, verified 0%\": {\n     \"gap\": -0.2341,\n     \"highest\": 0.6325,\n     \"lowest\": 0.535,\n     \"observed\": 0.5891,\n     \"predicted\": 0.8232\n    },\n    \"start 100%, verified 10%\": {\n     \"gap\": -0.207,\n     \"highest\": 0.69,\n     \"lowest\": 0.525,\n     \"observed\": 0.6178,\n     \"predicted\": 0.8248\n    },\n    \"start 100%, verified 2%\": {\n     \"gap\": -0.2879,\n     \"highest\": 0.65,\n     \"lowest\": 0.3925,\n     \"observed\": 0.5356,\n     \"predicted\": 0.8235\n    },\n    \"start 100%, verified 20%\": {\n     \"gap\": -0.1248,\n     \"highest\": 0.7775,\n     \"lowest\": 0.6475,\n     \"observed\": 0.7016,\n     \"predicted\": 0.8263\n    },\n    \"start 100%, verified 40%\": {\n     \"gap\": -0.0834,\n     \"highest\": 0.8225,\n     \"lowest\": 0.6775,\n     \"observed\": 0.7459,\n     \"predicted\": 0.8294\n    },\n    \"start 100%, verified 5%\": {\n     \"gap\": -0.2555,\n     \"highest\": 0.6325,\n     \"lowest\": 0.48,\n     \"observed\": 0.5684,\n     \"predicted\": 0.824\n    },\n    \"start 20%, verified 0%\": {\n     \"gap\": -0.6485,\n     \"highest\": 0.2725,\n     \"lowest\": 0.0525,\n     \"observed\": 0.1747,\n     \"predicted\": 0.8232\n    },\n    \"start 20%, verified 10%\": {\n     \"gap\": -0.5629,\n     \"highest\": 0.4325,\n     \"lowest\": 0.12,\n     \"observed\": 0.2619,\n     \"predicted\": 0.8248\n    },\n    \"start 20%, verified 2%\": {\n     \"gap\": -0.5904,\n     \"highest\": 0.28,\n     \"lowest\": 0.1675,\n     \"observed\": 0.2331,\n     \"predicted\": 0.8235\n    },\n    \"start 20%, verified 20%\": {\n     \"gap\": -0.2388,\n     \"highest\": 0.68,\n     \"lowest\": 0.415,\n     \"observed\": 0.5875,\n     \"predicted\": 0.8263\n    },\n    \"start 20%, verified 40%\": {\n     \"gap\": -0.0578,\n     \"highest\": 0.86,\n     \"lowest\": 0.74,\n     \"observed\": 0.7716,\n     \"predicted\": 0.8294\n    },\n    \"start 20%, verified 5%\": {\n     \"gap\": -0.5937,\n     \"highest\": 0.3425,\n     \"lowest\": 0.155,\n     \"observed\": 0.2303,\n     \"predicted\": 0.824\n    }\n   },\n   \"largest_gap\": 0.6485\n  }\n },\n \"source\": \"Banking77 (CC-BY-4.0) and CLINC150 (CC-BY-3.0), codes replaced\",\n \"tasks\": 1500\n}\n"
   },
-  "s4_families": {
-   "sha256": "ba010ce0bd5873cd6129d5f10f13732f0810412c18e97f70c7f11550f0e4ae3c",
-   "text": "{\n \"after_a_failure\": {\n  \"Claude fails, then GPT agent\": {\n   \"from\": 0.0439,\n   \"gap\": 0.0806,\n   \"same_agent_again\": 0.1288,\n   \"this_one\": 0.2094,\n   \"to\": 0.1207\n  },\n  \"Claude fails, then Gemini agent\": {\n   \"from\": 0.0003,\n   \"gap\": 0.027,\n   \"same_agent_again\": 0.1362,\n   \"this_one\": 0.1632,\n   \"to\": 0.0558\n  },\n  \"Claude fails, then another Claude agent\": {\n   \"from\": 0.0338,\n   \"gap\": 0.0474,\n   \"same_agent_again\": 0.1326,\n   \"this_one\": 0.18,\n   \"to\": 0.0621\n  },\n  \"GPT fails, then Claude agent\": {\n   \"from\": 0.0447,\n   \"gap\": 0.082,\n   \"same_agent_again\": 0.133,\n   \"this_one\": 0.215,\n   \"to\": 0.1215\n  },\n  \"GPT fails, then Gemini agent\": {\n   \"from\": 0.0005,\n   \"gap\": 0.0342,\n   \"same_agent_again\": 0.1405,\n   \"this_one\": 0.1747,\n   \"to\": 0.0693\n  },\n  \"GPT fails, then another GPT agent\": {\n   \"from\": 0.0177,\n   \"gap\": 0.0267,\n   \"same_agent_again\": 0.1188,\n   \"this_one\": 0.1455,\n   \"to\": 0.0361\n  },\n  \"Gemini fails, then Claude agent\": {\n   \"from\": 0.0224,\n   \"gap\": 0.0561,\n   \"same_agent_again\": 0.1159,\n   \"this_one\": 0.172,\n   \"to\": 0.0951\n  },\n  \"Gemini fails, then GPT agent\": {\n   \"from\": 0.0336,\n   \"gap\": 0.0666,\n   \"same_agent_again\": 0.1126,\n   \"this_one\": 0.1793,\n   \"to\": 0.1037\n  },\n  \"Gemini fails, then another Gemini agent\": {\n   \"from\": 0.0063,\n   \"gap\": 0.0142,\n   \"same_agent_again\": 0.0843,\n   \"this_one\": 0.0985,\n   \"to\": 0.0232\n  }\n },\n \"agents\": 40,\n \"data\": \"real\",\n \"source\": \"Terminal-Bench 2.0, public leaderboard runs, Apache-2.0\",\n \"tasks\": 89\n}\n"
-  },
   "s4_frontier_calls": {
    "sha256": "d60fb97118e1337e25134ec0be7dd05b4895f0497173913695ad4da4ac67a2ea",
    "text": "{\n \"data\": \"real\",\n \"models\": {\n  \"DeepSeek-V3.2\": {\n   \"calls\": 5735,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0016,\n    \"to\": 0.0046,\n    \"value\": 0.003\n   },\n   \"failed_after_failure\": {\n    \"from\": 0.0,\n    \"to\": 0.0,\n    \"value\": 0.0\n   },\n   \"failed_after_success\": {\n    \"from\": 0.0016,\n    \"to\": 0.0048,\n    \"value\": 0.003\n   },\n   \"read_again\": {\n    \"from\": 0.9619,\n    \"to\": 0.9708,\n    \"value\": 0.9668\n   },\n   \"runs\": 135,\n   \"runs_with_a_failure\": 0.1185,\n   \"tokens_read_per_token_written\": {\n    \"from\": 151.679,\n    \"to\": 189.1611,\n    \"value\": 168.2389\n   }\n  },\n  \"Kimi-K2.5\": {\n   \"calls\": 6767,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0697,\n    \"to\": 0.0966,\n    \"value\": 0.0832\n   },\n   \"failed_after_failure\": {\n    \"from\": 0.0,\n    \"to\": 0.0777,\n    \"value\": 0.0291\n   },\n   \"failed_after_success\": {\n    \"from\": 0.073,\n    \"to\": 0.103,\n    \"value\": 0.0878\n   },\n   \"read_again\": {\n    \"from\": 0.9542,\n    \"to\": 0.9696,\n    \"value\": 0.9626\n   },\n   \"runs\": 160,\n   \"runs_with_a_failure\": 0.7875,\n   \"tokens_read_per_token_written\": {\n    \"from\": 99.0542,\n    \"to\": 138.1784,\n    \"value\": 118.7271\n   }\n  },\n  \"all\": {\n   \"calls\": 38052,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0315,\n    \"to\": 0.0395,\n    \"value\": 0.0352\n   },\n   \"failed_after_failure\": {\n    \"from\": 0.0009,\n    \"to\": 0.0461,\n    \"value\": 0.0159\n   },\n   \"failed_after_success\": {\n    \"from\": 0.0327,\n    \"to\": 0.0408,\n    \"value\": 0.0365\n   },\n   \"read_again\": {\n    \"from\": 0.9481,\n    \"to\": 0.954,\n    \"value\": 0.9513\n   },\n   \"runs\": 1781,\n   \"runs_with_a_failure\": 0.2942,\n   \"tokens_read_per_token_written\": {\n    \"from\": 131.4226,\n    \"to\": 147.5213,\n    \"value\": 139.083\n   }\n  },\n  \"claude-opus-4-5\": {\n   \"calls\": 11247,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0455,\n    \"to\": 0.0621,\n    \"value\": 0.054\n   },\n   \"failed_after_failure\": {\n    \"from\": 0.0,\n    \"to\": 0.0092,\n    \"value\": 0.0025\n   },\n   \"failed_after_success\": {\n    \"from\": 0.0474,\n    \"to\": 0.0662,\n    \"value\": 0.0568\n   },\n   \"read_again\": {\n    \"from\": 0.949,\n    \"to\": 0.9567,\n    \"value\": 0.9531\n   },\n   \"runs\": 509,\n   \"runs_with_a_failure\": 0.5462,\n   \"tokens_read_per_token_written\": {\n    \"from\": 205.4706,\n    \"to\": 241.2127,\n    \"value\": 222.4305\n   }\n  },\n  \"gemini-3-pro\": {\n   \"calls\": 7737,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0119,\n    \"to\": 0.0199,\n    \"value\": 0.0159\n   },\n   \"failed_after_failure\": {\n    \"from\": 0.0,\n    \"to\": 0.0,\n    \"value\": 0.0\n   },\n   \"failed_after_success\": {\n    \"from\": 0.0122,\n    \"to\": 0.021,\n    \"value\": 0.0165\n   },\n   \"read_again\": {\n    \"from\": 0.9168,\n    \"to\": 0.9379,\n    \"value\": 0.9282\n   },\n   \"runs\": 361,\n   \"runs_with_a_failure\": 0.2078,\n   \"tokens_read_per_token_written\": {\n    \"from\": 65.5608,\n    \"to\": 85.6535,\n    \"value\": 75.2205\n   }\n  },\n  \"gpt-4.1\": {\n   \"calls\": 5225,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0,\n    \"to\": 0.001,\n    \"value\": 0.0004\n   },\n   \"failed_after_failure\": {\n    \"from\": 0.0,\n    \"to\": 0.0,\n    \"value\": 0.0\n   },\n   \"failed_after_success\": {\n    \"from\": 0.0,\n    \"to\": 0.0011,\n    \"value\": 0.0004\n   },\n   \"read_again\": {\n    \"from\": 0.9008,\n    \"to\": 0.9209,\n    \"value\": 0.9113\n   },\n   \"runs\": 564,\n   \"runs_with_a_failure\": 0.0035,\n   \"tokens_read_per_token_written\": {\n    \"from\": 58.7014,\n    \"to\": 72.1471,\n    \"value\": 65.0788\n   }\n  },\n  \"gpt-5.2\": {\n   \"calls\": 1341,\n   \"cut_answers\": 0,\n   \"failed\": {\n    \"from\": 0.0144,\n    \"to\": 0.0272,\n    \"value\": 0.0201\n   },\n   \"failed_after_failure\": null,\n   \"failed_after_success\": {\n    \"from\": 0.0149,\n    \"to\": 0.0284,\n    \"value\": 0.0209\n   },\n   \"read_again\": {\n    \"from\": 0.9519,\n    \"to\": 0.9653,\n    \"value\": 0.9598\n   },\n   \"runs\": 52,\n   \"runs_with_a_failure\": 0.5192,\n   \"tokens_read_per_token_written\": {\n    \"from\": 227.7207,\n    \"to\": 291.4562,\n    \"value\": 256.4812\n   }\n  }\n },\n \"origin\": \"calls recorded by third parties, analysis by AIS\",\n \"source\": \"Exgentic/agent-llm-traces, CDLA-Permissive-2.0\"\n}\n"
@@ -20979,6 +21079,10 @@
    "sha256": "1a518d430efe92c9d758be5a3f267bef9990c3572eb7d8edfcaf054df253354a",
    "text": "{\n \"agents_judged\": 69,\n \"data\": \"real\",\n \"detectors\": {\n  \"ADWIN\": {\n   \"loses 10% to 20%\": {\n    \"found\": 0.8867,\n    \"median_delay\": 113.0\n   },\n   \"loses 20% to 35%\": {\n    \"found\": 0.9967,\n    \"median_delay\": 45.0\n   },\n   \"setting\": 0,\n   \"tasks_between_false_alarms\": 6900\n  },\n  \"DDM\": {\n   \"loses 10% to 20%\": {\n    \"found\": 0.9567,\n    \"median_delay\": 52.0\n   },\n   \"loses 20% to 35%\": {\n    \"found\": 0.9867,\n    \"median_delay\": 25.0\n   },\n   \"setting\": 0,\n   \"tasks_between_false_alarms\": 968\n  },\n  \"Page-Hinkley\": {\n   \"loses 10% to 20%\": {\n    \"found\": 0.9333,\n    \"median_delay\": 68.0\n   },\n   \"loses 20% to 35%\": {\n    \"found\": 0.9767,\n    \"median_delay\": 32.0\n   },\n   \"setting\": 2,\n   \"tasks_between_false_alarms\": 914\n  },\n  \"sentinel\": {\n   \"loses 10% to 20%\": {\n    \"found\": 0.9867,\n    \"median_delay\": 65.5\n   },\n   \"loses 20% to 35%\": {\n    \"found\": 1,\n    \"median_delay\": 27.0\n   },\n   \"setting\": 0,\n   \"tasks_between_false_alarms\": 2123\n  }\n },\n \"note\": \"outcomes drawn from the measured success of each agent on each task\",\n \"source\": \"Terminal-Bench 2.0 outcomes, detectors of River 0.27\",\n \"wanted_between_false_alarms\": 500\n}\n"
   },
+  "s4_second_chance": {
+   "sha256": "da92e0057d0ce5239a0155c646b1b938d85582733548b0e942faa3ef203c9d66",
+   "text": "{\n \"P2\": {\n  \"failures\": 18027,\n  \"from\": 0.0381,\n  \"gap\": 0.048,\n  \"holds\": false,\n  \"same_agent_again\": 0.1176,\n  \"this_one\": 0.1656,\n  \"to\": 0.0601\n },\n \"after_a_failure\": {\n  \"Claude fails, then GPT agent\": {\n   \"failures\": 3212,\n   \"from\": 0.0312,\n   \"gap\": 0.0668,\n   \"same_agent_again\": 0.1288,\n   \"this_one\": 0.1957,\n   \"to\": 0.1069\n  },\n  \"Claude fails, then Gemini agent\": {\n   \"failures\": 3237,\n   \"from\": 0.0442,\n   \"gap\": 0.0736,\n   \"same_agent_again\": 0.1362,\n   \"this_one\": 0.2098,\n   \"to\": 0.1054\n  },\n  \"Claude fails, then another Claude agent\": {\n   \"failures\": 2830,\n   \"from\": 0.0272,\n   \"gap\": 0.0406,\n   \"same_agent_again\": 0.1326,\n   \"this_one\": 0.1732,\n   \"to\": 0.057\n  },\n  \"GPT fails, then Claude agent\": {\n   \"failures\": 3578,\n   \"from\": 0.0226,\n   \"gap\": 0.0558,\n   \"same_agent_again\": 0.133,\n   \"this_one\": 0.1888,\n   \"to\": 0.0944\n  },\n  \"GPT fails, then Gemini agent\": {\n   \"failures\": 3486,\n   \"from\": 0.0216,\n   \"gap\": 0.0587,\n   \"same_agent_again\": 0.1405,\n   \"this_one\": 0.1992,\n   \"to\": 0.0961\n  },\n  \"GPT fails, then another GPT agent\": {\n   \"failures\": 4961,\n   \"from\": 0.0187,\n   \"gap\": 0.0277,\n   \"same_agent_again\": 0.1188,\n   \"this_one\": 0.1465,\n   \"to\": 0.0382\n  },\n  \"Gemini fails, then Claude agent\": {\n   \"failures\": 3011,\n   \"from\": 0.0002,\n   \"gap\": 0.0298,\n   \"same_agent_again\": 0.1159,\n   \"this_one\": 0.1457,\n   \"to\": 0.0613\n  },\n  \"Gemini fails, then GPT agent\": {\n   \"failures\": 1974,\n   \"from\": -0.0137,\n   \"gap\": 0.0136,\n   \"same_agent_again\": 0.1126,\n   \"this_one\": 0.1263,\n   \"to\": 0.0428\n  },\n  \"Gemini fails, then another Gemini agent\": {\n   \"failures\": 1848,\n   \"from\": 0.0062,\n   \"gap\": 0.0142,\n   \"same_agent_again\": 0.0843,\n   \"this_one\": 0.0985,\n   \"to\": 0.0235\n  }\n },\n \"agents\": 55,\n \"data\": \"real\",\n \"found_by\": \"Codex3, independent review\",\n \"other_ways_to_match_the_agents\": {\n  \"0.02\": {\n   \"failures\": 16272,\n   \"from\": 0.0376,\n   \"gap\": 0.0484,\n   \"same_agent_again\": 0.1205,\n   \"this_one\": 0.1689,\n   \"to\": 0.0609\n  },\n  \"0.03\": {\n   \"failures\": 17627,\n   \"from\": 0.0365,\n   \"gap\": 0.0466,\n   \"same_agent_again\": 0.119,\n   \"this_one\": 0.1656,\n   \"to\": 0.0575\n  },\n  \"0.1\": {\n   \"failures\": 19007,\n   \"from\": 0.0404,\n   \"gap\": 0.0525,\n   \"same_agent_again\": 0.1154,\n   \"this_one\": 0.1679,\n   \"to\": 0.0652\n  }\n },\n \"same_family_other_agent\": {\n  \"failures\": 16231,\n  \"from\": 0.0223,\n  \"gap\": 0.0297,\n  \"same_agent_again\": 0.1003,\n  \"this_one\": 0.13,\n  \"to\": 0.0388\n },\n \"source\": \"Terminal-Bench 2.0, public leaderboard runs, Apache-2.0\",\n \"tasks\": 89\n}\n"
+  },
   "s4_slowing": {
    "sha256": "8d59029ef4dd7bc312e28e7b4340e56fa6d0e29eba3b8076189ff53b2aadce52",
    "text": "{\n \"data\": \"real\",\n \"runs\": 40,\n \"sets\": {\n  \"banking77\": {\n   \"signals\": {\n    \"autocorrelation\": {\n     \"false_alarms\": 0,\n     \"found\": 0.025,\n     \"median_tasks_after_the_start\": 1500.0\n    },\n    \"rolling mean\": {\n     \"false_alarms\": 0.025,\n     \"found\": 0.75,\n     \"median_tasks_after_the_start\": 1262.5\n    },\n    \"rolling mean, 4 blocks\": {\n     \"false_alarms\": 0.075,\n     \"found\": 0.8,\n     \"median_tasks_after_the_start\": 1250.0\n    },\n    \"variance\": {\n     \"false_alarms\": 0.05,\n     \"found\": 0.1,\n     \"median_tasks_after_the_start\": 1500.0\n    }\n   },\n   \"success_at_the_end\": 0.4319,\n   \"success_before\": 0.6198\n  },\n  \"clinc150\": {\n   \"signals\": {\n    \"autocorrelation\": {\n     \"false_alarms\": 0.15,\n     \"found\": 0.1,\n     \"median_tasks_after_the_start\": 1500.0\n    },\n    \"rolling mean\": {\n     \"false_alarms\": 0.1,\n     \"found\": 0.425,\n     \"median_tasks_after_the_start\": 1500.0\n    },\n    \"rolling mean, 4 blocks\": {\n     \"false_alarms\": 0.1,\n     \"found\": 0.45,\n     \"median_tasks_after_the_start\": 1500.0\n    },\n    \"variance\": {\n     \"false_alarms\": 0.1,\n     \"found\": 0.1,\n     \"median_tasks_after_the_start\": 1500.0\n    }\n   },\n   \"success_at_the_end\": 0.6561,\n   \"success_before\": 0.7827\n  }\n },\n \"source\": \"Banking77 and CLINC150, codes replaced\",\n \"supported\": false\n}\n"
@@ -21002,6 +21106,10 @@
   "s6_discover": {
    "sha256": "c72732c8ade6bbfd37a246e16d3eb77e7c74d0d6541a334f5fec6cd47643d2ba",
    "text": "{\n \"D1\": {\n  \"holds\": false,\n  \"wins\": 0\n },\n \"D2\": {\n  \"holds\": false,\n  \"wins\": 0\n },\n \"D3\": {\n  \"arm\": \"blind mutations, no model\",\n  \"found\": \"-min(item + left, min(item, left)) ** (5 * (item + max(1, item - left)))\",\n  \"holds\": true,\n  \"new\": 0.03679525508386035,\n  \"search\": 0.03735657285539164\n },\n \"arms\": {\n  \"blind mutations, no model\": {\n   \"beats_best_fit\": 3,\n   \"best\": 0.03679525508386035,\n   \"different\": 161,\n   \"tokens\": 0,\n   \"unusable\": 8.2,\n   \"waste\": 0.04266\n  },\n  \"model, asked alone\": {\n   \"beats_best_fit\": 0,\n   \"best\": 0.046274598140028475,\n   \"different\": 77.4,\n   \"tokens\": 267619,\n   \"unusable\": 0.8,\n   \"waste\": 0.046275\n  },\n  \"model, shown the best\": {\n   \"beats_best_fit\": 0,\n   \"best\": 0.046274598140028475,\n   \"different\": 133,\n   \"tokens\": 298741,\n   \"unusable\": 0.2,\n   \"waste\": 0.046275\n  }\n },\n \"best_fit\": {\n  \"new\": 0.046274598140028475,\n  \"search\": 0.04484103558585132\n },\n \"data\": \"synthetic\",\n \"proposals\": 200,\n \"repeats\": 5,\n \"rules\": [\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 0,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 1,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.042575076585612284,\n   \"repeat\": 2,\n   \"rule\": \"-(left + (item - left + room) if item > left else room)\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.03679525508386035,\n   \"repeat\": 3,\n   \"rule\": \"-min(item + left, min(item, left)) ** (5 * (item + max(1, item - left)))\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.041381218630576005,\n   \"repeat\": 4,\n   \"rule\": \"-(left % min(min(item % 45, max(item, item)), room))\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 0,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 1,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 2,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 3,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 4,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 0,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 1,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 2,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 3,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 4,\n   \"rule\": \"-left\"\n  }\n ],\n \"source\": \"Weibull sizes, 1,000 items, boxes of 100; 20 instances to search, 100 new ones to judge; Gemma 4 E4B Q4\"\n}\n"
+  },
+  "s6_exchanges": {
+   "sha256": "74e8589ebff0591bb85bf2622e7eaf4a4f172eb458fc00a44f6d376834e4ec89",
+   "text": "{\n \"L1\": {\n  \"holds\": false,\n  \"note\": \"Fails on the OpenTelemetry traces: they record a short list of the tools, the agent may call others. Holds on the captures of whole requests.\"\n },\n \"L2\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"L3\": {\n  \"found\": 62,\n  \"holds\": true,\n  \"note\": \"Calls of a tool the environment itself does not know.\"\n },\n \"L4\": {\n  \"found\": 151899,\n  \"holds\": true,\n  \"missed\": 0\n },\n \"L5\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"closed\": {\n  \"alarms\": 506,\n  \"alarms_read_again\": 506,\n  \"answers_read\": 221956,\n  \"by_harness\": {\n   \"claude_code / no reply recorded\": 25,\n   \"claude_code / the tool existed\": 82,\n   \"claude_code / unknown to the environment\": 29,\n   \"openai_solo / no reply recorded\": 1,\n   \"tool_calling / no reply recorded\": 15,\n   \"tool_calling / the tool existed\": 4,\n   \"tool_calling / unknown to the environment\": 8,\n   \"tool_calling_with_shortlisting / the tool existed\": 303,\n   \"tool_calling_with_shortlisting / unknown to the environment\": 25\n  },\n  \"by_what_the_environment_said\": {\n   \"no reply recorded\": 41,\n   \"stop word in a text whose harness may cut it itself\": 14,\n   \"the tool existed\": 389,\n   \"unknown to the environment\": 62\n  },\n  \"calls\": 163977,\n  \"calls_judged_like_jsonschema\": 163977,\n  \"code_only\": {\n   \"false_alarms\": 0,\n   \"per_thousand_upper_95\": 0.76,\n   \"read\": 5038\n  },\n  \"false_alarms_counted\": 444,\n  \"false_alarms_sure\": 389,\n  \"per_thousand\": 2.0,\n  \"per_thousand_upper_95\": 2.2,\n  \"planted\": {\n   \"found\": 151899\n  },\n  \"streams\": 5027,\n  \"streams_like_openai\": 5027,\n  \"true_alarms\": 62\n },\n \"data\": \"real, recorded by others\",\n \"engine_sha256\": \"ab37dec07b74873c\",\n \"engine_version\": \"0.2.2\",\n \"sets\": {\n  \"closed: Exgentic agent-llm-traces-v2\": {\n   \"alarm_kinds\": {\n    \"stop\": 14,\n    \"tools\": 492\n   },\n   \"alarms\": 506,\n   \"answers\": 241473,\n   \"calls\": 160176,\n   \"empty\": 24555,\n   \"loose_arguments\": 777,\n   \"loose_kinds\": {\n    \"additionalProperties\": 1,\n    \"anyOf\": 5,\n    \"enum\": 26,\n    \"exclusiveMaximum\": 19,\n    \"maximum\": 84,\n    \"minItems\": 3,\n    \"pattern\": 96,\n    \"required\": 100,\n    \"type\": 443\n   },\n   \"models\": {\n    \"DeepSeek-V3.2\": 67601,\n    \"Kimi-K2.5\": 55142,\n    \"claude-opus-4-5\": 55789,\n    \"gemini-3-pro-preview\": 34466,\n    \"gpt-5.2-2025-12-11\": 28475\n   },\n   \"read\": 216918,\n   \"streams_different\": 0\n  },\n  \"closed: transformers-coding-session-captures\": {\n   \"alarm_kinds\": {},\n   \"alarms\": 0,\n   \"answers\": 6640,\n   \"calls\": 3801,\n   \"empty\": 1581,\n   \"loose_arguments\": 95,\n   \"loose_kinds\": {\n    \"additionalProperties\": 4,\n    \"anyOf\": 1,\n    \"required\": 89,\n    \"type\": 1\n   },\n   \"models\": {\n    \"ggml-org/gemma-4-26B-A4B-it-GGUF\": 1794,\n    \"ggml-org/gemma-4-E4B-it-GGUF\": 2064,\n    \"google/gemma-4-12B-it-qat-q4_0-gguf\": 1922,\n    \"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF\": 860\n   },\n   \"read\": 5038,\n   \"refused\": 21,\n   \"streams\": 5027,\n   \"streams_different\": 0\n  },\n  \"development: hf-hub-session-captures\": {\n   \"alarm_kinds\": {\n    \"max_completion_tokens\": 13\n   },\n   \"alarms\": 13,\n   \"answers\": 13662,\n   \"calls\": 8247,\n   \"empty\": 2092,\n   \"loose_arguments\": 94,\n   \"loose_kinds\": {\n    \"anyOf\": 27,\n    \"enum\": 21,\n    \"required\": 40,\n    \"type\": 6\n   },\n   \"models\": {\n    \"ggml-org/Qwen3.6-35B-A3B-GGUF\": 1613,\n    \"ggml-org/gemma-4-26B-A4B-it-GGUF\": 1593,\n    \"ggml-org/gemma-4-E4B-it-GGUF\": 2820,\n    \"google/gemma-4-12B-it-qat-q4_0-gguf\": 1036,\n    \"unsloth/GLM-4.7-Flash-GGUF\": 2384,\n    \"unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF\": 2790,\n    \"zai-org/GLM-4.6\": 1426\n   },\n   \"read\": 11560,\n   \"refused\": 10,\n   \"streams\": 11553,\n   \"streams_different\": 0\n  }\n },\n \"something_to_check_share\": 0.6639\n}\n"
   },
   "s6_fewer_tasks": {
    "sha256": "a890a9cac13424d6a3f0e1724e0cf65e184e7052b67c5a2fcd5e14ee9b1d6379",
