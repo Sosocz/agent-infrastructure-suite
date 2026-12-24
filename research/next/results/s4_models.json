@@ -1,8 +1,317 @@
 {
- "C1": {},
- "E2": {},
- "L1": {},
- "M1": {},
+ "C1": {
+  "granite banking77": {
+   "arms": {
+    "----": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 505
+    },
+    "---K": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3867,
+     "tokens_per_right_task": 501
+    },
+    "--C-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3867,
+     "tokens_per_right_task": 500
+    },
+    "--CK": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 505
+    },
+    "-V--": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1135
+    },
+    "-V-K": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1137
+    },
+    "-VC-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1137
+    },
+    "-VCK": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1137
+    },
+    "M---": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 316
+    },
+    "M--K": {
+     "alarms": 2,
+     "answered_without_model": 0,
+     "success": 0.65,
+     "tokens_per_right_task": 304
+    },
+    "M-C-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 316
+    },
+    "M-CK": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.6733,
+     "tokens_per_right_task": 297
+    },
+    "M-Ck": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 316
+    },
+    "MV--": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 704
+    },
+    "MV-K": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.67,
+     "tokens_per_right_task": 669
+    },
+    "MVC-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 704
+    },
+    "MVCK": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.67,
+     "tokens_per_right_task": 669
+    },
+    "MVCK again": {
+     "alarms": 2,
+     "answered_without_model": 0,
+     "success": 0.6467,
+     "tokens_per_right_task": 687
+    },
+    "MVCk": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 704
+    }
+   },
+   "cheapest": "M-CK",
+   "cut": 6,
+   "effect_of_each_piece": {
+    "learned rule": {
+     "success": 0.0029,
+     "tokens": 0
+    },
+    "nearest memories": {
+     "success": 0.2571,
+     "tokens": 5
+    },
+    "second look": {
+     "success": 0.0029,
+     "tokens": 244
+    },
+    "sentinel": {
+     "success": 0.0246,
+     "tokens": 4
+    }
+   },
+   "full_against_each_piece": {
+    "learned rule": {
+     "p": 1.0,
+     "success_gained": 0.2833,
+     "tokens_saved_per_right_task": -169
+    },
+    "nearest memories": {
+     "p": 1.0,
+     "success_gained": 0.0567,
+     "tokens_saved_per_right_task": -353
+    },
+    "second look": {
+     "p": 0.0005,
+     "success_gained": 0.2867,
+     "tokens_saved_per_right_task": 466
+    },
+    "sentinel": {
+     "p": 0.9995,
+     "success_gained": 0.2833,
+     "tokens_saved_per_right_task": -169
+    }
+   },
+   "holds": false,
+   "most_right": "M-CK",
+   "noise_of_the_server": 0.0233,
+   "p": 1.0
+  }
+ },
+ "E2": {
+  "granite": {
+   "E1_holds": false,
+   "E2_holds": false,
+   "curve": {
+    "0": {
+     "success": 0.0067
+    },
+    "0.2": {
+     "success": 0.2467
+    },
+    "0.4": {
+     "success": 0.4533
+    },
+    "0.6": {
+     "success": 0.7067
+    },
+    "0.8": {
+     "success": 0.9
+    },
+    "1": {
+     "success": 0.9267
+    }
+   },
+   "cut": 21,
+   "ends": {
+    "start 100%, verified 0%": {
+     "inside": true,
+     "lineage": 0.0,
+     "observed": 0.8,
+     "random_errors": 0.9154
+    },
+    "start 100%, verified 15%": {
+     "inside": true,
+     "lineage": 0.6546,
+     "observed": 0.81,
+     "random_errors": 0.9173
+    },
+    "start 100%, verified 40%": {
+     "inside": false,
+     "lineage": 0.8348,
+     "observed": 0.955,
+     "random_errors": 0.9203
+    },
+    "start 100%, verified 5%": {
+     "inside": true,
+     "lineage": 0.3872,
+     "observed": 0.815,
+     "random_errors": 0.916
+    },
+    "start 20%, verified 0%": {
+     "inside": true,
+     "lineage": 0.0,
+     "observed": 0.325,
+     "random_errors": 0.9154
+    },
+    "start 20%, verified 15%": {
+     "inside": true,
+     "lineage": 0.6546,
+     "observed": 0.665,
+     "random_errors": 0.9173
+    },
+    "start 20%, verified 40%": {
+     "inside": true,
+     "lineage": 0.8348,
+     "observed": 0.92,
+     "random_errors": 0.9203
+    },
+    "start 20%, verified 5%": {
+     "inside": false,
+     "lineage": 0.3872,
+     "observed": 0.28,
+     "random_errors": 0.916
+    }
+   },
+   "largest_gap_to_random_errors": 0.636
+  }
+ },
+ "L1": {
+  "granite": {
+   "cut": 0,
+   "episodes": 40,
+   "failure_with_a_stale_memory": 0.9839,
+   "failure_without": 0.629,
+   "fewer_questions": -2.3333,
+   "found": 0,
+   "holds": false,
+   "one_by_one": 24,
+   "one_by_one_found": 0.975,
+   "one_by_one_tokens": 4935,
+   "p": 1.0,
+   "questions": 80,
+   "tokens": 19492,
+   "wrong_sets": 0.0
+  }
+ },
+ "L2": {
+  "granite": {
+   "episodes": 16,
+   "failure_with_a_stale_memory": {
+    "1": 0.98,
+    "2": 0.98,
+    "3": 0.98,
+    "4": 0.98,
+    "5": 0.98
+   },
+   "failure_without": {
+    "1": 0.02,
+    "2": 0.02,
+    "3": 0.22,
+    "4": 0.42,
+    "5": 0.42
+   },
+   "found": 1,
+   "one_by_one": 24,
+   "questions": 41.31,
+   "tokens": 8473,
+   "wrong_sets": 0
+  }
+ },
+ "M1": {
+  "granite": {
+   "by_share": {
+    "15% checked": {
+     "checked only": 0.924,
+     "everything": 0.9,
+     "from": -0.06,
+     "gain": -0.0,
+     "marked": 0.9,
+     "p": 0.9995,
+     "to": 0.06
+    },
+    "5% checked": {
+     "checked only": 0.936,
+     "everything": 0.9,
+     "from": -0.12,
+     "gain": -0.064,
+     "marked": 0.836,
+     "p": 1.0,
+     "to": -0.008
+    }
+   },
+   "cut": 9,
+   "holds": false,
+   "p": 1.0
+  }
+ },
  "R1": {},
  "T1": {
   "granite reads, chosen with qwen": {
@@ -38,9 +347,9 @@
  "main_hypotheses": {
   "C1": {
    "confirmed": false,
-   "criterion_met": true,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.0125,
+   "p": 1.0
   },
   "C2": {
    "confirmed": false,
@@ -51,26 +360,26 @@
   "E1": {
    "confirmed": false,
    "criterion_met": false,
-   "limit": 0.00833,
+   "limit": 0.01667,
    "p": 1.0
   },
   "E2": {
    "confirmed": false,
-   "criterion_met": true,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.025,
+   "p": 1.0
   },
   "L1": {
    "confirmed": false,
-   "criterion_met": true,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.00833,
+   "p": 1.0
   },
   "M1": {
    "confirmed": false,
-   "criterion_met": true,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.01,
+   "p": 1.0
   },
   "P1": {
    "confirmed": false,
@@ -86,7 +395,7 @@
   },
   "R1": {
    "confirmed": false,
-   "criterion_met": false,
+   "criterion_met": null,
    "limit": null,
    "p": null
   },
@@ -98,10 +407,18 @@
   }
  },
  "models": {
-  "C1": [],
-  "E2": [],
-  "L1": [],
-  "M1": [],
+  "C1": [
+   "granite"
+  ],
+  "E2": [
+   "granite"
+  ],
+  "L1": [
+   "granite"
+  ],
+  "M1": [
+   "granite"
+  ],
   "R1": []
  }
 }

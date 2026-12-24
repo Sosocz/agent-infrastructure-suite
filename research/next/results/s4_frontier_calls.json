@@ -1,0 +1,220 @@
+{
+ "data": "real",
+ "models": {
+  "DeepSeek-V3.2": {
+   "calls": 5735,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0016,
+    "to": 0.0046,
+    "value": 0.003
+   },
+   "failed_after_failure": {
+    "from": 0.0,
+    "to": 0.0,
+    "value": 0.0
+   },
+   "failed_after_success": {
+    "from": 0.0016,
+    "to": 0.0048,
+    "value": 0.003
+   },
+   "read_again": {
+    "from": 0.9619,
+    "to": 0.9708,
+    "value": 0.9668
+   },
+   "runs": 135,
+   "runs_with_a_failure": 0.1185,
+   "tokens_read_per_token_written": {
+    "from": 151.679,
+    "to": 189.1611,
+    "value": 168.2389
+   }
+  },
+  "Kimi-K2.5": {
+   "calls": 6767,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0697,
+    "to": 0.0966,
+    "value": 0.0832
+   },
+   "failed_after_failure": {
+    "from": 0.0,
+    "to": 0.0777,
+    "value": 0.0291
+   },
+   "failed_after_success": {
+    "from": 0.073,
+    "to": 0.103,
+    "value": 0.0878
+   },
+   "read_again": {
+    "from": 0.9542,
+    "to": 0.9696,
+    "value": 0.9626
+   },
+   "runs": 160,
+   "runs_with_a_failure": 0.7875,
+   "tokens_read_per_token_written": {
+    "from": 99.0542,
+    "to": 138.1784,
+    "value": 118.7271
+   }
+  },
+  "all": {
+   "calls": 38052,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0315,
+    "to": 0.0395,
+    "value": 0.0352
+   },
+   "failed_after_failure": {
+    "from": 0.0009,
+    "to": 0.0461,
+    "value": 0.0159
+   },
+   "failed_after_success": {
+    "from": 0.0327,
+    "to": 0.0408,
+    "value": 0.0365
+   },
+   "read_again": {
+    "from": 0.9481,
+    "to": 0.954,
+    "value": 0.9513
+   },
+   "runs": 1781,
+   "runs_with_a_failure": 0.2942,
+   "tokens_read_per_token_written": {
+    "from": 131.4226,
+    "to": 147.5213,
+    "value": 139.083
+   }
+  },
+  "claude-opus-4-5": {
+   "calls": 11247,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0455,
+    "to": 0.0621,
+    "value": 0.054
+   },
+   "failed_after_failure": {
+    "from": 0.0,
+    "to": 0.0092,
+    "value": 0.0025
+   },
+   "failed_after_success": {
+    "from": 0.0474,
+    "to": 0.0662,
+    "value": 0.0568
+   },
+   "read_again": {
+    "from": 0.949,
+    "to": 0.9567,
+    "value": 0.9531
+   },
+   "runs": 509,
+   "runs_with_a_failure": 0.5462,
+   "tokens_read_per_token_written": {
+    "from": 205.4706,
+    "to": 241.2127,
+    "value": 222.4305
+   }
+  },
+  "gemini-3-pro": {
+   "calls": 7737,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0119,
+    "to": 0.0199,
+    "value": 0.0159
+   },
+   "failed_after_failure": {
+    "from": 0.0,
+    "to": 0.0,
+    "value": 0.0
+   },
+   "failed_after_success": {
+    "from": 0.0122,
+    "to": 0.021,
+    "value": 0.0165
+   },
+   "read_again": {
+    "from": 0.9168,
+    "to": 0.9379,
+    "value": 0.9282
+   },
+   "runs": 361,
+   "runs_with_a_failure": 0.2078,
+   "tokens_read_per_token_written": {
+    "from": 65.5608,
+    "to": 85.6535,
+    "value": 75.2205
+   }
+  },
+  "gpt-4.1": {
+   "calls": 5225,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0,
+    "to": 0.001,
+    "value": 0.0004
+   },
+   "failed_after_failure": {
+    "from": 0.0,
+    "to": 0.0,
+    "value": 0.0
+   },
+   "failed_after_success": {
+    "from": 0.0,
+    "to": 0.0011,
+    "value": 0.0004
+   },
+   "read_again": {
+    "from": 0.9008,
+    "to": 0.9209,
+    "value": 0.9113
+   },
+   "runs": 564,
+   "runs_with_a_failure": 0.0035,
+   "tokens_read_per_token_written": {
+    "from": 58.7014,
+    "to": 72.1471,
+    "value": 65.0788
+   }
+  },
+  "gpt-5.2": {
+   "calls": 1341,
+   "cut_answers": 0,
+   "failed": {
+    "from": 0.0144,
+    "to": 0.0272,
+    "value": 0.0201
+   },
+   "failed_after_failure": null,
+   "failed_after_success": {
+    "from": 0.0149,
+    "to": 0.0284,
+    "value": 0.0209
+   },
+   "read_again": {
+    "from": 0.9519,
+    "to": 0.9653,
+    "value": 0.9598
+   },
+   "runs": 52,
+   "runs_with_a_failure": 0.5192,
+   "tokens_read_per_token_written": {
+    "from": 227.7207,
+    "to": 291.4562,
+    "value": 256.4812
+   }
+  }
+ },
+ "origin": "calls recorded by third parties, analysis by AIS",
+ "source": "Exgentic/agent-llm-traces, CDLA-Permissive-2.0"
+}

@@ -41,6 +41,34 @@
   },
   {
    "kind": "result",
+   "text": "After a failure of Claude, a GPT agent of the same level succeeds {0} of the time, Claude again {1}. The other way round, {2} against {3}. Gemini in second place adds less.",
+   "values": [
+    {
+     "result": "s4_families",
+     "at": "/after_a_failure/Claude fails, then GPT agent/this_one",
+     "as": "pct"
+    },
+    {
+     "result": "s4_families",
+     "at": "/after_a_failure/Claude fails, then GPT agent/same_agent_again",
+     "as": "pct"
+    },
+    {
+     "result": "s4_families",
+     "at": "/after_a_failure/GPT fails, then Claude agent/this_one",
+     "as": "pct"
+    },
+    {
+     "result": "s4_families",
+     "at": "/after_a_failure/GPT fails, then Claude agent/same_agent_again",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
    "text": "Another agent of the same family helps little: {0}. Changing the family matters, not changing the version.",
    "values": [
     {
@@ -134,6 +162,26 @@
     }
    ],
    "note": "Three attempts at most. Costs reported by the benchmark. The cheap orders solve far fewer tasks."
+  },
+  {
+   "kind": "bars",
+   "title": "Who should try after a failure of Claude, GPT or Gemini?",
+   "evidence": "real",
+   "result": "s4_families",
+   "at": "/after_a_failure",
+   "columns": [
+    {
+     "label": "This one tries",
+     "at": "/this_one",
+     "as": "pct"
+    },
+    {
+     "label": "Same agent tries again",
+     "at": "/same_agent_again",
+     "as": "pct"
+    }
+   ],
+   "note": "40 public agents on the 89 tasks of Terminal-Bench 2.0. Agents compared have the same mean success, 5 points apart at most. Exploratory."
   }
  ],
  "form": [
@@ -775,6 +823,7 @@
  ],
  "bench": [
   "s4/fetch.py",
-  "bench_portfolio.py"
+  "bench_portfolio.py",
+  "bench_families.py"
  ]
 }

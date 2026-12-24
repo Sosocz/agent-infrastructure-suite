@@ -1,0 +1,14 @@
+{
+  "id": "preflight",
+  "version": "0.1.0",
+  "title": "Is this experiment worth its cost",
+  "status": "experimental",
+  "contract": 1,
+  "input": ["arms", "planned"],
+  "output": ["verdict", "checks", "blocking", "invalid_answers_allowed_per_arm"],
+  "guarantee": "statistical, each skill shown wrongly with probability at most 5%",
+  "dependencies": [],
+  "timeout_seconds": 10,
+  "data_access": "none",
+  "can_execute": false
+}

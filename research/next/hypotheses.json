@@ -100,20 +100,6 @@
   ]
  },
  {
-  "id": "slowing_before_failure",
-  "state": "being_tested",
-  "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",
-  "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. For an agent that stores its own answers, the signals saw nothing: refuted there.",
-  "test": "Still to do, long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
-  "sources": [
-   [
-    "Early-warning signals for critical transitions, 2009",
-    "https://www.nature.com/articles/nature08227"
-   ]
-  ],
-  "page": "equilibrium"
- },
- {
   "id": "doubt_beyond_votes",
   "state": "supported",
   "claim": "What a model says about its own doubt adds nothing once its repeated answers are known.",
@@ -176,5 +162,51 @@
     "https://arxiv.org/abs/cond-mat/0304670"
    ]
   ]
+ },
+ {
+  "id": "check_at_the_door",
+  "state": "supported",
+  "page": "memory_upkeep",
+  "claim": "With few checks, an agent does better to keep only checked answers than to keep everything and repair later.",
+  "why": "One wrong memory writes others. Repair comes after they have voted.",
+  "test": "Fixed before opening a third public dataset: 10 points at least. Seen on an agent without a language model; a test on several language models would refute it with a gap below zero.",
+  "sources": [
+   [
+    "Memory management of LLM agents, 2025",
+    "https://arxiv.org/abs/2505.16067"
+   ],
+   [
+    "MemGuard, 2026",
+    "https://arxiv.org/abs/2608.21867"
+   ]
+  ]
+ },
+ {
+  "id": "marked_copies",
+  "state": "refuted",
+  "page": "equilibrium",
+  "claim": "Marking its own unchecked answers as copies lets an agent keep them safely, with 10 points more success.",
+  "why": "It worked for an agent that votes among its memories.",
+  "test": "On a real language model the gain was null or negative.",
+  "sources": [
+   [
+    "Belief-based memory and provenance, 2026",
+    "https://arxiv.org/abs/2606.22030"
+   ]
+  ]
+ },
+ {
+  "id": "slowing_before_failure",
+  "state": "being_tested",
+  "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",
+  "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. For an agent that stores its own answers, the signals saw nothing: refuted there.",
+  "test": "Still to do, long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
+  "sources": [
+   [
+    "Early-warning signals for critical transitions, 2009",
+    "https://www.nature.com/articles/nature08227"
+   ]
+  ],
+  "page": "equilibrium"
  }
 ]

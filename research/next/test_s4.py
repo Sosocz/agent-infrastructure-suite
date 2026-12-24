@@ -36,6 +36,24 @@ def test_truth_is_excluded_with_probability_at_most_alpha(truth):
     assert risk(L.Locate(n, most, detect, noise, alpha), 9) <= alpha
 
 
+def test_sizes_that_fail_too_often_are_avoided():
+    flat, steep = (
+        L.Locate(12, 2, 0.95, 0.05),
+        L.Locate(12, 2, [0.99, 0.97, 0.97, 0.97], [0.01, 0.1, 0.6, 0.9]),
+    )
+    assert (
+        len(flat.next_group(12)[0]) > len(steep.next_group(12)[0])
+        and len(steep.next_group(12)[0]) <= 2
+    )
+
+
+def test_rates_by_size_are_used_in_the_belief():
+    state = L.Locate(3, 1, [0.9, 0.8], [0.1, 0.3])
+    state.see([0, 1], True)
+    raw = [w * (0.8 if s & 3 else 0.3) for s, w in zip(state.family, state.start)]
+    assert all(isclose(b, r / sum(raw)) for b, r in zip(state.belief, raw))
+
+
 def test_final_check_confirms_wrongly_with_probability_at_most_alpha():
     """One stale memory among those called fresh, whatever `most` said: all sequences of twelve checks."""
     detect, noise, alpha = 0.8, 0.2, 0.1
@@ -155,3 +173,29 @@ def test_examples_of_the_pages_run(name):
     for example in page["examples"]:
         out = json.loads(json.dumps(engine(name).run(example["payload"])))
         assert out["assumptions"]
+
+
+def test_swapped_codes_leave_every_inner_signal_unchanged():
+    """MATHS.md, why no third law: a memory with two meanings swapped looks as healthy as a right one."""
+    from collections import Counter
+
+    def live(rename, seed):
+        rng = random.Random(seed)
+        truth = [rng.randrange(4) for _ in range(120)]
+        near = [rng.sample(range(120), 120) for _ in truth]
+        stored, signals, answers = {i: rename[truth[i]] for i in range(20)}, [], []
+        for t in range(20, 120):
+            kept = [j for j in near[t] if j in stored][:5]
+            votes = Counter(stored[j] for j in kept)
+            top = max(votes.values())
+            said = next(stored[j] for j in kept if votes[stored[j]] == top)
+            signals.append((tuple(kept), top, tuple(j for j in kept if stored[j] == said)))
+            answers.append(said)
+            stored[t] = said
+        return signals, answers
+
+    for seed in range(20):
+        swap = [1, 0, 2, 3]
+        plain, right = live([0, 1, 2, 3], seed)
+        other, wrong = live(swap, seed)
+        assert plain == other and [swap[a] for a in right] == wrong and right != wrong

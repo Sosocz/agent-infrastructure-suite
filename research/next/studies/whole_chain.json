@@ -1,0 +1,197 @@
+{
+ "lab": 1,
+ "order": 206,
+ "id": "whole_chain",
+ "access": "text",
+ "title": "Four engines in a chain",
+ "question": "Does adding engines always help?",
+ "summary": "Memory, second look, learned rule and alarm, switched on and off in the sixteen possible ways on the same 300 tasks.",
+ "equation": "effect of a piece = mean over the 8 settings of the others of (with − without)",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "The full chain was announced cheaper than each engine alone. It costs {0} tokens per right task, the memory alone {1}: refuted.",
+   "values": [
+    {
+     "result": "s4_models",
+     "at": "/C1/granite banking77/arms/MVCK/tokens_per_right_task",
+     "as": "int"
+    },
+    {
+     "result": "s4_models",
+     "at": "/C1/granite banking77/arms/M---/tokens_per_right_task",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "One engine does the work. Showing the nearest memories instead of the last ones adds {0}, for almost no token.",
+   "values": [
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/pieces/nearest memories/success/value",
+     "as": "pts"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "A systematic second look adds {0} and {1} tokens per task. Asking for it only when memories disagree does not help either.",
+   "values": [
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/pieces/second look/success/value",
+     "as": "pts"
+    },
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/pieces/second look/tokens/value",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Our conditional chain missed its goal: {0} fewer tokens than the full one, but {1} lost, for 2 allowed.",
+   "values": [
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/conditional_against_full/tokens_saved",
+     "as": "pct"
+    },
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/conditional_against_full/success_lost/value",
+     "as": "pts"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "The failures say why. The right code had never been seen in {0} of them, was in memory but not shown in {1}. No second look can repair that.",
+   "values": [
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/where_was_the_right_code/never seen/share_of_failures",
+     "as": "pct"
+    },
+    {
+     "result": "s4_activation",
+     "at": "/series/granite, banking77/where_was_the_right_code/in memory, not shown/share_of_failures",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "The same chain run twice differs by {0}: smaller effects cannot be read here.",
+   "values": [
+    {
+     "result": "s4_models",
+     "at": "/C1/granite banking77/noise_of_the_server",
+     "as": "pts"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Granite: tokens per right task",
+   "evidence": "model",
+   "result": "s4_activation",
+   "at": "/series/granite, banking77/arms",
+   "columns": [
+    {
+     "label": "Tokens per right task",
+     "at": "/tokens_per_right_task",
+     "as": "int"
+    }
+   ],
+   "note": "300 real customer messages (Banking77), 20 meanings, half of the true codes revealed, six codes change half of the way."
+  },
+  {
+   "kind": "interval",
+   "title": "Granite: what each engine adds to success",
+   "evidence": "model",
+   "result": "s4_activation",
+   "at": "/series/granite, banking77/pieces",
+   "columns": [
+    {
+     "label": "At least",
+     "at": "/success/from",
+     "as": "pts"
+    },
+    {
+     "label": "At most",
+     "at": "/success/to",
+     "as": "pts"
+    },
+    {
+     "label": "Mean effect",
+     "at": "/success/value",
+     "as": "pts"
+    }
+   ],
+   "note": "Mean over the eight settings of the three others. 95% intervals, blocks of 25 tasks drawn again."
+  },
+  {
+   "kind": "bars",
+   "title": "Granite: where the failures come from",
+   "evidence": "model",
+   "result": "s4_activation",
+   "at": "/series/granite, banking77/where_was_the_right_code",
+   "columns": [
+    {
+     "label": "Share of the failures",
+     "at": "/share_of_failures",
+     "as": "pct"
+    },
+    {
+     "label": "Success in this case",
+     "at": "/success",
+     "as": "pct"
+    }
+   ],
+   "note": "Where the right code was when the model answered. Memories only, no other engine."
+  }
+ ],
+ "limits": [
+  "One series of 300 tasks per model. A learned rule has little time to earn its certificate: it never did on Granite.",
+  "The run on the second dataset was not made, by a rule written before: one failure was enough to refute the claim.",
+  "A first run was lost to cut answers and is kept apart."
+ ],
+ "prior": [
+  [
+   "Factorial study of agent components, 2026",
+   "https://arxiv.org/abs/2605.05716"
+  ],
+  [
+   "Better than each part, Laska and Meisner 1989",
+   "https://doi.org/10.2307/2531766"
+  ],
+  [
+   "Routing between fast and slow reasoning, 2026",
+   "https://arxiv.org/abs/2602.23681"
+  ]
+ ],
+ "bench": [
+  "s4/fetch.py",
+  "s4/collect.py",
+  "bench_s4_models.py",
+  "bench_activation.py"
+ ]
+}

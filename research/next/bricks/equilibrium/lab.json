@@ -30,6 +30,29 @@
    "origin": "ais"
   },
   {
+   "kind": "negative",
+   "text": "On a real language model (Granite) marking copies does not help: {0} success with 5% checked, against {1} when everything is stored alike. Keeping only checked answers gives {2}.",
+   "values": [
+    {
+     "result": "s4_models",
+     "at": "/M1/granite/by_share/5% checked/marked",
+     "as": "pct"
+    },
+    {
+     "result": "s4_models",
+     "at": "/M1/granite/by_share/5% checked/everything",
+     "as": "pct"
+    },
+    {
+     "result": "s4_models",
+     "at": "/M1/granite/by_share/5% checked/checked only",
+     "as": "pct"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
    "kind": "result",
    "text": "Two causes add up. Copies push checked memories out: forgetting copies first gives {0}. Copies also vote: never storing them gives {1}.",
    "values": [
@@ -256,7 +279,7 @@
  ],
  "limits": [
   "The prediction is optimistic: use it as an upper limit, real errors resemble each other.",
-  "The storage rule was found on these data: it is exploratory until confirmed with language models.",
+  "The storage rule by marks was found on these data and failed on the first language model. Keep only checked answers instead.",
   "Someone must check a share of the answers. Without any check, a self-written memory ends up lost."
  ],
  "prior": [

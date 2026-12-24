@@ -81,3 +81,46 @@ E1 est réfutée avec l'agent « vote des plus proches » : écart jusqu'à 48 p
 **23 décembre, 23 h 34. Ajout à C1, après un essai à blanc avec un faux modèle, avant toute mesure.** L'essai montre que l'alarme sonne sans cesse quand l'agent n'a jamais tenu la promesse de 30 % de pertes : elle efface alors ce qu'il apprend. Les seize bras et le critère de C1 ne changent pas. Deux bras exploratoires s'ajoutent, MVCk et M-Ck : l'alarme ne s'arme qu'une fois la perte certifiée sous 30 % à 95 %.
 
 **23 décembre, 23 h 35. Hypothèse ouverte `slowing_before_failure`, hors des dix principales, critère écrit avant mesure.** Agent sans modèle de langue qui stocke toutes ses réponses. 1 500 tâches avec 40 % de réponses vérifiées, puis cette part baisse jusqu'à 0 en 1 500 tâches. Signaux : variance et autocorrélation des moyennes par blocs de 25 tâches, sur 20 blocs, tendance retirée. Seuil de chaque signal réglé sur 40 séries stables pour 5 % de séries avec fausse alarme, jugé sur 40 autres stables et 40 en déclin. **Soutenue si** l'un des deux signaux sonne au moins 50 tâches (médiane) avant la simple moyenne glissante, réglée de même, sur les deux jeux. Réfutée sinon.
+
+**24 décembre, 00 h 07. Après lecture de L1 sur Granite : L1 est réfutée.** Aucune conclusion en 80 questions, sur 40 épisodes. Granite se trompe dans 63 % des additions de quatre à huit prix, même avec des prix justes. `locate` 0.3 accepte des taux d'échec par taille de groupe. **L2, exploratoire, hors correction de Holm** : taux mesurés pour les tailles 1 à 5 (24 questions par case), 16 épisodes, 60 questions au plus. Les autres modèles passent quand même L1 avec les réglages d'origine.
+
+**24 décembre, 00 h 32. Chaîne de Granite sur Banking77 annulée et refaite.** De 6 à 32 réponses sur 300 par bras coupées à 24 jetons, au-delà des 2 % admis dans chaque bras. Avant annulation : chaîne complète 69 % de réussite pour 609 jetons par tâche juste, souvenirs proches seuls 63 % pour 293. Collecte de CLINC150 arrêtée en cours. Nouvelle limite, 200 jetons, pour toute classification à venir, tous modèles. La mémoire qui s'écrit seule reste valable sur Granite : au plus 4 réponses coupées sur 600 par série. L'ancien fichier est conservé sous `data/annule-s4-chain-granite-banking77-24-jetons.json`.
+
+**24 décembre, 00 h 42. Décisions après Granite, et demande de Soso (préqualification, traces publiques, activation conditionnelle).**
+- L1, E2 et M1 exigeaient les trois modèles et échouent sur Granite : réfutées, plus aucune collecte pour elles. E1 l'était déjà. M1 : 0 point de gain à 15 % de vérification, −6,4 points à 5 %.
+- L2 (exploratoire) : 16 séries justes sur 16, mais 41 à 43 questions contre 24 une par une. Aucun gain.
+- Toute collecte passe désormais par `harness.py` : échantillon de qualification, arrêt dès qu'un bras est perdu à coup sûr, reprise exacte.
+- **L3, exploratoire, critères écrits avant mesure.** Mesurer à part la lecture, l'addition et les deux ensemble (tailles 1 à 12, 40 questions par case). Puis chercher les souvenirs périmés avec le calcul confié au code. Succès si au moins 95 % de séries justes et au moins 25 % de questions en moins qu'une par une, sur Granite et sur Gemma. 30 séries par modèle.
+- R1 : Qwen n'est mesuré que si Granite et Gemma se contredisent. C1 : CLINC150 sur Granite seulement, Banking77 sur Granite et Gemma ; C1 ne peut donc pas être confirmée sur trois modèles, seulement réfutée.
+
+**24 décembre, 00 h 45. La préqualification arrête la chaîne sur Granite (Banking77) : consigne sans issue.**
+L'échantillon de 40 tâches (246 748 jetons, 101 s) contient 10 % de réponses coupées à 200 jetons. Lecture des réponses coupées : aucun code montré ne convient, la consigne exige pourtant un code, le modèle argumente. Défaut de la question. Correction avant toute lecture de justesse : « or with the word none if no code fits », dans tous les bras et à la seconde lecture. « none » compte comme une réponse fausse, lisible. M1 et E2 gardent l'ancienne consigne : 9 réponses coupées sur 3 000, sous la limite de 2 %.
+
+**24 décembre, 00 h 46. Quels souvenirs vérifier ? Hypothèses U1 et U2, écrites avant d'ouvrir MASSIVE.**
+Exploration sur Banking77 et CLINC150 (`bench_upkeep.py`, `bench_revision.py`) : la politique adaptative construite ici (échantillonnage de Thompson par type de souvenir, réparation des descendants) perd partout contre une règle simple, ne garder que les réponses vérifiées. Le prototype est conservé dans `s4/upkeep_prototype.py`, il ne devient pas une brique.
+Confirmation sur un troisième jeu jamais lu ici : MASSIVE, anglais (Amazon, données CC-BY-4.0, copie mteb), 16 tirages, famille de Holm séparée de deux hypothèses, test apparié unilatéral sur les tirages.
+- **U1** : 10 % de réponses vérifiées, histoire calme. Ne garder que les réponses vérifiées gagne au moins 10 points sur tout garder.
+- **U2** : 10 % de réponses vérifiées, moyenne des trois histoires. Vérifier d'abord les votes faibles gagne au moins 1 point sur vérifier au hasard.
+Agent sans modèle de langage : une confirmation ici ne vaut que pour ce type d'agent.
+
+**24 décembre, 00 h 51. L3 sur Granite, et correction de l'explication de L1.**
+Lecture juste dans 97,5 à 100 % des cas, addition de nombres donnés juste dans 90 à 100 %, les deux ensemble 100 %, 100 %, 72,5 %, 30 % et 90 % (1, 2, 4, 8, 12 prix). Le modèle sait donc additionner : il annonce le total sans écrire les étapes. À 8 prix, 11 justes sur 11 avec étapes, 1 sur 29 sans. La consigne « briefly » de L1 y poussait. **L'explication donnée le 23 (« ne sait pas additionner ») est fausse.** L1 reste réfutée telle qu'elle était écrite : la question faisait partie de l'expérience.
+Avec le calcul confié au code : 30 séries justes sur 30, 16,5 questions en moyenne au lieu de 24. Critères de L3 atteints sur Granite. Gemma suit.
+
+**24 décembre, 00 h 52. Activation conditionnelle : hypothèse A1, écrite avant la fin de la chaîne refaite (l'échantillon de qualification seul est connu, sans lecture de justesse).**
+- **A1** (hors des dix hypothèses de Holm, exploratoire). La chaîne conditionnelle M-Ck, sans seconde lecture, règle apprise seulement une fois certifiée, alarme armée seulement une fois la promesse certifiée, perd au plus 2 points sur la chaîne complète MVCK et coûte au moins 30 % de jetons en moins, sur chaque jeu et chaque modèle mesuré.
+- Contributions : effet moyen de chaque pièce sur les huit paires qui ne diffèrent que par elle, puis interactions deux à deux, blocs de 25 tâches retirés 2 000 fois.
+- Seconde lecture à la demande : mêmes souvenirs dans les bras M--- et MV--, donc réponses appariées question par question. Règle fixée ici : seconde lecture seulement si moins de six souvenirs proches sur huit portent le même code. Comparée à jamais et à toujours.
+
+**24 décembre, 00 h 52. Note sur A1.** Pour vérifier le code d'analyse, il a tourné sur la chaîne annulée : la chaîne conditionnelle y perd 6 points. A1 n'est donc plus aveugle pour Banking77 sur Granite. Critère inchangé.
+
+**24 décembre, 00 h 56. Arrêt anticipé de C1, décidé avant lecture.** C1 doit tenir sur chaque jeu et chaque modèle : un seul échec la réfute. Si Banking77 sur Granite la réfute, CLINC150 sur Granite n'est pas collecté. Gemma sur Banking77 reste mesuré, pour les contributions et A1.
+
+**24 décembre, 01 h 01. Chaîne refaite sur Granite, Banking77 : 6 réponses inutilisables sur 5 700, collecte valable.**
+- **C1 réfutée** : 669 jetons par tâche juste pour la chaîne complète, 316 pour les souvenirs proches seuls, avec 67 % et 61,3 % de réussite. CLINC150 sur Granite n'est pas collecté, règle d'arrêt ci-dessus.
+- **A1 manquée** : la chaîne conditionnelle économise 57 % des jetons mais perd 5,7 points (de −0,3 à 12,7), pour 2 permis. Son alarme ne s'est jamais armée.
+- La règle apprise n'a jamais été certifiée : zéro tâche sans modèle. Deux bras identiques donnent donc le bruit : même configuration, 67 % et 64,7 %. Un écart de 2 points ne se lit pas ici.
+
+**24 décembre, 01 h 12. R1 change de tâches, avant toute lecture de justesse.**
+Sur Granite, 36 réponses sur 82 atteignent 2 000 jetons avec les fonctions de ce dépôt : trop longues à dérouler. Collecte arrêtée à la main pendant l'échantillon. Nouvelles tâches, même nature : 200 fonctions de CRUXEval (Gu et coll. 2024, MIT), 900 caractères au plus, limite 1 500 jetons, une fonction par tâche. Hypothèse, budgets, notation et règle des 2 % inchangés. Jeu public depuis 2024 : il a pu servir à entraîner les modèles, ce qui touche les deux bras de la même façon.
+`harness.py` arrête désormais un échantillon dès que ses réponses inutilisables seraient un accident sur mille : ici, après une dizaine de réponses au lieu de 82.

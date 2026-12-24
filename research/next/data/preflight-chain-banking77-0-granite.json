@@ -1,0 +1,52 @@
+{
+ "verdict": "go",
+ "checks": [
+  {
+   "check": "answers cut by the limit, ----",
+   "state": "ok",
+   "seen": "0 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, ----",
+   "state": "ok",
+   "seen": "0 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "skill, use right memories",
+   "state": "ok",
+   "seen": "39 of 40, between 89% and 100%",
+   "wanted": "at least 70% shown"
+  },
+  {
+   "check": "same question asked twice",
+   "state": "ok",
+   "seen": "0 of 12 answers changed",
+   "wanted": "none, or measure this noise with a repeated arm"
+  },
+  {
+   "check": "same conditions in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "only nothing may differ"
+  },
+  {
+   "check": "same tasks in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "same tasks, same order"
+  }
+ ],
+ "blocking": [],
+ "invalid_answers_allowed_per_arm": 6,
+ "expected_tokens": 1635802,
+ "assumptions": [
+  "the sample is drawn from the tasks to come",
+  "the skills listed are those the experiment relies on",
+  "each check is read alone: with many checks, some alarms are false"
+ ],
+ "model": "granite",
+ "experiment": "chain-banking77-0",
+ "tokens_spent": 226794
+}

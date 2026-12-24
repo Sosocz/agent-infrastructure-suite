@@ -2,10 +2,14 @@
 
 23 décembre 2026. Rien n'est intégré : `backend/`, `apps/` et `sdk/` sont inchangés sur cette branche. Tout est ici, isolé, au statut expérimental.
 
-- **Résultats à jour** : cycle S3, [s3/RESULTATS.md](s3/RESULTATS.md) ; cycle S2, [s2/RESULTATS.md](s2/RESULTATS.md). Critères : `s3/PROTOCOLE.md`, `s2/PROTOCOLE.md`. Preuves : [s3/MATHS.md](s3/MATHS.md).
+- **Résultats à jour** : cycle S4, [s4/RESULTATS.md](s4/RESULTATS.md) (critères `s4/PROTOCOLE.md`, preuves `s4/MATHS.md`, licences `s4/SOURCES.md`) ; cycle S3, [s3/RESULTATS.md](s3/RESULTATS.md) ; cycle S2, [s2/RESULTATS.md](s2/RESULTATS.md). Critères : `s3/PROTOCOLE.md`, `s2/PROTOCOLE.md`. Preuves : [s3/MATHS.md](s3/MATHS.md).
 - **Format d'échange proposé** : [s3/RECU-DE-PREUVE.md](s3/RECU-DE-PREUVE.md), expérimental.
 - **Laboratoire du site** : [LABO-SITE.md](LABO-SITE.md), branche `research/laboratoire-site`.
 - **Ce document** est la première étude. Ses sections 1 à 4, 6 et 7 restent valables. Les chiffres de la section 5 décrivent les moteurs 0.1 et ne sont plus ceux des fichiers `results/`.
+
+### Lancer une mesure sur un modèle
+
+Toujours par `harness.py` : échantillon, `preflight`, arrêt anticipé, reprise. Exemple : `s4/collect.py`. Une réponse déjà obtenue n'est jamais redemandée.
 
 ### Ajouter un moteur
 

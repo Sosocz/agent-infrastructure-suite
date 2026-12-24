@@ -1,0 +1,166 @@
+{
+ "data": "model",
+ "series": {
+  "granite, banking77": {
+   "A1": {
+    "criterion_met": false
+   },
+   "arms": {
+    "Each engine when needed": {
+     "success": 0.6133,
+     "tokens_per_right_task": 315.9,
+     "tokens_per_task": 193.8
+    },
+    "Every engine, always": {
+     "success": 0.67,
+     "tokens_per_right_task": 669.3,
+     "tokens_per_task": 448.4
+    },
+    "Full chain, repeated": {
+     "success": 0.6467,
+     "tokens_per_right_task": 686.6,
+     "tokens_per_task": 444.0
+    },
+    "Memories only": {
+     "success": 0.6133,
+     "tokens_per_right_task": 315.9,
+     "tokens_per_task": 193.8
+    }
+   },
+   "conditional_against_full": {
+    "success_lost": {
+     "from": -0.0033,
+     "to": 0.1267,
+     "value": 0.0567
+    },
+    "tokens_saved": 0.5678
+   },
+   "cut_or_unread": 6,
+   "interactions": {
+    "learned rule and alarm": {
+     "from": -0.0008,
+     "to": 0.01,
+     "value": 0.0042
+    },
+    "nearest memories and alarm": {
+     "from": -0.0108,
+     "to": 0.1133,
+     "value": 0.0492
+    },
+    "nearest memories and learned rule": {
+     "from": -0.0008,
+     "to": 0.0125,
+     "value": 0.0058
+    },
+    "nearest memories and second look": {
+     "from": -0.0025,
+     "to": 0.02,
+     "value": 0.0092
+    },
+    "second look and alarm": {
+     "from": -0.0075,
+     "to": 0.01,
+     "value": 0.0008
+    },
+    "second look and learned rule": {
+     "from": -0.0125,
+     "to": 0.0008,
+     "value": -0.0058
+    }
+   },
+   "pieces": {
+    "alarm": {
+     "success": {
+      "from": -0.0054,
+      "to": 0.0567,
+      "value": 0.0246
+     },
+     "tokens": {
+      "from": 1.7796,
+      "to": 6.98,
+      "value": 4.4
+     }
+    },
+    "learned rule": {
+     "success": {
+      "from": -0.0004,
+      "to": 0.0063,
+      "value": 0.0029
+     },
+     "tokens": {
+      "from": 0.0912,
+      "to": 0.6258,
+      "value": 0.3
+     }
+    },
+    "nearest memories": {
+     "success": {
+      "from": 0.1625,
+      "to": 0.3579,
+      "value": 0.2571
+     },
+     "tokens": {
+      "from": -1.2388,
+      "to": 10.3387,
+      "value": 4.8
+     }
+    },
+    "second look": {
+     "success": {
+      "from": -0.0021,
+      "to": 0.0075,
+      "value": 0.0029
+     },
+     "tokens": {
+      "from": 234.8421,
+      "to": 250.5375,
+      "value": 244.1
+     }
+    }
+   },
+   "second_look": {
+    "always": {
+     "success": 0.62,
+     "tokens": 436.4
+    },
+    "never": {
+     "success": 0.6133,
+     "tokens": 193.8
+    },
+    "when memories disagree": {
+     "success": 0.62,
+     "tokens": 410.9
+    }
+   },
+   "tasks_where_memories_agree": 0.1067,
+   "where_was_the_right_code": {
+    "in memory, not shown": {
+     "share_of_failures": 0.181,
+     "success": 0,
+     "tasks": 21
+    },
+    "never seen": {
+     "share_of_failures": 0.2586,
+     "success": 0,
+     "tasks": 30
+    },
+    "only outdated ones shown": {
+     "share_of_failures": 0.0948,
+     "success": 0,
+     "tasks": 11
+    },
+    "shown": {
+     "share_of_failures": 0.2414,
+     "success": 0.8654,
+     "tasks": 208
+    },
+    "shown, with outdated ones": {
+     "share_of_failures": 0.2241,
+     "success": 0.1333,
+     "tasks": 30
+    }
+   }
+  }
+ },
+ "source": "Banking77 (CC-BY-4.0) and CLINC150 (CC-BY-3.0), codes replaced; half of the way, six codes change"
+}

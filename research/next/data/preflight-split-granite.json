@@ -1,0 +1,40 @@
+{
+ "verdict": "go",
+ "checks": [
+  {
+   "check": "answers cut by the limit, search",
+   "state": "ok",
+   "seen": "0 of 200",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, search",
+   "state": "ok",
+   "seen": "0 of 200",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "skill, read up to twelve notes",
+   "state": "ok",
+   "seen": "79 of 80, between 94% and 100%",
+   "wanted": "at least 90% shown"
+  },
+  {
+   "check": "same tasks in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "same tasks, same order"
+  }
+ ],
+ "blocking": [],
+ "invalid_answers_allowed_per_arm": 24,
+ "expected_tokens": 300000,
+ "assumptions": [
+  "the sample is drawn from the tasks to come",
+  "the skills listed are those the experiment relies on",
+  "each check is read alone: with many checks, some alarms are false"
+ ],
+ "model": "granite",
+ "experiment": "split",
+ "tokens_spent": 124613
+}

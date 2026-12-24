@@ -1,0 +1,158 @@
+{
+ "lab": 1,
+ "order": 157,
+ "id": "memory_upkeep",
+ "access": "text",
+ "title": "Which memories to check",
+ "question": "Few checks are possible. Which memories deserve them?",
+ "summary": "An agent answers customer messages and can have one answer in ten checked. Eight ways to spend these checks, on three public datasets.",
+ "equation": "store only what was checked,   check when votes for the answer ≤ θ_t",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "The best use of a check is at the door. Keeping only checked answers wins {0} over keeping every answer, on a dataset we had never opened.",
+   "values": [
+    {
+     "result": "s4_upkeep",
+     "at": "/tests/U1/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Checking first the answers with weak votes adds {0} over checking at random. Small, but announced before and confirmed.",
+   "values": [
+    {
+     "result": "s4_upkeep",
+     "at": "/tests/U2/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Our own adaptive engine loses. It learned which kinds of memory go wrong and answered their descendants again: {0} success, against {1} for the simple rule.",
+   "values": [
+    {
+     "result": "s4_upkeep",
+     "at": "/sets/massive, quiet/upkeep/10%/after",
+     "as": "pct"
+    },
+    {
+     "result": "s4_upkeep",
+     "at": "/sets/massive, quiet/store checked answers only/10%/after",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Forgetting the memories that misled an answer is a disaster: {0} on calm data. Most were right, only close to another meaning.",
+   "values": [
+    {
+     "result": "s4_revision",
+     "at": "/sets/massive, quiet/at random, forget what misled/10%/after",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "When codes change, no rule we tried to doubt old memories beats doing nothing special.",
+   "values": [],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Success on MASSIVE by checking policy, calm data",
+   "evidence": "real",
+   "result": "s4_upkeep",
+   "at": "/sets/massive, quiet",
+   "columns": [
+    {
+     "label": "3% checked",
+     "at": "/3%/after",
+     "as": "pct"
+    },
+    {
+     "label": "10% checked",
+     "at": "/10%/after",
+     "as": "pct"
+    }
+   ],
+   "note": "Real requests, 20 meanings, codes drawn at random. The agent is a vote of the 8 nearest messages, without a language model. 1,600 tasks, last 1,000 counted, 16 draws."
+  },
+  {
+   "kind": "bars",
+   "title": "Same, when six codes change",
+   "evidence": "real",
+   "result": "s4_upkeep",
+   "at": "/sets/massive, codes change",
+   "columns": [
+    {
+     "label": "3% checked",
+     "at": "/3%/after",
+     "as": "pct"
+    },
+    {
+     "label": "10% checked",
+     "at": "/10%/after",
+     "as": "pct"
+    }
+   ],
+   "note": "Codes change after 600 tasks."
+  }
+ ],
+ "limits": [
+  "Confirmed for an agent without a language model. On a real one (Granite), keeping only checked answers was also best, by a few points: exploratory.",
+  "A check is supposed to tell the truth.",
+  "The 16 draws come from one dataset: they do not speak for every kind of task."
+ ],
+ "prior": [
+  [
+   "A truth maintenance system, Doyle 1979",
+   "https://doi.org/10.1016/0004-3702(79)90008-0"
+  ],
+  [
+   "Belief revision, Alchourrón, Gärdenfors and Makinson 1985",
+   "https://doi.org/10.2307/2274239"
+  ],
+  [
+   "Active learning with drifting streams, Žliobaitė and others 2014",
+   "https://doi.org/10.1109/TNNLS.2012.2236570"
+  ],
+  [
+   "Noisy examples in instance-based learning, Aha and others 1991",
+   "https://doi.org/10.1007/BF00153759"
+  ],
+  [
+   "Discounted Thompson sampling, Raj and Kalyani 2017",
+   "https://arxiv.org/abs/1707.09727"
+  ],
+  [
+   "Memory management of LLM agents, 2025",
+   "https://arxiv.org/abs/2505.16067"
+  ],
+  [
+   "Stale constraints and a budget of checks, 2026",
+   "https://arxiv.org/abs/2608.25553"
+  ]
+ ],
+ "bench": [
+  "s4/fetch.py",
+  "bench_revision.py",
+  "bench_upkeep.py"
+ ]
+}
