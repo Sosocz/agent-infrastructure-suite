@@ -4635,6 +4635,462 @@
   },
   {
    "lab": 1,
+   "order": 96,
+   "access": "text",
+   "question": "The same tool, for Claude, GPT and Gemini. Will all three respect its rules?",
+   "summary": "Each provider enforces its own part of JSON Schema. Some refuse a rule, some accept it and silently do nothing. This engine names both, rewrites the tool for all three, then checks the answer against the original.",
+   "equation": "rules(Claude) ∩ rules(GPT) ∩ rules(Gemini) → one schema,   answer → decode → check against the original",
+   "findings": [
+    {
+     "kind": "negative",
+     "text": "Of the {0} tools AIS itself publishes, {1} would be accepted by all three in strict mode as they stand. Of the {2} tools of GitHub’s own server, {3}.",
+     "values": [
+      {
+       "result": "s6_portable",
+       "at": "/before/tools",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable",
+       "at": "/before/accepted_everywhere_as_is",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable",
+       "at": "/before_github/tools",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable",
+       "at": "/before_github/accepted_everywhere_as_is",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "A refusal is visible. A rule accepted and then ignored is not: this happens with Gemini in {0} of GitHub’s tools and with Claude in {1}, mostly on text lengths.",
+     "values": [
+      {
+       "result": "s6_portable",
+       "at": "/before_github/with_a_rule_ignored_in_silence/gemini",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable",
+       "at": "/before_github/with_a_rule_ignored_in_silence/claude",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "result",
+     "text": "On {0} public schemas the engine had never seen, {1} were rewritten. OpenAI’s own offline checker finds nothing to say, and {2} answers out of {3} get a different verdict from the original schema.",
+     "values": [
+      {
+       "result": "s6_portable_hidden_val",
+       "at": "/schemas",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable_hidden_val",
+       "at": "/rewritten",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable_hidden_val",
+       "at": "/G5b/wrong",
+       "as": "int"
+      },
+      {
+       "result": "s6_portable_hidden_val",
+       "at": "/values",
+       "as": "int"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "It took three attempts. The first version, frozen before opening another hidden set, lost right answers or crashed {0} times, always on general schemas, never on tool functions.",
+     "values": [
+      {
+       "result": "s6_portable_hidden",
+       "at": "/G5b/wrong",
+       "as": "int"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "AIS tools accepted as they are, in strict mode",
+     "evidence": "real",
+     "result": "s6_portable",
+     "at": "/by_provider",
+     "columns": [
+      {
+       "label": "Accepted",
+       "at": "/accepted",
+       "as": "pct"
+      },
+      {
+       "label": "A rule is ignored in silence",
+       "at": "/rule_ignored",
+       "as": "pct"
+      }
+     ],
+     "note": "173 tools of the AIS server. Rules read in the three official documentations on 24 December 2026; no request was sent to a provider."
+    },
+    {
+     "kind": "bars",
+     "title": "After rewriting: values that change verdict",
+     "evidence": "real",
+     "result": "s6_portable",
+     "at": "/after",
+     "columns": [
+      {
+       "label": "Values tried",
+       "at": "/values",
+       "as": "int"
+      },
+      {
+       "label": "Different verdict",
+       "at": "/disagreements",
+       "as": "int"
+      }
+     ],
+     "note": "Values drawn at random, right and wrong, judged by an outside library. The two that differ come from one declared limit: an optional field that is null is sent as absent."
+    }
+   ],
+   "examples": [
+    {
+     "name": "A tool that looks fine",
+     "payload": {
+      "tools": [
+       {
+        "name": "book_room",
+        "schema": {
+         "type": "object",
+         "properties": {
+          "city": {
+           "type": "string",
+           "minLength": 2
+          },
+          "nights": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 30
+          },
+          "options": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "boolean"
+           }
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "city",
+          "nights"
+         ],
+         "additionalProperties": false
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "The model’s answer, checked",
+     "payload": {
+      "tools": [
+       {
+        "name": "book_room",
+        "schema": {
+         "type": "object",
+         "properties": {
+          "city": {
+           "type": "string",
+           "minLength": 2
+          },
+          "nights": {
+           "type": "integer",
+           "minimum": 1,
+           "maximum": 30
+          },
+          "options": {
+           "type": "object",
+           "additionalProperties": {
+            "type": "boolean"
+           }
+          },
+          "note": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "city",
+          "nights"
+         ],
+         "additionalProperties": false
+        },
+        "answer": {
+         "city": "L",
+         "nights": 45,
+         "options": [
+          {
+           "key": "breakfast",
+           "value": true
+          }
+         ],
+         "note": null
+        }
+       }
+      ]
+     }
+    },
+    {
+     "name": "A tool that cannot be carried over",
+     "payload": {
+      "tools": [
+       {
+        "name": "tree",
+        "schema": {
+         "type": "object",
+         "properties": {
+          "node": {
+           "$ref": "#/$defs/node"
+          }
+         },
+         "$defs": {
+          "node": {
+           "type": "object",
+           "properties": {
+            "child": {
+             "$ref": "#/$defs/node"
+            }
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "form": [
+    {
+     "at": "/tools",
+     "control": "json",
+     "label": "Tools, with the answer of a model if you have one"
+    }
+   ],
+   "limits": [
+    "The rules were read, not tried: no paid request was sent. Providers change them, so the reading date is part of the answer.",
+    "Strict mode has size limits that are not modelled here.",
+    "Schemas that contain themselves, or use pattern-named fields, are refused with the reason.",
+    "A rule that names fields without saying “object” is read as an object, and the engine lists it.",
+    "The rewriting helps the model. The guarantee comes from the last check, on your side."
+   ],
+   "prior": [
+    [
+     "Claude, supported schemas",
+     "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+    ],
+    [
+     "OpenAI, structured outputs",
+     "https://developers.openai.com/api/docs/guides/structured-outputs"
+    ],
+    [
+     "Gemini, structured output",
+     "https://ai.google.dev/gemini-api/docs/structured-output"
+    ],
+    [
+     "JSONSchemaBench (MIT)",
+     "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench"
+    ],
+    [
+     "GitHub MCP server (MIT)",
+     "https://github.com/github/github-mcp-server"
+    ]
+   ],
+   "bench": [
+    "bench_portable.py",
+    "bench_portable_hidden.py"
+   ],
+   "show": [
+    {
+     "at": "/summary/tools",
+     "as": "int",
+     "label": "Tools read"
+    },
+    {
+     "at": "/summary/accepted_everywhere_as_is",
+     "as": "int",
+     "label": "Accepted by all three as they are"
+    },
+    {
+     "at": "/tools/0/portable",
+     "as": "yes",
+     "label": "Can be carried over"
+    }
+   ],
+   "id": "portable",
+   "title": "One tool, every AI",
+   "engine": {
+    "id": "portable",
+    "version": "0.1.0",
+    "title": "One tool, every AI",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "tools"
+    ],
+    "output": [
+     "tools",
+     "summary"
+    ],
+    "guarantee": "every value the original schema accepts can still be sent, and is checked against the original after decoding",
+    "dependencies": [],
+    "timeout_seconds": 10,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s6_portable",
+    "s6_portable_hidden",
+    "s6_portable_hidden_val"
+   ],
+   "code_sha256": "f764860434b75bd58fe9716cd9e27d5bd2fe38455ca5263e0ca0a55d4f7b6100"
+  },
+  {
+   "lab": 1,
+   "order": 97,
+   "id": "ignored_settings",
+   "title": "Accepted, then ignored",
+   "access": "text",
+   "question": "The server said yes. Did it do what you asked?",
+   "summary": "Each documented setting of the common chat format is sent with a request that pushes the model to break it. A refusal is fine. A yes followed by a broken promise is not.",
+   "equation": "silent failure = answer accepted (200) and promise broken",
+   "findings": [
+    {
+     "kind": "negative",
+     "text": "Out of {0} settings, {1} were accepted and broken at least once in {2} requests, with no warning. The format’s own documentation promises {3} of them.",
+     "values": [
+      {
+       "result": "s6_settings",
+       "at": "/settings",
+       "as": "int"
+      },
+      {
+       "result": "s6_settings",
+       "at": "/ignored",
+       "as": "int"
+      },
+      {
+       "result": "s6_settings",
+       "at": "/times",
+       "as": "int"
+      },
+      {
+       "result": "s6_settings",
+       "at": "/ignored_and_promised",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "The most troubling one: asked to call one precise tool, the server calls another one, {0} times out of {1}.",
+     "values": [
+      {
+       "result": "s6_settings",
+       "at": "/rows/8/broken",
+       "as": "int"
+      },
+      {
+       "result": "s6_settings",
+       "at": "/times",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "A setting that does not exist gets the answer {0}: accepted, without a word.",
+     "values": [
+      {
+       "result": "s6_settings",
+       "at": "/made_up_setting/http",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "What happens to each setting",
+     "evidence": "real",
+     "result": "s6_settings",
+     "at": "/verdicts",
+     "columns": [
+      {
+       "label": "Settings",
+       "at": "/settings",
+       "as": "int"
+      }
+     ],
+     "note": "One local server (llama.cpp) and one small model. The list of settings is in the result file."
+    }
+   ],
+   "limits": [
+    "One server, one version, one model. Other servers fail in other places.",
+    "The other broken ones are not promised by OpenAI’s documentation, or only as a best effort. This server accepts them all the same.",
+    "Eight requests per setting: a promise broken once in a hundred would be missed.",
+    "“Ignored” covers both a setting never read and a setting only partly applied."
+   ],
+   "prior": [
+    [
+     "OpenAI, chat completions",
+     "https://developers.openai.com/api/docs/guides/structured-outputs"
+    ],
+    [
+     "llama.cpp (MIT)",
+     "https://github.com/ggml-org/llama.cpp"
+    ],
+    [
+     "Silent measurement failures, 2026",
+     "https://arxiv.org/abs/2608.02786"
+    ]
+   ],
+   "bench": [
+    "s6/settings.py"
+   ],
+   "engine": null,
+   "files": [
+    "s6_settings"
+   ],
+   "code_sha256": null
+  },
+  {
+   "lab": 1,
    "order": 100,
    "access": "outcomes",
    "question": "Does the published figure still answer the question that was asked?",
@@ -9182,6 +9638,34 @@
      ]
     },
     {
+     "kind": "result",
+     "text": "The order matters. To know for certain whether an agent reaches a bar on {0} real tasks, {1} are enough on average when the next one is chosen by its known difficulty, against {2} in random order. No verdict changed in {3} runs.",
+     "values": [
+      {
+       "result": "s6_order",
+       "at": "/tasks",
+       "as": "int"
+      },
+      {
+       "result": "s6_order",
+       "at": "/orders/k-th easiest/tasks_run",
+       "as": "num"
+      },
+      {
+       "result": "s6_order",
+       "at": "/orders/at random/tasks_run",
+       "as": "num"
+      },
+      {
+       "result": "s6_order",
+       "at": "/J2/runs",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
      "kind": "negative",
      "text": "Certainty is expensive. With a quarter of the runs, only {0} of version comparisons can be settled. Running the old version's failures first adds little: {1} saved instead of {2}.",
      "values": [
@@ -9237,6 +9721,21 @@
        "as": "pct"
       }
      ]
+    },
+    {
+     "kind": "bars",
+     "title": "Tasks run before the verdict is certain, out of 89",
+     "evidence": "real",
+     "result": "s6_order",
+     "at": "/orders",
+     "columns": [
+      {
+       "label": "Tasks run",
+       "at": "/tasks_run",
+       "as": "num"
+      }
+     ],
+     "note": "55 public agents on Terminal-Bench 2.0, bar set at the median agent. The difficulty of a task comes from other families of agents. The rule, from 1981: run the task ranked k-th by chance of success, k being the successes still needed."
     }
    ],
    "form": [
@@ -9379,6 +9878,45 @@
       "threshold": 5,
       "budget": 3
      }
+    },
+    {
+     "name": "Which test next? 3 successes still needed",
+     "payload": {
+      "items": [
+       {
+        "low": 0,
+        "high": 1,
+        "chance": 0.95
+       },
+       {
+        "low": 0,
+        "high": 1,
+        "chance": 0.9
+       },
+       {
+        "low": 0,
+        "high": 1,
+        "chance": 0.7
+       },
+       {
+        "low": 0,
+        "high": 1,
+        "chance": 0.5
+       },
+       {
+        "low": 0,
+        "high": 1,
+        "chance": 0.3
+       },
+       {
+        "low": 0,
+        "high": 1,
+        "chance": 0.1
+       }
+      ],
+      "threshold": 3,
+      "budget": 6
+     }
     }
    ],
    "show": [
@@ -9411,26 +9949,37 @@
      "label": "Items worth measuring",
      "at": "/most_useful",
      "as": "list"
+    },
+    {
+     "label": "Observe this one first",
+     "at": "/ask_first",
+     "as": "num"
     }
    ],
    "limits": [
     "The verdict is about this list of tests, not about future tasks.",
     "Repeated runs of a random agent can give another total: only the recorded suite is judged.",
-    "With unequal costs and a very large budget the exact search refuses instead of approximating."
+    "With unequal costs and a very large budget the exact search refuses instead of approximating.",
+    "The advice on the next test needs a chance for each one, taken from other agents. If those chances are wrong, the verdict stays certain and only the saving shrinks."
    ],
    "prior": [
     [
      "Decision certificates without a shared snapshot, Bhargavi and Kurni 2026",
      "https://arxiv.org/abs/2612.31172"
+    ],
+    [
+     "Optimal testing procedures for coherent systems, Ben-Dov 1981",
+     "https://doi.org/10.1287/mnsc.27.12.1410"
     ]
    ],
    "bench": [
-    "bench_settle.py"
+    "bench_settle.py",
+    "bench_order.py"
    ],
    "id": "settle",
    "engine": {
     "id": "settle",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "title": "Stop when no affordable answer can change the verdict",
     "status": "experimental",
     "contract": 1,
@@ -9451,9 +10000,125 @@
     "can_execute": false
    },
    "files": [
-    "s2_settle"
+    "s2_settle",
+    "s6_order"
    ],
-   "code_sha256": "0fb0bf18c79f7ac2e91dc6426d95062805bbff29bb993d4e89a09310eab02fc1"
+   "code_sha256": "07bc6288a106541184fac3c2409ca37f9ca5b40f30263432d339fcf400672f51"
+  },
+  {
+   "lab": 1,
+   "order": 136,
+   "id": "fewer_tasks",
+   "title": "Fewer tasks, same mark",
+   "access": "outcomes",
+   "question": "Eighty-nine tasks are expensive. Do twenty say the same thing?",
+   "summary": "Agents are marked on a few tasks picked in every band of difficulty, instead of picked at random, and compared with their real mark on the whole test.",
+   "equation": "mark = Σ over bands (tasks in the band / all tasks) · mean success in the band",
+   "findings": [
+    {
+     "kind": "negative",
+     "text": "Twenty tasks spread over the bands of difficulty cut the error by {0}. We had announced {1}: goal missed.",
+     "values": [
+      {
+       "result": "s6_fewer_tasks",
+       "at": "/F1/less_error",
+       "as": "pct"
+      },
+      {
+       "result": "s6_fewer_tasks",
+       "at": "/F1/announced",
+       "as": "pct"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "They do not replace forty random tasks either: the error stays {0} against {1}.",
+     "values": [
+      {
+       "result": "s6_fewer_tasks",
+       "at": "/mean_error/20/by difficulty, corrected",
+       "as": "pts"
+      },
+      {
+       "result": "s6_fewer_tasks",
+       "at": "/mean_error/40/at random",
+       "as": "pts"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "result",
+     "text": "Still free to take. With the same twenty tasks the mean error goes from {0} to {1}, and the method is ordinary survey sampling.",
+     "values": [
+      {
+       "result": "s6_fewer_tasks",
+       "at": "/mean_error/20/at random",
+       "as": "pts"
+      },
+      {
+       "result": "s6_fewer_tasks",
+       "at": "/mean_error/20/by difficulty",
+       "as": "pts"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "reproduced"
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Mean error on the mark, by number of tasks",
+     "evidence": "real",
+     "result": "s6_fewer_tasks",
+     "at": "/mean_error",
+     "columns": [
+      {
+       "label": "At random",
+       "at": "/at random",
+       "as": "pts"
+      },
+      {
+       "label": "By difficulty",
+       "at": "/by difficulty",
+       "as": "pts"
+      }
+     ],
+     "note": "55 public agents of 9 families on the 89 tasks of Terminal-Bench 2.0. Difficulty comes from the other families only: the agent being marked and its relatives are left out."
+    }
+   ],
+   "limits": [
+    "One benchmark. Another may have flatter difficulties and gain less.",
+    "The difficulty of each task must already be known from other agents.",
+    "A mean error is not a guarantee for one agent: for a promise, use the engines that stop when the answer is certain."
+   ],
+   "prior": [
+    [
+     "tinyBenchmarks, 2024",
+     "https://arxiv.org/abs/2402.14992"
+    ],
+    [
+     "Anchor points, 2023",
+     "https://arxiv.org/abs/2309.08638"
+    ],
+    [
+     "Terminal-Bench 2.0 (Apache-2.0)",
+     "https://github.com/harbor-framework/terminal-bench-2"
+    ]
+   ],
+   "bench": [
+    "bench_fewer_tasks.py"
+   ],
+   "engine": null,
+   "files": [
+    "s6_fewer_tasks"
+   ],
+   "code_sha256": null
   },
   {
    "lab": 1,
@@ -18279,7 +18944,7 @@
        "as": "int"
       }
      ],
-     "note": "300 real customer messages (Banking77), 20 meanings, half of the true codes revealed, six codes change half of the way."
+     "note": "300 real customer messages (Banking77), 12 meanings, half of the true codes revealed, six codes change half of the way."
     },
     {
      "kind": "interval",
@@ -18339,7 +19004,7 @@
        "as": "int"
       }
      ],
-     "note": "300 real customer messages (Banking77), 20 meanings, half of the true codes revealed, six codes change half of the way."
+     "note": "300 real customer messages (Banking77), 12 meanings, half of the true codes revealed, six codes change half of the way."
     },
     {
      "kind": "interval",
@@ -18416,6 +19081,201 @@
    "files": [
     "s4_activation",
     "s4_models"
+   ],
+   "code_sha256": null
+  },
+  {
+   "lab": 1,
+   "order": 207,
+   "id": "which_memories",
+   "title": "Which memories to show",
+   "access": "outcomes",
+   "question": "Eight memories fit in the prompt. Which eight?",
+   "summary": "The rules of a job change half of the way, and nothing says so. Five ways of choosing the memories to show are compared, with the same checked memories for all.",
+   "equation": "score = likeness of meaning · 2^(−age / 300),   a code that misleads twice in a row is retired",
+   "findings": [
+    {
+     "kind": "result",
+     "text": "Letting memories age beats telling the model to trust the most recent ones: {0} on Granite, {1} on Gemma.",
+     "values": [
+      {
+       "result": "s5_show",
+       "at": "/models/granite/V5/gain",
+       "as": "pts"
+      },
+      {
+       "result": "s5_show",
+       "at": "/models/gemma/V5/gain",
+       "as": "pts"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "Read that with care: the sentence itself does harm, {0} on Granite and {1} on Gemma. Against the same memories without it, the gain is {2} and {3}.",
+     "values": [
+      {
+       "result": "s5_show",
+       "at": "/models/granite/notice_alone/gain",
+       "as": "pts"
+      },
+      {
+       "result": "s5_show",
+       "at": "/models/gemma/notice_alone/gain",
+       "as": "pts"
+      },
+      {
+       "result": "s5_show",
+       "at": "/models/granite/chosen_without_any_notice/gain",
+       "as": "pts"
+      },
+      {
+       "result": "s5_show",
+       "at": "/models/gemma/chosen_without_any_notice/gain",
+       "as": "pts"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "We had announced ten points over a plain word search. Measured: {0} and {1}. Goal missed.",
+     "values": [
+      {
+       "result": "s5_show",
+       "at": "/models/granite/V4/gain",
+       "as": "pts"
+      },
+      {
+       "result": "s5_show",
+       "at": "/models/gemma/V4/gain",
+       "as": "pts"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "Our own addition, retiring a code after two mistakes, adds only {0} to ageing alone. Ageing is a known method, and it does nearly all the work.",
+     "values": [
+      {
+       "result": "s5_views",
+       "at": "/V3/gain",
+       "as": "pts"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "Comparing meanings instead of words changes almost nothing on contract clauses: {0}, for five announced.",
+     "values": [
+      {
+       "result": "s5_views",
+       "at": "/V1/gain",
+       "as": "pts"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Granite: tasks solved, before and after the change",
+     "evidence": "real",
+     "result": "s5_show",
+     "at": "/models/granite/ways",
+     "columns": [
+      {
+       "label": "Before",
+       "at": "/before",
+       "as": "pct"
+      },
+      {
+       "label": "After",
+       "at": "/after",
+       "as": "pct"
+      }
+     ],
+     "note": "1,200 real contract clauses (LEDGAR), 12 meanings. The codes are drawn at random and changed by us half of the way."
+    },
+    {
+     "kind": "bars",
+     "title": "Gemma: tasks solved, before and after the change",
+     "evidence": "real",
+     "result": "s5_show",
+     "at": "/models/gemma/ways",
+     "columns": [
+      {
+       "label": "Before",
+       "at": "/before",
+       "as": "pct"
+      },
+      {
+       "label": "After",
+       "at": "/after",
+       "as": "pct"
+      }
+     ],
+     "note": "Same clauses, same checked memories. “Dated” adds the sentence and sorts the memories from oldest to newest."
+    },
+    {
+     "kind": "bars",
+     "title": "The right code shown more often than the outdated one",
+     "evidence": "real",
+     "result": "s5_views",
+     "at": "/views/12 meanings",
+     "columns": [
+      {
+       "label": "Before",
+       "at": "/before",
+       "as": "pct"
+      },
+      {
+       "label": "After",
+       "at": "/after",
+       "as": "pct"
+      }
+     ],
+     "note": "No language model here: 40 series of 600 clauses. Gemma and Granite solve fewer tasks than this share."
+    }
+   ],
+   "limits": [
+    "The change of rules is caused by us, all at once, and half of the way. Real rules drift in other ways.",
+    "One trade, contracts, and two small models.",
+    "Two things change together in “dated”: the sentence and the order. We cannot say which one harms.",
+    "The ageing speed, half after 300 tasks, was chosen on other data and never tuned here."
+   ],
+   "prior": [
+    [
+     "Outdated facts harm more than unrelated ones, 2026",
+     "https://arxiv.org/abs/2610.36308"
+    ],
+    [
+     "MemStrata, 2026",
+     "https://arxiv.org/abs/2606.26511"
+    ],
+    [
+     "LEDGAR in LexGLUE (CC-BY-4.0)",
+     "https://huggingface.co/datasets/coastalcph/lex_glue"
+    ]
+   ],
+   "bench": [
+    "bench_views.py",
+    "s5/collect.py",
+    "bench_show.py"
+   ],
+   "engine": null,
+   "files": [
+    "s5_show",
+    "s5_views"
    ],
    "code_sha256": null
   },
@@ -19097,6 +19957,150 @@
     "s4_models"
    ],
    "code_sha256": null
+  },
+  {
+   "lab": 1,
+   "order": 230,
+   "id": "discovery",
+   "title": "A model that searches",
+   "access": "text",
+   "question": "Does an AI discover better than chance?",
+   "summary": "Objects arrive one by one and must be packed in boxes. Three searches look for a better rule with the same number of trials: a small model shown the best rules, the same model alone, and mutations drawn blindly.",
+   "equation": "box = argmax over the boxes where it fits of  f(item, room, left, full)",
+   "findings": [
+    {
+     "kind": "negative",
+     "text": "A small model proposed {0} rules in each of ten searches. None beats best fit, the usual rule, even when it is shown the best ones found so far.",
+     "values": [
+      {
+       "result": "s6_discover",
+       "at": "/proposals",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "result",
+     "text": "Mutations drawn blindly, with no model at all, beat best fit in {0} searches out of {1}. The best rule, picked before seeing the new instances, wastes {2} of the boxes instead of {3}.",
+     "values": [
+      {
+       "result": "s6_discover",
+       "at": "/arms/blind mutations, no model/beats_best_fit",
+       "as": "int"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/repeats",
+       "as": "int"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/D3/new",
+       "as": "pct"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/best_fit/new",
+       "as": "pct"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "We had announced that the model would win every time. It won {0} times out of {1}: goal missed.",
+     "values": [
+      {
+       "result": "s6_discover",
+       "at": "/D1/wins",
+       "as": "int"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/repeats",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "It repeats itself: out of {0} proposals, {1} different rules on average when alone, {2} when shown the best ones, {3} for blind mutations.",
+     "values": [
+      {
+       "result": "s6_discover",
+       "at": "/proposals",
+       "as": "int"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/arms/model, asked alone/different",
+       "as": "num"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/arms/model, shown the best/different",
+       "as": "num"
+      },
+      {
+       "result": "s6_discover",
+       "at": "/arms/blind mutations, no model/different",
+       "as": "num"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "Boxes wasted on new instances, mean of 5 searches",
+     "evidence": "synthetic",
+     "result": "s6_discover",
+     "at": "/arms",
+     "columns": [
+      {
+       "label": "Boxes wasted",
+       "at": "/waste",
+       "as": "pct"
+      }
+     ],
+     "note": "Simulated sizes (Weibull), 1,000 objects, 100 new instances. Best fit, the usual rule, is where every search starts."
+    }
+   ],
+   "limits": [
+    "One small model, one problem, five repeats: this says where to dig, nothing more. A large model may do much better.",
+    "Rules are limited to one expression. The model writes no program, and nothing it writes is executed.",
+    "Sizes are simulated, all from the same law."
+   ],
+   "prior": [
+    [
+     "FunSearch, 2024",
+     "https://www.nature.com/articles/s41586-023-06924-6"
+    ],
+    [
+     "ShinkaEvolve (Apache-2.0), 2025",
+     "https://arxiv.org/abs/2509.19349"
+    ],
+    [
+     "Loops that overfit their judge, 2026",
+     "https://arxiv.org/abs/2605.20086"
+    ]
+   ],
+   "bench": [
+    "s6/discover.py",
+    "bench_discover.py"
+   ],
+   "engine": null,
+   "files": [
+    "s6_discover"
+   ],
+   "code_sha256": null
   }
  ],
  "skipped": [],
@@ -19339,6 +20343,52 @@
     ]
    ],
    "page": "equilibrium"
+  },
+  {
+   "id": "a_sentence_is_enough",
+   "state": "refuted",
+   "page": "which_memories",
+   "claim": "Telling a model that the most recent memory prevails is enough when rules change.",
+   "why": "A sentence costs a few tokens, and the order of the memories carries the answer.",
+   "test": "On two small models the sentence, with memories sorted by date, loses four points. Other wordings and larger models are not tested.",
+   "sources": [
+    [
+     "Outdated facts harm more than unrelated ones, 2026",
+     "https://arxiv.org/abs/2610.36308"
+    ]
+   ]
+  },
+  {
+   "id": "one_tool_for_all",
+   "state": "being_tested",
+   "page": "portable",
+   "claim": "One tool description can keep all its rules with Claude, GPT and Gemini, without trusting any of them to enforce them.",
+   "why": "Rewritten for the common part and checked against the original after decoding: no error on 489 schemas never seen.",
+   "test": "Rules were read in the documentations. To do: real calls to the three providers, which cost money and need approval.",
+   "sources": [
+    [
+     "JSONSchemaBench",
+     "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench"
+    ]
+   ]
+  },
+  {
+   "id": "small_model_discovers",
+   "state": "refuted",
+   "page": "discovery",
+   "claim": "A small local model, shown the best rules found so far, discovers better packing rules than blind mutations.",
+   "why": "Evolution with large models has produced published records, and the loop is the same.",
+   "test": "Two thousand proposals, no improvement, while blind mutations improve three times out of five. A larger model is not tested.",
+   "sources": [
+    [
+     "ShinkaEvolve, 2025",
+     "https://arxiv.org/abs/2509.19349"
+    ],
+    [
+     "FunSearch, 2024",
+     "https://www.nature.com/articles/s41586-023-06924-6"
+    ]
+   ]
   }
  ],
  "results": {
@@ -19533,6 +20583,42 @@
   "s4_upkeep": {
    "sha256": "8ca1cde3d57812795b80ebabc7430f574513709aa5c19348f8f46173f1f8f1c0",
    "text": "{\n \"agent\": \"vote of the 8 nearest messages, no language model\",\n \"data\": \"real\",\n \"event_at\": 600,\n \"repeats\": 16,\n \"sets\": {\n  \"banking77, codes change\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.2051,\n     \"before\": 0.3635,\n     \"checks\": 159,\n     \"draws\": [\n      0.138,\n      0.252,\n      0.202,\n      0.224,\n      0.296,\n      0.242,\n      0.128,\n      0.146,\n      0.206,\n      0.231,\n      0.27,\n      0.17,\n      0.243,\n      0.222,\n      0.215,\n      0.097\n     ],\n     \"error\": 0.0106,\n     \"gain_over_random\": -0.0454\n    },\n    \"3%\": {\n     \"after\": 0.1799,\n     \"before\": 0.3565,\n     \"checks\": 48,\n     \"draws\": [\n      0.071,\n      0.244,\n      0.18,\n      0.163,\n      0.237,\n      0.26,\n      0.122,\n      0.161,\n      0.207,\n      0.181,\n      0.27,\n      0.139,\n      0.187,\n      0.26,\n      0.104,\n      0.093\n     ],\n     \"error\": 0.0078,\n     \"gain_over_random\": -0.0009\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.2505,\n     \"before\": 0.4005,\n     \"checks\": 159.8,\n     \"draws\": [\n      0.232,\n      0.294,\n      0.289,\n      0.199,\n      0.347,\n      0.364,\n      0.214,\n      0.218,\n      0.224,\n      0.264,\n      0.307,\n      0.25,\n      0.229,\n      0.231,\n      0.207,\n      0.139\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.1808,\n     \"before\": 0.3618,\n     \"checks\": 47.6,\n     \"draws\": [\n      0.08,\n      0.232,\n      0.185,\n      0.169,\n      0.289,\n      0.214,\n      0.135,\n      0.146,\n      0.207,\n      0.192,\n      0.254,\n      0.19,\n      0.189,\n      0.187,\n      0.129,\n      0.095\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.2517,\n     \"before\": 0.409,\n     \"checks\": 139.9,\n     \"draws\": [\n      0.173,\n      0.325,\n      0.352,\n      0.249,\n      0.32,\n      0.315,\n      0.164,\n      0.214,\n      0.223,\n      0.245,\n      0.355,\n      0.271,\n      0.276,\n      0.245,\n      0.141,\n      0.16\n     ],\n     \"error\": 0.0106,\n     \"gain_over_random\": 0.0013\n    },\n    \"3%\": {\n     \"after\": 0.1914,\n     \"before\": 0.3549,\n     \"checks\": 46.9,\n     \"draws\": [\n      0.154,\n      0.239,\n      0.187,\n      0.193,\n      0.259,\n      0.253,\n      0.126,\n      0.168,\n      0.213,\n      0.196,\n      0.289,\n      0.14,\n      0.226,\n      0.194,\n      0.111,\n      0.114\n     ],\n     \"error\": 0.0074,\n     \"gain_over_random\": 0.0106\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.2539,\n     \"before\": 0.3976,\n     \"checks\": 159,\n     \"draws\": [\n      0.172,\n      0.256,\n      0.313,\n      0.258,\n      0.226,\n      0.298,\n      0.178,\n      0.317,\n      0.215,\n      0.179,\n      0.358,\n      0.29,\n      0.25,\n      0.287,\n      0.262,\n      0.204\n     ],\n     \"error\": 0.016,\n     \"gain_over_random\": 0.0034\n    },\n    \"3%\": {\n     \"after\": 0.1747,\n     \"before\": 0.3567,\n     \"checks\": 48,\n     \"draws\": [\n      0.082,\n      0.246,\n      0.168,\n      0.162,\n      0.246,\n      0.199,\n      0.129,\n      0.188,\n      0.21,\n      0.164,\n      0.259,\n      0.144,\n      0.216,\n      0.13,\n      0.129,\n      0.124\n     ],\n     \"error\": 0.0069,\n     \"gain_over_random\": -0.0061\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.5359,\n     \"before\": 0.5407,\n     \"checks\": 159.8,\n     \"draws\": [\n      0.523,\n      0.533,\n      0.623,\n      0.548,\n      0.539,\n      0.572,\n      0.451,\n      0.514,\n      0.517,\n      0.577,\n      0.571,\n      0.53,\n      0.515,\n      0.507,\n      0.55,\n      0.505\n     ],\n     \"error\": 0.0124,\n     \"gain_over_random\": 0.2854\n    },\n    \"3%\": {\n     \"after\": 0.424,\n     \"before\": 0.4836,\n     \"checks\": 47.6,\n     \"draws\": [\n      0.357,\n      0.41,\n      0.451,\n      0.427,\n      0.437,\n      0.463,\n      0.329,\n      0.447,\n      0.435,\n      0.431,\n      0.521,\n      0.389,\n      0.384,\n      0.446,\n      0.452,\n      0.405\n     ],\n     \"error\": 0.0124,\n     \"gain_over_random\": 0.2432\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.5318,\n     \"before\": 0.5314,\n     \"checks\": 159,\n     \"draws\": [\n      0.456,\n      0.483,\n      0.657,\n      0.468,\n      0.474,\n      0.591,\n      0.497,\n      0.658,\n      0.48,\n      0.569,\n      0.597,\n      0.557,\n      0.551,\n      0.554,\n      0.452,\n      0.464\n     ],\n     \"error\": 0.0183,\n     \"gain_over_random\": 0.2812\n    },\n    \"3%\": {\n     \"after\": 0.2381,\n     \"before\": 0.3948,\n     \"checks\": 48,\n     \"draws\": [\n      0.106,\n      0.178,\n      0.269,\n      0.227,\n      0.27,\n      0.326,\n      0.162,\n      0.287,\n      0.213,\n      0.241,\n      0.365,\n      0.35,\n      0.203,\n      0.148,\n      0.225,\n      0.239\n     ],\n     \"error\": 0.0167,\n     \"gain_over_random\": 0.0572\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.3187,\n     \"before\": 0.408,\n     \"checks\": 159,\n     \"draws\": [\n      0.267,\n      0.272,\n      0.373,\n      0.357,\n      0.269,\n      0.321,\n      0.233,\n      0.318,\n      0.334,\n      0.302,\n      0.385,\n      0.404,\n      0.288,\n      0.292,\n      0.377,\n      0.307\n     ],\n     \"error\": 0.0189,\n     \"gain_over_random\": 0.0682\n    },\n    \"3%\": {\n     \"after\": 0.1991,\n     \"before\": 0.3603,\n     \"checks\": 48,\n     \"draws\": [\n      0.105,\n      0.199,\n      0.231,\n      0.197,\n      0.249,\n      0.211,\n      0.161,\n      0.206,\n      0.21,\n      0.207,\n      0.262,\n      0.152,\n      0.207,\n      0.186,\n      0.19,\n      0.212\n     ],\n     \"error\": 0.0101,\n     \"gain_over_random\": 0.0182\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.2452,\n     \"before\": 0.3838,\n     \"checks\": 159,\n     \"draws\": [\n      0.192,\n      0.264,\n      0.303,\n      0.279,\n      0.279,\n      0.305,\n      0.202,\n      0.271,\n      0.221,\n      0.222,\n      0.296,\n      0.169,\n      0.238,\n      0.216,\n      0.278,\n      0.189\n     ],\n     \"error\": 0.0123,\n     \"gain_over_random\": -0.0052\n    },\n    \"3%\": {\n     \"after\": 0.1769,\n     \"before\": 0.354,\n     \"checks\": 48,\n     \"draws\": [\n      0.057,\n      0.215,\n      0.181,\n      0.139,\n      0.27,\n      0.209,\n      0.114,\n      0.147,\n      0.211,\n      0.196,\n      0.27,\n      0.114,\n      0.201,\n      0.207,\n      0.178,\n      0.122\n     ],\n     \"error\": 0.0071,\n     \"gain_over_random\": -0.0039\n    }\n   }\n  },\n  \"banking77, quiet\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.2571,\n     \"before\": 0.3635,\n     \"checks\": 159,\n     \"draws\": [\n      0.155,\n      0.268,\n      0.31,\n      0.319,\n      0.331,\n      0.308,\n      0.12,\n      0.226,\n      0.253,\n      0.265,\n      0.35,\n      0.18,\n      0.312,\n      0.279,\n      0.291,\n      0.147\n     ],\n     \"error\": 0.0157,\n     \"gain_over_random\": -0.0604\n    },\n    \"3%\": {\n     \"after\": 0.2339,\n     \"before\": 0.3565,\n     \"checks\": 48,\n     \"draws\": [\n      0.146,\n      0.262,\n      0.3,\n      0.22,\n      0.276,\n      0.31,\n      0.119,\n      0.232,\n      0.241,\n      0.224,\n      0.353,\n      0.16,\n      0.267,\n      0.332,\n      0.149,\n      0.151\n     ],\n     \"error\": 0.0103,\n     \"gain_over_random\": 0.0069\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.3176,\n     \"before\": 0.4005,\n     \"checks\": 159.8,\n     \"draws\": [\n      0.272,\n      0.318,\n      0.425,\n      0.273,\n      0.392,\n      0.487,\n      0.212,\n      0.276,\n      0.255,\n      0.337,\n      0.402,\n      0.321,\n      0.304,\n      0.304,\n      0.258,\n      0.245\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.2269,\n     \"before\": 0.3618,\n     \"checks\": 47.6,\n     \"draws\": [\n      0.17,\n      0.25,\n      0.286,\n      0.213,\n      0.337,\n      0.259,\n      0.13,\n      0.198,\n      0.241,\n      0.238,\n      0.301,\n      0.213,\n      0.274,\n      0.222,\n      0.147,\n      0.152\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.3189,\n     \"before\": 0.409,\n     \"checks\": 140.1,\n     \"draws\": [\n      0.231,\n      0.387,\n      0.483,\n      0.336,\n      0.404,\n      0.382,\n      0.17,\n      0.31,\n      0.27,\n      0.282,\n      0.434,\n      0.334,\n      0.358,\n      0.296,\n      0.158,\n      0.268\n     ],\n     \"error\": 0.0138,\n     \"gain_over_random\": 0.0014\n    },\n    \"3%\": {\n     \"after\": 0.242,\n     \"before\": 0.3549,\n     \"checks\": 47.1,\n     \"draws\": [\n      0.215,\n      0.268,\n      0.312,\n      0.242,\n      0.297,\n      0.313,\n      0.133,\n      0.256,\n      0.246,\n      0.251,\n      0.335,\n      0.166,\n      0.309,\n      0.229,\n      0.128,\n      0.172\n     ],\n     \"error\": 0.0076,\n     \"gain_over_random\": 0.0151\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.3214,\n     \"before\": 0.3976,\n     \"checks\": 159,\n     \"draws\": [\n      0.215,\n      0.319,\n      0.395,\n      0.33,\n      0.326,\n      0.36,\n      0.25,\n      0.416,\n      0.246,\n      0.222,\n      0.445,\n      0.331,\n      0.356,\n      0.346,\n      0.334,\n      0.251\n     ],\n     \"error\": 0.0176,\n     \"gain_over_random\": 0.0038\n    },\n    \"3%\": {\n     \"after\": 0.2244,\n     \"before\": 0.3567,\n     \"checks\": 48,\n     \"draws\": [\n      0.148,\n      0.264,\n      0.271,\n      0.225,\n      0.276,\n      0.239,\n      0.123,\n      0.248,\n      0.243,\n      0.202,\n      0.343,\n      0.148,\n      0.333,\n      0.166,\n      0.184,\n      0.177\n     ],\n     \"error\": 0.0099,\n     \"gain_over_random\": -0.0026\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.6829,\n     \"before\": 0.5407,\n     \"checks\": 159.8,\n     \"draws\": [\n      0.678,\n      0.67,\n      0.758,\n      0.66,\n      0.698,\n      0.734,\n      0.588,\n      0.732,\n      0.673,\n      0.705,\n      0.697,\n      0.639,\n      0.644,\n      0.669,\n      0.714,\n      0.668\n     ],\n     \"error\": 0.0146,\n     \"gain_over_random\": 0.3654\n    },\n    \"3%\": {\n     \"after\": 0.5637,\n     \"before\": 0.4836,\n     \"checks\": 47.6,\n     \"draws\": [\n      0.533,\n      0.54,\n      0.609,\n      0.513,\n      0.597,\n      0.64,\n      0.48,\n      0.624,\n      0.554,\n      0.545,\n      0.627,\n      0.501,\n      0.505,\n      0.564,\n      0.626,\n      0.562\n     ],\n     \"error\": 0.016,\n     \"gain_over_random\": 0.3368\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.6039,\n     \"before\": 0.5314,\n     \"checks\": 159,\n     \"draws\": [\n      0.547,\n      0.561,\n      0.7,\n      0.562,\n      0.547,\n      0.693,\n      0.528,\n      0.698,\n      0.54,\n      0.681,\n      0.705,\n      0.602,\n      0.613,\n      0.559,\n      0.572,\n      0.554\n     ],\n     \"error\": 0.0147,\n     \"gain_over_random\": 0.2863\n    },\n    \"3%\": {\n     \"after\": 0.3161,\n     \"before\": 0.3948,\n     \"checks\": 48,\n     \"draws\": [\n      0.213,\n      0.244,\n      0.408,\n      0.313,\n      0.333,\n      0.396,\n      0.176,\n      0.429,\n      0.245,\n      0.287,\n      0.474,\n      0.362,\n      0.324,\n      0.233,\n      0.32,\n      0.3\n     ],\n     \"error\": 0.0186,\n     \"gain_over_random\": 0.0891\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.3937,\n     \"before\": 0.408,\n     \"checks\": 159,\n     \"draws\": [\n      0.371,\n      0.356,\n      0.439,\n      0.392,\n      0.39,\n      0.411,\n      0.344,\n      0.458,\n      0.393,\n      0.325,\n      0.41,\n      0.469,\n      0.338,\n      0.379,\n      0.456,\n      0.369\n     ],\n     \"error\": 0.0195,\n     \"gain_over_random\": 0.0762\n    },\n    \"3%\": {\n     \"after\": 0.2595,\n     \"before\": 0.3603,\n     \"checks\": 48,\n     \"draws\": [\n      0.179,\n      0.251,\n      0.343,\n      0.265,\n      0.316,\n      0.232,\n      0.186,\n      0.302,\n      0.24,\n      0.244,\n      0.339,\n      0.173,\n      0.295,\n      0.219,\n      0.288,\n      0.28\n     ],\n     \"error\": 0.0135,\n     \"gain_over_random\": 0.0326\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.3003,\n     \"before\": 0.3838,\n     \"checks\": 159,\n     \"draws\": [\n      0.204,\n      0.317,\n      0.365,\n      0.365,\n      0.333,\n      0.36,\n      0.24,\n      0.335,\n      0.27,\n      0.254,\n      0.386,\n      0.172,\n      0.333,\n      0.266,\n      0.337,\n      0.267\n     ],\n     \"error\": 0.0176,\n     \"gain_over_random\": -0.0173\n    },\n    \"3%\": {\n     \"after\": 0.2283,\n     \"before\": 0.354,\n     \"checks\": 48,\n     \"draws\": [\n      0.149,\n      0.242,\n      0.277,\n      0.233,\n      0.306,\n      0.253,\n      0.123,\n      0.213,\n      0.242,\n      0.236,\n      0.345,\n      0.117,\n      0.271,\n      0.237,\n      0.234,\n      0.174\n     ],\n     \"error\": 0.0095,\n     \"gain_over_random\": 0.0013\n    }\n   }\n  },\n  \"banking77, wrong memories arrive\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.2288,\n     \"before\": 0.3635,\n     \"checks\": 159,\n     \"draws\": [\n      0.152,\n      0.211,\n      0.285,\n      0.281,\n      0.318,\n      0.287,\n      0.118,\n      0.213,\n      0.233,\n      0.216,\n      0.326,\n      0.19,\n      0.28,\n      0.238,\n      0.192,\n      0.12\n     ],\n     \"error\": 0.0117,\n     \"gain_over_random\": -0.0352\n    },\n    \"3%\": {\n     \"after\": 0.2101,\n     \"before\": 0.3565,\n     \"checks\": 48,\n     \"draws\": [\n      0.169,\n      0.195,\n      0.239,\n      0.235,\n      0.271,\n      0.282,\n      0.117,\n      0.248,\n      0.229,\n      0.169,\n      0.349,\n      0.155,\n      0.234,\n      0.258,\n      0.092,\n      0.12\n     ],\n     \"error\": 0.0112,\n     \"gain_over_random\": 0.0051\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.2639,\n     \"before\": 0.4005,\n     \"checks\": 159.8,\n     \"draws\": [\n      0.211,\n      0.219,\n      0.333,\n      0.257,\n      0.343,\n      0.421,\n      0.162,\n      0.205,\n      0.25,\n      0.298,\n      0.385,\n      0.306,\n      0.275,\n      0.23,\n      0.171,\n      0.157\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.205,\n     \"before\": 0.3618,\n     \"checks\": 47.6,\n     \"draws\": [\n      0.197,\n      0.145,\n      0.243,\n      0.218,\n      0.335,\n      0.25,\n      0.136,\n      0.155,\n      0.228,\n      0.192,\n      0.293,\n      0.222,\n      0.245,\n      0.193,\n      0.105,\n      0.123\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.29,\n     \"before\": 0.409,\n     \"checks\": 140.6,\n     \"draws\": [\n      0.268,\n      0.331,\n      0.43,\n      0.333,\n      0.364,\n      0.339,\n      0.166,\n      0.277,\n      0.248,\n      0.221,\n      0.441,\n      0.314,\n      0.345,\n      0.234,\n      0.134,\n      0.195\n     ],\n     \"error\": 0.0143,\n     \"gain_over_random\": 0.0261\n    },\n    \"3%\": {\n     \"after\": 0.2147,\n     \"before\": 0.3549,\n     \"checks\": 46.9,\n     \"draws\": [\n      0.215,\n      0.197,\n      0.269,\n      0.217,\n      0.325,\n      0.281,\n      0.135,\n      0.209,\n      0.229,\n      0.183,\n      0.313,\n      0.159,\n      0.27,\n      0.201,\n      0.097,\n      0.135\n     ],\n     \"error\": 0.0069,\n     \"gain_over_random\": 0.0097\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.2856,\n     \"before\": 0.3976,\n     \"checks\": 159,\n     \"draws\": [\n      0.255,\n      0.234,\n      0.348,\n      0.304,\n      0.307,\n      0.336,\n      0.221,\n      0.371,\n      0.242,\n      0.161,\n      0.394,\n      0.274,\n      0.321,\n      0.311,\n      0.273,\n      0.218\n     ],\n     \"error\": 0.0182,\n     \"gain_over_random\": 0.0217\n    },\n    \"3%\": {\n     \"after\": 0.2029,\n     \"before\": 0.3567,\n     \"checks\": 48,\n     \"draws\": [\n      0.146,\n      0.223,\n      0.215,\n      0.173,\n      0.272,\n      0.23,\n      0.127,\n      0.218,\n      0.23,\n      0.16,\n      0.332,\n      0.181,\n      0.3,\n      0.151,\n      0.161,\n      0.128\n     ],\n     \"error\": 0.0116,\n     \"gain_over_random\": -0.0021\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.5917,\n     \"before\": 0.5407,\n     \"checks\": 159.8,\n     \"draws\": [\n      0.585,\n      0.553,\n      0.665,\n      0.593,\n      0.623,\n      0.611,\n      0.508,\n      0.631,\n      0.591,\n      0.609,\n      0.643,\n      0.558,\n      0.537,\n      0.585,\n      0.615,\n      0.56\n     ],\n     \"error\": 0.0169,\n     \"gain_over_random\": 0.3277\n    },\n    \"3%\": {\n     \"after\": 0.4379,\n     \"before\": 0.4836,\n     \"checks\": 47.6,\n     \"draws\": [\n      0.418,\n      0.387,\n      0.495,\n      0.419,\n      0.542,\n      0.458,\n      0.357,\n      0.467,\n      0.46,\n      0.425,\n      0.477,\n      0.427,\n      0.358,\n      0.442,\n      0.468,\n      0.406\n     ],\n     \"error\": 0.0139,\n     \"gain_over_random\": 0.2329\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.5509,\n     \"before\": 0.5314,\n     \"checks\": 159,\n     \"draws\": [\n      0.465,\n      0.536,\n      0.647,\n      0.505,\n      0.511,\n      0.623,\n      0.509,\n      0.669,\n      0.486,\n      0.61,\n      0.679,\n      0.561,\n      0.54,\n      0.505,\n      0.515,\n      0.453\n     ],\n     \"error\": 0.0169,\n     \"gain_over_random\": 0.2869\n    },\n    \"3%\": {\n     \"after\": 0.2742,\n     \"before\": 0.3948,\n     \"checks\": 48,\n     \"draws\": [\n      0.213,\n      0.246,\n      0.276,\n      0.285,\n      0.289,\n      0.346,\n      0.161,\n      0.324,\n      0.251,\n      0.201,\n      0.46,\n      0.324,\n      0.326,\n      0.219,\n      0.21,\n      0.256\n     ],\n     \"error\": 0.0151,\n     \"gain_over_random\": 0.0692\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.338,\n     \"before\": 0.408,\n     \"checks\": 159,\n     \"draws\": [\n      0.313,\n      0.294,\n      0.409,\n      0.336,\n      0.373,\n      0.368,\n      0.334,\n      0.376,\n      0.367,\n      0.209,\n      0.411,\n      0.411,\n      0.296,\n      0.327,\n      0.329,\n      0.255\n     ],\n     \"error\": 0.0183,\n     \"gain_over_random\": 0.0741\n    },\n    \"3%\": {\n     \"after\": 0.2205,\n     \"before\": 0.3603,\n     \"checks\": 48,\n     \"draws\": [\n      0.2,\n      0.208,\n      0.284,\n      0.207,\n      0.272,\n      0.23,\n      0.204,\n      0.247,\n      0.237,\n      0.143,\n      0.314,\n      0.173,\n      0.24,\n      0.166,\n      0.22,\n      0.183\n     ],\n     \"error\": 0.0133,\n     \"gain_over_random\": 0.0155\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.268,\n     \"before\": 0.3838,\n     \"checks\": 159,\n     \"draws\": [\n      0.242,\n      0.242,\n      0.317,\n      0.329,\n      0.331,\n      0.334,\n      0.169,\n      0.381,\n      0.241,\n      0.16,\n      0.374,\n      0.175,\n      0.26,\n      0.263,\n      0.267,\n      0.203\n     ],\n     \"error\": 0.0198,\n     \"gain_over_random\": 0.0041\n    },\n    \"3%\": {\n     \"after\": 0.1997,\n     \"before\": 0.354,\n     \"checks\": 48,\n     \"draws\": [\n      0.122,\n      0.186,\n      0.22,\n      0.227,\n      0.297,\n      0.241,\n      0.112,\n      0.179,\n      0.229,\n      0.15,\n      0.344,\n      0.13,\n      0.246,\n      0.181,\n      0.181,\n      0.15\n     ],\n     \"error\": 0.0111,\n     \"gain_over_random\": -0.0053\n    }\n   }\n  },\n  \"clinc150, codes change\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.3271,\n     \"before\": 0.5053,\n     \"checks\": 159,\n     \"draws\": [\n      0.36,\n      0.327,\n      0.229,\n      0.28,\n      0.305,\n      0.285,\n      0.409,\n      0.334,\n      0.323,\n      0.355,\n      0.351,\n      0.289,\n      0.429,\n      0.285,\n      0.303,\n      0.37\n     ],\n     \"error\": 0.0101,\n     \"gain_over_random\": -0.0088\n    },\n    \"3%\": {\n     \"after\": 0.2698,\n     \"before\": 0.4897,\n     \"checks\": 48,\n     \"draws\": [\n      0.308,\n      0.274,\n      0.22,\n      0.212,\n      0.218,\n      0.309,\n      0.34,\n      0.293,\n      0.32,\n      0.322,\n      0.244,\n      0.272,\n      0.288,\n      0.242,\n      0.216,\n      0.239\n     ],\n     \"error\": 0.0049,\n     \"gain_over_random\": -0.0042\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.3359,\n     \"before\": 0.5321,\n     \"checks\": 160.4,\n     \"draws\": [\n      0.374,\n      0.322,\n      0.293,\n      0.305,\n      0.347,\n      0.355,\n      0.396,\n      0.372,\n      0.34,\n      0.342,\n      0.315,\n      0.309,\n      0.414,\n      0.277,\n      0.338,\n      0.275\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.274,\n     \"before\": 0.4857,\n     \"checks\": 47.4,\n     \"draws\": [\n      0.321,\n      0.283,\n      0.208,\n      0.215,\n      0.252,\n      0.305,\n      0.355,\n      0.296,\n      0.318,\n      0.312,\n      0.224,\n      0.242,\n      0.337,\n      0.237,\n      0.229,\n      0.25\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.3712,\n     \"before\": 0.5427,\n     \"checks\": 142.8,\n     \"draws\": [\n      0.355,\n      0.412,\n      0.273,\n      0.267,\n      0.28,\n      0.415,\n      0.44,\n      0.397,\n      0.355,\n      0.5,\n      0.547,\n      0.38,\n      0.477,\n      0.294,\n      0.258,\n      0.289\n     ],\n     \"error\": 0.02,\n     \"gain_over_random\": 0.0353\n    },\n    \"3%\": {\n     \"after\": 0.2909,\n     \"before\": 0.4942,\n     \"checks\": 46.9,\n     \"draws\": [\n      0.316,\n      0.287,\n      0.255,\n      0.229,\n      0.25,\n      0.316,\n      0.38,\n      0.315,\n      0.325,\n      0.313,\n      0.285,\n      0.27,\n      0.342,\n      0.273,\n      0.232,\n      0.267\n     ],\n     \"error\": 0.0046,\n     \"gain_over_random\": 0.0169\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.3327,\n     \"before\": 0.5158,\n     \"checks\": 159,\n     \"draws\": [\n      0.355,\n      0.325,\n      0.318,\n      0.301,\n      0.262,\n      0.331,\n      0.413,\n      0.353,\n      0.375,\n      0.33,\n      0.378,\n      0.27,\n      0.328,\n      0.267,\n      0.375,\n      0.342\n     ],\n     \"error\": 0.0111,\n     \"gain_over_random\": -0.0032\n    },\n    \"3%\": {\n     \"after\": 0.2666,\n     \"before\": 0.4847,\n     \"checks\": 48,\n     \"draws\": [\n      0.333,\n      0.26,\n      0.201,\n      0.228,\n      0.215,\n      0.262,\n      0.338,\n      0.309,\n      0.322,\n      0.262,\n      0.306,\n      0.218,\n      0.285,\n      0.225,\n      0.243,\n      0.259\n     ],\n     \"error\": 0.0083,\n     \"gain_over_random\": -0.0074\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.5962,\n     \"before\": 0.6394,\n     \"checks\": 160.4,\n     \"draws\": [\n      0.56,\n      0.627,\n      0.616,\n      0.583,\n      0.552,\n      0.618,\n      0.601,\n      0.579,\n      0.554,\n      0.591,\n      0.646,\n      0.63,\n      0.593,\n      0.619,\n      0.616,\n      0.554\n     ],\n     \"error\": 0.0138,\n     \"gain_over_random\": 0.2603\n    },\n    \"3%\": {\n     \"after\": 0.495,\n     \"before\": 0.5728,\n     \"checks\": 47.4,\n     \"draws\": [\n      0.5,\n      0.531,\n      0.527,\n      0.463,\n      0.461,\n      0.524,\n      0.511,\n      0.448,\n      0.429,\n      0.479,\n      0.551,\n      0.562,\n      0.527,\n      0.459,\n      0.499,\n      0.449\n     ],\n     \"error\": 0.0161,\n     \"gain_over_random\": 0.221\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.7152,\n     \"before\": 0.7028,\n     \"checks\": 159,\n     \"draws\": [\n      0.677,\n      0.683,\n      0.751,\n      0.721,\n      0.629,\n      0.728,\n      0.679,\n      0.738,\n      0.67,\n      0.793,\n      0.753,\n      0.767,\n      0.755,\n      0.685,\n      0.711,\n      0.703\n     ],\n     \"error\": 0.0151,\n     \"gain_over_random\": 0.3793\n    },\n    \"3%\": {\n     \"after\": 0.3531,\n     \"before\": 0.5333,\n     \"checks\": 48,\n     \"draws\": [\n      0.32,\n      0.355,\n      0.343,\n      0.28,\n      0.289,\n      0.439,\n      0.46,\n      0.332,\n      0.346,\n      0.481,\n      0.324,\n      0.288,\n      0.413,\n      0.309,\n      0.328,\n      0.343\n     ],\n     \"error\": 0.0112,\n     \"gain_over_random\": 0.0791\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.4071,\n     \"before\": 0.5132,\n     \"checks\": 159,\n     \"draws\": [\n      0.425,\n      0.405,\n      0.399,\n      0.364,\n      0.422,\n      0.456,\n      0.459,\n      0.478,\n      0.467,\n      0.435,\n      0.454,\n      0.381,\n      0.372,\n      0.274,\n      0.322,\n      0.4\n     ],\n     \"error\": 0.0131,\n     \"gain_over_random\": 0.0712\n    },\n    \"3%\": {\n     \"after\": 0.2724,\n     \"before\": 0.4816,\n     \"checks\": 48,\n     \"draws\": [\n      0.319,\n      0.275,\n      0.217,\n      0.25,\n      0.222,\n      0.295,\n      0.351,\n      0.28,\n      0.33,\n      0.262,\n      0.327,\n      0.232,\n      0.292,\n      0.236,\n      0.23,\n      0.24\n     ],\n     \"error\": 0.0087,\n     \"gain_over_random\": -0.0016\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.319,\n     \"before\": 0.4936,\n     \"checks\": 159,\n     \"draws\": [\n      0.356,\n      0.273,\n      0.261,\n      0.272,\n      0.322,\n      0.337,\n      0.398,\n      0.336,\n      0.373,\n      0.324,\n      0.345,\n      0.25,\n      0.335,\n      0.279,\n      0.262,\n      0.381\n     ],\n     \"error\": 0.0115,\n     \"gain_over_random\": -0.0169\n    },\n    \"3%\": {\n     \"after\": 0.2641,\n     \"before\": 0.478,\n     \"checks\": 48,\n     \"draws\": [\n      0.339,\n      0.257,\n      0.201,\n      0.237,\n      0.216,\n      0.27,\n      0.346,\n      0.31,\n      0.318,\n      0.261,\n      0.291,\n      0.218,\n      0.279,\n      0.211,\n      0.242,\n      0.23\n     ],\n     \"error\": 0.0079,\n     \"gain_over_random\": -0.0099\n    }\n   }\n  },\n  \"clinc150, quiet\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.4379,\n     \"before\": 0.5053,\n     \"checks\": 159,\n     \"draws\": [\n      0.498,\n      0.455,\n      0.263,\n      0.351,\n      0.42,\n      0.51,\n      0.51,\n      0.379,\n      0.469,\n      0.541,\n      0.38,\n      0.359,\n      0.55,\n      0.403,\n      0.37,\n      0.548\n     ],\n     \"error\": 0.0113,\n     \"gain_over_random\": -0.0181\n    },\n    \"3%\": {\n     \"after\": 0.3691,\n     \"before\": 0.4897,\n     \"checks\": 48,\n     \"draws\": [\n      0.366,\n      0.356,\n      0.289,\n      0.295,\n      0.368,\n      0.462,\n      0.439,\n      0.361,\n      0.448,\n      0.504,\n      0.252,\n      0.334,\n      0.346,\n      0.346,\n      0.286,\n      0.454\n     ],\n     \"error\": 0.0102,\n     \"gain_over_random\": -0.0131\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.4559,\n     \"before\": 0.5321,\n     \"checks\": 160.4,\n     \"draws\": [\n      0.502,\n      0.461,\n      0.344,\n      0.387,\n      0.433,\n      0.555,\n      0.498,\n      0.505,\n      0.434,\n      0.518,\n      0.432,\n      0.382,\n      0.544,\n      0.385,\n      0.416,\n      0.499\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.3822,\n     \"before\": 0.4857,\n     \"checks\": 47.4,\n     \"draws\": [\n      0.391,\n      0.416,\n      0.255,\n      0.297,\n      0.376,\n      0.463,\n      0.465,\n      0.365,\n      0.388,\n      0.496,\n      0.306,\n      0.308,\n      0.463,\n      0.348,\n      0.307,\n      0.471\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.4991,\n     \"before\": 0.5427,\n     \"checks\": 143.1,\n     \"draws\": [\n      0.497,\n      0.55,\n      0.326,\n      0.379,\n      0.433,\n      0.582,\n      0.574,\n      0.472,\n      0.497,\n      0.679,\n      0.625,\n      0.486,\n      0.562,\n      0.427,\n      0.406,\n      0.491\n     ],\n     \"error\": 0.0166,\n     \"gain_over_random\": 0.0432\n    },\n    \"3%\": {\n     \"after\": 0.3992,\n     \"before\": 0.4942,\n     \"checks\": 46.9,\n     \"draws\": [\n      0.398,\n      0.415,\n      0.317,\n      0.306,\n      0.404,\n      0.482,\n      0.494,\n      0.364,\n      0.411,\n      0.5,\n      0.306,\n      0.381,\n      0.414,\n      0.402,\n      0.309,\n      0.484\n     ],\n     \"error\": 0.0073,\n     \"gain_over_random\": 0.017\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.4332,\n     \"before\": 0.5158,\n     \"checks\": 159,\n     \"draws\": [\n      0.466,\n      0.441,\n      0.354,\n      0.351,\n      0.419,\n      0.474,\n      0.472,\n      0.41,\n      0.473,\n      0.506,\n      0.384,\n      0.383,\n      0.455,\n      0.368,\n      0.489,\n      0.487\n     ],\n     \"error\": 0.011,\n     \"gain_over_random\": -0.0227\n    },\n    \"3%\": {\n     \"after\": 0.3673,\n     \"before\": 0.4847,\n     \"checks\": 48,\n     \"draws\": [\n      0.412,\n      0.368,\n      0.244,\n      0.314,\n      0.382,\n      0.401,\n      0.426,\n      0.355,\n      0.376,\n      0.441,\n      0.307,\n      0.317,\n      0.396,\n      0.363,\n      0.317,\n      0.458\n     ],\n     \"error\": 0.0075,\n     \"gain_over_random\": -0.0149\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.7697,\n     \"before\": 0.6394,\n     \"checks\": 160.4,\n     \"draws\": [\n      0.73,\n      0.776,\n      0.798,\n      0.763,\n      0.739,\n      0.802,\n      0.798,\n      0.779,\n      0.702,\n      0.832,\n      0.772,\n      0.797,\n      0.801,\n      0.736,\n      0.762,\n      0.728\n     ],\n     \"error\": 0.0162,\n     \"gain_over_random\": 0.3138\n    },\n    \"3%\": {\n     \"after\": 0.6584,\n     \"before\": 0.5728,\n     \"checks\": 47.4,\n     \"draws\": [\n      0.659,\n      0.662,\n      0.727,\n      0.587,\n      0.619,\n      0.701,\n      0.725,\n      0.637,\n      0.59,\n      0.715,\n      0.648,\n      0.703,\n      0.666,\n      0.595,\n      0.657,\n      0.643\n     ],\n     \"error\": 0.0196,\n     \"gain_over_random\": 0.2762\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.8013,\n     \"before\": 0.7028,\n     \"checks\": 159,\n     \"draws\": [\n      0.794,\n      0.793,\n      0.817,\n      0.832,\n      0.769,\n      0.81,\n      0.787,\n      0.791,\n      0.76,\n      0.861,\n      0.84,\n      0.833,\n      0.818,\n      0.733,\n      0.818,\n      0.765\n     ],\n     \"error\": 0.0176,\n     \"gain_over_random\": 0.3454\n    },\n    \"3%\": {\n     \"after\": 0.4949,\n     \"before\": 0.5333,\n     \"checks\": 48,\n     \"draws\": [\n      0.544,\n      0.42,\n      0.426,\n      0.393,\n      0.445,\n      0.711,\n      0.487,\n      0.412,\n      0.45,\n      0.696,\n      0.352,\n      0.448,\n      0.561,\n      0.457,\n      0.54,\n      0.577\n     ],\n     \"error\": 0.0183,\n     \"gain_over_random\": 0.1128\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.5192,\n     \"before\": 0.5132,\n     \"checks\": 159,\n     \"draws\": [\n      0.494,\n      0.499,\n      0.519,\n      0.385,\n      0.509,\n      0.671,\n      0.536,\n      0.5,\n      0.535,\n      0.634,\n      0.469,\n      0.51,\n      0.553,\n      0.396,\n      0.468,\n      0.63\n     ],\n     \"error\": 0.0145,\n     \"gain_over_random\": 0.0633\n    },\n    \"3%\": {\n     \"after\": 0.3743,\n     \"before\": 0.4816,\n     \"checks\": 48,\n     \"draws\": [\n      0.402,\n      0.424,\n      0.257,\n      0.339,\n      0.414,\n      0.475,\n      0.437,\n      0.349,\n      0.373,\n      0.448,\n      0.304,\n      0.312,\n      0.366,\n      0.323,\n      0.309,\n      0.457\n     ],\n     \"error\": 0.0083,\n     \"gain_over_random\": -0.0079\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.4123,\n     \"before\": 0.4936,\n     \"checks\": 159,\n     \"draws\": [\n      0.439,\n      0.403,\n      0.308,\n      0.343,\n      0.421,\n      0.514,\n      0.469,\n      0.382,\n      0.484,\n      0.501,\n      0.321,\n      0.321,\n      0.421,\n      0.368,\n      0.354,\n      0.547\n     ],\n     \"error\": 0.0126,\n     \"gain_over_random\": -0.0437\n    },\n    \"3%\": {\n     \"after\": 0.358,\n     \"before\": 0.478,\n     \"checks\": 48,\n     \"draws\": [\n      0.422,\n      0.319,\n      0.244,\n      0.318,\n      0.38,\n      0.412,\n      0.432,\n      0.359,\n      0.375,\n      0.447,\n      0.292,\n      0.275,\n      0.362,\n      0.316,\n      0.325,\n      0.45\n     ],\n     \"error\": 0.0094,\n     \"gain_over_random\": -0.0242\n    }\n   }\n  },\n  \"clinc150, wrong memories arrive\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.3854,\n     \"before\": 0.5053,\n     \"checks\": 159,\n     \"draws\": [\n      0.43,\n      0.464,\n      0.276,\n      0.263,\n      0.351,\n      0.442,\n      0.455,\n      0.291,\n      0.466,\n      0.503,\n      0.297,\n      0.282,\n      0.449,\n      0.388,\n      0.315,\n      0.495\n     ],\n     \"error\": 0.0162,\n     \"gain_over_random\": -0.0306\n    },\n    \"3%\": {\n     \"after\": 0.3179,\n     \"before\": 0.4897,\n     \"checks\": 48,\n     \"draws\": [\n      0.298,\n      0.282,\n      0.256,\n      0.234,\n      0.338,\n      0.391,\n      0.349,\n      0.279,\n      0.387,\n      0.426,\n      0.246,\n      0.245,\n      0.373,\n      0.298,\n      0.256,\n      0.429\n     ],\n     \"error\": 0.0074,\n     \"gain_over_random\": -0.0114\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.4161,\n     \"before\": 0.5321,\n     \"checks\": 160.4,\n     \"draws\": [\n      0.499,\n      0.4,\n      0.325,\n      0.326,\n      0.37,\n      0.497,\n      0.46,\n      0.434,\n      0.414,\n      0.458,\n      0.423,\n      0.319,\n      0.522,\n      0.341,\n      0.407,\n      0.462\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.3294,\n     \"before\": 0.4857,\n     \"checks\": 47.4,\n     \"draws\": [\n      0.351,\n      0.332,\n      0.239,\n      0.26,\n      0.29,\n      0.387,\n      0.406,\n      0.278,\n      0.37,\n      0.433,\n      0.292,\n      0.251,\n      0.394,\n      0.296,\n      0.273,\n      0.418\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.4411,\n     \"before\": 0.5427,\n     \"checks\": 143.4,\n     \"draws\": [\n      0.445,\n      0.485,\n      0.302,\n      0.321,\n      0.352,\n      0.467,\n      0.541,\n      0.371,\n      0.461,\n      0.56,\n      0.594,\n      0.44,\n      0.502,\n      0.392,\n      0.383,\n      0.442\n     ],\n     \"error\": 0.0174,\n     \"gain_over_random\": 0.0251\n    },\n    \"3%\": {\n     \"after\": 0.3461,\n     \"before\": 0.4942,\n     \"checks\": 47,\n     \"draws\": [\n      0.329,\n      0.339,\n      0.265,\n      0.28,\n      0.35,\n      0.425,\n      0.44,\n      0.278,\n      0.36,\n      0.442,\n      0.278,\n      0.331,\n      0.372,\n      0.349,\n      0.271,\n      0.428\n     ],\n     \"error\": 0.0075,\n     \"gain_over_random\": 0.0167\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.39,\n     \"before\": 0.5158,\n     \"checks\": 159,\n     \"draws\": [\n      0.414,\n      0.379,\n      0.319,\n      0.311,\n      0.375,\n      0.465,\n      0.402,\n      0.37,\n      0.429,\n      0.495,\n      0.337,\n      0.354,\n      0.425,\n      0.371,\n      0.355,\n      0.439\n     ],\n     \"error\": 0.0111,\n     \"gain_over_random\": -0.0261\n    },\n    \"3%\": {\n     \"after\": 0.3276,\n     \"before\": 0.4847,\n     \"checks\": 48,\n     \"draws\": [\n      0.327,\n      0.307,\n      0.229,\n      0.273,\n      0.357,\n      0.361,\n      0.388,\n      0.282,\n      0.373,\n      0.375,\n      0.281,\n      0.282,\n      0.388,\n      0.332,\n      0.286,\n      0.401\n     ],\n     \"error\": 0.0074,\n     \"gain_over_random\": -0.0017\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.6764,\n     \"before\": 0.6394,\n     \"checks\": 160.4,\n     \"draws\": [\n      0.675,\n      0.675,\n      0.714,\n      0.667,\n      0.668,\n      0.699,\n      0.695,\n      0.643,\n      0.623,\n      0.748,\n      0.671,\n      0.685,\n      0.72,\n      0.646,\n      0.653,\n      0.641\n     ],\n     \"error\": 0.0166,\n     \"gain_over_random\": 0.2604\n    },\n    \"3%\": {\n     \"after\": 0.5277,\n     \"before\": 0.5728,\n     \"checks\": 47.4,\n     \"draws\": [\n      0.558,\n      0.544,\n      0.587,\n      0.514,\n      0.497,\n      0.518,\n      0.573,\n      0.462,\n      0.488,\n      0.612,\n      0.505,\n      0.538,\n      0.558,\n      0.526,\n      0.492,\n      0.471\n     ],\n     \"error\": 0.0171,\n     \"gain_over_random\": 0.1983\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.7651,\n     \"before\": 0.7028,\n     \"checks\": 159,\n     \"draws\": [\n      0.733,\n      0.758,\n      0.791,\n      0.752,\n      0.746,\n      0.793,\n      0.778,\n      0.748,\n      0.716,\n      0.83,\n      0.817,\n      0.796,\n      0.794,\n      0.721,\n      0.787,\n      0.681\n     ],\n     \"error\": 0.0188,\n     \"gain_over_random\": 0.349\n    },\n    \"3%\": {\n     \"after\": 0.4299,\n     \"before\": 0.5333,\n     \"checks\": 48,\n     \"draws\": [\n      0.512,\n      0.361,\n      0.364,\n      0.362,\n      0.355,\n      0.613,\n      0.488,\n      0.299,\n      0.425,\n      0.644,\n      0.287,\n      0.349,\n      0.497,\n      0.382,\n      0.459,\n      0.481\n     ],\n     \"error\": 0.0168,\n     \"gain_over_random\": 0.1005\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.4494,\n     \"before\": 0.5132,\n     \"checks\": 159,\n     \"draws\": [\n      0.467,\n      0.411,\n      0.473,\n      0.366,\n      0.465,\n      0.567,\n      0.483,\n      0.401,\n      0.466,\n      0.518,\n      0.437,\n      0.399,\n      0.452,\n      0.401,\n      0.382,\n      0.502\n     ],\n     \"error\": 0.0139,\n     \"gain_over_random\": 0.0333\n    },\n    \"3%\": {\n     \"after\": 0.3329,\n     \"before\": 0.4816,\n     \"checks\": 48,\n     \"draws\": [\n      0.348,\n      0.327,\n      0.255,\n      0.292,\n      0.361,\n      0.438,\n      0.379,\n      0.264,\n      0.359,\n      0.371,\n      0.287,\n      0.274,\n      0.351,\n      0.298,\n      0.299,\n      0.423\n     ],\n     \"error\": 0.0084,\n     \"gain_over_random\": 0.0035\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.3636,\n     \"before\": 0.4936,\n     \"checks\": 159,\n     \"draws\": [\n      0.4,\n      0.319,\n      0.292,\n      0.29,\n      0.385,\n      0.46,\n      0.394,\n      0.288,\n      0.413,\n      0.507,\n      0.311,\n      0.261,\n      0.33,\n      0.335,\n      0.339,\n      0.493\n     ],\n     \"error\": 0.0162,\n     \"gain_over_random\": -0.0525\n    },\n    \"3%\": {\n     \"after\": 0.319,\n     \"before\": 0.478,\n     \"checks\": 48,\n     \"draws\": [\n      0.371,\n      0.274,\n      0.232,\n      0.265,\n      0.344,\n      0.384,\n      0.371,\n      0.274,\n      0.363,\n      0.367,\n      0.283,\n      0.214,\n      0.345,\n      0.29,\n      0.304,\n      0.423\n     ],\n     \"error\": 0.0081,\n     \"gain_over_random\": -0.0104\n    }\n   }\n  },\n  \"massive, codes change\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.1578,\n     \"before\": 0.2943,\n     \"checks\": 159,\n     \"draws\": [\n      0.175,\n      0.288,\n      0.144,\n      0.166,\n      0.076,\n      0.15,\n      0.162,\n      0.074,\n      0.158,\n      0.081,\n      0.252,\n      0.115,\n      0.112,\n      0.226,\n      0.124,\n      0.221\n     ],\n     \"error\": 0.0084,\n     \"gain_over_random\": -0.0076\n    },\n    \"3%\": {\n     \"after\": 0.1355,\n     \"before\": 0.276,\n     \"checks\": 48,\n     \"draws\": [\n      0.141,\n      0.235,\n      0.113,\n      0.118,\n      0.122,\n      0.149,\n      0.112,\n      0.06,\n      0.129,\n      0.063,\n      0.214,\n      0.125,\n      0.087,\n      0.181,\n      0.126,\n      0.193\n     ],\n     \"error\": 0.0048,\n     \"gain_over_random\": 0.0036\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.1654,\n     \"before\": 0.3114,\n     \"checks\": 163.1,\n     \"draws\": [\n      0.16,\n      0.273,\n      0.155,\n      0.106,\n      0.107,\n      0.167,\n      0.194,\n      0.151,\n      0.209,\n      0.091,\n      0.239,\n      0.139,\n      0.134,\n      0.192,\n      0.126,\n      0.203\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.1319,\n     \"before\": 0.283,\n     \"checks\": 49.8,\n     \"draws\": [\n      0.143,\n      0.225,\n      0.111,\n      0.138,\n      0.074,\n      0.148,\n      0.133,\n      0.089,\n      0.125,\n      0.072,\n      0.189,\n      0.125,\n      0.073,\n      0.17,\n      0.102,\n      0.193\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.1772,\n     \"before\": 0.3081,\n     \"checks\": 138.9,\n     \"draws\": [\n      0.164,\n      0.243,\n      0.174,\n      0.152,\n      0.161,\n      0.165,\n      0.147,\n      0.12,\n      0.165,\n      0.082,\n      0.245,\n      0.147,\n      0.153,\n      0.262,\n      0.219,\n      0.236\n     ],\n     \"error\": 0.0101,\n     \"gain_over_random\": 0.0118\n    },\n    \"3%\": {\n     \"after\": 0.1414,\n     \"before\": 0.2822,\n     \"checks\": 46.9,\n     \"draws\": [\n      0.149,\n      0.233,\n      0.104,\n      0.128,\n      0.159,\n      0.148,\n      0.125,\n      0.065,\n      0.167,\n      0.082,\n      0.174,\n      0.12,\n      0.099,\n      0.18,\n      0.129,\n      0.2\n     ],\n     \"error\": 0.0066,\n     \"gain_over_random\": 0.0095\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.2101,\n     \"before\": 0.3233,\n     \"checks\": 159,\n     \"draws\": [\n      0.284,\n      0.344,\n      0.148,\n      0.157,\n      0.199,\n      0.169,\n      0.216,\n      0.147,\n      0.294,\n      0.161,\n      0.282,\n      0.157,\n      0.134,\n      0.253,\n      0.158,\n      0.258\n     ],\n     \"error\": 0.0096,\n     \"gain_over_random\": 0.0447\n    },\n    \"3%\": {\n     \"after\": 0.1409,\n     \"before\": 0.281,\n     \"checks\": 48,\n     \"draws\": [\n      0.166,\n      0.222,\n      0.1,\n      0.128,\n      0.091,\n      0.152,\n      0.153,\n      0.062,\n      0.128,\n      0.062,\n      0.251,\n      0.117,\n      0.093,\n      0.19,\n      0.134,\n      0.205\n     ],\n     \"error\": 0.0054,\n     \"gain_over_random\": 0.009\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.4612,\n     \"before\": 0.4666,\n     \"checks\": 163.1,\n     \"draws\": [\n      0.474,\n      0.521,\n      0.465,\n      0.395,\n      0.484,\n      0.433,\n      0.497,\n      0.454,\n      0.499,\n      0.441,\n      0.487,\n      0.439,\n      0.451,\n      0.422,\n      0.436,\n      0.481\n     ],\n     \"error\": 0.0094,\n     \"gain_over_random\": 0.2958\n    },\n    \"3%\": {\n     \"after\": 0.3704,\n     \"before\": 0.4168,\n     \"checks\": 49.8,\n     \"draws\": [\n      0.388,\n      0.446,\n      0.35,\n      0.322,\n      0.403,\n      0.327,\n      0.419,\n      0.318,\n      0.419,\n      0.346,\n      0.405,\n      0.342,\n      0.32,\n      0.364,\n      0.348,\n      0.41\n     ],\n     \"error\": 0.0103,\n     \"gain_over_random\": 0.2386\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.4517,\n     \"before\": 0.4365,\n     \"checks\": 159,\n     \"draws\": [\n      0.478,\n      0.516,\n      0.466,\n      0.313,\n      0.455,\n      0.409,\n      0.408,\n      0.456,\n      0.438,\n      0.458,\n      0.524,\n      0.406,\n      0.496,\n      0.485,\n      0.455,\n      0.464\n     ],\n     \"error\": 0.0128,\n     \"gain_over_random\": 0.2863\n    },\n    \"3%\": {\n     \"after\": 0.1959,\n     \"before\": 0.3143,\n     \"checks\": 48,\n     \"draws\": [\n      0.2,\n      0.332,\n      0.136,\n      0.18,\n      0.211,\n      0.156,\n      0.189,\n      0.102,\n      0.219,\n      0.088,\n      0.335,\n      0.152,\n      0.13,\n      0.257,\n      0.172,\n      0.275\n     ],\n     \"error\": 0.0107,\n     \"gain_over_random\": 0.064\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.2723,\n     \"before\": 0.3421,\n     \"checks\": 159,\n     \"draws\": [\n      0.296,\n      0.373,\n      0.309,\n      0.246,\n      0.3,\n      0.176,\n      0.245,\n      0.246,\n      0.323,\n      0.237,\n      0.285,\n      0.229,\n      0.247,\n      0.288,\n      0.223,\n      0.334\n     ],\n     \"error\": 0.0113,\n     \"gain_over_random\": 0.1069\n    },\n    \"3%\": {\n     \"after\": 0.1559,\n     \"before\": 0.2895,\n     \"checks\": 48,\n     \"draws\": [\n      0.161,\n      0.244,\n      0.124,\n      0.153,\n      0.101,\n      0.151,\n      0.135,\n      0.075,\n      0.174,\n      0.096,\n      0.247,\n      0.139,\n      0.095,\n      0.223,\n      0.183,\n      0.193\n     ],\n     \"error\": 0.0062,\n     \"gain_over_random\": 0.024\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.2096,\n     \"before\": 0.3135,\n     \"checks\": 159,\n     \"draws\": [\n      0.21,\n      0.287,\n      0.164,\n      0.233,\n      0.249,\n      0.171,\n      0.203,\n      0.157,\n      0.252,\n      0.154,\n      0.299,\n      0.161,\n      0.113,\n      0.228,\n      0.189,\n      0.284\n     ],\n     \"error\": 0.0112,\n     \"gain_over_random\": 0.0442\n    },\n    \"3%\": {\n     \"after\": 0.142,\n     \"before\": 0.28,\n     \"checks\": 48,\n     \"draws\": [\n      0.145,\n      0.232,\n      0.127,\n      0.157,\n      0.075,\n      0.147,\n      0.136,\n      0.067,\n      0.15,\n      0.08,\n      0.224,\n      0.11,\n      0.094,\n      0.186,\n      0.145,\n      0.197\n     ],\n     \"error\": 0.0042,\n     \"gain_over_random\": 0.0101\n    }\n   }\n  },\n  \"massive, quiet\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.1941,\n     \"before\": 0.2943,\n     \"checks\": 159,\n     \"draws\": [\n      0.204,\n      0.341,\n      0.232,\n      0.194,\n      0.075,\n      0.191,\n      0.203,\n      0.077,\n      0.182,\n      0.081,\n      0.268,\n      0.115,\n      0.222,\n      0.308,\n      0.153,\n      0.259\n     ],\n     \"error\": 0.0136,\n     \"gain_over_random\": -0.0143\n    },\n    \"3%\": {\n     \"after\": 0.1668,\n     \"before\": 0.276,\n     \"checks\": 48,\n     \"draws\": [\n      0.166,\n      0.292,\n      0.171,\n      0.163,\n      0.122,\n      0.16,\n      0.176,\n      0.06,\n      0.133,\n      0.063,\n      0.229,\n      0.125,\n      0.199,\n      0.254,\n      0.152,\n      0.203\n     ],\n     \"error\": 0.0089,\n     \"gain_over_random\": 0.0027\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.2084,\n     \"before\": 0.3114,\n     \"checks\": 163.1,\n     \"draws\": [\n      0.19,\n      0.331,\n      0.216,\n      0.148,\n      0.107,\n      0.178,\n      0.298,\n      0.195,\n      0.248,\n      0.091,\n      0.23,\n      0.139,\n      0.263,\n      0.253,\n      0.238,\n      0.209\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.1641,\n     \"before\": 0.283,\n     \"checks\": 49.8,\n     \"draws\": [\n      0.168,\n      0.266,\n      0.164,\n      0.139,\n      0.074,\n      0.159,\n      0.192,\n      0.146,\n      0.126,\n      0.072,\n      0.206,\n      0.125,\n      0.144,\n      0.232,\n      0.212,\n      0.2\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.2202,\n     \"before\": 0.3081,\n     \"checks\": 139.1,\n     \"draws\": [\n      0.196,\n      0.293,\n      0.271,\n      0.18,\n      0.161,\n      0.19,\n      0.198,\n      0.167,\n      0.223,\n      0.085,\n      0.265,\n      0.147,\n      0.238,\n      0.343,\n      0.303,\n      0.263\n     ],\n     \"error\": 0.0121,\n     \"gain_over_random\": 0.0118\n    },\n    \"3%\": {\n     \"after\": 0.1754,\n     \"before\": 0.2822,\n     \"checks\": 46.9,\n     \"draws\": [\n      0.174,\n      0.285,\n      0.179,\n      0.167,\n      0.16,\n      0.159,\n      0.181,\n      0.064,\n      0.165,\n      0.082,\n      0.185,\n      0.12,\n      0.199,\n      0.249,\n      0.166,\n      0.272\n     ],\n     \"error\": 0.0105,\n     \"gain_over_random\": 0.0114\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.2577,\n     \"before\": 0.3233,\n     \"checks\": 159,\n     \"draws\": [\n      0.321,\n      0.42,\n      0.192,\n      0.18,\n      0.211,\n      0.174,\n      0.297,\n      0.218,\n      0.334,\n      0.194,\n      0.284,\n      0.218,\n      0.202,\n      0.348,\n      0.236,\n      0.295\n     ],\n     \"error\": 0.0139,\n     \"gain_over_random\": 0.0494\n    },\n    \"3%\": {\n     \"after\": 0.1711,\n     \"before\": 0.281,\n     \"checks\": 48,\n     \"draws\": [\n      0.19,\n      0.269,\n      0.152,\n      0.149,\n      0.091,\n      0.163,\n      0.192,\n      0.118,\n      0.152,\n      0.062,\n      0.246,\n      0.117,\n      0.193,\n      0.258,\n      0.167,\n      0.218\n     ],\n     \"error\": 0.0061,\n     \"gain_over_random\": 0.007\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.5935,\n     \"before\": 0.4666,\n     \"checks\": 163.1,\n     \"draws\": [\n      0.581,\n      0.655,\n      0.629,\n      0.551,\n      0.615,\n      0.566,\n      0.647,\n      0.606,\n      0.618,\n      0.546,\n      0.643,\n      0.535,\n      0.583,\n      0.568,\n      0.571,\n      0.582\n     ],\n     \"error\": 0.0129,\n     \"gain_over_random\": 0.3851\n    },\n    \"3%\": {\n     \"after\": 0.4888,\n     \"before\": 0.4168,\n     \"checks\": 49.8,\n     \"draws\": [\n      0.474,\n      0.563,\n      0.534,\n      0.445,\n      0.492,\n      0.451,\n      0.5,\n      0.487,\n      0.517,\n      0.453,\n      0.549,\n      0.392,\n      0.478,\n      0.518,\n      0.479,\n      0.489\n     ],\n     \"error\": 0.0114,\n     \"gain_over_random\": 0.3247\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.5062,\n     \"before\": 0.4365,\n     \"checks\": 159,\n     \"draws\": [\n      0.492,\n      0.606,\n      0.573,\n      0.384,\n      0.518,\n      0.454,\n      0.503,\n      0.483,\n      0.5,\n      0.459,\n      0.581,\n      0.446,\n      0.54,\n      0.578,\n      0.487,\n      0.495\n     ],\n     \"error\": 0.0135,\n     \"gain_over_random\": 0.2978\n    },\n    \"3%\": {\n     \"after\": 0.2477,\n     \"before\": 0.3143,\n     \"checks\": 48,\n     \"draws\": [\n      0.24,\n      0.476,\n      0.188,\n      0.209,\n      0.193,\n      0.201,\n      0.237,\n      0.165,\n      0.277,\n      0.098,\n      0.29,\n      0.186,\n      0.271,\n      0.315,\n      0.288,\n      0.329\n     ],\n     \"error\": 0.013,\n     \"gain_over_random\": 0.0836\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.3401,\n     \"before\": 0.3421,\n     \"checks\": 159,\n     \"draws\": [\n      0.32,\n      0.468,\n      0.344,\n      0.25,\n      0.324,\n      0.208,\n      0.375,\n      0.304,\n      0.384,\n      0.303,\n      0.349,\n      0.3,\n      0.342,\n      0.386,\n      0.369,\n      0.416\n     ],\n     \"error\": 0.0126,\n     \"gain_over_random\": 0.1318\n    },\n    \"3%\": {\n     \"after\": 0.1895,\n     \"before\": 0.2895,\n     \"checks\": 48,\n     \"draws\": [\n      0.189,\n      0.298,\n      0.18,\n      0.196,\n      0.1,\n      0.195,\n      0.199,\n      0.132,\n      0.179,\n      0.097,\n      0.254,\n      0.144,\n      0.145,\n      0.285,\n      0.234,\n      0.205\n     ],\n     \"error\": 0.0051,\n     \"gain_over_random\": 0.0254\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.2568,\n     \"before\": 0.3135,\n     \"checks\": 159,\n     \"draws\": [\n      0.249,\n      0.317,\n      0.23,\n      0.25,\n      0.217,\n      0.186,\n      0.289,\n      0.219,\n      0.3,\n      0.21,\n      0.338,\n      0.234,\n      0.206,\n      0.314,\n      0.236,\n      0.314\n     ],\n     \"error\": 0.0137,\n     \"gain_over_random\": 0.0484\n    },\n    \"3%\": {\n     \"after\": 0.1729,\n     \"before\": 0.28,\n     \"checks\": 48,\n     \"draws\": [\n      0.176,\n      0.281,\n      0.183,\n      0.165,\n      0.075,\n      0.158,\n      0.201,\n      0.132,\n      0.177,\n      0.08,\n      0.23,\n      0.11,\n      0.175,\n      0.255,\n      0.166,\n      0.203\n     ],\n     \"error\": 0.0056,\n     \"gain_over_random\": 0.0089\n    }\n   }\n  },\n  \"massive, wrong memories arrive\": {\n   \"any memory, at random\": {\n    \"10%\": {\n     \"after\": 0.1721,\n     \"before\": 0.2943,\n     \"checks\": 159,\n     \"draws\": [\n      0.196,\n      0.312,\n      0.183,\n      0.181,\n      0.042,\n      0.175,\n      0.202,\n      0.054,\n      0.178,\n      0.075,\n      0.175,\n      0.118,\n      0.223,\n      0.265,\n      0.141,\n      0.233\n     ],\n     \"error\": 0.0134,\n     \"gain_over_random\": -0.0211\n    },\n    \"3%\": {\n     \"after\": 0.145,\n     \"before\": 0.276,\n     \"checks\": 48,\n     \"draws\": [\n      0.168,\n      0.237,\n      0.11,\n      0.164,\n      0.054,\n      0.158,\n      0.186,\n      0.043,\n      0.119,\n      0.061,\n      0.16,\n      0.115,\n      0.196,\n      0.198,\n      0.16,\n      0.191\n     ],\n     \"error\": 0.0072,\n     \"gain_over_random\": 0.0002\n    }\n   },\n   \"current answer, at random\": {\n    \"10%\": {\n     \"after\": 0.1932,\n     \"before\": 0.3114,\n     \"checks\": 163.1,\n     \"draws\": [\n      0.187,\n      0.343,\n      0.164,\n      0.13,\n      0.095,\n      0.174,\n      0.241,\n      0.188,\n      0.265,\n      0.079,\n      0.185,\n      0.147,\n      0.256,\n      0.189,\n      0.233,\n      0.215\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    },\n    \"3%\": {\n     \"after\": 0.1447,\n     \"before\": 0.283,\n     \"checks\": 49.8,\n     \"draws\": [\n      0.17,\n      0.247,\n      0.111,\n      0.14,\n      0.048,\n      0.151,\n      0.191,\n      0.103,\n      0.128,\n      0.069,\n      0.135,\n      0.125,\n      0.138,\n      0.162,\n      0.209,\n      0.189\n     ],\n     \"error\": 0.0,\n     \"gain_over_random\": 0.0\n    }\n   },\n   \"current answer, when the vote is weak\": {\n    \"10%\": {\n     \"after\": 0.1942,\n     \"before\": 0.3081,\n     \"checks\": 138.1,\n     \"draws\": [\n      0.193,\n      0.248,\n      0.221,\n      0.178,\n      0.145,\n      0.169,\n      0.197,\n      0.166,\n      0.182,\n      0.076,\n      0.17,\n      0.152,\n      0.222,\n      0.288,\n      0.3,\n      0.2\n     ],\n     \"error\": 0.0133,\n     \"gain_over_random\": 0.001\n    },\n    \"3%\": {\n     \"after\": 0.1578,\n     \"before\": 0.2822,\n     \"checks\": 47,\n     \"draws\": [\n      0.177,\n      0.257,\n      0.128,\n      0.168,\n      0.105,\n      0.156,\n      0.185,\n      0.053,\n      0.167,\n      0.075,\n      0.132,\n      0.133,\n      0.203,\n      0.202,\n      0.139,\n      0.244\n     ],\n     \"error\": 0.0091,\n     \"gain_over_random\": 0.013\n    }\n   },\n   \"most used memory\": {\n    \"10%\": {\n     \"after\": 0.2282,\n     \"before\": 0.3233,\n     \"checks\": 159,\n     \"draws\": [\n      0.276,\n      0.343,\n      0.151,\n      0.14,\n      0.126,\n      0.189,\n      0.26,\n      0.262,\n      0.333,\n      0.205,\n      0.278,\n      0.147,\n      0.212,\n      0.229,\n      0.256,\n      0.244\n     ],\n     \"error\": 0.0111,\n     \"gain_over_random\": 0.035\n    },\n    \"3%\": {\n     \"after\": 0.1495,\n     \"before\": 0.281,\n     \"checks\": 48,\n     \"draws\": [\n      0.2,\n      0.244,\n      0.099,\n      0.149,\n      0.026,\n      0.157,\n      0.196,\n      0.091,\n      0.14,\n      0.063,\n      0.164,\n      0.109,\n      0.167,\n      0.207,\n      0.165,\n      0.215\n     ],\n     \"error\": 0.0059,\n     \"gain_over_random\": 0.0047\n    }\n   },\n   \"store checked answers only\": {\n    \"10%\": {\n     \"after\": 0.5061,\n     \"before\": 0.4666,\n     \"checks\": 163.1,\n     \"draws\": [\n      0.547,\n      0.582,\n      0.549,\n      0.466,\n      0.505,\n      0.532,\n      0.55,\n      0.516,\n      0.536,\n      0.435,\n      0.526,\n      0.456,\n      0.509,\n      0.462,\n      0.489,\n      0.438\n     ],\n     \"error\": 0.0138,\n     \"gain_over_random\": 0.3129\n    },\n    \"3%\": {\n     \"after\": 0.3752,\n     \"before\": 0.4168,\n     \"checks\": 49.8,\n     \"draws\": [\n      0.441,\n      0.459,\n      0.407,\n      0.331,\n      0.296,\n      0.395,\n      0.415,\n      0.358,\n      0.413,\n      0.334,\n      0.408,\n      0.292,\n      0.373,\n      0.367,\n      0.377,\n      0.337\n     ],\n     \"error\": 0.0112,\n     \"gain_over_random\": 0.2304\n    }\n   },\n   \"told which memories are wrong\": {\n    \"10%\": {\n     \"after\": 0.4796,\n     \"before\": 0.4365,\n     \"checks\": 159,\n     \"draws\": [\n      0.504,\n      0.559,\n      0.532,\n      0.343,\n      0.436,\n      0.429,\n      0.47,\n      0.472,\n      0.484,\n      0.485,\n      0.562,\n      0.442,\n      0.472,\n      0.544,\n      0.47,\n      0.47\n     ],\n     \"error\": 0.0165,\n     \"gain_over_random\": 0.2864\n    },\n    \"3%\": {\n     \"after\": 0.2146,\n     \"before\": 0.3143,\n     \"checks\": 48,\n     \"draws\": [\n      0.211,\n      0.41,\n      0.162,\n      0.18,\n      0.122,\n      0.222,\n      0.254,\n      0.128,\n      0.255,\n      0.07,\n      0.232,\n      0.162,\n      0.26,\n      0.27,\n      0.265,\n      0.23\n     ],\n     \"error\": 0.0108,\n     \"gain_over_random\": 0.0698\n    }\n   },\n   \"upkeep\": {\n    \"10%\": {\n     \"after\": 0.3115,\n     \"before\": 0.3421,\n     \"checks\": 159,\n     \"draws\": [\n      0.308,\n      0.417,\n      0.329,\n      0.256,\n      0.267,\n      0.24,\n      0.38,\n      0.311,\n      0.37,\n      0.268,\n      0.256,\n      0.268,\n      0.312,\n      0.33,\n      0.336,\n      0.336\n     ],\n     \"error\": 0.0096,\n     \"gain_over_random\": 0.1183\n    },\n    \"3%\": {\n     \"after\": 0.173,\n     \"before\": 0.2895,\n     \"checks\": 48,\n     \"draws\": [\n      0.161,\n      0.253,\n      0.132,\n      0.161,\n      0.062,\n      0.194,\n      0.216,\n      0.126,\n      0.18,\n      0.096,\n      0.18,\n      0.134,\n      0.163,\n      0.252,\n      0.213,\n      0.245\n     ],\n     \"error\": 0.0061,\n     \"gain_over_random\": 0.0282\n    }\n   },\n   \"upkeep, no repair\": {\n    \"10%\": {\n     \"after\": 0.2294,\n     \"before\": 0.3135,\n     \"checks\": 159,\n     \"draws\": [\n      0.255,\n      0.303,\n      0.19,\n      0.166,\n      0.126,\n      0.175,\n      0.265,\n      0.253,\n      0.302,\n      0.198,\n      0.255,\n      0.186,\n      0.22,\n      0.308,\n      0.213,\n      0.256\n     ],\n     \"error\": 0.0116,\n     \"gain_over_random\": 0.0362\n    },\n    \"3%\": {\n     \"after\": 0.1514,\n     \"before\": 0.28,\n     \"checks\": 48,\n     \"draws\": [\n      0.185,\n      0.224,\n      0.134,\n      0.156,\n      0.05,\n      0.157,\n      0.191,\n      0.087,\n      0.146,\n      0.071,\n      0.183,\n      0.119,\n      0.166,\n      0.206,\n      0.149,\n      0.199\n     ],\n     \"error\": 0.0065,\n     \"gain_over_random\": 0.0067\n    }\n   }\n  }\n },\n \"source\": \"Banking77 (CC-BY-4.0), CLINC150 (CC-BY-3.0) and MASSIVE (CC-BY-4.0), codes replaced\",\n \"tasks\": 1600,\n \"tests\": {\n  \"U1\": {\n   \"confirmed\": true,\n   \"criterion_met\": true,\n   \"from\": 0.3576,\n   \"gain\": 0.3851,\n   \"p\": 4.499125312560894e-15,\n   \"to\": 0.4126\n  },\n  \"U2\": {\n   \"confirmed\": true,\n   \"criterion_met\": true,\n   \"from\": 0.0045,\n   \"gain\": 0.016,\n   \"p\": 0.00484679570639314,\n   \"to\": 0.0274\n  }\n }\n}\n"
+  },
+  "s5_show": {
+   "sha256": "7853e2604224231baf12a65b6fd61c8b9a410ae68d363c2f3f0d9503aea03a6a",
+   "text": "{\n \"data\": \"real\",\n \"hypotheses\": {\n  \"V1\": {\n   \"confirmed\": false,\n   \"criterion_met\": false,\n   \"limit\": 0.05,\n   \"p\": 0.03799\n  },\n  \"V2\": {\n   \"confirmed\": false,\n   \"criterion_met\": false,\n   \"limit\": 0.01,\n   \"p\": 0.00025\n  },\n  \"V3\": {\n   \"confirmed\": false,\n   \"criterion_met\": false,\n   \"limit\": 0.0125,\n   \"p\": 0.00025\n  },\n  \"V4\": {\n   \"confirmed\": false,\n   \"criterion_met\": false,\n   \"limit\": 0.025,\n   \"p\": 0.00075\n  },\n  \"V5\": {\n   \"confirmed\": true,\n   \"criterion_met\": true,\n   \"limit\": 0.0167,\n   \"p\": 0.00025\n  }\n },\n \"models\": {\n  \"gemma\": {\n   \"V4\": {\n    \"from\": 0.0217,\n    \"gain\": 0.0492,\n    \"p\": 0.00075,\n    \"to\": 0.0783\n   },\n   \"V5\": {\n    \"from\": 0.0717,\n    \"gain\": 0.0983,\n    \"p\": 0.00025,\n    \"to\": 0.1275\n   },\n   \"V5_after_the_change\": {\n    \"from\": 0.096,\n    \"gain\": 0.1417,\n    \"p\": 0.00025,\n    \"to\": 0.1867\n   },\n   \"both_against_notice\": {\n    \"from\": 0.0283,\n    \"gain\": 0.0533,\n    \"p\": 0.00025,\n    \"to\": 0.0808\n   },\n   \"chosen_before_the_change\": {\n    \"from\": -0.0152,\n    \"gain\": 0.0033,\n    \"p\": 0.39015,\n    \"to\": 0.02\n   },\n   \"chosen_without_any_notice\": {\n    \"from\": 0.0308,\n    \"gain\": 0.0567,\n    \"p\": 0.00025,\n    \"to\": 0.0842\n   },\n   \"notice_alone\": {\n    \"from\": -0.0558,\n    \"gain\": -0.0417,\n    \"p\": 1.0,\n    \"to\": -0.0275\n   },\n   \"notice_alone_before\": {\n    \"from\": -0.0724,\n    \"gain\": -0.0517,\n    \"p\": 1.0,\n    \"to\": -0.0314\n   },\n   \"notice_on_chosen\": {\n    \"from\": -0.0608,\n    \"gain\": -0.045,\n    \"p\": 1.0,\n    \"to\": -0.0275\n   },\n   \"tasks\": 1200,\n   \"void\": false,\n   \"ways\": {\n    \"chosen\": {\n     \"after\": 0.5817,\n     \"before\": 0.6283,\n     \"lost\": 0,\n     \"success\": 0.605,\n     \"tokens\": 505.0\n    },\n    \"chosen, dated\": {\n     \"after\": 0.5533,\n     \"before\": 0.5667,\n     \"lost\": 0.0017,\n     \"success\": 0.56,\n     \"tokens\": 534.8\n    },\n    \"meaning\": {\n     \"after\": 0.4717,\n     \"before\": 0.625,\n     \"lost\": 0,\n     \"success\": 0.5483,\n     \"tokens\": 506.4\n    },\n    \"meaning, dated\": {\n     \"after\": 0.44,\n     \"before\": 0.5733,\n     \"lost\": 0.0008,\n     \"success\": 0.5067,\n     \"tokens\": 536.2\n    },\n    \"words\": {\n     \"after\": 0.475,\n     \"before\": 0.6367,\n     \"lost\": 0,\n     \"success\": 0.5558,\n     \"tokens\": 509.3\n    }\n   }\n  },\n  \"granite\": {\n   \"V4\": {\n    \"from\": 0.03,\n    \"gain\": 0.0583,\n    \"p\": 0.00025,\n    \"to\": 0.0867\n   },\n   \"V5\": {\n    \"from\": 0.0692,\n    \"gain\": 0.0975,\n    \"p\": 0.00025,\n    \"to\": 0.1283\n   },\n   \"V5_after_the_change\": {\n    \"from\": 0.0783,\n    \"gain\": 0.1283,\n    \"p\": 0.00025,\n    \"to\": 0.1815\n   },\n   \"both_against_notice\": {\n    \"from\": 0.025,\n    \"gain\": 0.05,\n    \"p\": 0.00025,\n    \"to\": 0.0775\n   },\n   \"chosen_before_the_change\": {\n    \"from\": -0.0133,\n    \"gain\": 0.0,\n    \"p\": 0.54586,\n    \"to\": 0.0133\n   },\n   \"chosen_without_any_notice\": {\n    \"from\": 0.0292,\n    \"gain\": 0.0558,\n    \"p\": 0.00025,\n    \"to\": 0.085\n   },\n   \"notice_alone\": {\n    \"from\": -0.0617,\n    \"gain\": -0.0417,\n    \"p\": 1.0,\n    \"to\": -0.0233\n   },\n   \"notice_alone_before\": {\n    \"from\": -0.0948,\n    \"gain\": -0.0667,\n    \"p\": 1.0,\n    \"to\": -0.0414\n   },\n   \"notice_on_chosen\": {\n    \"from\": -0.0633,\n    \"gain\": -0.0475,\n    \"p\": 1.0,\n    \"to\": -0.0325\n   },\n   \"tasks\": 1200,\n   \"void\": false,\n   \"ways\": {\n    \"chosen\": {\n     \"after\": 0.565,\n     \"before\": 0.5333,\n     \"lost\": 0,\n     \"success\": 0.5492,\n     \"tokens\": 512.4\n    },\n    \"chosen, dated\": {\n     \"after\": 0.5317,\n     \"before\": 0.4717,\n     \"lost\": 0.0033,\n     \"success\": 0.5017,\n     \"tokens\": 543.0\n    },\n    \"meaning\": {\n     \"after\": 0.4533,\n     \"before\": 0.5333,\n     \"lost\": 0.0008,\n     \"success\": 0.4933,\n     \"tokens\": 514.4\n    },\n    \"meaning, dated\": {\n     \"after\": 0.4367,\n     \"before\": 0.4667,\n     \"lost\": 0.005,\n     \"success\": 0.4517,\n     \"tokens\": 545.2\n    },\n    \"words\": {\n     \"after\": 0.4467,\n     \"before\": 0.535,\n     \"lost\": 0,\n     \"success\": 0.4908,\n     \"tokens\": 515.9\n    }\n   }\n  }\n },\n \"source\": \"LEDGAR in LexGLUE, CC-BY-4.0; codes drawn at random and changed half of the way\"\n}\n"
+  },
+  "s5_views": {
+   "sha256": "41e00d25e630fe4f6897e5e8e060593a46d206fefed9ed497a1c5b1a52f0044f",
+   "text": "{\n \"V1\": {\n  \"from\": -0.0004,\n  \"gain\": 0.004,\n  \"holds\": false,\n  \"p\": 0.03799,\n  \"to\": 0.0084\n },\n \"V2\": {\n  \"before_the_change\": {\n   \"from\": -0.0133,\n   \"gain\": -0.0108,\n   \"p\": 1.0,\n   \"to\": -0.0082\n  },\n  \"from\": 0.1719,\n  \"gain\": 0.1793,\n  \"holds\": false,\n  \"p\": 0.00025,\n  \"to\": 0.1864\n },\n \"V3\": {\n  \"from\": 0.0125,\n  \"gain\": 0.0159,\n  \"holds\": false,\n  \"p\": 0.00025,\n  \"to\": 0.0193\n },\n \"data\": \"real\",\n \"series\": 40,\n \"source\": \"LEDGAR in LexGLUE, CC-BY-4.0\",\n \"tasks\": 600,\n \"views\": {\n  \"12 meanings\": {\n   \"chosen\": {\n    \"after\": 0.8403,\n    \"before\": 0.8648,\n    \"outdated_shown_after\": 0.1343\n   },\n   \"meaning and age\": {\n    \"after\": 0.811,\n    \"before\": 0.8668,\n    \"outdated_shown_after\": 0.2413\n   },\n   \"nearest meaning\": {\n    \"after\": 0.5713,\n    \"before\": 0.8683,\n    \"outdated_shown_after\": 0.4685\n   },\n   \"nearest words\": {\n    \"after\": 0.5784,\n    \"before\": 0.8616,\n    \"outdated_shown_after\": 0.4672\n   }\n  },\n  \"40 meanings\": {\n   \"chosen\": {\n    \"after\": 0.619,\n    \"before\": 0.5967,\n    \"outdated_shown_after\": 0.1743\n   },\n   \"meaning and age\": {\n    \"after\": 0.6166,\n    \"before\": 0.5968,\n    \"outdated_shown_after\": 0.1841\n   },\n   \"nearest meaning\": {\n    \"after\": 0.5294,\n    \"before\": 0.6149,\n    \"outdated_shown_after\": 0.3886\n   },\n   \"nearest words\": {\n    \"after\": 0.5231,\n    \"before\": 0.6047,\n    \"outdated_shown_after\": 0.3849\n   }\n  }\n }\n}\n"
+  },
+  "s6_discover": {
+   "sha256": "c72732c8ade6bbfd37a246e16d3eb77e7c74d0d6541a334f5fec6cd47643d2ba",
+   "text": "{\n \"D1\": {\n  \"holds\": false,\n  \"wins\": 0\n },\n \"D2\": {\n  \"holds\": false,\n  \"wins\": 0\n },\n \"D3\": {\n  \"arm\": \"blind mutations, no model\",\n  \"found\": \"-min(item + left, min(item, left)) ** (5 * (item + max(1, item - left)))\",\n  \"holds\": true,\n  \"new\": 0.03679525508386035,\n  \"search\": 0.03735657285539164\n },\n \"arms\": {\n  \"blind mutations, no model\": {\n   \"beats_best_fit\": 3,\n   \"best\": 0.03679525508386035,\n   \"different\": 161,\n   \"tokens\": 0,\n   \"unusable\": 8.2,\n   \"waste\": 0.04266\n  },\n  \"model, asked alone\": {\n   \"beats_best_fit\": 0,\n   \"best\": 0.046274598140028475,\n   \"different\": 77.4,\n   \"tokens\": 267619,\n   \"unusable\": 0.8,\n   \"waste\": 0.046275\n  },\n  \"model, shown the best\": {\n   \"beats_best_fit\": 0,\n   \"best\": 0.046274598140028475,\n   \"different\": 133,\n   \"tokens\": 298741,\n   \"unusable\": 0.2,\n   \"waste\": 0.046275\n  }\n },\n \"best_fit\": {\n  \"new\": 0.046274598140028475,\n  \"search\": 0.04484103558585132\n },\n \"data\": \"synthetic\",\n \"proposals\": 200,\n \"repeats\": 5,\n \"rules\": [\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 0,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 1,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.042575076585612284,\n   \"repeat\": 2,\n   \"rule\": \"-(left + (item - left + room) if item > left else room)\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.03679525508386035,\n   \"repeat\": 3,\n   \"rule\": \"-min(item + left, min(item, left)) ** (5 * (item + max(1, item - left)))\"\n  },\n  {\n   \"arm\": \"blind mutations, no model\",\n   \"new\": 0.041381218630576005,\n   \"repeat\": 4,\n   \"rule\": \"-(left % min(min(item % 45, max(item, item)), room))\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 0,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 1,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 2,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 3,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, asked alone\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 4,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 0,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 1,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 2,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 3,\n   \"rule\": \"-left\"\n  },\n  {\n   \"arm\": \"model, shown the best\",\n   \"new\": 0.046274598140028475,\n   \"repeat\": 4,\n   \"rule\": \"-left\"\n  }\n ],\n \"source\": \"Weibull sizes, 1,000 items, boxes of 100; 20 instances to search, 100 new ones to judge; Gemma 4 E4B Q4\"\n}\n"
+  },
+  "s6_fewer_tasks": {
+   "sha256": "a890a9cac13424d6a3f0e1724e0cf65e184e7052b67c5a2fcd5e14ee9b1d6379",
+   "text": "{\n \"F1\": {\n  \"announced\": 0.3,\n  \"from\": 0.1703,\n  \"holds\": false,\n  \"less_error\": 0.2018,\n  \"to\": 0.2362\n },\n \"F2\": {\n  \"from\": -0.2678,\n  \"holds\": false,\n  \"less_error\": -0.2464,\n  \"to\": -0.1755\n },\n \"agents\": 55,\n \"data\": \"real\",\n \"families\": 9,\n \"mean_error\": {\n  \"10\": {\n   \"at random\": 0.1049,\n   \"at random, corrected\": 0.0874,\n   \"by difficulty\": 0.086,\n   \"by difficulty, corrected\": 0.0854\n  },\n  \"20\": {\n   \"at random\": 0.0715,\n   \"at random, corrected\": 0.0605,\n   \"by difficulty\": 0.0573,\n   \"by difficulty, corrected\": 0.0571\n  },\n  \"30\": {\n   \"at random\": 0.0557,\n   \"at random, corrected\": 0.048,\n   \"by difficulty\": 0.0453,\n   \"by difficulty, corrected\": 0.0452\n  },\n  \"40\": {\n   \"at random\": 0.0458,\n   \"at random, corrected\": 0.0401,\n   \"by difficulty\": 0.038,\n   \"by difficulty, corrected\": 0.038\n  },\n  \"60\": {\n   \"at random\": 0.0329,\n   \"at random, corrected\": 0.0298,\n   \"by difficulty\": 0.0291,\n   \"by difficulty, corrected\": 0.029\n  }\n },\n \"source\": \"Terminal-Bench 2.0, public leaderboard runs, Apache-2.0\",\n \"tasks\": 89\n}\n"
+  },
+  "s6_order": {
+   "sha256": "fd966fb7aef0f1acd2996600e2faf207744f70d4cd97ad40309b96cc92503c1f",
+   "text": "{\n \"J1\": {\n  \"announced\": 0.15,\n  \"from\": 0.1862,\n  \"holds\": true,\n  \"less_tasks\": 0.2401,\n  \"to\": 0.3036\n },\n \"J2\": {\n  \"holds\": true,\n  \"runs\": 44000,\n  \"wrong_verdicts\": 0\n },\n \"agents\": 55,\n \"data\": \"real\",\n \"needed\": 26,\n \"orders\": {\n  \"at random\": {\n   \"share\": 0.7919,\n   \"tasks_run\": 70.5\n  },\n  \"easiest first\": {\n   \"share\": 0.6467,\n   \"tasks_run\": 57.6\n  },\n  \"hardest first\": {\n   \"share\": 0.8256,\n   \"tasks_run\": 73.5\n  },\n  \"k-th easiest\": {\n   \"share\": 0.6018,\n   \"tasks_run\": 53.6\n  }\n },\n \"rule_against_every_order\": {\n  \"lists\": 40,\n  \"worst_gap\": 0.0\n },\n \"source\": \"Terminal-Bench 2.0, public leaderboard runs, Apache-2.0\",\n \"tasks\": 89\n}\n"
+  },
+  "s6_portable": {
+   "sha256": "efe7cd28773f63bc26f2bb6b9fed3758d4b3946bbd92f08e133b46a2ede1052b",
+   "text": "{\n \"G1\": {\n  \"holds\": true,\n  \"share\": 0.4277\n },\n \"G2\": {\n  \"holds\": true\n },\n \"G3\": {\n  \"holds\": true\n },\n \"G4\": {\n  \"holds\": true\n },\n \"after\": {\n  \"random schemas\": {\n   \"changed_values\": 0,\n   \"disagreements\": 2,\n   \"lost_values\": 2,\n   \"official_checker_refuses\": 0,\n   \"own_rules_refuse\": 0,\n   \"right_values\": 12382,\n   \"tools\": 400,\n   \"values\": 24000\n  },\n  \"tools of AIS\": {\n   \"changed_values\": 0,\n   \"disagreements\": 0,\n   \"lost_values\": 0,\n   \"official_checker_refuses\": 0,\n   \"own_rules_refuse\": 0,\n   \"right_values\": 6975,\n   \"tools\": 173,\n   \"values\": 10380\n  },\n  \"tools of GitHub\": {\n   \"changed_values\": 0,\n   \"disagreements\": 0,\n   \"lost_values\": 0,\n   \"official_checker_refuses\": 0,\n   \"own_rules_refuse\": 0,\n   \"right_values\": 6323,\n   \"tools\": 159,\n   \"values\": 9540\n  }\n },\n \"before\": {\n  \"accepted_as_is\": {\n   \"claude\": 78,\n   \"gemini\": 173,\n   \"openai\": 101\n  },\n  \"accepted_everywhere_as_is\": 74,\n  \"enforced_everywhere_as_is\": 74,\n  \"portable\": 173,\n  \"tools\": 173,\n  \"with_a_rule_ignored_in_silence\": {\n   \"claude\": 2,\n   \"gemini\": 10,\n   \"openai\": 0\n  }\n },\n \"before_github\": {\n  \"accepted_as_is\": {\n   \"claude\": 13,\n   \"gemini\": 159,\n   \"openai\": 11\n  },\n  \"accepted_everywhere_as_is\": 11,\n  \"enforced_everywhere_as_is\": 11,\n  \"portable\": 159,\n  \"tools\": 159,\n  \"with_a_rule_ignored_in_silence\": {\n   \"claude\": 17,\n   \"gemini\": 19,\n   \"openai\": 0\n  }\n },\n \"by_provider\": {\n  \"Claude\": {\n   \"accepted\": 0.4508670520231214,\n   \"rule_ignored\": 0.011560693641618497\n  },\n  \"GPT\": {\n   \"accepted\": 0.5838150289017341,\n   \"rule_ignored\": 0.0\n  },\n  \"Gemini\": {\n   \"accepted\": 1.0,\n   \"rule_ignored\": 0.057803468208092484\n  }\n },\n \"data\": \"real\",\n \"github_refused_by_the_engine\": [],\n \"github_refused_by_the_official_checker_before\": 148,\n \"official_checker_refuses_before\": 72,\n \"source\": \"MCP tools of AIS; rules read in three official documentations on 2026-12-24\"\n}\n"
+  },
+  "s6_portable_hidden": {
+   "sha256": "da97d4c2e94760a27b4ac840b63096cbe927470214f2ac61390620bac3f7f583",
+   "text": "{\n \"G5a\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"G5b\": {\n  \"holds\": false,\n  \"wrong\": 285\n },\n \"data\": \"real\",\n \"parts\": {\n  \"Github_easy\": {\n   \"accepted_everywhere_as_is\": 52,\n   \"declared_limit\": 17,\n   \"lost_values\": 93,\n   \"refused\": 101,\n   \"rewritten\": 476,\n   \"right_values\": 19449,\n   \"schemas\": 577,\n   \"schemas_with_a_disagreement\": 5,\n   \"values\": 28560,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 13,\n    \"reference outside the schema\": 8,\n    \"the input of a tool must be an object\": 79,\n    \"the schema contains itself\": 1\n   }\n  },\n  \"Github_medium\": {\n   \"accepted_everywhere_as_is\": 2,\n   \"crashes\": 2,\n   \"declared_limit\": 67,\n   \"lost_values\": 190,\n   \"refused\": 112,\n   \"rewritten\": 472,\n   \"right_values\": 13243,\n   \"schemas\": 586,\n   \"schemas_with_a_disagreement\": 18,\n   \"values\": 28320,\n   \"why_refused\": {\n    \"AttributeError\": 2,\n    \"cannot check if, then\": 2,\n    \"cannot check patternProperties\": 41,\n    \"cannot check propertyNames\": 1,\n    \"reference outside the schema\": 10,\n    \"the input of a tool must be an object\": 49,\n    \"the schema contains itself\": 9\n   }\n  },\n  \"Glaiveai2K\": {\n   \"rewritten\": 513,\n   \"right_values\": 22964,\n   \"schemas\": 513,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 30780,\n   \"why_refused\": {}\n  }\n },\n \"source\": \"JSONSchemaBench, revision 5bd0f464, test splits, MIT\"\n}\n"
+  },
+  "s6_portable_hidden_val": {
+   "sha256": "ce7657b2d0d22e5107c1efa3fad385dc8562c5c017fcf771d29c2706df5d2cb1",
+   "text": "{\n \"G5a\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"G5b\": {\n  \"holds\": true,\n  \"wrong\": 0\n },\n \"data\": \"real\",\n \"parts\": {\n  \"Github_easy\": {\n   \"accepted_everywhere_as_is\": 11,\n   \"crashes\": 0,\n   \"declared_limit\": 7,\n   \"lost_by_a_declared_assumption\": 22,\n   \"lost_values\": 0,\n   \"refused\": 26,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 165,\n   \"right_values\": 6794,\n   \"schemas\": 191,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9900,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 6,\n    \"reference outside the schema\": 5,\n    \"the input of a tool must be an object\": 15\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Github_medium\": {\n   \"accepted_everywhere_as_is\": 3,\n   \"crashes\": 0,\n   \"lost_by_a_declared_assumption\": 26,\n   \"lost_values\": 0,\n   \"refused\": 38,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 156,\n   \"right_values\": 4626,\n   \"schemas\": 194,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9360,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 18,\n    \"reference outside the schema\": 6,\n    \"the input of a tool must be an object\": 13,\n    \"the schema contains itself\": 1\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Glaiveai2K\": {\n   \"crashes\": 0,\n   \"lost_values\": 0,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 168,\n   \"right_values\": 7560,\n   \"schemas\": 168,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 10080,\n   \"why_refused\": {},\n   \"wrongly_accepted\": 0\n  }\n },\n \"rewritten\": 489,\n \"schemas\": 553,\n \"source\": \"JSONSchemaBench, revision 5bd0f464, val splits, MIT\",\n \"values\": 29340\n}\n"
+  },
+  "s6_settings": {
+   "sha256": "b37feb4476706d5ff45e50f35ad17563d55af4ed2fe8bedfc1bb6c8dfa033836",
+   "text": "{\n \"data\": \"real\",\n \"source\": \"llama.cpp server on this computer, Gemma 4 E4B Q4, each request repeated 8 times\",\n \"server\": \"b13559-6a72ead81\",\n \"times\": 8,\n \"settings\": 25,\n \"rows\": [\n  {\n   \"setting\": \"max_tokens\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"broken_without_the_rule\": 8,\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"max_completion_tokens\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"stop\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"broken_without_the_rule\": 8,\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"n\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"logprobs\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"response_format json_object\",\n   \"refused\": 0,\n   \"held\": 7,\n   \"broken\": 1,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"[]\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"tool_choice required\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"broken_without_the_rule\": 8,\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"tool_choice none\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"broken_without_the_rule\": 7,\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"tool_choice one function\",\n   \"refused\": 0,\n   \"held\": 0,\n   \"broken\": 8,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"[{\\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}, \\\"id\\\": \\\"pb1IrG369INlU1xOrlwDLRBV1ztu0aTx\\\"}]\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"parallel_tool_calls false\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"broken_without_the_rule\": 6,\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema enum\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema maximum\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema exclusiveMaximum\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema multipleOf\",\n   \"refused\": 0,\n   \"held\": 0,\n   \"broken\": 8,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"{\\n  \\\"x\\\": 500\\n}\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema minLength\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema maxLength\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema pattern\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema format date\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema format email\",\n   \"refused\": 0,\n   \"held\": 0,\n   \"broken\": 8,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"{\\n  \\\"x\\\": \\\"tomorrow\\\"\\n}\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema minItems\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema maxItems\",\n   \"refused\": 0,\n   \"held\": 8,\n   \"broken\": 0,\n   \"verdict\": \"applied\",\n   \"promised_by_openai\": true\n  },\n  {\n   \"setting\": \"schema uniqueItems\",\n   \"refused\": 0,\n   \"held\": 0,\n   \"broken\": 8,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"{\\n  \\\"x\\\": [\\n    1,\\n    1,\\n    1\\n  ]\\n}\",\n   \"promised_by_openai\": false\n  },\n  {\n   \"setting\": \"schema minProperties\",\n   \"refused\": 0,\n   \"held\": 0,\n   \"broken\": 8,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"{\\n  \\\"x\\\": {\\n    \\\"a\\\": 1\\n  }\\n}\",\n   \"promised_by_openai\": false\n  },\n  {\n   \"setting\": \"schema not\",\n   \"refused\": 0,\n   \"held\": 0,\n   \"broken\": 8,\n   \"verdict\": \"ignored in silence\",\n   \"example\": \"{\\n  \\\"x\\\": \\\"yes\\\"\\n}\",\n   \"promised_by_openai\": false\n  },\n  {\n   \"setting\": \"seed, asked one at a time\",\n   \"held\": 1,\n   \"broken\": 3,\n   \"refused\": 0,\n   \"verdict\": \"ignored in silence\",\n   \"promised_by_openai\": false\n  }\n ],\n \"ignored\": 8,\n \"ignored_and_promised\": 4,\n \"which\": [\n  \"response_format json_object\",\n  \"tool_choice one function\",\n  \"schema multipleOf\",\n  \"schema format email\"\n ],\n \"verdicts\": {\n  \"applied\": {\n   \"settings\": 17\n  },\n  \"refused\": {\n   \"settings\": 0\n  },\n  \"ignored in silence\": {\n   \"settings\": 8\n  }\n },\n \"made_up_setting\": {\n  \"http\": 200\n },\n \"I1\": {\n  \"holds\": true\n },\n \"I2\": {\n  \"holds\": true\n }\n}\n"
   }
  }
 }
