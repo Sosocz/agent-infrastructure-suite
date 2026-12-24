@@ -118,7 +118,10 @@ def main():
     out["rewritten"], out["values"], out["schemas"] = (
         sum(r[k] for r in rows) for k in ("rewritten", "values", "schemas")
     )
-    out["G5b"] = {"wrong": wrong, "holds": wrong == 0}
+    said = sum(
+        r.get(k, 0) for r in rows for k in ("declared_limit", "lost_by_a_declared_assumption")
+    )
+    out["G5b"] = {"announced_differences": said, "wrong": wrong, "holds": wrong == 0}
     save("s6_portable_hidden" + ("" if SPLIT == "test" else "_" + SPLIT), out)
 
 

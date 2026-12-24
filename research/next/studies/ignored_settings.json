@@ -5,7 +5,7 @@
  "title": "Accepted, then ignored",
  "access": "text",
  "question": "The server said yes. Did it do what you asked?",
- "summary": "Each documented setting of the common chat format is sent with a request that pushes the model to break it. A refusal is fine. A yes followed by a broken promise is not.",
+ "summary": "Settings of the common chat format are sent one by one, each with a request that pushes the model to break it. A refusal is fine. A yes followed by a broken promise is not.",
  "equation": "silent failure = answer accepted (200) and promise broken",
  "findings": [
   {
@@ -33,7 +33,7 @@
      "as": "int"
     }
    ],
-   "status": "exploratory",
+   "status": "confirmed",
    "origin": "ais"
   },
   {
@@ -64,7 +64,7 @@
      "as": "int"
     }
    ],
-   "status": "exploratory",
+   "status": "confirmed",
    "origin": "ais"
   }
  ],

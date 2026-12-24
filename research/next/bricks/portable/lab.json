@@ -54,7 +54,7 @@
   },
   {
    "kind": "result",
-   "text": "On {0} public schemas the engine had never seen, {1} were rewritten. OpenAI’s own offline checker finds nothing to say, and {2} answers out of {3} get a different verdict from the original schema.",
+   "text": "On {0} public schemas the engine had never seen, {1} were rewritten, and OpenAI’s own offline checker finds nothing to say. Out of {3} answers, {4} get another verdict than with the original schema, all in two cases the engine announces. Outside them: {2}.",
    "values": [
     {
      "result": "s6_portable_hidden_val",
@@ -75,6 +75,11 @@
      "result": "s6_portable_hidden_val",
      "at": "/values",
      "as": "int"
+    },
+    {
+     "result": "s6_portable_hidden_val",
+     "at": "/G5b/announced_differences",
+     "as": "int"
     }
    ],
    "status": "confirmed",
@@ -82,7 +87,7 @@
   },
   {
    "kind": "negative",
-   "text": "It took three attempts. The first version, frozen before opening another hidden set, lost right answers or crashed {0} times, always on general schemas, never on tool functions.",
+   "text": "It took several attempts. One version failed on a tool of GitHub’s server. The next, frozen before opening another hidden set, lost right answers or crashed {0} times, all on general schemas.",
    "values": [
     {
      "result": "s6_portable_hidden",
@@ -133,7 +138,7 @@
      "as": "int"
     }
    ],
-   "note": "Values drawn at random, right and wrong, judged by an outside library. The two that differ come from one declared limit: an optional field that is null is sent as absent."
+   "note": "Values drawn at random, right and wrong, judged by an outside library, after the engine was corrected on these same tools. The two that differ come from one declared limit: an optional field that is null is sent as absent."
   }
  ],
  "examples": [
