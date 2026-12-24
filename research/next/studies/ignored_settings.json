@@ -1,0 +1,111 @@
+{
+ "lab": 1,
+ "order": 97,
+ "id": "ignored_settings",
+ "title": "Accepted, then ignored",
+ "access": "text",
+ "question": "The server said yes. Did it do what you asked?",
+ "summary": "Each documented setting of the common chat format is sent with a request that pushes the model to break it. A refusal is fine. A yes followed by a broken promise is not.",
+ "equation": "silent failure = answer accepted (200) and promise broken",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "Out of {0} settings, {1} were accepted and broken at least once in {2} requests, with no warning. The format’s own documentation promises {3} of them.",
+   "values": [
+    {
+     "result": "s6_settings",
+     "at": "/settings",
+     "as": "int"
+    },
+    {
+     "result": "s6_settings",
+     "at": "/ignored",
+     "as": "int"
+    },
+    {
+     "result": "s6_settings",
+     "at": "/times",
+     "as": "int"
+    },
+    {
+     "result": "s6_settings",
+     "at": "/ignored_and_promised",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "The most troubling one: asked to call one precise tool, the server calls another one, {0} times out of {1}.",
+   "values": [
+    {
+     "result": "s6_settings",
+     "at": "/rows/8/broken",
+     "as": "int"
+    },
+    {
+     "result": "s6_settings",
+     "at": "/times",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "A setting that does not exist gets the answer {0}: accepted, without a word.",
+   "values": [
+    {
+     "result": "s6_settings",
+     "at": "/made_up_setting/http",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "What happens to each setting",
+   "evidence": "real",
+   "result": "s6_settings",
+   "at": "/verdicts",
+   "columns": [
+    {
+     "label": "Settings",
+     "at": "/settings",
+     "as": "int"
+    }
+   ],
+   "note": "One local server (llama.cpp) and one small model. The list of settings is in the result file."
+  }
+ ],
+ "limits": [
+  "One server, one version, one model. Other servers fail in other places.",
+  "The other broken ones are not promised by OpenAI’s documentation, or only as a best effort. This server accepts them all the same.",
+  "Eight requests per setting: a promise broken once in a hundred would be missed.",
+  "“Ignored” covers both a setting never read and a setting only partly applied."
+ ],
+ "prior": [
+  [
+   "OpenAI, chat completions",
+   "https://developers.openai.com/api/docs/guides/structured-outputs"
+  ],
+  [
+   "llama.cpp (MIT)",
+   "https://github.com/ggml-org/llama.cpp"
+  ],
+  [
+   "Silent measurement failures, 2026",
+   "https://arxiv.org/abs/2608.02786"
+  ]
+ ],
+ "bench": [
+  "s6/settings.py"
+ ]
+}

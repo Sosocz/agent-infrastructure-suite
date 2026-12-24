@@ -1,0 +1,139 @@
+{
+ "lab": 1,
+ "order": 230,
+ "id": "discovery",
+ "title": "A model that searches",
+ "access": "text",
+ "question": "Does an AI discover better than chance?",
+ "summary": "Objects arrive one by one and must be packed in boxes. Three searches look for a better rule with the same number of trials: a small model shown the best rules, the same model alone, and mutations drawn blindly.",
+ "equation": "box = argmax over the boxes where it fits of  f(item, room, left, full)",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "A small model proposed {0} rules in each of ten searches. None beats best fit, the usual rule, even when it is shown the best ones found so far.",
+   "values": [
+    {
+     "result": "s6_discover",
+     "at": "/proposals",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Mutations drawn blindly, with no model at all, beat best fit in {0} searches out of {1}. The best rule, picked before seeing the new instances, wastes {2} of the boxes instead of {3}.",
+   "values": [
+    {
+     "result": "s6_discover",
+     "at": "/arms/blind mutations, no model/beats_best_fit",
+     "as": "int"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/repeats",
+     "as": "int"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/D3/new",
+     "as": "pct"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/best_fit/new",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "We had announced that the model would win every time. It won {0} times out of {1}: goal missed.",
+   "values": [
+    {
+     "result": "s6_discover",
+     "at": "/D1/wins",
+     "as": "int"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/repeats",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "It repeats itself: out of {0} proposals, {1} different rules on average when alone, {2} when shown the best ones, {3} for blind mutations.",
+   "values": [
+    {
+     "result": "s6_discover",
+     "at": "/proposals",
+     "as": "int"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/arms/model, asked alone/different",
+     "as": "num"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/arms/model, shown the best/different",
+     "as": "num"
+    },
+    {
+     "result": "s6_discover",
+     "at": "/arms/blind mutations, no model/different",
+     "as": "num"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Boxes wasted on new instances, mean of 5 searches",
+   "evidence": "synthetic",
+   "result": "s6_discover",
+   "at": "/arms",
+   "columns": [
+    {
+     "label": "Boxes wasted",
+     "at": "/waste",
+     "as": "pct"
+    }
+   ],
+   "note": "Simulated sizes (Weibull), 1,000 objects, 100 new instances. Best fit, the usual rule, is where every search starts."
+  }
+ ],
+ "limits": [
+  "One small model, one problem, five repeats: this says where to dig, nothing more. A large model may do much better.",
+  "Rules are limited to one expression. The model writes no program, and nothing it writes is executed.",
+  "Sizes are simulated, all from the same law."
+ ],
+ "prior": [
+  [
+   "FunSearch, 2024",
+   "https://www.nature.com/articles/s41586-023-06924-6"
+  ],
+  [
+   "ShinkaEvolve (Apache-2.0), 2025",
+   "https://arxiv.org/abs/2509.19349"
+  ],
+  [
+   "Loops that overfit their judge, 2026",
+   "https://arxiv.org/abs/2605.20086"
+  ]
+ ],
+ "bench": [
+  "s6/discover.py",
+  "bench_discover.py"
+ ]
+}

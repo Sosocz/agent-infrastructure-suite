@@ -143,7 +143,33 @@ def verdict(name, case):
     return out
 
 
+NOT_PROMISED = {
+    "schema uniqueItems",
+    "schema minProperties",
+    "schema not",
+    "seed, asked one at a time",
+}  # by OpenAI
+
+
+def score(rows, code, build):
+    for r in rows:
+        r["promised_by_openai"] = r["setting"] not in NOT_PROMISED
+    ignored = [r for r in rows if r["verdict"] == "ignored in silence"]
+    promised = [r["setting"] for r in ignored if r["promised_by_openai"]]
+    out = {
+        "data": "real", "source": "llama.cpp server on this computer, Gemma 4 E4B Q4, each request repeated 8 times", "server": build,
+        "times": TIMES, "settings": len(rows), "rows": rows, "ignored": len(ignored), "ignored_and_promised": len(promised), "which": promised,
+        "verdicts": {v: {"settings": sum(r["verdict"] == v for r in rows)} for v in ("applied", "refused", "ignored in silence")},
+        "made_up_setting": {"http": code}, "I1": {"holds": len(promised) >= 3}, "I2": {"holds": code == 200},
+    }  # fmt: skip
+    (ROOT / "results/s6_settings.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")  # fmt: skip
+    print(out["verdicts"], out["which"], out["I1"], out["I2"])
+
+
 def main():
+    if sys.argv[-1] == "score":  # the same answers, counted again
+        old = json.loads((ROOT / "results/s6_settings.json").read_text("utf-8"))
+        return score(old["rows"], old["made_up_setting"]["http"], old["server"])
     rows = [verdict(n, c) for n, c in CASES.items()]
     for name, body in CONTROL.items():
         row = next(r for r in rows if r["setting"] == name)
@@ -151,17 +177,10 @@ def main():
     same = [text(post(say(STORY, temperature=1.0, seed=7))[1]) for _ in range(4)]
     rows.append({"setting": "seed, asked one at a time", "held": sum(x == same[0] for x in same), "broken": sum(x != same[0] for x in same), "refused": 0, "verdict": "applied" if len(set(same)) == 1 else "ignored in silence"})  # fmt: skip
     code, _ = post(say("Say yes.", made_up_setting=3))
-    ignored = [r["setting"] for r in rows if r["verdict"] == "ignored in silence"]
     props = json.load(
         urllib.request.urlopen(URL.replace("/v1/chat/completions", "/props"), timeout=10)
     )
-    out = {
-        "data": "real", "source": "llama.cpp server on this computer, Gemma 4 E4B Q4, each request repeated 8 times", "server": props.get("build_info"),
-        "times": TIMES, "settings": len(rows), "rows": rows, "ignored": len(ignored),
-        "verdicts": {v: {"settings": sum(r["verdict"] == v for r in rows)} for v in ("applied", "refused", "ignored in silence")},
-        "made_up_setting": {"http": code}, "I1": {"holds": len(ignored) >= 3}, "I2": {"holds": code == 200},
-    }  # fmt: skip
-    (ROOT / "results/s6_settings.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")  # fmt: skip
+    score(rows, code, props.get("build_info"))
     for r in rows:
         print(r["setting"], "|", r["verdict"], r["held"], r["broken"], r["refused"], "|", r.get("example", "")[:110].replace("\n", " "))  # fmt: skip
 

@@ -1,0 +1,143 @@
+{
+ "D1": {
+  "holds": false,
+  "wins": 0
+ },
+ "D2": {
+  "holds": false,
+  "wins": 0
+ },
+ "D3": {
+  "arm": "blind mutations, no model",
+  "found": "-min(item + left, min(item, left)) ** (5 * (item + max(1, item - left)))",
+  "holds": true,
+  "new": 0.03679525508386035,
+  "search": 0.03735657285539164
+ },
+ "arms": {
+  "blind mutations, no model": {
+   "beats_best_fit": 3,
+   "best": 0.03679525508386035,
+   "different": 161,
+   "tokens": 0,
+   "unusable": 8.2,
+   "waste": 0.04266
+  },
+  "model, asked alone": {
+   "beats_best_fit": 0,
+   "best": 0.046274598140028475,
+   "different": 77.4,
+   "tokens": 267619,
+   "unusable": 0.8,
+   "waste": 0.046275
+  },
+  "model, shown the best": {
+   "beats_best_fit": 0,
+   "best": 0.046274598140028475,
+   "different": 133,
+   "tokens": 298741,
+   "unusable": 0.2,
+   "waste": 0.046275
+  }
+ },
+ "best_fit": {
+  "new": 0.046274598140028475,
+  "search": 0.04484103558585132
+ },
+ "data": "synthetic",
+ "proposals": 200,
+ "repeats": 5,
+ "rules": [
+  {
+   "arm": "blind mutations, no model",
+   "new": 0.046274598140028475,
+   "repeat": 0,
+   "rule": "-left"
+  },
+  {
+   "arm": "blind mutations, no model",
+   "new": 0.046274598140028475,
+   "repeat": 1,
+   "rule": "-left"
+  },
+  {
+   "arm": "blind mutations, no model",
+   "new": 0.042575076585612284,
+   "repeat": 2,
+   "rule": "-(left + (item - left + room) if item > left else room)"
+  },
+  {
+   "arm": "blind mutations, no model",
+   "new": 0.03679525508386035,
+   "repeat": 3,
+   "rule": "-min(item + left, min(item, left)) ** (5 * (item + max(1, item - left)))"
+  },
+  {
+   "arm": "blind mutations, no model",
+   "new": 0.041381218630576005,
+   "repeat": 4,
+   "rule": "-(left % min(min(item % 45, max(item, item)), room))"
+  },
+  {
+   "arm": "model, asked alone",
+   "new": 0.046274598140028475,
+   "repeat": 0,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, asked alone",
+   "new": 0.046274598140028475,
+   "repeat": 1,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, asked alone",
+   "new": 0.046274598140028475,
+   "repeat": 2,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, asked alone",
+   "new": 0.046274598140028475,
+   "repeat": 3,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, asked alone",
+   "new": 0.046274598140028475,
+   "repeat": 4,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, shown the best",
+   "new": 0.046274598140028475,
+   "repeat": 0,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, shown the best",
+   "new": 0.046274598140028475,
+   "repeat": 1,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, shown the best",
+   "new": 0.046274598140028475,
+   "repeat": 2,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, shown the best",
+   "new": 0.046274598140028475,
+   "repeat": 3,
+   "rule": "-left"
+  },
+  {
+   "arm": "model, shown the best",
+   "new": 0.046274598140028475,
+   "repeat": 4,
+   "rule": "-left"
+  }
+ ],
+ "source": "Weibull sizes, 1,000 items, boxes of 100; 20 instances to search, 100 new ones to judge; Gemma 4 E4B Q4"
+}

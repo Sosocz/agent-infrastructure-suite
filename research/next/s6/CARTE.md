@@ -64,7 +64,8 @@
 
 - **1.** Boucles d'évolution : [ShinkaEvolve](https://github.com/SakanaAI/ShinkaEvolve), [OpenEvolve](https://github.com/algorithmicsuperintelligence/openevolve), [FunSearch](https://github.com/google-deepmind/funsearch) (Apache-2.0).
 - **2.** Les agents chercheurs annoncent beaucoup de fausses découvertes quand ils choisissent quoi publier ; vérifier à part sur des données gardées corrige ([résumé](https://aiweekly.co/alerts/audit-protocol-cuts-ai-science-agents-false-claims-to-13), source secondaire ; [2511.06701](https://arxiv.org/abs/2511.06701)). C'est la règle de ce laboratoire. Manque : la vendre comme un service, pas comme une discipline.
-- **3, en mesure.** Le modèle apporte-t-il plus que des mutations aveugles ? Voir test D.
+- **3, mesuré.** Un petit modèle n'apporte rien ici : 2 000 propositions, aucune amélioration, alors que des mutations aveugles battent la règle usuelle 3 fois sur 5. Non testé sur un grand modèle.
+- **Prochain test** : prendre les règles publiées par une boucle d'évolution et chercher si le hasard, à nombre d'essais égal, les atteint.
 
 ## 10. Adaptation aux environnements
 
@@ -86,13 +87,13 @@
 
 ## Problèmes auxquels nous n'avions pas pensé
 
-1. **La règle acceptée puis ignorée.** Vu aujourd'hui dans les schémas. Où ailleurs ? Budgets de réflexion, température, graine, limite d'outils. **Test** : sur le serveur local, demander dix réglages et mesurer lesquels changent quelque chose.
+1. **La règle acceptée puis ignorée.** Vu dans les schémas, puis mesuré sur le serveur local : 8 réglages sur 25 acceptés puis rompus, dont 4 promis par le format. Le pire : on impose un outil, un autre est appelé. **Test suivant** : même sonde sur une autre version et un autre serveur libre (vLLM, SGLang) ; en faire un moteur si les trous diffèrent.
 2. **Le modèle change sous le même nom.** Déjà étudié ([2512.03816](https://arxiv.org/abs/2512.03816), [2603.19022](https://arxiv.org/abs/2603.19022)) : catégorie 1. Reste, catégorie 2 : quels certificats AIS tombent alors ? `sentinel` sait répondre si on lui donne le signal.
 3. **La mesure cassée qui a l'air bonne.** Nous l'avons vécu deux fois (réponses coupées). Étudié depuis ([2608.02786](https://arxiv.org/abs/2608.02786)). `preflight` en couvre une partie.
 4. **Savoir quand demander.** Bien mesuré ([2604.09408](https://arxiv.org/abs/2604.09408), [2605.07937](https://arxiv.org/abs/2605.07937)). Reste à lire en détail : comment ces bancs comptent le temps de la personne interrompue.
 5. **L'effacement réel.** Une donnée effacée de la mémoire survit dans les règles apprises, les résumés, les caches. `forget` ne traite que les épisodes. **Test** : effacer un client, chercher ce qui permet encore de le deviner.
-6. **La part du hasard dans une découverte.** Un tirage aveugle fait-il aussi bien ? Question rarement posée aux boucles d'évolution. Test D, en cours.
+6. **La part du hasard dans une découverte.** Un tirage aveugle fait-il aussi bien ? Ici, il a fait mieux (test D). Tout service AIS de découverte doit fournir ce bras témoin.
 
 ## Ordre proposé
 
-Par information gagnée sur temps dépensé, tous sans dépense : règles ignorées par le serveur local (minutes), spécification faible (sans GPU), mémoire d'un outil changé (petit GPU), effacement réel (petit GPU). Le reste ensuite.
+Par information gagnée sur temps dépensé, tous sans dépense : sonde de réglages sur un second serveur (minutes), spécification faible (sans GPU), mémoire d'un outil changé (petit GPU), effacement réel (petit GPU). Le reste ensuite.

@@ -264,5 +264,23 @@
     "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench"
    ]
   ]
+ },
+ {
+  "id": "small_model_discovers",
+  "state": "refuted",
+  "page": "discovery",
+  "claim": "A small local model, shown the best rules found so far, discovers better packing rules than blind mutations.",
+  "why": "Evolution with large models has produced published records, and the loop is the same.",
+  "test": "Two thousand proposals, no improvement, while blind mutations improve three times out of five. A larger model is not tested.",
+  "sources": [
+   [
+    "ShinkaEvolve, 2025",
+    "https://arxiv.org/abs/2509.19349"
+   ],
+   [
+    "FunSearch, 2024",
+    "https://www.nature.com/articles/s41586-023-06924-6"
+   ]
+  ]
  }
 ]
