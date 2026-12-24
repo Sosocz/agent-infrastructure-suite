@@ -64,6 +64,14 @@ def test_what_one_answer_cannot_show_is_said():
     assert "patternProperties" in odd["cannot_tell"][0]["why"]
 
 
+def test_an_empty_answer_is_not_a_refusal():
+    for nothing in ("", "data: [DONE]\n", {"choices": []}):
+        r = run({}, nothing)
+        assert (r["empty"], r["refused"], r["all_kept"]) == (True, False, False)
+    r = run({}, {"error": {"code": 400}})
+    assert (r["empty"], r["refused"], r["all_kept"]) == (False, True, False)
+
+
 def test_a_stream_is_put_back_together():
     event = lambda **d: "data: " + json.dumps({"choices": [{"index": 0, "finish_reason": d.pop("end", None), "delta": d}]})  # fmt: skip
     call = lambda text, **f: event(tool_calls=[{"index": 0, "function": {"arguments": text} | f}])

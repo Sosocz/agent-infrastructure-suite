@@ -333,20 +333,28 @@ def run(data):
     request, response = data["request"], data["response"]
     if isinstance(response, str):
         response = assemble(response)
-    if "error" in response or not response.get("choices"):
+    empty = not response.get("error") and not response.get("choices")
+    if empty or response.get("error"):
         out = {
             "broken": [],
             "kept": [],
             "cannot_tell": [],
             "unknown": [],
             "unfit_calls": [],
-            "refused": True,
+            "refused": not empty,
         }
     else:
         out = study(request, response) | {"refused": False}
-    out["all_kept"] = not out["refused"] and not out["broken"]
+    out["empty"] = empty
+    out["all_kept"] = not out["refused"] and not empty and not out["broken"]
     said = "; ".join(f"{b['setting']}: {b['seen']}" for b in out["broken"])
-    out["summary"] = said or ("the server refused" if out["refused"] else "nothing broken")
+    out["summary"] = said or (
+        "the server refused"
+        if out["refused"]
+        else "no answer to read"
+        if empty
+        else "nothing broken"
+    )
     return out | {
         "assumptions": [
             "chat completions format, whole or as the text of a stream",

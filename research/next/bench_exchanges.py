@@ -13,7 +13,6 @@ from concurrent.futures import ProcessPoolExecutor
 from common import HERE, engine
 
 E = engine("promises")
-JUDGED = {"max_tokens", "max_completion_tokens", "stop", "n", "logprobs", "top_logprobs", "response_format", "tool_choice", "parallel_tool_calls"}  # fmt: skip
 
 
 def official(raw):
@@ -113,11 +112,13 @@ def read(job):
         where = [path.name, i]
         settings.update(k for k in request if k not in ("messages", "tools", "model"))
         count["refused"] += r["refused"]
+        count["empty"] += r["empty"]
         count["something_to_check"] += bool(r["kept"] or r["broken"])
         settings.update(f"kept: {k}" for k in r["kept"])
         alarms += [where + [b] for b in r["broken"]]
-        if r["refused"]:
+        if r["refused"] or r["empty"]:
             continue
+        count["read"] += 1
         count["cut"] += any(c.get("finish_reason") in (None, "length", "content_filter") for c in whole["choices"])  # fmt: skip
         if isinstance(response, str):
             count["streams"] += 1
