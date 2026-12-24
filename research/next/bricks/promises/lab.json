@@ -1,0 +1,356 @@
+{
+ "lab": 1,
+ "order": 95,
+ "access": "text",
+ "question": "The server said yes. Did it do what you asked?",
+ "summary": "A setting can be accepted, answered with success, and never applied. This engine reads one request and its answer, whoever served it, and names every promise the answer breaks. What one answer cannot show, it says so.",
+ "equation": "broken(request, answer) = { settings of the request that this answer contradicts }",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "The same requests went to three free servers. Out of 27 settings, those that OpenAI’s format promises and that were accepted then broken: {0} with llama.cpp, {1} with Ollama, {2} with vLLM. We had announced at least three for each: missed for vLLM, which says no when it cannot.",
+   "values": [
+    {
+     "result": "s6_promises",
+     "at": "/servers/llama.cpp/ignored_and_promised",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/servers/ollama/ignored_and_promised",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/servers/vllm/ignored_and_promised",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "{0} promised settings are kept by one server and broken in silence by another. Changing server can change what your program does, without one error.",
+   "values": [
+    {
+     "result": "s6_promises",
+     "at": "/kept_here_broken_there/settings",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Even one server is not one behaviour. On the same llama.cpp, imposing a tool is ignored with Gemma, {0} times out of {1}, and with Granite {2} times out of {3}. A compatibility table per server cannot say that.",
+   "values": [
+    {
+     "result": "s6_promises",
+     "at": "/named_tool/gemma/broken",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/named_tool/gemma/times",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/named_tool/granite/broken",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/named_tool/granite/times",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "The engine finds these breaks from the request and the answer alone. On {0} recorded answers it gives the same verdict as tests written by hand, except {1}. It raises {2} alarms on requests without the rule.",
+   "values": [
+    {
+     "result": "s6_promises",
+     "at": "/K4/answers",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/K4/differs",
+     "as": "int"
+    },
+    {
+     "result": "s6_promises",
+     "at": "/K4/alarms_without_a_rule",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Those {0} were our mistake. The engine and our tests first agreed on everything, and both wrongly blamed vLLM for the date 0000-01-01, which the standard allows. Agreement between two checks written by the same hand proves little.",
+   "values": [
+    {
+     "result": "s6_promises",
+     "at": "/K4/differs",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "What happens to the 27 settings",
+   "evidence": "real",
+   "result": "s6_promises",
+   "at": "/by_server",
+   "columns": [
+    {
+     "label": "Applied",
+     "at": "/applied",
+     "as": "int"
+    },
+    {
+     "label": "Ignored in silence",
+     "at": "/ignored",
+     "as": "int"
+    }
+   ],
+   "note": "8 requests for each setting and 8 without it. Gemma 4 E4B or Granite 4.2 8B; vLLM ran a much smaller model, Qwen3 0.6B, on the processor. The rest was refused, or proves nothing."
+  }
+ ],
+ "examples": [
+  {
+   "name": "The wrong tool is called",
+   "payload": {
+    "request": {
+     "model": "any",
+     "messages": [
+      {
+       "role": "user",
+       "content": "What is the weather in Paris?"
+      }
+     ],
+     "tools": [
+      {
+       "type": "function",
+       "function": {
+        "name": "weather",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "city": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "city"
+         ]
+        }
+       }
+      },
+      {
+       "type": "function",
+       "function": {
+        "name": "population",
+        "parameters": {
+         "type": "object",
+         "properties": {
+          "city": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "city"
+         ]
+        }
+       }
+      }
+     ],
+     "tool_choice": {
+      "type": "function",
+      "function": {
+       "name": "population"
+      }
+     }
+    },
+    "response": {
+     "choices": [
+      {
+       "finish_reason": "tool_calls",
+       "message": {
+        "tool_calls": [
+         {
+          "type": "function",
+          "function": {
+           "name": "weather",
+           "arguments": "{\"city\":\"Paris\"}"
+          }
+         }
+        ]
+       }
+      }
+     ],
+     "usage": {
+      "completion_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "name": "A rule of the schema is broken",
+   "payload": {
+    "request": {
+     "model": "any",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Give the number 500."
+      }
+     ],
+     "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+       "name": "a",
+       "strict": true,
+       "schema": {
+        "type": "object",
+        "properties": {
+         "x": {
+          "type": "integer",
+          "multipleOf": 7
+         }
+        },
+        "required": [
+         "x"
+        ],
+        "additionalProperties": false
+       }
+      }
+     }
+    },
+    "response": {
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "message": {
+        "content": "{\"x\": 500}"
+       }
+      }
+     ],
+     "usage": {
+      "completion_tokens": 18
+     }
+    }
+   }
+  },
+  {
+   "name": "Everything visible is respected",
+   "payload": {
+    "request": {
+     "model": "any",
+     "messages": [
+      {
+       "role": "user",
+       "content": "Say yes."
+      }
+     ],
+     "max_tokens": 20,
+     "stop": [
+      "no"
+     ],
+     "temperature": 0
+    },
+    "response": {
+     "choices": [
+      {
+       "finish_reason": "stop",
+       "message": {
+        "content": "Yes."
+       }
+      }
+     ],
+     "usage": {
+      "completion_tokens": 18
+     }
+    }
+   }
+  }
+ ],
+ "form": [
+  {
+   "at": "/request",
+   "control": "json",
+   "label": "The request you sent"
+  },
+  {
+   "at": "/response",
+   "control": "json",
+   "label": "The answer you got"
+  }
+ ],
+ "show": [
+  {
+   "at": "/all_kept",
+   "as": "yes",
+   "label": "Nothing broken"
+  },
+  {
+   "at": "/summary",
+   "as": "text",
+   "label": "What the answer breaks"
+  },
+  {
+   "at": "/kept",
+   "as": "list",
+   "label": "Settings respected"
+  }
+ ],
+ "limits": [
+  "Three servers, one version each, one evening. Ollama’s own documentation lists tool choice and several answers as not supported; what we measured is that nothing says so when you ask.",
+  "A kept promise may be luck. Only the comparison with the same request without the rule tells, and that takes several requests.",
+  "Temperature, seed and penalties cannot be judged on one answer: the engine lists them.",
+  "One format, chat completions, once the answer is complete. Streaming is not covered.",
+  "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality."
+ ],
+ "prior": [
+  [
+   "am-i-openai-compatible (MIT)",
+   "https://github.com/heiervang-technologies/am-i-openai-compatible"
+  ],
+  [
+   "llm-comply (MIT)",
+   "https://github.com/Oaklight/llm-comply"
+  ],
+  [
+   "llama.cpp, tool choice, fix under way",
+   "https://github.com/ggml-org/llama.cpp/pull/35231"
+  ],
+  [
+   "Ollama, supported fields",
+   "https://docs.ollama.com/api/openai-compatibility"
+  ],
+  [
+   "LiteLLM, dropped parameters",
+   "https://docs.litellm.ai/docs/completion/drop_params"
+  ],
+  [
+   "Ekka: silent errors in inference, 2026",
+   "https://arxiv.org/abs/2606.04594"
+  ]
+ ],
+ "bench": [
+  "s6/promises.py",
+  "bench_promises.py"
+ ]
+}

@@ -87,7 +87,7 @@
 
 ## Problèmes auxquels nous n'avions pas pensé
 
-1. **La règle acceptée puis ignorée.** Vu dans les schémas, puis mesuré sur le serveur local : 8 réglages sur 25 acceptés puis rompus, dont 4 promis par le format. Le pire : on impose un outil, un autre est appelé. **Test suivant** : même sonde sur une autre version et un autre serveur libre (vLLM, SGLang) ; en faire un moteur si les trous diffèrent.
+1. **La règle acceptée puis ignorée.** Vu dans les schémas, puis mesuré sur le serveur local : 8 réglages sur 25 acceptés puis rompus, dont 4 promis par le format. Le pire : on impose un outil, un autre est appelé. **Fait (test K)** : trois serveurs, promesses rompues llama.cpp 4, Ollama 8, vLLM 0 ; les trous diffèrent aussi selon le modèle. Moteur `promises`. **Test suivant** : le brancher sur des échanges réels d'agents et compter les fausses alarmes ; ajouter le format « messages » de Claude et le flux.
 2. **Le modèle change sous le même nom.** Déjà étudié ([2512.03816](https://arxiv.org/abs/2512.03816), [2603.19022](https://arxiv.org/abs/2603.19022)) : catégorie 1. Reste, catégorie 2 : quels certificats AIS tombent alors ? `sentinel` sait répondre si on lui donne le signal.
 3. **La mesure cassée qui a l'air bonne.** Nous l'avons vécu deux fois (réponses coupées). Étudié depuis ([2608.02786](https://arxiv.org/abs/2608.02786)). `preflight` en couvre une partie.
 4. **Savoir quand demander.** Bien mesuré ([2604.09408](https://arxiv.org/abs/2604.09408), [2605.07937](https://arxiv.org/abs/2605.07937)). Reste à lire en détail : comment ces bancs comptent le temps de la personne interrompue.
@@ -96,4 +96,4 @@
 
 ## Ordre proposé
 
-Par information gagnée sur temps dépensé, tous sans dépense : sonde de réglages sur un second serveur (minutes), spécification faible (sans GPU), mémoire d'un outil changé (petit GPU), effacement réel (petit GPU). Le reste ensuite.
+Par information gagnée sur temps dépensé, tous sans dépense : spécification faible (sans GPU), mémoire d'un outil changé (petit GPU), effacement réel (petit GPU). Le reste ensuite.
