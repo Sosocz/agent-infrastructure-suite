@@ -349,4 +349,16 @@ def test_core_and_portal_are_byte_identical_to_the_pilot_reference():
             cwd=ROOT, capture_output=True, text=True, check=True,
         ).stdout.split()
     )  # fmt: skip
-    assert not [p for p in changed if p in pilot]
+    # On the laboratory branch, one file of the portal differs: the menu gains one entry and nothing else.
+    menu = "apps/dashboard/app/layout.tsx"
+    assert not [p for p in changed if p in pilot and p != menu]
+    lines = subprocess.run(
+        ["git", "diff", "-U0", "AIS-PILOTE-20261223", "--", menu],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.splitlines()
+    removed = [x[1:] for x in lines if x[0] == "-" and not x.startswith("---")]
+    added = [x[1:] for x in lines if x[0] == "+" and not x.startswith("+++")]
+    assert [x.replace('["/lab", "Lab"], ', "") for x in added] == removed

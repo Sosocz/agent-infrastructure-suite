@@ -87,7 +87,7 @@
 .ail-cell p { margin: 0; color: var(--ink-64); font-size: 14.5px; line-height: 1.5; }
 .ail-cell:hover .ail-more { text-decoration: underline; }
 .ail-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--heat-8); color: var(--heat-text); font: 600 12px/1 var(--mono, monospace); }
-.ail-more { color: var(--heat); font-size: 14px; font-weight: 500; }
+.ail-more { color: var(--heat-text); font-size: 14px; font-weight: 500; }
 .ail-lede { font-size: 19px !important; line-height: 1.45 !important; color: var(--ink-48) !important; letter-spacing: -.01em; }
 .ail-lede b { color: var(--ink); font-weight: 500; }
 .ail-kicker { font-size: 13px; color: var(--ink-48); display: flex; gap: 8px; align-items: center; }

@@ -11,6 +11,7 @@ const ITEMS: [string, string][] = [
   ["Tenant isolation", "Mission data tables use PostgreSQL row-level security per organization. The API runtime role is meant to run without superuser or BYPASSRLS."],
   ["Signed, verifiable decisions", "Certificates are DSSE envelopes signed with Ed25519 keys that can be rotated and revoked. Verification works offline."],
   ["Session cookies", "The portal uses HTTP-only session cookies and calls the API from the server. Copy your key when you create it. The console displays it once."],
+  ["Strict browser policy", "Every page allows only its own scripts, refuses to be shown inside another site and limits what is told to other sites."],
   ["Rate and authentication limits", "Sign-up, login and verification attempts are limited per client address and in total. Per-key and per-organization request limits are configurable."],
 ];
 
