@@ -106,3 +106,19 @@ Précisé avant mesure : deux réglages ajoutés (arguments d'un outil `strict`,
 - **Contrôle ajouté après lecture (exploratoire).** llama.cpp, même version, avec Granite : l'outil imposé est respecté 8 fois sur 8, contre 0 avec Gemma. Cause connue : dix-sept analyseurs de formats ignorent encore ce réglage, correction ouverte (llama.cpp, demande 35231, 19 décembre).
 - **Ce que disent les serveurs eux-mêmes.** Ollama range `tool_choice` et `n` parmi les champs non gérés ; llama.cpp écrit que les règles de schéma non gérées sont sautées en silence. Le défaut n'est pas caché dans la documentation, il l'est dans la réponse.
 - **Incidents.** Première mesure d'Ollama coupée par ma limite de temps, relancée entière. Deux erreurs 500 d'Ollama, comptées comme refus. 38 réponses coupées : « ne sait pas ».
+
+## 24 décembre, 09 h 08 : test L, écrit avant mesure
+
+### L. `promises` sur de vrais échanges d'agents : combien de fausses alarmes ?
+
+Échanges publics, enregistrés par des tiers. **Mise au point** : `hub` (captures Hugging Face, 27 fichiers, Apache-2.0). **Jeux fermés**, téléchargés sans être ouverts : `code` (même outil de capture, autres tâches, fichiers de 45 Mo au plus) et `wide` (Exgentic v2, CDLA-Permissive-2.0, cinq grands modèles). De `hub`, un fichier a été regardé pour le format avant d'écrire ces lignes : réponses en flux, presque aucun réglage. Le moteur sait maintenant recoller un flux. Il est figé (empreinte notée) avant l'ouverture des jeux fermés.
+
+Alarme : le moteur dit « promesse rompue ». Fausse alarme : la demande et la réponse brutes, relues, ne se contredisent pas. Juges extérieurs : l'assembleur de flux de la bibliothèque d'OpenAI (Apache-2.0) et `jsonschema` (MIT). Au-delà de 100 alarmes d'un même genre, 100 tirées au sort sont relues.
+
+- **L1.** Sur les jeux fermés, au plus une fausse alarme pour mille réponses (borne haute à 95 %).
+- **L2.** Flux recollés comme par l'assembleur d'OpenAI (texte, outils, arguments, raison de fin) dans au moins 99,9 % des cas.
+- **L3.** Au moins une promesse réellement rompue trouvée dans les jeux fermés.
+- **L4.** Fautes ajoutées par nous dans de vrais échanges (outil jamais proposé, limite dépassée, mot d'arrêt présent, second appel) : au moins 99 % trouvées.
+Donné sans seuil : la part des réponses où il y a quelque chose à vérifier ; les arguments d'outil contraires à leur propre schéma sans `strict`, que personne n'a promis.
+Ajouté après essai sur un seul fichier de mise au point, jeux fermés toujours clos :
+- **L5.** Le moteur signale à part (`unfit_calls`) les arguments contraires au schéma de leur outil. Même verdict que `jsonschema` sur au moins 99,9 % des appels.

@@ -39,7 +39,7 @@ def read(request, response):
         ({"tools": [TOOL("a"), TOOL("b")], "tool_choice": "required"}, answer(calls=[("a", "{}")]), answer("x"), "tool_choice"),
         ({"tools": [TOOL("a"), TOOL("b")], "tool_choice": {"type": "function", "function": {"name": "b"}}}, answer(calls=[("b", "{}")]), answer(calls=[("a", "{}")]), "tool_choice"),
         ({"tools": [TOOL("a")], "parallel_tool_calls": False}, answer(calls=[("a", "{}")]), answer(calls=[("a", "{}")] * 2), "parallel_tool_calls"),
-        ({"tools": [TOOL("a", strict=True)]}, answer(calls=[("a", '{"city":"Rome"}')]), answer(calls=[("a", '{"city":"Oslo"}')]), "tools"),
+        ({"tools": [TOOL("a", strict=True)]}, answer(calls=[("a", '{"city":"Rome"}')]), answer(calls=[("a", '{"city":"Oslo"}')]), "strict"),
         ({"tools": [TOOL("a")]}, None, answer(calls=[("zzz", "{}")]), "tools"),
     ],
 )  # fmt: skip
@@ -62,6 +62,19 @@ def test_what_one_answer_cannot_show_is_said():
     assert read(schema({"type": "object"}, strict=False), answer("hello"))["broken"] == []
     odd = read(schema({"type": "object", "patternProperties": {}}), answer("{}"))
     assert "patternProperties" in odd["cannot_tell"][0]["why"]
+
+
+def test_a_stream_is_put_back_together():
+    event = lambda **d: "data: " + json.dumps({"choices": [{"index": 0, "finish_reason": d.pop("end", None), "delta": d}]})  # fmt: skip
+    call = lambda text, **f: event(tool_calls=[{"index": 0, "function": {"arguments": text} | f}])
+    lines = [event(role="assistant", content=None), call("", name="a"), call('{"city"'), call(':"Oslo"}'), event(end="tool_calls"), 'data: {"choices":[],"usage":{"completion_tokens":9}}', "data: [DONE]"]  # fmt: skip
+    asked = {"tools": [TOOL("a")], "max_tokens": 8, "tool_choice": "none"}
+    r = read(asked, "\n\n".join(lines))
+    assert [b["setting"] for b in r["broken"]] == ["max_tokens", "tool_choice"]
+    assert r["unfit_calls"] == [{"tool": "a", "seen": "enum at /city"}]
+    half = read(asked | {"tool_choice": "required"}, "\n\n".join(lines[:1]))
+    assert (half["broken"], half["cannot_tell"][-1]["why"]) == ([], "the answer was cut short")
+    assert read(asked, 'data: {"error": {"message": "busy"}}')["refused"]
 
 
 def test_a_refusal_is_not_a_broken_promise():

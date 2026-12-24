@@ -167,8 +167,43 @@ class Reader:
         return out
 
 
+def assemble(raw):
+    """A streamed answer, as the text of its events, put back together. No end seen: the answer counts as cut."""
+    answers, usage, error = {}, None, None
+    for line in raw.splitlines():
+        if not line.startswith("data:") or line[5:].strip() in ("", "[DONE]"):
+            continue
+        try:
+            event = json.loads(line[5:])
+        except ValueError:
+            continue
+        error = event.get("error") or error
+        usage = event.get("usage") or usage
+        for part in event.get("choices") or []:
+            one = answers.setdefault(part.get("index", 0), {"finish_reason": None, "message": {"content": None}, "calls": {}})  # fmt: skip
+            delta = part.get("delta") or {}
+            one["finish_reason"] = part.get("finish_reason") or one["finish_reason"]
+            for k in ("content", "refusal"):
+                if delta.get(k) is not None:
+                    one["message"][k] = (one["message"].get(k) or "") + delta[k]
+            if (part.get("logprobs") or {}).get("content"):
+                one.setdefault("logprobs", {"content": []})["content"] += part["logprobs"]["content"]  # fmt: skip
+            for c in delta.get("tool_calls") or []:
+                call = one["calls"].setdefault(c.get("index", len(one["calls"])), {"type": "function", "function": {"name": "", "arguments": ""}})  # fmt: skip
+                told = c.get("function") or {}
+                call["function"]["name"] = told.get("name") or call["function"]["name"]
+                call["function"]["arguments"] += told.get("arguments") or ""
+    if error and not any(a["finish_reason"] for a in answers.values()):
+        return {"error": error}
+    for one in answers.values():
+        calls = one.pop("calls")
+        if calls:
+            one["message"]["tool_calls"] = [calls[i] for i in sorted(calls)]
+    return {"choices": [answers[i] for i in sorted(answers)], "usage": usage}
+
+
 def study(request, response):
-    broken, kept, unsure = [], [], []
+    broken, kept, unsure, unfit = [], [], [], []
     asked = {k: v for k, v in request.items() if v is not None}
     unknown = sorted(asked.keys() - UNSEEN - SEEN - PLAIN)
     choices = response.get("choices") or []
@@ -204,7 +239,7 @@ def study(request, response):
         content = content if isinstance(content, str) else ""
         calls = [c["function"] for c in message.get("tool_calls") or [] if "function" in c]
         names = [c.get("name") for c in calls]
-        cut = choice.get("finish_reason") in ("length", "content_filter") or bool(message.get("refusal"))  # fmt: skip
+        cut = choice.get("finish_reason") in (None, "length", "content_filter") or bool(message.get("refusal"))  # fmt: skip
 
         if stops:
             found = [s for s in stops if s in content]
@@ -242,13 +277,16 @@ def study(request, response):
 
         for call in calls:
             name = call.get("name")
+            rule("tools", name in tools, f"calls {name!r}, which was never offered", **where)
             if name not in tools:
-                rule("tools", False, f"calls {name!r}, which was never offered", **where)
                 continue
-            if not tools[name].get("strict"):
-                shrug("tools", "arguments promise nothing without strict")
-                continue
-            check("tools", call.get("arguments") or "", tools[name].get("parameters") or {}, cut, rule, shrug, where)  # fmt: skip
+            schema, told = tools[name].get("parameters") or {}, call.get("arguments") or ""
+            if tools[name].get("strict"):
+                check("strict", told, schema, cut, rule, shrug, where)
+            elif not cut:
+                wrong = misfit(told or "{}", schema)
+                if wrong:
+                    unfit.append({"tool": name, "seen": wrong} | where)
 
         if form.get("type") in ("json_object", "json_schema") and not calls:
             if form["type"] == "json_object":
@@ -260,7 +298,17 @@ def study(request, response):
 
     failing = {b["setting"] for b in broken}
     kept = sorted({k["setting"] for k in kept} - failing)
-    return {"broken": broken, "kept": kept, "cannot_tell": unsure, "unknown": unknown}
+    return {"broken": broken, "kept": kept, "cannot_tell": unsure, "unknown": unknown, "unfit_calls": unfit}  # fmt: skip
+
+
+def misfit(text, schema):
+    """Arguments that break the schema of their own tool. Without `strict` nobody promised otherwise, but the call will fail."""
+    try:
+        value = json.loads(text)
+    except ValueError:
+        return "not JSON"
+    errors = Reader(schema).errors(value, schema)
+    return f"{errors[0][1]} at {errors[0][0]}" if errors else None
 
 
 def check(setting, text, schema, cut, rule, shrug, where):
@@ -283,8 +331,17 @@ def check(setting, text, schema, cut, rule, shrug, where):
 
 def run(data):
     request, response = data["request"], data["response"]
+    if isinstance(response, str):
+        response = assemble(response)
     if "error" in response or not response.get("choices"):
-        out = {"broken": [], "kept": [], "cannot_tell": [], "unknown": [], "refused": True}
+        out = {
+            "broken": [],
+            "kept": [],
+            "cannot_tell": [],
+            "unknown": [],
+            "unfit_calls": [],
+            "refused": True,
+        }
     else:
         out = study(request, response) | {"refused": False}
     out["all_kept"] = not out["refused"] and not out["broken"]
@@ -292,7 +349,7 @@ def run(data):
     out["summary"] = said or ("the server refused" if out["refused"] else "nothing broken")
     return out | {
         "assumptions": [
-            "chat completions format; a streamed answer is assembled first",
+            "chat completions format, whole or as the text of a stream",
             "a kept promise may be luck: only a request that pushes to break it proves something",
             "the token count is the one the server declares",
         ]

@@ -1,11 +1,11 @@
 {
   "id": "promises",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "Read the answer",
   "status": "experimental",
   "contract": 1,
   "input": ["request", "response"],
-  "output": ["broken", "kept", "cannot_tell", "unknown"],
+  "output": ["broken", "kept", "cannot_tell", "unknown", "unfit_calls"],
   "guarantee": "a promise is called broken only when this answer itself contradicts the request",
   "dependencies": [],
   "timeout_seconds": 5,
