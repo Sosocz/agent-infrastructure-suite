@@ -75,4 +75,19 @@ export const EQUATIONS: Record<string, Equation[]> = {
     say: "Lineage: an answer copied from another is right only if its line of copies goes back to a checked one, with h the chance that a copy keeps the meaning.",
     mathml: r(i("q"), o("="), frac(i("v"), r(n(1), o("−"), par(n(1), o("−"), i("v")), i("h")))),
   }],
+  preflight: [{
+    say: "A skill is shown when the exact lower bound of its success, after k successes in n questions, reaches the level needed.",
+    mathml: r(sub(i("p"), text("low")), par(i("k"), o(","), i("n")), o("≥"), sub(i("p"), text("needed")), o(","), text(" "), P(i("X"), o("≥"), i("k"), text(" | "), i("n"), o(","), sub(i("p"), text("low"))), o("="), n("5%")),
+  }, {
+    say: "An arm with k invalid answers in n is stopped when so many would be unlikely at the rate allowed, lambda.",
+    mathml: r(P(i("X"), o("≥"), i("k"), text(" | "), i("n"), o(","), i("λ")), o("≤"), n("5%")),
+  }],
+  memory_upkeep: [{
+    say: "An answer is checked, then stored, when the share m of the votes for it is at most theta. Theta falls after each check and rises otherwise, so that the share checked follows the budget b.",
+    mathml: r(text("check if "), sub(i("m"), i("t")), o("≤"), sub(i("θ"), i("t")), o(","), text(" "), sub(i("θ"), r(i("t"), o("+"), n(1))), o("="), sub(i("θ"), i("t")), o("−"), n("0.02"), text(" if checked, "), o("+"), n("0.02"), i("b"), text(" if not")),
+  }],
+  frontier_calls: [{
+    say: "Tokens read again: at each call, at most what the call before had read and written.",
+    mathml: r(text("again"), o("="), frac(r(sum(i("t")), text("min"), par(sub(i("in"), i("t")), o(","), sub(i("in"), r(i("t"), o("−"), n(1))), o("+"), sub(i("out"), r(i("t"), o("−"), n(1))))), r(sum(i("t")), sub(i("in"), i("t"))))),
+  }],
 };
