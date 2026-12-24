@@ -16,7 +16,7 @@ export default function Accounts() {
       <tr><td><b>owner</b></td><td>Change the plan. An organization always keeps at least one owner</td></tr>
     </tbody></table></div>
     <h2>API key roles</h2>
-    <p>Key roles are <code>manager</code>, <code>agent</code>, <code>observer</code> and <code>reviewer</code>. The three main ones:</p>
+    <p>Key roles are <code>manager</code>, <code>agent</code>, <code>observer</code>, <code>reviewer</code> and <code>reader</code> (read only). The three main ones:</p>
     <div className="table-wrap"><table><thead><tr><th>Role</th><th>Can</th><th>Cannot</th></tr></thead><tbody>
       <tr><td><b>agent</b></td><td>Report work, read what is missing</td><td>Record proofs, change the contract, close the mission</td></tr>
       <tr><td><b>observer</b></td><td>Record independent evidence</td><td>Prepare or finalize decisions</td></tr>

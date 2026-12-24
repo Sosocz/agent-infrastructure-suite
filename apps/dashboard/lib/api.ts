@@ -142,6 +142,7 @@ export type Result<T> =
 const MESSAGES: Record<string, string> = {
   config: "AIS_API_URL is not set on the portal server.",
   unreachable: "The API cannot be reached.",
+  invalid_response: "The API sent an answer the portal cannot read.",
   invalid_session: "Your session has expired. Sign in again.",
   invalid_session_or_organization: "Your session has expired or you left this organization.",
   invalid_credentials: "Wrong email or password.",
@@ -236,7 +237,13 @@ export async function call<T>(
   } catch {
     return fail(0, "unreachable");
   }
-  if (response.ok) return { ok: true, data: (await response.json()) as T };
+  if (response.ok) {
+    try {
+      return { ok: true, data: (await response.json()) as T };
+    } catch {
+      return fail(response.status, "invalid_response");
+    }
+  }
   let code = "http_" + response.status;
   try {
     const payload = (await response.json()) as { detail?: unknown };

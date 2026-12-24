@@ -6,6 +6,8 @@ import { CodeTabs } from "../../code.tsx";
 export const metadata: Metadata = { title: "Quickstart" };
 
 const PY = `import os
+import hashlib
+
 from ais_client import Client
 
 # Use separate processes in production.
@@ -23,6 +25,7 @@ agent.record({"event_id": "claim-1", "job_id": job, "data": {"items": [
 
 # The independent observer checks actual artifact bytes before recording evidence.
 # DIGEST_1 is the SHA-256 of invoice-001's artifact after that check.
+DIGEST_1 = hashlib.sha256(b"contents of invoice-001").hexdigest()
 observer.record({"event_id": "proof-1", "job_id": job, "data": {"items": [
     {"item": "invoice-001", "status": "success", "sha256": DIGEST_1}]}})
 manager.close_job(job)

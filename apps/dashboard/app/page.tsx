@@ -13,6 +13,7 @@ import { VERIFY_EXAMPLES } from "@/lib/verify-examples.ts";
 import { FcBackground, FcColumnRules } from "./fc-background.tsx";
 import { CodeTabs, Composer, UseCases, type UseCase } from "./landing-client.tsx";
 import "./landing.css";
+import { demoEnabled } from "@/lib/demo.ts";
 
 export const dynamic = "force-dynamic";
 
@@ -76,7 +77,7 @@ export default async function Landing() {
           <Link href="/docs" className="ail-btn ghost">Read the docs</Link>
         </div>
       </div>
-      <div className="ail-hero-demo"><Composer /></div>
+      <div className="ail-hero-demo"><Composer enabled={demoEnabled()} /></div>
     </section>
 
     {/* Interfaces strip */}

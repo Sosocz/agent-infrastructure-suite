@@ -52,7 +52,7 @@ export default async function Overview() {
         <ol className="steps">
           <li><Link href="/app/keys">Create an API key</Link> with the role your process needs (agent, observer, manager…).</li>
           <li>Install an SDK: <code className="mono">pip install ./sdk/python</code> or the TypeScript package.</li>
-          <li>Create a mission, record work and proofs, close it: follow the <Link href="/docs">quickstart</Link>.</li>
+          <li>Create a mission, record work and proofs, close it: follow the <Link href="/docs/quickstart">quickstart</Link>.</li>
           <li>Watch results in <Link href="/app/missions">Missions</Link>, or connect your agent through the MCP server.</li>
         </ol>
       </div>

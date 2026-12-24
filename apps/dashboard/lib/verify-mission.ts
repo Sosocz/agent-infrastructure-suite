@@ -10,9 +10,10 @@ const digest = (data: string) => createHash("sha256").update(data).digest("hex")
 const FILES = { "report.pdf": "%PDF-1.7 quarterly report", "data.csv": "id,amount\n1,10\n2,20\n" };
 type Item = keyof typeof FILES;
 
-export function missionSpec(observer: string, requestId: string) {
+/** solo: the same member made both keys; the API accepts that only when it is declared (decision D-14). */
+export function missionSpec(observer: string, requestId: string, solo = false) {
   return {
-    request_id: requestId, revision: "release-1", observer,
+    request_id: requestId, revision: "release-1", observer, ...(solo ? { solo: true } : {}),
     criterion_sha256: digest("both files present and byte-identical"),
     artifacts: Object.fromEntries(Object.entries(FILES).map(([name, data]) => [name, digest(data)])),
     critical: ["data.csv"],
@@ -20,7 +21,7 @@ export function missionSpec(observer: string, requestId: string) {
 }
 
 export async function executeMission(base: string, manager: string, observer: string, observerId: string,
-  requestId: string, send: typeof fetch = fetch): Promise<MissionResult> {
+  requestId: string, send: typeof fetch = fetch, solo = false): Promise<MissionResult> {
   const start = performance.now();
   async function call(key: string, path: string, body?: unknown): Promise<Json> {
     const response = await send(new URL("/v1/verify/" + path, base), {
@@ -28,11 +29,15 @@ export async function executeMission(base: string, manager: string, observer: st
       body: body === undefined ? undefined : JSON.stringify(body),
       cache: "no-store", redirect: "error", signal: AbortSignal.timeout(15_000),
     });
-    if (!response.ok) throw new Error(`The API answered HTTP ${response.status}.`);
+    if (!response.ok) {
+      let detail = "";
+      try { const body = await response.json() as { detail?: unknown }; if (typeof body.detail === "string" && /^[a-z0-9_]{1,64}$/.test(body.detail)) detail = ` (${body.detail})`; } catch { /* keep the status only */ }
+      throw new Error(`The API answered HTTP ${response.status}${detail}.`);
+    }
     return await response.json() as Json;
   }
   try {
-    const job = await call(manager, "prepare", missionSpec(observerId, requestId));
+    const job = await call(manager, "prepare", missionSpec(observerId, requestId, solo));
     const prove = (item: Item, event_id: string) => call(observer, "observe", {
       job_id: job.id, scope: job.scope, event_id, data: { items: [{ item, status: "success", sha256: digest(FILES[item]) }] },
     });

@@ -12,7 +12,7 @@ export default async function Compare({ searchParams }: { searchParams: Promise<
   const [{ pages, results }, { a, b }] = await Promise.all([catalogue(), searchParams]);
   const measured = pages.filter(p => p.findings.length), get = (id: string | undefined, other: number) => measured.find(p => p.id === id) ?? measured[other];
   const left = get(a, 0), right = get(b, a === measured[1]?.id ? 0 : 1);
-  if (!left || !right) return null;
+  if (!left || !right) return <PageHead eyebrow="Compare" title="Two experiments, side by side." lead="Fewer than two experiments have measured results yet, so there is nothing to compare." />;
   return <><PageHead eyebrow="Compare" title="Two experiments, side by side." lead="Results and failures next to each other. Numbers from different experiments answer different questions: they are not a ranking." />
     <form className="compare-form" method="get">
       {([["a", "First", left], ["b", "Second", right]] as const).map(([name, label, now]) => <label key={name}>{label}

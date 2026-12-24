@@ -65,7 +65,7 @@ uv run --frozen uvicorn backend.main:app --host 127.0.0.1    # API, OpenAPI at /
 $env:AIS_API_URL = "http://127.0.0.1:8000"; $env:AIS_PORTAL_INSECURE_COOKIES = "1"; npm run dev -w apps/dashboard
 ```
 
-Compose and preproduction: [docs/self-hosting.md](docs/self-hosting.md).
+Compose and preproduction: [docs/self-hosting.md](docs/self-hosting.md). Free public deployment (Render and Neon): [docs/deploy-free.md](docs/deploy-free.md). Whole test suite against PostgreSQL in one command: `python scripts/test_postgres.py`.
 
 ## Limits
 

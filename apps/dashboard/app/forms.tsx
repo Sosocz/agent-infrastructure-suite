@@ -23,7 +23,7 @@ function Feedback({ state }: { state: FormState }) {
   return (
     <>
       {state.error ? <div className="alert" role="alert">{state.error}</div> : null}
-      {state.info ? <div className="alert neutral">{state.info}</div> : null}
+      {state.info ? <div className="alert neutral" role="status">{state.info}</div> : null}
       {state.secret ? (
         <div className="secret">
           <strong>Copy it now: it will not be shown again.</strong>
@@ -43,10 +43,13 @@ function CopySecret({ value }: { value: string }) {
   }}>Copy secret</button><span role="status">{message}</span></>;
 }
 
-export function RevokeKeyForm({ id }: { id: string }) {
+/** Revocation cannot be undone: the button stays off until the box is ticked. */
+export function RevokeKeyForm({ id, name }: { id: string; name: string }) {
   const [state, action, pending] = useActionState(revokeKey, undefined);
+  const [sure, setSure] = useState(false);
   return <form action={action}><input type="hidden" name="id" value={id} />
-    <button className="link danger" disabled={pending}>{pending ? "Revoking…" : "Revoke"}</button>
+    <label className="check"><input type="checkbox" name="confirm" checked={sure} onChange={e => setSure(e.target.checked)} /> Cannot be undone</label>{" "}
+    <button className="link danger" disabled={pending || !sure} aria-label={"Revoke " + name}>{pending ? "Revoking…" : "Revoke"}</button>
     <Feedback state={state} />
   </form>;
 }

@@ -39,7 +39,7 @@ export default async function Keys() {
                   <td>{k.revoked ? <span className="badge bad">Revoked</span> : <span className="badge ok">Active</span>}</td>
                   <td>
                     {!k.revoked && canCreate && (k.created_by === profile.data.user.id || org.role === "owner" || org.role === "admin") ? (
-                      <RevokeKeyForm id={k.id} />
+                      <RevokeKeyForm id={k.id} name={k.name ?? k.id} />
                     ) : null}
                   </td>
                 </tr>

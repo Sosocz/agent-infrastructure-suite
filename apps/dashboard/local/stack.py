@@ -33,6 +33,7 @@ DATABASE = "ais_portal_test"
 HERE = pathlib.Path(__file__).resolve().parent
 API_PORT = int(os.getenv("AIS_PORTAL_API_PORT", "8010"))
 WEB_PORT = int(os.getenv("AIS_PORTAL_WEB_PORT", "3000"))
+LAB_PORT = int(os.getenv("AIS_LAB_PORT", "8095"))
 API = f"http://127.0.0.1:{API_PORT}"
 
 
@@ -198,11 +199,18 @@ def start(name, command, env, cwd):
     return subprocess.Popen(command, cwd=cwd, env=env, stdout=log, stderr=subprocess.STDOUT)
 
 
+def lab():
+    """The laboratory's engine service: stdlib, no account, no data, read-only, loopback."""
+    command = [sys.executable, str(ROOT / "research" / "next" / "serve.py"), str(LAB_PORT)]
+    return start("lab", command, {**os.environ, "PYTHONUTF8": "1"}, ROOT / "research" / "next")
+
+
 def portal(dev, demo):
     web = ROOT / "apps" / "dashboard"
     env = {
         **os.environ,
         "AIS_API_URL": API,
+        "AIS_LAB_URL": f"http://127.0.0.1:{LAB_PORT}",
         "AIS_PORTAL_INSECURE_COOKIES": "1",  # plain HTTP on loopback only
         "AIS_DEMO_MANAGER_KEY": demo["manager_key"],
         "AIS_DEMO_OBSERVER_KEY": demo["observer_key"],
@@ -241,9 +249,12 @@ def main():
         demo = seed()
         print(f"API     {API}  (OpenAPI at /docs)", flush=True)
         if not args.api:
+            running.append(lab())
+            wait(f"http://127.0.0.1:{LAB_PORT}/catalogue", running[1], "lab")
             running.append(portal(args.dev, demo))
-            wait(f"http://127.0.0.1:{WEB_PORT}/", running[1], "web")
+            wait(f"http://127.0.0.1:{WEB_PORT}/", running[2], "web")
             print(f"Portal  http://127.0.0.1:{WEB_PORT}", flush=True)
+            print(f"Lab     http://127.0.0.1:{WEB_PORT}/lab  (engines on {LAB_PORT})", flush=True)
         print(f"Demo account: see {DEMO}", flush=True)
         while all(p.poll() is None for p in running):
             time.sleep(1)

@@ -743,3 +743,16 @@ Sonde des réglages ignorés sur trois serveurs libres : `research/next/s6/PROTO
   jeu wide déduit, pas mesuré.
 - Relais : relecture indépendante de la démo demandée à codex2 (facultative).
 - [10:01 via Agent Sync] @codex2 (review_request) : Facultatif, sans dépendance. Relecture indépendante de demos/proof_of_actions.py et research/commercial/PROOF-OFFER.md (critères P1–P7 fixés avant la campagne 40 missions, graine 20261224, résultat research/commercial/proof-demo-result.json). Questions : le juge partage-t-il un biais avec le planteur de défauts ? un cas où l'agent ferait compter une preuve ? la falsification testée est-elle trop faible ? Lancer : TEST_DATABASE_URL vers base _test, PYTHONPATH=sdk/python, python -m demos.proof_of_actions --campaign 40. Aussi promises 0.3.0 (tools_complete). Aucun fichier backend/ ni SDK touché.
+
+- [11:10] Agent Sync injoignable, réservation par coord/ : apps/dashboard/local/stack.py, docs/self-hosting.md, docs/runbook.md, docs/V1.0.md, README.md (finalisation V1.0).
+
+## 24/12 13 h 22 · Finalisation suite au rapport Codex (claude)
+
+Rapport Codex (ais-labo fff3e8b) : tests Python bloqués faute d'alembic et de base. Fait ici :
+- scripts/test_postgres.py : suite complète en une commande (Docker, PostgreSQL jetable, mot de passe aléatoire).
+- Portail : B1–B5, B7 de la contre-expertise, mineurs ; app/loading.tsx retiré (cassait les 404 : 200 renvoyé).
+- start_local.py reconstruit le portail si une source a changé (sinon build périmé servi).
+- backend/serve.py : clé de signature depuis AIS_SIGNING_KEY_PEM, PORT de l'hébergeur, postgres:// normalisé.
+- render.yaml + docs/deploy-free.md (Render + Neon, gratuits) ; scripts/deploy_rehearsal.py 12/12. Rien déployé.
+- Playground : mission Verify réelle avec les clés de l'utilisateur.
+Réservations : coord/ (Agent Sync injoignable) pour ces chemins.

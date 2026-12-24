@@ -54,7 +54,7 @@ export default async function ProductList({
             <tbody>
               {result.data.items.map((item) => (
                 <tr key={item.id}>
-                  <td className="mono"><Link href={`/app/${name}/${encodeURIComponent(item.id)}`}>{item.id.slice(0, 12)}</Link></td>
+                  <td className="mono"><Link href={`/app/${name}/${encodeURIComponent(item.id)}${offset ? `?offset=${offset}` : ""}`}>{item.id.slice(0, 12)}</Link></td>
                   {columns.map((c) => <td key={c} className="mono">{item.summary[c] === undefined ? "" : String(item.summary[c])}</td>)}
                   <td className="muted">{dateTime(item.created_at)}</td>
                 </tr>

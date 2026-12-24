@@ -96,7 +96,7 @@ export default async function JobDetail({
           </span>
         </p>
       ) : null}
-      {error && /^[a-z_]{1,64}$/.test(error) ? <p className="alert" role="alert">{message(error)}</p> : null}
+      {error && /^[a-z0-9_]{1,64}$/.test(error) ? <p className="alert" role="alert">{message(error, Number(/^http_(\d{3})$/.exec(error)?.[1] ?? 0))}</p> : null}
       {job.ok && !job.data.closed_at ? (
         <div className="panel actions">
           <h2>Manage</h2>

@@ -21,7 +21,7 @@ const PLAN = [
 ] as const;
 
 /** Runs one of three fixed examples on the live AIS API and shows what it answered. */
-export function Composer() {
+export function Composer({ enabled = true }: { enabled?: boolean }) {
   const [tab, setTab] = useState<Tab>("verify");
   const [busy, setBusy] = useState(false);
   const [mission, setMission] = useState<MissionResult | null>(null);
@@ -47,12 +47,12 @@ export function Composer() {
           {(Object.keys(TABS) as Tab[]).map(k => <button key={k} type="button" aria-pressed={k === tab} disabled={busy}
             onClick={() => pick(k)}>{TABS[k].label}</button>)}
         </div>
-        <button type="button" className="ail-run" onClick={run} disabled={busy} aria-label="Run on the live API">{busy ? "…" : "→"}</button>
+        <button type="button" className="ail-run" onClick={run} disabled={busy || !enabled} aria-label={enabled ? "Run on the live API" : "Live demonstration not enabled on this deployment"}>{busy ? "…" : "→"}</button>
       </div>
     </div>
     <div className="ail-window">
-      <div className="ail-window-bar"><i /><i /><i /><span className="ail-mono">{tab === "verify" ? "mission" : "request.json"}</span>
-        <span className="ail-tag">{busy ? "[ RUNNING ]" : error ? "[ ERROR ]" : done ? "[ LIVE ]" : "[ READY ]"}</span></div>
+      <div className="ail-window-bar"><i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" /><span className="ail-mono">{tab === "verify" ? "mission" : "request.json"}</span>
+        <span className="ail-tag">{!enabled ? "[ OFF ]" : busy ? "[ RUNNING ]" : error ? "[ ERROR ]" : done ? "[ LIVE ]" : "[ READY ]"}</span></div>
       <div aria-live="polite">
         {error ? <p className="ail-window-error">{error}</p>
           : tab === "verify" ? <ol className="ail-steps">{(mission?.steps ?? PLAN.map(([label, call]) => ({ label, call, outcome: "—", state: "idle" }))).map((s, i) =>
@@ -61,7 +61,7 @@ export function Composer() {
           : <pre className="ail-code" tabIndex={0} aria-label="Request or response">{result?.output ?? JSON.stringify({ request_id: "<unique id>", ...EXAMPLES[tab].body }, null, 2)}</pre>}
         {mission?.certificate ? <details className="ail-cert"><summary>Signed certificate</summary><pre className="ail-code" tabIndex={0}>{mission.certificate}</pre></details> : null}
       </div>
-      <p className="ail-window-foot">{done ? `Answered by this site's AIS API in ${ms} ms.` : "Press the arrow to run this on the live API. Synthetic data only."}</p>
+      <p className="ail-window-foot">{!enabled ? "The live demonstration is not enabled on this deployment. Use the playground with your own key." : done ? `Answered by this site's AIS API in ${ms} ms.` : "Press the arrow to run this on the live API. Synthetic data only."}</p>
     </div>
   </>;
 }

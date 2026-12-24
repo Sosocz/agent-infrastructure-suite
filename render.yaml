@@ -1,0 +1,45 @@
+# Free public deployment: two Render web services (API and portal) and a Neon PostgreSQL database.
+# Procedure, limits and checks: docs/deploy-free.md. Nothing here is deployed until the operator creates
+# the Render and Neon accounts and applies this blueprint. Secrets are never written in this file.
+services:
+  - type: web
+    name: ais-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /v1/ready
+    autoDeploy: false
+    envVars:
+      # Neon address of the unprivileged runtime login ais_api (see docs/deploy-free.md),
+      # with ?sslmode=require. Migrations run from the operator's machine with the owner login.
+      - key: DATABASE_URL
+        sync: false
+      - key: AIS_MIGRATE
+        value: "0"
+      # Free instances have no persistent disk: the key folder is rebuilt at each start from the secret.
+      - key: AIS_SIGNING_KEY_DIR
+        value: /tmp/ais-keys
+      - key: AIS_SIGNING_KEY_PEM
+        sync: false
+      # Build argument of the Dockerfile: includes OR-Tools for Topology.
+      - key: AIS_PROFILE
+        value: topology
+      - key: AIS_DEV_MODE
+        value: "0"
+      - key: AIS_WORKERS
+        value: "1"
+  - type: web
+    name: ais-portal
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./apps/dashboard/Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    autoDeploy: false
+    envVars:
+      # Public HTTPS address of ais-api, for example https://ais-api-xxxx.onrender.com
+      - key: AIS_API_URL
+        sync: false

@@ -85,6 +85,28 @@ def database(native):
     return data, url.render_as_string(hide_password=False)
 
 
+def stale_portal():
+    """Build when there is no build yet, or when a portal source changed since the last one.
+
+    Folders count too: removing or renaming a file changes the date of the folder that held it."""
+    portal = ROOT / "apps/dashboard"
+    built = portal / ".next/BUILD_ID"
+    if not (portal / ".next/standalone").exists() or not built.exists():
+        return True
+    sources = [portal / name for name in ("app", "lib", "public")]
+    sources += [portal / name for name in ("next.config.ts", "proxy.ts", "package.json")]
+    newest = max(
+        (
+            f.stat().st_mtime
+            for top in sources
+            if top.exists()
+            for f in ([top] if top.is_file() else [top, *top.rglob("*")])
+        ),
+        default=0,
+    )
+    return newest > built.stat().st_mtime
+
+
 def main():
     npm = shutil.which("npm")
     if not npm:
@@ -93,7 +115,7 @@ def main():
     native = programs(npm)
     if not (ROOT / "node_modules").exists():
         run(npm, "ci", "--ignore-scripts", "--no-audit", "--no-fund")
-    if not (ROOT / "apps/dashboard/.next/standalone").exists():
+    if stale_portal():
         run(npm, "run", "build", "-w", "apps/dashboard")
     data, url = database(native)
     stack = subprocess.Popen(

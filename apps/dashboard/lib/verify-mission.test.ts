@@ -25,3 +25,16 @@ test("an API refusal is reported, never replaced by a sample result", async () =
   const send = (async () => new Response("secret detail", { status: 403 })) as unknown as typeof fetch;
   assert.deepEqual(await executeMission("http://api.test", "m", "o", "o1", "r1", send), { error: "The API answered HTTP 403." });
 });
+
+test("solo is sent only when declared, and a refusal keeps the API's code", async () => {
+  const bodies: unknown[] = [];
+  const send = (async (_url: URL, init: RequestInit) => {
+    bodies.push(JSON.parse(String(init.body)));
+    return Response.json({ detail: "invalid_or_shared_observer" }, { status: 422 });
+  }) as unknown as typeof fetch;
+  assert.deepEqual(await executeMission("http://api.test", "m", "o", "o1", "r1", send),
+    { error: "The API answered HTTP 422 (invalid_or_shared_observer)." });
+  await executeMission("http://api.test", "m", "o", "o1", "r2", send, true);
+  assert.equal((bodies[0] as { solo?: boolean }).solo, undefined);
+  assert.equal((bodies[1] as { solo?: boolean }).solo, true);
+});

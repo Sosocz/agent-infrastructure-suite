@@ -17,7 +17,9 @@ export function Runner({ page, live }: { page: Page; live: boolean }) {
     if (!live) return;
     const mine = ++turn.current, wait = setTimeout(() => start(async () => {
       const asked = [payload, ...(page.sweep?.values.map(v => put(payload, page.sweep!.at, v)) ?? [])];
-      const answers = await runAll(page.id, asked);
+      let answers: Awaited<ReturnType<typeof runAll>>;
+      try { answers = await runAll(page.id, asked); }
+      catch { if (mine === turn.current) setError("The laboratory engines did not answer."); return; }
       if (mine !== turn.current) return;
       const first = answers[0], failed = answers.find(a => "error" in a);
       if (!first || "error" in first) { setError(failed && "error" in failed ? ERRORS[failed.error] ?? named(failed.error) : "No answer."); return; }

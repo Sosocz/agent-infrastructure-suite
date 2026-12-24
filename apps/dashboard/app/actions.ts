@@ -155,6 +155,7 @@ export async function createKey(_: FormState, form: FormData): Promise<FormState
 }
 
 export async function revokeKey(_: FormState, form: FormData): Promise<FormState> {
+  if (form.get("confirm") !== "on") return { error: "Tick the box to confirm: a revoked key cannot be restored." };
   const org = await currentOrg();
   const result = await call("DELETE", `orgs/${org}/api-keys/${encodeURIComponent(text(form, "id"))}`);
   if (!result.ok) return { error: result.message };
