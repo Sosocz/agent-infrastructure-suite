@@ -88,12 +88,13 @@ class Harness:
         """To call for every answer that counts. Stops everything once the arm is void for certain.
 
         During the sample, stops as soon as so many invalid answers would be a one in a thousand accident.
+        Never before ten answers: the first tasks of a series are not like the others.
         """
         with self.lock:
             self.seen[arm] += 1
             self.bad[arm] += bool(invalid)
             if not self.planned:
-                if invalid and not self.void and P.tail(self.bad[arm], self.seen[arm], self.max_invalid) <= 0.001:  # fmt: skip
+                if invalid and not self.void and self.seen[arm] >= 10 and P.tail(self.bad[arm], self.seen[arm], self.max_invalid) <= 0.001:  # fmt: skip
                     self.void = f"{arm}: {self.bad[arm]} invalid answers in the first {self.seen[arm]} of the sample"
             elif arm not in self.planned:
                 return

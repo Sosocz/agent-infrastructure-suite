@@ -129,11 +129,11 @@ def test_a_hopeless_sample_stops_after_a_few_answers(tmp_path):
     with pytest.raises(Invalid):
         for n in range(80):
             h.note("a", n % 2)  # one answer in two is cut, as in the first run of R1
-    assert h.seen["a"] == 6
+    assert h.seen["a"] == 10
     h.close()
     h = Harness("m", "x", folder=tmp_path, send=Model())
     for n in range(300):
-        h.note("a", n in (40, 110, 200))  # one in a hundred is accepted
+        h.note("a", n in (0, 1, 200))  # an odd start is forgiven, and one in a hundred is accepted
     h.close()
 
 

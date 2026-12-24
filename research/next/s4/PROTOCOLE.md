@@ -124,3 +124,7 @@ Avec le calcul confié au code : 30 séries justes sur 30, 16,5 questions en moy
 **24 décembre, 01 h 12. R1 change de tâches, avant toute lecture de justesse.**
 Sur Granite, 36 réponses sur 82 atteignent 2 000 jetons avec les fonctions de ce dépôt : trop longues à dérouler. Collecte arrêtée à la main pendant l'échantillon. Nouvelles tâches, même nature : 200 fonctions de CRUXEval (Gu et coll. 2024, MIT), 900 caractères au plus, limite 1 500 jetons, une fonction par tâche. Hypothèse, budgets, notation et règle des 2 % inchangés. Jeu public depuis 2024 : il a pu servir à entraîner les modèles, ce qui touche les deux bras de la même façon.
 `harness.py` arrête désormais un échantillon dès que ses réponses inutilisables seraient un accident sur mille : ici, après une dizaine de réponses au lieu de 82.
+
+**24 décembre, 01 h 18. Gemma : L3 tenue, et un arrêt à tort.**
+- **L3 tenue sur les deux modèles** (exploratoire) : 30 séries justes sur 30 chacun, 16,5 questions pour Granite et 14,7 pour Gemma, au lieu de 24. Gemma aussi saute les étapes : à 12 prix, 0 juste sur 37 quand il annonce un total, 3 sur 3 quand il écrit ses additions.
+- La chaîne sur Gemma s'est arrêtée après deux réponses, à tort. Mémoire vide, le modèle répond un mot au lieu de « none ». Deux corrections : une réponse sans code montré n'est plus « illisible » (elle reste fausse), et l'arrêt pendant l'échantillon attend dix réponses. Aucun résultat de Granite ne change, sauf le décompte des réponses inutilisables, qui ne peut que baisser.

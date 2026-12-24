@@ -155,7 +155,7 @@ def classify(texts, codes, shown, i, look_again=False, again=0):
         )
         paid, cut = paid + g["in"] + g["out"], cut or g["cut"]
     found = [c for c in re.findall(r"[A-Z]\d\d", g["text"]) if c in codes]
-    unread = not found and "none" not in g["text"].lower()
+    unread = bool(shown) and not found and "none" not in g["text"].lower()
     return (codes.index(found[-1]) if found else None), paid, 1 if cut else 2 if unread else 0
 
 
