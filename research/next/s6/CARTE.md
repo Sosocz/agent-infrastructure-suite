@@ -57,7 +57,7 @@
 ## 8. Interopérabilité entre IA
 
 - **1.** Décodage contraint local : [llguidance](https://github.com/guidance-ai/llguidance) (MIT), [XGrammar](https://github.com/mlc-ai/xgrammar), [Outlines](https://github.com/dottxt-ai/outlines) (Apache-2.0). Échanges : [MCP](https://github.com/modelcontextprotocol/modelcontextprotocol) (MIT vers Apache-2.0), [A2A](https://github.com/a2aproject/A2A) (Apache-2.0).
-- **2, mesuré aujourd'hui.** Moteur `portable` : même outil pour Claude, GPT et Gemini. 74 outils d'AIS sur 173 passaient partout, et 11 sur 159 chez GitHub. Tous passent après réécriture. 489 schémas jamais vus, zéro erreur sur 29 340 valeurs.
+- **2, mesuré aujourd'hui.** Moteur `portable` : même outil pour Claude, GPT et Gemini. 74 outils d'AIS sur 173 passaient partout, et 11 sur 159 chez GitHub. Tous passent après réécriture. 489 schémas jamais vus, 29 340 valeurs, zéro erreur hors deux cas annoncés (55 valeurs).
 - **Prochain test** : le brancher dans le serveur MCP d'AIS, derrière une option, sans toucher au pilote. Essai réel chez un fournisseur seulement si Soso l'autorise (payant).
 
 ## 9. Découverte scientifique automatisée

@@ -6,7 +6,7 @@
 |---|---|---|---|
 | F | 20 tâches choisies valent-elles 40 au hasard ? | **Non.** Erreur −20 % pour 30 % annoncés | 1, à réutiliser quand même |
 | J | Savoir si un agent atteint un seuil, avec moins de tâches | **Oui.** 54 tâches au lieu de 89, 71 au hasard, verdict toujours exact | 1, ajouté à `settle` |
-| G | Un même outil pour Claude, GPT et Gemini | **Oui, au troisième moteur.** 489 schémas jamais vus, 0 erreur sur 29 340 valeurs | 2, moteur `portable` |
+| G | Un même outil pour Claude, GPT et Gemini | **Oui, au troisième moteur.** 489 schémas jamais vus, 29 340 valeurs : 0 erreur hors deux cas annoncés par le moteur (55 valeurs) | 2, moteur `portable` |
 | D | Un petit modèle découvre-t-il mieux que le hasard ? | **Non.** 2 000 propositions, 0 amélioration ; le hasard améliore 3 fois sur 5 | 1, avec un bras aveugle obligatoire |
 | I | Un serveur applique-t-il ce qu'il accepte ? | **Non.** 8 réglages sur 25 rompus sans un mot, dont 4 promis | 2, à étendre |
 

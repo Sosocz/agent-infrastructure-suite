@@ -46,7 +46,7 @@
      "as": "pct"
     }
    ],
-   "status": "exploratory",
+   "status": "confirmed",
    "origin": "ais"
   },
   {
@@ -64,7 +64,7 @@
      "as": "int"
     }
    ],
-   "status": "exploratory",
+   "status": "confirmed",
    "origin": "ais"
   },
   {

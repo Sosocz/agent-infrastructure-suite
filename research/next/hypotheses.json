@@ -256,7 +256,7 @@
   "state": "being_tested",
   "page": "portable",
   "claim": "One tool description can keep all its rules with Claude, GPT and Gemini, without trusting any of them to enforce them.",
-  "why": "Rewritten for the common part and checked against the original after decoding: no error on 489 schemas never seen.",
+  "why": "Rewritten for the common part and checked against the original after decoding: on 489 schemas never seen, no error outside two cases the engine announces.",
   "test": "Rules were read in the documentations. To do: real calls to the three providers, which cost money and need approval.",
   "sources": [
    [
