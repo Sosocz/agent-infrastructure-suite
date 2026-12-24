@@ -1,5 +1,7 @@
 """P1 and P2 of s4/PROTOCOLE.md, on public runs of real agents (Terminal-Bench 2.0). No model is called.
 
+The P2 of this file is wrong, kept as it was published: see bench_second_chance.py.
+
 A plan is learned on half of the tasks. On the others, attempts are real trials drawn without replacement.
 """
 

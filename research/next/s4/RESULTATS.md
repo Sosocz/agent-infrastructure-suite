@@ -11,7 +11,7 @@ Correction de Holm sur les dix. L'absence de troisième modèle n'est jamais com
 | | Hypothèse | Résultat | Statut |
 |---|---|---|---|
 | P1 | Un ordre d'agents appris bat trois essais du meilleur, de 3 points | +1,6 point (de −0,3 à 4,0) | Réfuté |
-| **P2** | Après un échec, un agent d'une autre famille fait 5 points de mieux qu'un second essai | **+6,5 points (de 5,1 à 7,7)**, p = 0,0005 | **Confirmé** |
+| **P2** | Après un échec, un agent d'une autre famille fait 5 points de mieux qu'un second essai | ~~+6,5 points (de 5,1 à 7,7), confirmé~~ **Corrigé : +4,8 points (de 3,8 à 6,0)** | **Réfuté** : effet réel, seuil de 5 points manqué |
 | C2 | `referee` et `adaptive_gate` ensemble : 25 % d'essais en moins | 13,7 % | Réfuté |
 | E1 | Mémoire qui s'écrit elle-même : prévision à 5 points près | Écart jusqu'à 65 points | Réfuté |
 | E2 | Même mémoire, encadrée par la loi de lignée, trois modèles | 6 cas sur 8 dans l'encadrement sur Granite | Réfuté |
@@ -20,6 +20,8 @@ Correction de Holm sur les dix. L'absence de troisième modèle n'est jamais com
 | C1 | Chaîne complète moins chère par tâche juste que chaque pièce | 669 jetons contre 316 sur Granite, 746 contre 317 sur Gemma | Réfuté |
 | R1 | Seconde lecture meilleure que la majorité, à jetons égaux | 91,0 % contre 91,5 % sur Gemma (de −3,0 à 1,5) ; Granite non mesurable | Critère manqué, un seul modèle mesurable |
 | T1 | Souvenirs choisis avec les effets d'un autre modèle : 3 points perdus au plus | 1,7 point perdu par Granite et par Gemma avec les effets de Qwen (jusqu'à 6,3 à 95 %) | Critère atteint, **non confirmé** : incertitude trop large, p = 0,24 |
+
+**P2 corrigée le 24 décembre, 09 h 17, après relecture par Codex3.** Mon premier calcul comparait deux groupes différents : « le même agent » comptait aussi 2 742 échecs d'agents sans rival comparable, et un échec comptait une fois par rival. Refait sans le code de Codex3 (`bench_second_chance.py`), sur les mêmes 18 027 échecs des deux côtés : même agent 11,8 %, autre famille 16,6 %. Codex3 trouve +4,798, nous +4,80. Le sens tient dans toutes les variantes (écart admis entre agents de 2, 3, 5 ou 10 points : +4,7 à +5,3) ; le seuil annoncé, non. **Qui aide qui (Claude, GPT, Gemini) n'est plus affirmé** : l'ordre des paires change avec le calcul. Anciens fichiers gardés : `s4_portfolio.json`, `s4_families.json`.
 
 Hors de cette famille, famille séparée de deux, sur MASSIVE, jamais ouvert auparavant :
 

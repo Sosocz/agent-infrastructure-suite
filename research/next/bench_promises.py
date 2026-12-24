@@ -11,7 +11,7 @@ from settings import CASES
 E = engine("promises")
 SERVERS = ("llama.cpp", "ollama", "vllm")
 CALLS = {"tool_choice required", "tool_choice none", "tool_choice one function", "tool_choice allowed_tools", "parallel_tool_calls false"}  # fmt: skip
-SETTING = {"response_format json_object": "response_format", "strict tool arguments": "tools", "parallel_tool_calls false": "parallel_tool_calls", "logprobs": "top_logprobs"}  # fmt: skip
+SETTING = {"response_format json_object": "response_format", "strict tool arguments": "strict", "parallel_tool_calls false": "parallel_tool_calls", "logprobs": "top_logprobs"}  # fmt: skip
 
 
 def by_hand(name, answer):

@@ -123,11 +123,11 @@
  },
  {
   "id": "another_family_after_failure",
-  "state": "supported",
+  "state": "refuted",
   "page": "portfolio",
-  "claim": "After a failure, an agent built on another model family solves more of what is left than the same agent trying again.",
+  "claim": "After a failure, an agent built on another model family succeeds at least 5 points more often than the same agent trying again.",
   "why": "Models of one family fail together. Nobody had put a number on it for repeated attempts by full agents, to our knowledge.",
-  "test": "Criterion fixed before measuring: 5 points more at equal mean success. It would be refuted on a second benchmark by a smaller gap.",
+  "test": "Criterion fixed before measuring. First count: 6.5 points, called supported. An independent review found the two sides were not read on the same failures. Corrected: 4.8 points, between 3.8 and 6.0. The effect is real, smaller than announced.",
   "sources": [
    [
     "Correlated errors in language models, 2025",
@@ -285,11 +285,11 @@
  },
  {
   "id": "read_the_answer",
-  "state": "being_tested",
+  "state": "refuted",
   "page": "promises",
   "claim": "To know whether a setting was applied, reading each answer is enough, whatever the server and the model.",
   "why": "Three free servers break different promises without an error, and one of them changes with the model. The engine named these breaks from the request and the answer alone.",
-  "test": "To do: run it on real exchanges of agents and count false alarms. Settings such as temperature stay out of reach.",
+  "test": "Criteria fixed before, two closed sets of real agent exchanges recorded by others. No false alarm in 5,038 answers whose whole request was captured; 2.0 per thousand on traces that keep only part of the offered tools, for a threshold of 1. The engine is only as good as its view of the request.",
   "sources": [
    [
     "am-i-openai-compatible",
@@ -298,6 +298,10 @@
    [
     "llama.cpp, fix under way",
     "https://github.com/ggml-org/llama.cpp/pull/35231"
+   ],
+   [
+    "Exgentic agent traces v2",
+    "https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2"
    ]
   ]
  }

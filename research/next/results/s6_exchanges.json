@@ -1,0 +1,153 @@
+{
+ "L1": {
+  "holds": false,
+  "note": "Fails on the OpenTelemetry traces: they record a short list of the tools, the agent may call others. Holds on the captures of whole requests."
+ },
+ "L2": {
+  "holds": true,
+  "share": 1.0
+ },
+ "L3": {
+  "found": 62,
+  "holds": true,
+  "note": "Calls of a tool the environment itself does not know."
+ },
+ "L4": {
+  "found": 151899,
+  "holds": true,
+  "missed": 0
+ },
+ "L5": {
+  "holds": true,
+  "share": 1.0
+ },
+ "closed": {
+  "alarms": 506,
+  "alarms_read_again": 506,
+  "answers_read": 221956,
+  "by_harness": {
+   "claude_code / no reply recorded": 25,
+   "claude_code / the tool existed": 82,
+   "claude_code / unknown to the environment": 29,
+   "openai_solo / no reply recorded": 1,
+   "tool_calling / no reply recorded": 15,
+   "tool_calling / the tool existed": 4,
+   "tool_calling / unknown to the environment": 8,
+   "tool_calling_with_shortlisting / the tool existed": 303,
+   "tool_calling_with_shortlisting / unknown to the environment": 25
+  },
+  "by_what_the_environment_said": {
+   "no reply recorded": 41,
+   "stop word in a text whose harness may cut it itself": 14,
+   "the tool existed": 389,
+   "unknown to the environment": 62
+  },
+  "calls": 163977,
+  "calls_judged_like_jsonschema": 163977,
+  "code_only": {
+   "false_alarms": 0,
+   "per_thousand_upper_95": 0.76,
+   "read": 5038
+  },
+  "false_alarms_counted": 444,
+  "false_alarms_sure": 389,
+  "per_thousand": 2.0,
+  "per_thousand_upper_95": 2.2,
+  "planted": {
+   "found": 151899
+  },
+  "streams": 5027,
+  "streams_like_openai": 5027,
+  "true_alarms": 62
+ },
+ "data": "real, recorded by others",
+ "engine_sha256": "ab37dec07b74873c",
+ "engine_version": "0.2.2",
+ "sets": {
+  "closed: Exgentic agent-llm-traces-v2": {
+   "alarm_kinds": {
+    "stop": 14,
+    "tools": 492
+   },
+   "alarms": 506,
+   "answers": 241473,
+   "calls": 160176,
+   "empty": 24555,
+   "loose_arguments": 777,
+   "loose_kinds": {
+    "additionalProperties": 1,
+    "anyOf": 5,
+    "enum": 26,
+    "exclusiveMaximum": 19,
+    "maximum": 84,
+    "minItems": 3,
+    "pattern": 96,
+    "required": 100,
+    "type": 443
+   },
+   "models": {
+    "DeepSeek-V3.2": 67601,
+    "Kimi-K2.5": 55142,
+    "claude-opus-4-5": 55789,
+    "gemini-3-pro-preview": 34466,
+    "gpt-5.2-2025-12-11": 28475
+   },
+   "read": 216918,
+   "streams_different": 0
+  },
+  "closed: transformers-coding-session-captures": {
+   "alarm_kinds": {},
+   "alarms": 0,
+   "answers": 6640,
+   "calls": 3801,
+   "empty": 1581,
+   "loose_arguments": 95,
+   "loose_kinds": {
+    "additionalProperties": 4,
+    "anyOf": 1,
+    "required": 89,
+    "type": 1
+   },
+   "models": {
+    "ggml-org/gemma-4-26B-A4B-it-GGUF": 1794,
+    "ggml-org/gemma-4-E4B-it-GGUF": 2064,
+    "google/gemma-4-12B-it-qat-q4_0-gguf": 1922,
+    "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF": 860
+   },
+   "read": 5038,
+   "refused": 21,
+   "streams": 5027,
+   "streams_different": 0
+  },
+  "development: hf-hub-session-captures": {
+   "alarm_kinds": {
+    "max_completion_tokens": 13
+   },
+   "alarms": 13,
+   "answers": 13662,
+   "calls": 8247,
+   "empty": 2092,
+   "loose_arguments": 94,
+   "loose_kinds": {
+    "anyOf": 27,
+    "enum": 21,
+    "required": 40,
+    "type": 6
+   },
+   "models": {
+    "ggml-org/Qwen3.6-35B-A3B-GGUF": 1613,
+    "ggml-org/gemma-4-26B-A4B-it-GGUF": 1593,
+    "ggml-org/gemma-4-E4B-it-GGUF": 2820,
+    "google/gemma-4-12B-it-qat-q4_0-gguf": 1036,
+    "unsloth/GLM-4.7-Flash-GGUF": 2384,
+    "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF": 2790,
+    "zai-org/GLM-4.6": 1426
+   },
+   "read": 11560,
+   "refused": 10,
+   "streams": 11553,
+   "streams_different": 0
+  }
+ },
+ "something_to_check_share": 0.6639
+}

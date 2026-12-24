@@ -19,3 +19,11 @@ Relevé du 24 décembre 2026, dans les dépôts eux-mêmes.
 
 Aucun de ces éléments n'entre dans le cœur d'AIS. Aucune API payante appelée : les règles des trois fournisseurs sont lues dans leurs documentations, pas essayées chez eux.
 Composants repérés mais non utilisés : voir `CARTE.md`.
+
+| [hf-hub-session-captures](https://huggingface.co/datasets/dacorvo/hf-hub-session-captures), révision 86fdbab8 | Données | Apache-2.0 | Test L, mise au point. Hors dépôt |
+| [transformers-coding-session-captures](https://huggingface.co/datasets/dacorvo/transformers-coding-session-captures), révision ebf80ae3 | Données | Apache-2.0 | Test L, jeu fermé, 12 fichiers de 45 Mo au plus. Hors dépôt |
+| [agentcap](https://github.com/huggingface/agentcap) | Code | Apache-2.0 | Outil qui a produit les deux jeux précédents. Lu, non exécuté |
+| [Exgentic agent-llm-traces-v2](https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2), révision a6662312 | Données | CDLA-Permissive-2.0 | Test L, jeu fermé, 9 fichiers. Hors dépôt, seuls des comptes sont gardés |
+| [openai-python](https://github.com/openai/openai-python) | Code | Apache-2.0 | Juge extérieur des flux. Environnement isolé, hors cœur |
+| [jsonschema](https://github.com/python-jsonschema/jsonschema) | Code | MIT | Juge extérieur des arguments. Hors cœur |
+| [DuckDB](https://github.com/duckdb/duckdb) | Code | MIT | Lecture des fichiers Parquet. Hors cœur |

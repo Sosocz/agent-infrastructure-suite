@@ -105,6 +105,97 @@
    ],
    "status": "exploratory",
    "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "On {0} real answers of agents recorded by others, the engine raised {1} alarms. {2} were false: the trace kept only part of the tools offered, and the agent called one that existed. Counting the doubtful ones too, {3} false alarms per thousand, at most {4}. We had announced one at most: missed.",
+   "values": [
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/answers_read",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/alarms",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/false_alarms_sure",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/per_thousand",
+     "as": "num"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/per_thousand_upper_95",
+     "as": "num"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Where the whole request was captured, no false alarm in {0} answers, at most {1} per thousand. The engine is as good as its view of the request.",
+   "values": [
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/code_only/read",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/code_only/per_thousand_upper_95",
+     "as": "num"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Real breaks: {0} calls of a tool the environment itself did not know. Streams put back together like OpenAI's own library: {1} of {2}. Faults we planted: {3} found, {4} missed.",
+   "values": [
+    {
+     "result": "s6_exchanges",
+     "at": "/L3/found",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/streams_like_openai",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/closed/streams",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/L4/found",
+     "as": "int"
+    },
+    {
+     "result": "s6_exchanges",
+     "at": "/L4/missed",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Before the closed sets, Codex2 wrote its own judge from the standards without reading our tests, and found 5 disagreements in 16 cases: all were our mistakes, now fixed. A reader the engine never saw is worth more than a hundred of our own tests.",
+   "values": [],
+   "status": "exploratory",
+   "origin": "ais"
   }
  ],
  "figures": [
@@ -320,8 +411,9 @@
   "Three servers, one version each, one evening. Ollama’s own documentation lists tool choice and several answers as not supported; what we measured is that nothing says so when you ask.",
   "A kept promise may be luck. Only the comparison with the same request without the rule tells, and that takes several requests.",
   "Temperature, seed and penalties cannot be judged on one answer: the engine lists them.",
-  "One format, chat completions, once the answer is complete. Streaming is not covered.",
-  "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality."
+  "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality.",
+  "One format, chat completions, whole or streamed. Traces must say whether their list of tools is complete: otherwise the engine cries wolf.",
+  "Real agents send almost nothing it can check beyond tools: no strict, no n, no response_format in 248,113 answers."
  ],
  "prior": [
   [
@@ -347,10 +439,20 @@
   [
    "Ekka: silent errors in inference, 2026",
    "https://arxiv.org/abs/2606.04594"
+  ],
+  [
+   "agentcap, Hugging Face",
+   "https://github.com/huggingface/agentcap"
+  ],
+  [
+   "Exgentic agent traces v2",
+   "https://huggingface.co/datasets/Exgentic/agent-llm-traces-v2"
   ]
  ],
  "bench": [
   "s6/promises.py",
-  "bench_promises.py"
+  "bench_promises.py",
+  "s6/fetch_exchanges.py",
+  "bench_exchanges.py"
  ]
 }

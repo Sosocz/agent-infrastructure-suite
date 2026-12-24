@@ -7,31 +7,31 @@
  "equation": "next = argmax_a (1/c_a) Σ_t U_t p_{a,t},   U_t ← U_t (1 − p_{a,t})",
  "findings": [
   {
-   "kind": "result",
-   "text": "After a failure, giving the task to an agent from another model family solves {0} of the time, against {1} for the same agent again: {2} more, between {3} and {4}.",
+   "kind": "negative",
+   "text": "We had announced at least 5 points more for an agent of another model family after a failure. On the same failures, it solves {0}, the same agent again {1}: {2} more, between {3} and {4}. The effect is there, the threshold is missed.",
    "values": [
     {
-     "result": "s4_portfolio",
-     "at": "/P2/another_family",
+     "result": "s4_second_chance",
+     "at": "/P2/this_one",
      "as": "pct"
     },
     {
-     "result": "s4_portfolio",
+     "result": "s4_second_chance",
      "at": "/P2/same_agent_again",
      "as": "pct"
     },
     {
-     "result": "s4_portfolio",
+     "result": "s4_second_chance",
      "at": "/P2/gap",
      "as": "pts"
     },
     {
-     "result": "s4_portfolio",
+     "result": "s4_second_chance",
      "at": "/P2/from",
      "as": "pts"
     },
     {
-     "result": "s4_portfolio",
+     "result": "s4_second_chance",
      "at": "/P2/to",
      "as": "pts"
     }
@@ -40,41 +40,36 @@
    "origin": "ais"
   },
   {
-   "kind": "result",
-   "text": "After a failure of Claude, a GPT agent of the same level succeeds {0} of the time, Claude again {1}. The other way round, {2} against {3}. Gemini in second place adds less.",
+   "kind": "negative",
+   "text": "We first published {0} and called it confirmed. An independent review found that the two sides were not read on the same failures. The page, the status and the figure are corrected.",
    "values": [
     {
-     "result": "s4_families",
-     "at": "/after_a_failure/Claude fails, then GPT agent/this_one",
-     "as": "pct"
-    },
-    {
-     "result": "s4_families",
-     "at": "/after_a_failure/Claude fails, then GPT agent/same_agent_again",
-     "as": "pct"
-    },
-    {
-     "result": "s4_families",
-     "at": "/after_a_failure/GPT fails, then Claude agent/this_one",
-     "as": "pct"
-    },
-    {
-     "result": "s4_families",
-     "at": "/after_a_failure/GPT fails, then Claude agent/same_agent_again",
-     "as": "pct"
+     "result": "s4_portfolio",
+     "at": "/P2/gap",
+     "as": "pts"
     }
    ],
-   "status": "exploratory",
+   "status": "confirmed",
    "origin": "ais"
   },
   {
    "kind": "result",
-   "text": "Another agent of the same family helps little: {0}. Changing the family matters, not changing the version.",
+   "text": "Another agent of the same family helps less: {0} more than the same agent, between {1} and {2}. Which family helps which is not settled: the ranking changes with the way of counting.",
    "values": [
     {
-     "result": "s4_portfolio",
-     "at": "/P2/same_family_other_agent",
-     "as": "pct"
+     "result": "s4_second_chance",
+     "at": "/same_family_other_agent/gap",
+     "as": "pts"
+    },
+    {
+     "result": "s4_second_chance",
+     "at": "/same_family_other_agent/from",
+     "as": "pts"
+    },
+    {
+     "result": "s4_second_chance",
+     "at": "/same_family_other_agent/to",
+     "as": "pts"
     }
    ],
    "status": "exploratory",
@@ -167,7 +162,7 @@
    "kind": "bars",
    "title": "Who should try after a failure of Claude, GPT or Gemini?",
    "evidence": "real",
-   "result": "s4_families",
+   "result": "s4_second_chance",
    "at": "/after_a_failure",
    "columns": [
     {
@@ -181,7 +176,7 @@
      "as": "pct"
     }
    ],
-   "note": "40 public agents on the 89 tasks of Terminal-Bench 2.0. Agents compared have the same mean success, 5 points apart at most. Exploratory."
+   "note": "40 public agents on the 89 tasks of Terminal-Bench 2.0, same failures on both sides. Agents compared have the same mean success, 5 points apart at most. Exploratory: do not read a ranking in it."
   }
  ],
  "form": [
@@ -824,6 +819,7 @@
  "bench": [
   "s4/fetch.py",
   "bench_portfolio.py",
+  "bench_second_chance.py",
   "bench_families.py"
  ]
 }

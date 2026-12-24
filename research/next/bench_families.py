@@ -1,5 +1,7 @@
 """After a real failure of Claude, GPT or Gemini, who should try next? Public runs of Terminal-Bench 2.0. No model is called.
 
+Superseded by bench_second_chance.py: a failure counted here once per rival.
+
 Same measure as P2 in bench_portfolio.py, one direction at a time. Exploratory: nine cells, no hypothesis fixed before.
 Agents compared have the same mean success, 5 points apart at most. Intervals: tasks drawn again.
 """
