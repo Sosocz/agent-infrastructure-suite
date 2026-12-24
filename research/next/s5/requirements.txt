@@ -1,0 +1,5 @@
+numpy
+scikit-learn
+onnxruntime
+tokenizers<1
+duckdb

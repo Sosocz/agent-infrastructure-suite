@@ -26,3 +26,22 @@ S4 (`../s4/RESULTATS.md`) : une seule pièce faisait le travail, montrer les sou
 ## Mesure sans modèle de langage
 
 8 souvenirs montrés, comme en S4. **Vue juste** : le bon code actuel est montré, et plus souvent que l'ancien code du même sens. En S4, le modèle réussissait 87 % des vues justes et 13 % ou moins des autres. Intervalles : tirages de séries entières.
+
+## 24 décembre, 02 h 41 : exploration, puis gel
+
+Exploration sur Banking77 et CLINC150, 12 séries de 600 tâches par case, environ vingt-cinq variantes, deux passages. Second passage dans `notes/exploration.txt`, code dans `explore.py`. Appris : le sens bat les mots ; limiter le nombre de souvenirs par code n'aide pas la vue juste ; contredire un souvenir par ses voisins plus récents jette trop de bons souvenirs ; vieillir les souvenirs aide beaucoup après un changement.
+
+**Méthode gelée, « chosen »** : ressemblance de sens (all-MiniLM-L6-v2), divisée par deux toutes les 300 tâches, et retrait d'un code qui trompe deux fois de suite alors que les trois plus proches souvenirs étaient unanimes ; seuls ses souvenirs plus vieux que la première erreur sont écartés. Bras `2 strikes of 3, age 300` de `explore.py`.
+
+**Sans modèle de langage**, sur LEDGAR, 40 séries de 600 tâches, 12 et 40 sens, moyenne des deux. Clauses de 400 caractères au plus.
+
+- **V1.** Le sens bat les mots : 5 points de vues justes en plus, toutes tâches.
+- **V2.** « chosen » bat le sens seul : 10 points de plus après le changement, et 1 point perdu au plus avant.
+- **V3.** Nos deux strikes ajoutent à l'âge seul : 2 points de plus après le changement. *C'est la seule pièce qui ne soit pas une méthode connue telle quelle.*
+
+**Avec un modèle**, LEDGAR, 12 sens, 4 séries de 300 tâches, changement à 150, mêmes souvenirs vérifiés pour tous les bras, Granite et Gemma. Cinq bras : mots (S4), sens, sens avec consigne (« du plus ancien au plus récent, les codes peuvent changer, le plus récent fait foi », ordre des dates), « chosen », « chosen » avec consigne.
+
+- **V4.** « chosen » bat les mots de 10 points de réussite, sur les deux modèles.
+- **V5.** « chosen » bat le sens avec consigne de 3 points, sur les deux modèles. Sinon, une phrase dans la consigne suffit et le moteur est inutile.
+
+Critère atteint : seuil sur l'estimation **et** borne basse à 95 % au-dessus de zéro. Holm sur les cinq. Un bras à plus de 2 % de réponses inutilisables annule la série. Ce qui serait exploratoire : « chosen » avec consigne, tâches avant et après séparées, coût en jetons.
