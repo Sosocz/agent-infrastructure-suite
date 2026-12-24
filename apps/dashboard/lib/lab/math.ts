@@ -86,6 +86,10 @@ export const EQUATIONS: Record<string, Equation[]> = {
     say: "An answer is checked, then stored, when the share m of the votes for it is at most theta. Theta falls after each check and rises otherwise, so that the share checked follows the budget b.",
     mathml: r(text("check if "), sub(i("m"), i("t")), o("≤"), sub(i("θ"), i("t")), o(","), text(" "), sub(i("θ"), r(i("t"), o("+"), n(1))), o("="), sub(i("θ"), i("t")), o("−"), n("0.02"), text(" if checked, "), o("+"), n("0.02"), i("b"), text(" if not")),
   }],
+  whole_chain: [{
+    say: "Effect of a piece: over the 8 settings s of the three other pieces, the mean success with it minus the mean success without it.",
+    mathml: r(sub(i("E"), i("j")), o("="), frac(n(1), n(8)), sum(i("s")), par(sub(i("y"), r(i("s"), o(","), text("with "), i("j"))), o("−"), sub(i("y"), r(i("s"), o(","), text("without "), i("j"))))),
+  }],
   frontier_calls: [{
     say: "Tokens read again: at each call, at most what the call before had read and written.",
     mathml: r(text("again"), o("="), frac(r(sum(i("t")), text("min"), par(sub(i("in"), i("t")), o(","), sub(i("in"), r(i("t"), o("−"), n(1))), o("+"), sub(i("out"), r(i("t"), o("−"), n(1))))), r(sum(i("t")), sub(i("in"), i("t"))))),
