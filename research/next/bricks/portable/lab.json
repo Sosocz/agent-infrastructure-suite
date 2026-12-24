@@ -1,0 +1,313 @@
+{
+ "lab": 1,
+ "order": 96,
+ "access": "text",
+ "question": "The same tool, for Claude, GPT and Gemini. Will all three respect its rules?",
+ "summary": "Each provider enforces its own part of JSON Schema. Some refuse a rule, some accept it and silently do nothing. This engine names both, rewrites the tool for all three, then checks the answer against the original.",
+ "equation": "rules(Claude) ∩ rules(GPT) ∩ rules(Gemini) → one schema,   answer → decode → check against the original",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "Of the {0} tools AIS itself publishes, {1} would be accepted by all three in strict mode as they stand. Of the {2} tools of GitHub’s own server, {3}.",
+   "values": [
+    {
+     "result": "s6_portable",
+     "at": "/before/tools",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable",
+     "at": "/before/accepted_everywhere_as_is",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable",
+     "at": "/before_github/tools",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable",
+     "at": "/before_github/accepted_everywhere_as_is",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "A refusal is visible. A rule accepted and then ignored is not: this happens with Gemini in {0} of GitHub’s tools and with Claude in {1}, mostly on text lengths.",
+   "values": [
+    {
+     "result": "s6_portable",
+     "at": "/before_github/with_a_rule_ignored_in_silence/gemini",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable",
+     "at": "/before_github/with_a_rule_ignored_in_silence/claude",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "On {0} public schemas the engine had never seen, {1} were rewritten. OpenAI’s own offline checker finds nothing to say, and {2} answers out of {3} get a different verdict from the original schema.",
+   "values": [
+    {
+     "result": "s6_portable_hidden_val",
+     "at": "/schemas",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable_hidden_val",
+     "at": "/rewritten",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable_hidden_val",
+     "at": "/G5b/wrong",
+     "as": "int"
+    },
+    {
+     "result": "s6_portable_hidden_val",
+     "at": "/values",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "It took three attempts. The first version, frozen before opening another hidden set, lost right answers or crashed {0} times, always on general schemas, never on tool functions.",
+   "values": [
+    {
+     "result": "s6_portable_hidden",
+     "at": "/G5b/wrong",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "AIS tools accepted as they are, in strict mode",
+   "evidence": "real",
+   "result": "s6_portable",
+   "at": "/by_provider",
+   "columns": [
+    {
+     "label": "Accepted",
+     "at": "/accepted",
+     "as": "pct"
+    },
+    {
+     "label": "A rule is ignored in silence",
+     "at": "/rule_ignored",
+     "as": "pct"
+    }
+   ],
+   "note": "173 tools of the AIS server. Rules read in the three official documentations on 24 December 2026; no request was sent to a provider."
+  },
+  {
+   "kind": "bars",
+   "title": "After rewriting: values that change verdict",
+   "evidence": "real",
+   "result": "s6_portable",
+   "at": "/after",
+   "columns": [
+    {
+     "label": "Values tried",
+     "at": "/values",
+     "as": "int"
+    },
+    {
+     "label": "Different verdict",
+     "at": "/disagreements",
+     "as": "int"
+    }
+   ],
+   "note": "Values drawn at random, right and wrong, judged by an outside library. The two that differ come from one declared limit: an optional field that is null is sent as absent."
+  }
+ ],
+ "examples": [
+  {
+   "name": "A tool that looks fine",
+   "payload": {
+    "tools": [
+     {
+      "name": "book_room",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "minLength": 2
+        },
+        "nights": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 30
+        },
+        "options": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "boolean"
+         }
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "city",
+        "nights"
+       ],
+       "additionalProperties": false
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "The model’s answer, checked",
+   "payload": {
+    "tools": [
+     {
+      "name": "book_room",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "city": {
+         "type": "string",
+         "minLength": 2
+        },
+        "nights": {
+         "type": "integer",
+         "minimum": 1,
+         "maximum": 30
+        },
+        "options": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "boolean"
+         }
+        },
+        "note": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "city",
+        "nights"
+       ],
+       "additionalProperties": false
+      },
+      "answer": {
+       "city": "L",
+       "nights": 45,
+       "options": [
+        {
+         "key": "breakfast",
+         "value": true
+        }
+       ],
+       "note": null
+      }
+     }
+    ]
+   }
+  },
+  {
+   "name": "A tool that cannot be carried over",
+   "payload": {
+    "tools": [
+     {
+      "name": "tree",
+      "schema": {
+       "type": "object",
+       "properties": {
+        "node": {
+         "$ref": "#/$defs/node"
+        }
+       },
+       "$defs": {
+        "node": {
+         "type": "object",
+         "properties": {
+          "child": {
+           "$ref": "#/$defs/node"
+          }
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "form": [
+  {
+   "at": "/tools",
+   "control": "json",
+   "label": "Tools, with the answer of a model if you have one"
+  }
+ ],
+ "limits": [
+  "The rules were read, not tried: no paid request was sent. Providers change them, so the reading date is part of the answer.",
+  "Strict mode has size limits that are not modelled here.",
+  "Schemas that contain themselves, or use pattern-named fields, are refused with the reason.",
+  "A rule that names fields without saying “object” is read as an object, and the engine lists it.",
+  "The rewriting helps the model. The guarantee comes from the last check, on your side."
+ ],
+ "prior": [
+  [
+   "Claude, supported schemas",
+   "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+  ],
+  [
+   "OpenAI, structured outputs",
+   "https://developers.openai.com/api/docs/guides/structured-outputs"
+  ],
+  [
+   "Gemini, structured output",
+   "https://ai.google.dev/gemini-api/docs/structured-output"
+  ],
+  [
+   "JSONSchemaBench (MIT)",
+   "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench"
+  ],
+  [
+   "GitHub MCP server (MIT)",
+   "https://github.com/github/github-mcp-server"
+  ]
+ ],
+ "bench": [
+  "bench_portable.py",
+  "bench_portable_hidden.py"
+ ],
+ "show": [
+  {
+   "at": "/summary/tools",
+   "as": "int",
+   "label": "Tools read"
+  },
+  {
+   "at": "/summary/accepted_everywhere_as_is",
+   "as": "int",
+   "label": "Accepted by all three as they are"
+  },
+  {
+   "at": "/tools/0/portable",
+   "as": "yes",
+   "label": "Can be carried over"
+  }
+ ]
+}

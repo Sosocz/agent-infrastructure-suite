@@ -6,7 +6,7 @@ import sys
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
 
-from bench_portable import HERE, SEED, P, value
+from bench_portable import HERE, SEED, P, lint, value
 from common import save
 
 SPLIT = sys.argv[1] if len(sys.argv) > 1 else "test"
@@ -38,6 +38,9 @@ def one(job):
     whole, first = P.original(schema), None
     old, new, read = V(schema), V(t["schema"]), V(whole)
     out["rewritten"] += 1
+    again = P.inspect(t["schema"])
+    out["refused_after_by_our_rules"] += any(again[p]["refused"] for p in again)
+    out["refused_after_by_the_official_checker"] += bool(lint()(t["schema"]))
     left = t["as_is"]
     out["accepted_everywhere_as_is"] += not any(left[p]["refused"] for p in left)
     for _ in range(60):
@@ -88,16 +91,33 @@ def main():
                 total += c
                 why[reason] += reason is not None
                 bad += [first] if first else []
-            out["parts"][part] = dict(total) | {
-                "why_refused": dict(+why),
-                "schemas_with_a_disagreement": len(bad),
-            }
+            zero = dict.fromkeys(
+                (
+                    "crashes",
+                    "wrongly_accepted",
+                    "lost_values",
+                    "refused_after_by_our_rules",
+                    "refused_after_by_the_official_checker",
+                ),
+                0,
+            )
+            out["parts"][part] = (
+                zero
+                | dict(total)
+                | {
+                    "why_refused": dict(+why),
+                    "schemas_with_a_disagreement": len(bad),
+                }
+            )
             for b in bad[:4]:
                 print(part, json.dumps(b)[:700], file=sys.stderr)
     rows = out["parts"].values()
     glaive = out["parts"]["Glaiveai2K"]
     out["G5a"] = {"share": round(glaive["rewritten"] / glaive["schemas"], 4), "holds": glaive["rewritten"] >= 0.95 * glaive["schemas"]}  # fmt: skip
     wrong = sum(r.get(k, 0) for r in rows for k in ("lost_values", "wrongly_accepted", "crashes"))
+    out["rewritten"], out["values"], out["schemas"] = (
+        sum(r[k] for r in rows) for k in ("rewritten", "values", "schemas")
+    )
     out["G5b"] = {"wrong": wrong, "holds": wrong == 0}
     save("s6_portable_hidden" + ("" if SPLIT == "test" else "_" + SPLIT), out)
 

@@ -51,3 +51,15 @@ Moteur gelé, SHA-256 `d0ecce4c49c14223…`. Schémas : fichiers publiés par le
 - **G5a tenue** : 513 fonctions d'outils sur 513 réécrites, 0 erreur sur 30 780 valeurs.
 - **G5b manquée** : 283 valeurs justes perdues et 2 plantages, dans 23 schémas sur 948 réécrits, tous des schémas généraux et non des outils. Causes : genre « objet » sous-entendu, plusieurs genres à la fois, multiples de 0,01, champ écrit `true`. Corrigées. Le résultat enregistré reste celui du moteur gelé.
 - **G6 (avant ouverture)**, moteur gelé `f764860434b75bd5…`, parties « val » des mêmes trois ensembles, jamais ouvertes : zéro plantage, zéro valeur acceptée à tort, zéro valeur perdue hors les deux cas annoncés par le moteur lui-même (genre sous-entendu listé dans `assumed`, facultatif nul = absent).
+
+## 24 décembre, 03 h 25 : G6 tenue ; test I écrit avant mesure
+
+- **G6 tenue** : 553 schémas jamais ouverts, 489 réécrits, 64 refusés avec leur raison, zéro plantage. Sur 29 340 valeurs : zéro acceptée à tort, zéro perdue hors cas annoncés (48 par genre sous-entendu, 7 facultatifs nuls). Le vérificateur d'OpenAI et nos règles n'y trouvent rien à redire (contrôle ajouté après l'ouverture, hors critère).
+
+### I. Quels réglages un serveur accepte-t-il sans les appliquer ? (fiabilité, interopérabilité)
+
+Suite de G : la règle acceptée puis ignorée. Serveur local déjà installé (llama.cpp, format « chat completions »), modèle Gemma, réglages documentés par OpenAI. Pour chacun, une demande qui pousse à enfreindre la promesse, 8 fois.
+Trois verdicts : refusé (erreur claire), tenu, **ignoré en silence** (réponse 200, promesse rompue au moins une fois).
+- **I1.** Au moins trois réglages documentés sont ignorés en silence.
+- **I2.** Un réglage inventé (`made_up_setting`) est accepté sans un mot.
+Portée : un serveur, une version. Exploratoire.

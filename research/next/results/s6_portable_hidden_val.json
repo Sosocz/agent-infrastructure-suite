@@ -1,0 +1,72 @@
+{
+ "G5a": {
+  "holds": true,
+  "share": 1.0
+ },
+ "G5b": {
+  "holds": true,
+  "wrong": 0
+ },
+ "data": "real",
+ "parts": {
+  "Github_easy": {
+   "accepted_everywhere_as_is": 11,
+   "crashes": 0,
+   "declared_limit": 7,
+   "lost_by_a_declared_assumption": 22,
+   "lost_values": 0,
+   "refused": 26,
+   "refused_after_by_our_rules": 0,
+   "refused_after_by_the_official_checker": 0,
+   "rewritten": 165,
+   "right_values": 6794,
+   "schemas": 191,
+   "schemas_with_a_disagreement": 0,
+   "values": 9900,
+   "why_refused": {
+    "cannot check patternProperties": 6,
+    "reference outside the schema": 5,
+    "the input of a tool must be an object": 15
+   },
+   "wrongly_accepted": 0
+  },
+  "Github_medium": {
+   "accepted_everywhere_as_is": 3,
+   "crashes": 0,
+   "lost_by_a_declared_assumption": 26,
+   "lost_values": 0,
+   "refused": 38,
+   "refused_after_by_our_rules": 0,
+   "refused_after_by_the_official_checker": 0,
+   "rewritten": 156,
+   "right_values": 4626,
+   "schemas": 194,
+   "schemas_with_a_disagreement": 0,
+   "values": 9360,
+   "why_refused": {
+    "cannot check patternProperties": 18,
+    "reference outside the schema": 6,
+    "the input of a tool must be an object": 13,
+    "the schema contains itself": 1
+   },
+   "wrongly_accepted": 0
+  },
+  "Glaiveai2K": {
+   "crashes": 0,
+   "lost_values": 0,
+   "refused_after_by_our_rules": 0,
+   "refused_after_by_the_official_checker": 0,
+   "rewritten": 168,
+   "right_values": 7560,
+   "schemas": 168,
+   "schemas_with_a_disagreement": 0,
+   "values": 10080,
+   "why_refused": {},
+   "wrongly_accepted": 0
+  }
+ },
+ "rewritten": 489,
+ "schemas": 553,
+ "source": "JSONSchemaBench, revision 5bd0f464, val splits, MIT",
+ "values": 29340
+}
