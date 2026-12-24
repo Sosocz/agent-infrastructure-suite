@@ -1,0 +1,1846 @@
+{
+ "edges": [
+  [
+   "backend.admin",
+   "backend.accounts"
+  ],
+  [
+   "backend.main",
+   "backend.accounts"
+  ],
+  [
+   "integrations.agent_team.enroll",
+   "backend.accounts"
+  ],
+  [
+   "backend.accounts",
+   "backend.attestations"
+  ],
+  [
+   "backend.issuers",
+   "backend.attestations"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.attestations"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.attestations"
+  ],
+  [
+   "backend.modules.runtime",
+   "backend.attestations"
+  ],
+  [
+   "backend.missions",
+   "backend.audit_family"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.audit_family"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.audit_family"
+  ],
+  [
+   "backend.accounts",
+   "backend.billing"
+  ],
+  [
+   "backend.core",
+   "backend.billing"
+  ],
+  [
+   "backend.credits",
+   "backend.billing"
+  ],
+  [
+   "backend.modules.preview_grants",
+   "backend.billing"
+  ],
+  [
+   "integrations.agent_team.enroll",
+   "backend.billing"
+  ],
+  [
+   "backend.audit_family",
+   "backend.canonical"
+  ],
+  [
+   "backend.engines.flow",
+   "backend.canonical"
+  ],
+  [
+   "backend.history",
+   "backend.canonical"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.canonical"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.canonical"
+  ],
+  [
+   "backend.modules.sync",
+   "backend.canonical"
+  ],
+  [
+   "backend.modules.transfer",
+   "backend.canonical"
+  ],
+  [
+   "backend.qualification",
+   "backend.canonical"
+  ],
+  [
+   "backend.accounts",
+   "backend.core"
+  ],
+  [
+   "backend.admin",
+   "backend.core"
+  ],
+  [
+   "backend.credits",
+   "backend.core"
+  ],
+  [
+   "backend.main",
+   "backend.core"
+  ],
+  [
+   "backend.missions",
+   "backend.core"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.core"
+  ],
+  [
+   "backend.modules.agent_coverage",
+   "backend.core"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.core"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.core"
+  ],
+  [
+   "backend.modules.artifact_cache",
+   "backend.core"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.core"
+  ],
+  [
+   "backend.modules.attention",
+   "backend.core"
+  ],
+  [
+   "backend.modules.autonomy",
+   "backend.core"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.core"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.core"
+  ],
+  [
+   "backend.modules.discovery",
+   "backend.core"
+  ],
+  [
+   "backend.modules.exchange",
+   "backend.core"
+  ],
+  [
+   "backend.modules.expiration",
+   "backend.core"
+  ],
+  [
+   "backend.modules.failure_bank",
+   "backend.core"
+  ],
+  [
+   "backend.modules.federation",
+   "backend.core"
+  ],
+  [
+   "backend.modules.flow",
+   "backend.core"
+  ],
+  [
+   "backend.modules.lifecycle",
+   "backend.core"
+  ],
+  [
+   "backend.modules.observation_requests",
+   "backend.core"
+  ],
+  [
+   "backend.modules.passports",
+   "backend.core"
+  ],
+  [
+   "backend.modules.preview",
+   "backend.core"
+  ],
+  [
+   "backend.modules.preview_grants",
+   "backend.core"
+  ],
+  [
+   "backend.modules.privacy",
+   "backend.core"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.core"
+  ],
+  [
+   "backend.modules.pulse_collective",
+   "backend.core"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.core"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.core"
+  ],
+  [
+   "backend.modules.runtime",
+   "backend.core"
+  ],
+  [
+   "backend.modules.secure_sum",
+   "backend.core"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.core"
+  ],
+  [
+   "backend.modules.source_catalog",
+   "backend.core"
+  ],
+  [
+   "backend.modules.sync",
+   "backend.core"
+  ],
+  [
+   "backend.modules.transfer",
+   "backend.core"
+  ],
+  [
+   "backend.modules.vault",
+   "backend.core"
+  ],
+  [
+   "backend.public_rate",
+   "backend.core"
+  ],
+  [
+   "integrations.agent_team.enroll",
+   "backend.core"
+  ],
+  [
+   "integrations.agent_team.rotate",
+   "backend.core"
+  ],
+  [
+   "backend.accounts",
+   "backend.credits"
+  ],
+  [
+   "backend.billing",
+   "backend.credits"
+  ],
+  [
+   "backend.engines.pulse_mission",
+   "backend.engines.allocation"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.allocation"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.audit"
+  ],
+  [
+   "backend.sampling",
+   "backend.engines.audit"
+  ],
+  [
+   "backend.modules.autonomy",
+   "backend.engines.autonomy"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.computation"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.engines.conclusions"
+  ],
+  [
+   "backend.math_engine",
+   "backend.engines.contract"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.counterfactual"
+  ],
+  [
+   "backend.math_engine",
+   "backend.engines.coverage"
+  ],
+  [
+   "backend.missions",
+   "backend.engines.coverage"
+  ],
+  [
+   "backend.main",
+   "backend.engines.datasets"
+  ],
+  [
+   "backend.modules.passports",
+   "backend.engines.datasets"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.drift"
+  ],
+  [
+   "backend.math_engine",
+   "backend.engines.economics"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.engines.economics"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.engines.economics"
+  ],
+  [
+   "backend.modules.exchange",
+   "backend.engines.exchange"
+  ],
+  [
+   "backend.modules.vault",
+   "backend.engines.experiments"
+  ],
+  [
+   "backend.modules.failure_bank",
+   "backend.engines.failures"
+  ],
+  [
+   "backend.modules.federation",
+   "backend.engines.federation"
+  ],
+  [
+   "backend.modules.flow",
+   "backend.engines.flow"
+  ],
+  [
+   "backend.engines.quorum",
+   "backend.engines.independence"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.independence"
+  ],
+  [
+   "backend.engines.federation",
+   "backend.engines.keys"
+  ],
+  [
+   "backend.engines.secure_sum",
+   "backend.engines.keys"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.engines.keys"
+  ],
+  [
+   "backend.modules.runtime",
+   "backend.engines.keys"
+  ],
+  [
+   "backend.engines.recheck",
+   "backend.engines.knowledge"
+  ],
+  [
+   "backend.modules.expiration",
+   "backend.engines.knowledge"
+  ],
+  [
+   "backend.modules.lifecycle",
+   "backend.engines.lifecycle"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.observation"
+  ],
+  [
+   "backend.modules.preview",
+   "backend.engines.preview"
+  ],
+  [
+   "backend.modules.privacy",
+   "backend.engines.privacy"
+  ],
+  [
+   "backend.engines.pulse_mission",
+   "backend.engines.psychometrics"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.psychometrics"
+  ],
+  [
+   "backend.engines.pulse_trial",
+   "backend.engines.pulse"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.engines.pulse"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.engines.pulse"
+  ],
+  [
+   "backend.modules.pulse_collective",
+   "backend.engines.pulse_collective"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.engines.pulse_mission"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.pulse_prediction"
+  ],
+  [
+   "backend.engines.pulse_mission",
+   "backend.engines.pulse_trial"
+  ],
+  [
+   "backend.modules.failure_bank",
+   "backend.engines.pulse_trial"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.engines.pulse_trial"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.engines.pulse_trial"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.quorum"
+  ],
+  [
+   "backend.modules.artifact_cache",
+   "backend.engines.recheck"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.engines.recheck"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.engines.recheck"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.engines.recheck"
+  ],
+  [
+   "backend.modules.secure_sum",
+   "backend.engines.secure_sum"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.engines.topology"
+  ],
+  [
+   "backend.engines.computation",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.engines.conclusions",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.engines.counterfactual",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.engines.preview",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.engines.recheck",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.engines.trust",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.modules.transfer",
+   "backend.engines.transfers"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.engines.trust"
+  ],
+  [
+   "backend.missions",
+   "backend.history"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.history"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.history"
+  ],
+  [
+   "backend.admin",
+   "backend.issuers"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.issuers"
+  ],
+  [
+   "backend.accounts",
+   "backend.mail"
+  ],
+  [
+   "backend.missions",
+   "backend.math_engine"
+  ],
+  [
+   "backend.main",
+   "backend.missions"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.missions"
+  ],
+  [
+   "backend.modules.agent_coverage",
+   "backend.missions"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.missions"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.missions"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.missions"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.missions"
+  ],
+  [
+   "backend.main",
+   "backend.modules.agent_contract"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.modules.agent_contract"
+  ],
+  [
+   "backend.main",
+   "backend.modules.agent_coverage"
+  ],
+  [
+   "backend.main",
+   "backend.modules.agent_economics"
+  ],
+  [
+   "integrations.verify.cooperative",
+   "backend.modules.agent_economics"
+  ],
+  [
+   "backend.main",
+   "backend.modules.analysis"
+  ],
+  [
+   "backend.modules.preview",
+   "backend.modules.analysis"
+  ],
+  [
+   "backend.modules.pulse_collective",
+   "backend.modules.analysis"
+  ],
+  [
+   "backend.main",
+   "backend.modules.artifact_cache"
+  ],
+  [
+   "backend.main",
+   "backend.modules.assurance"
+  ],
+  [
+   "backend.modules.autonomy",
+   "backend.modules.assurance"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.modules.assurance"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.modules.assurance"
+  ],
+  [
+   "backend.modules.runtime",
+   "backend.modules.assurance"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.modules.assurance"
+  ],
+  [
+   "backend.main",
+   "backend.modules.attention"
+  ],
+  [
+   "backend.main",
+   "backend.modules.autonomy"
+  ],
+  [
+   "backend.accounts",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.main",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.artifact_cache",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.attention",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.autonomy",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.exchange",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.failure_bank",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.flow",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.observation_requests",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.preview_grants",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.privacy",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.runtime",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.secure_sum",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.modules.source_catalog",
+   "backend.modules.certification"
+  ],
+  [
+   "backend.main",
+   "backend.modules.conclusion_web"
+  ],
+  [
+   "backend.main",
+   "backend.modules.discovery"
+  ],
+  [
+   "backend.main",
+   "backend.modules.exchange"
+  ],
+  [
+   "backend.main",
+   "backend.modules.expiration"
+  ],
+  [
+   "backend.modules.source_catalog",
+   "backend.modules.expiration"
+  ],
+  [
+   "backend.modules.transfer",
+   "backend.modules.expiration"
+  ],
+  [
+   "backend.main",
+   "backend.modules.failure_bank"
+  ],
+  [
+   "backend.main",
+   "backend.modules.federation"
+  ],
+  [
+   "backend.main",
+   "backend.modules.flow"
+  ],
+  [
+   "backend.modules.attention",
+   "backend.modules.flow"
+  ],
+  [
+   "backend.modules.preview_grants",
+   "backend.modules.flow"
+  ],
+  [
+   "backend.main",
+   "backend.modules.lifecycle"
+  ],
+  [
+   "backend.main",
+   "backend.modules.observation_requests"
+  ],
+  [
+   "backend.main",
+   "backend.modules.passports"
+  ],
+  [
+   "backend.main",
+   "backend.modules.preview"
+  ],
+  [
+   "backend.main",
+   "backend.modules.preview_grants"
+  ],
+  [
+   "backend.main",
+   "backend.modules.privacy"
+  ],
+  [
+   "backend.modules.secure_sum",
+   "backend.modules.privacy"
+  ],
+  [
+   "backend.main",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.modules.autonomy",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.modules.federation",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.modules.pulse"
+  ],
+  [
+   "backend.main",
+   "backend.modules.pulse_collective"
+  ],
+  [
+   "backend.main",
+   "backend.modules.pulse_mission"
+  ],
+  [
+   "backend.main",
+   "backend.modules.pulse_trial"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.modules.pulse_trial"
+  ],
+  [
+   "backend.main",
+   "backend.modules.runtime"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.modules.runtime"
+  ],
+  [
+   "integrations.verify.cooperative",
+   "backend.modules.runtime"
+  ],
+  [
+   "integrations.verify.recovery",
+   "backend.modules.runtime"
+  ],
+  [
+   "backend.main",
+   "backend.modules.secure_sum"
+  ],
+  [
+   "backend.main",
+   "backend.modules.signal"
+  ],
+  [
+   "backend.modules.artifact_cache",
+   "backend.modules.signal"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.modules.signal"
+  ],
+  [
+   "backend.modules.artifact_cache",
+   "backend.modules.signal_journal"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.modules.signal_journal"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.modules.signal_journal"
+  ],
+  [
+   "backend.main",
+   "backend.modules.source_catalog"
+  ],
+  [
+   "backend.main",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.modules.attention",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.modules.discovery",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.modules.exchange",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.modules.lifecycle",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.modules.observation_requests",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.modules.preview_grants",
+   "backend.modules.sync"
+  ],
+  [
+   "backend.main",
+   "backend.modules.transfer"
+  ],
+  [
+   "backend.main",
+   "backend.modules.vault"
+  ],
+  [
+   "backend.main",
+   "backend.public_rate"
+  ],
+  [
+   "backend.missions",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.agent_coverage",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.expiration",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.failure_bank",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.passports",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.transfer",
+   "backend.responses"
+  ],
+  [
+   "backend.modules.vault",
+   "backend.responses"
+  ],
+  [
+   "backend.missions",
+   "backend.sampling"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.sampling"
+  ],
+  [
+   "backend.audit_family",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.allocation",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.autonomy",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.computation",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.conclusions",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.counterfactual",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.drift",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.lifecycle",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.observation",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.preview",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.psychometrics",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.pulse_mission",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.pulse_prediction",
+   "backend.schemas"
+  ],
+  [
+   "backend.engines.recheck",
+   "backend.schemas"
+  ],
+  [
+   "backend.missions",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.agent_contract",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.agent_economics",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.analysis",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.artifact_cache",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.assurance",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.attention",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.autonomy",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.certification",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.conclusion_web",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.discovery",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.exchange",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.expiration",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.failure_bank",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.federation",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.flow",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.lifecycle",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.observation_requests",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.passports",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.preview",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.preview_grants",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.privacy",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.pulse",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.pulse_collective",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.pulse_mission",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.pulse_trial",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.runtime",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.secure_sum",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.signal",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.source_catalog",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.sync",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.transfer",
+   "backend.schemas"
+  ],
+  [
+   "backend.modules.vault",
+   "backend.schemas"
+  ],
+  [
+   "backend.qualification",
+   "backend.schemas"
+  ],
+  [
+   "backend.admin",
+   "backend.serve"
+  ],
+  [
+   "integrations.agent_supervisor.__main__",
+   "integrations.agent_supervisor.providers"
+  ],
+  [
+   "integrations.agent_team.collab",
+   "integrations.agent_team.cost"
+  ],
+  [
+   "integrations.agent_team.run",
+   "integrations.agent_team.hook"
+  ],
+  [
+   "integrations.agent_team.bench",
+   "integrations.agent_team.provision"
+  ],
+  [
+   "integrations.agent_team.enroll",
+   "integrations.agent_team.secret"
+  ],
+  [
+   "integrations.agent_team.provision",
+   "integrations.agent_team.secret"
+  ],
+  [
+   "integrations.agent_team.rotate",
+   "integrations.agent_team.secret"
+  ],
+  [
+   "integrations.agent_team.team",
+   "integrations.agent_team.secret"
+  ],
+  [
+   "integrations.agent_team.run",
+   "integrations.agent_team.server"
+  ],
+  [
+   "integrations.agent_supervisor.__main__",
+   "integrations.agent_team.team"
+  ],
+  [
+   "integrations.agent_team.bench",
+   "integrations.agent_team.team"
+  ],
+  [
+   "integrations.agent_team.collab",
+   "integrations.agent_team.team"
+  ],
+  [
+   "integrations.agent_team.hook",
+   "integrations.agent_team.team"
+  ],
+  [
+   "integrations.agent_team.server",
+   "integrations.agent_team.team"
+  ],
+  [
+   "integrations.agent_team.service.check",
+   "integrations.agent_team.team"
+  ],
+  [
+   "integrations.mcp_v2.smoke",
+   "integrations.mcp_v2.gateway"
+  ],
+  [
+   "integrations.oauth_tenants",
+   "integrations.oauth"
+  ],
+  [
+   "integrations.remote",
+   "integrations.oauth"
+  ],
+  [
+   "integrations.transfer.evidence",
+   "integrations.transfer.capture"
+  ],
+  [
+   "integrations.transfer.resume",
+   "integrations.transfer.capture"
+  ],
+  [
+   "integrations.transfer.resume",
+   "integrations.transfer.evidence"
+  ],
+  [
+   "integrations.transfer.capture",
+   "integrations.verify.files"
+  ],
+  [
+   "integrations.transfer.resume",
+   "integrations.verify.files"
+  ],
+  [
+   "integrations.verify.criteria",
+   "integrations.verify.files"
+  ]
+ ],
+ "nodes": [
+  {
+   "id": "backend.accounts",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.admin",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.attestations",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.audit_family",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.billing",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.canonical",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.core",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.credits",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.engines.adaptive",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.allocation",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.audit",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.autonomy",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.computation",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.conclusions",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.contract",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.counterfactual",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.coverage",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.datasets",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.drift",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.economics",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.exchange",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.experiments",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.failures",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.federation",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.flow",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.independence",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.keys",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.knowledge",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.lifecycle",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.observation",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.preview",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.privacy",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.psychometrics",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.pulse",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.pulse_collective",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.pulse_mission",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.pulse_prediction",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.pulse_trial",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.quorum",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.recheck",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.secure_sum",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.topology",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.transfers",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.engines.trust",
+   "kind": "engines"
+  },
+  {
+   "id": "backend.history",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.issuers",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.mail",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.main",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.math_engine",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.missions",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.modules.agent_contract",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.agent_coverage",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.agent_economics",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.analysis",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.artifact_cache",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.assurance",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.attention",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.autonomy",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.certification",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.conclusion_web",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.discovery",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.exchange",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.expiration",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.failure_bank",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.federation",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.flow",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.lifecycle",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.observation_requests",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.passports",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.preview",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.preview_grants",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.privacy",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.pulse",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.pulse_collective",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.pulse_mission",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.pulse_trial",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.runtime",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.secure_sum",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.signal",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.signal_journal",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.source_catalog",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.sync",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.transfer",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.modules.vault",
+   "kind": "modules"
+  },
+  {
+   "id": "backend.public_rate",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.qualification",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.responses",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.sampling",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.schemas",
+   "kind": "backend"
+  },
+  {
+   "id": "backend.serve",
+   "kind": "backend"
+  },
+  {
+   "id": "integrations.agent_supervisor.__main__",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_supervisor.providers",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.bench",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.collab",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.cost",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.enroll",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.hook",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.provision",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.rotate",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.run",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.secret",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.server",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.service.check",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.service.supervisor",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.agent_team.team",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.mcp_v2.conformance",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.mcp_v2.gateway",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.mcp_v2.smoke",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.oauth",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.oauth_tenants",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.remote",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.transfer.capture",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.transfer.evidence",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.transfer.latent",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.transfer.resume",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.verify.cooperative",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.verify.criteria",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.verify.files",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.verify.private",
+   "kind": "integrations"
+  },
+  {
+   "id": "integrations.verify.recovery",
+   "kind": "integrations"
+  },
+  {
+   "id": "brick.adaptive_gate",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.blame",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.calibrate",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.cascade",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.compute_controller",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.credit",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.effects",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.epistemic_boundary",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.equilibrium",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.evidence",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.forget",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.frontier",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.horizon",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.intent_integrity",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.labels",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.locate",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.portable",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.portfolio",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.preflight",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.promises",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.referee",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.semantic_contract",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.sentinel",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.settle",
+   "kind": "brick"
+  },
+  {
+   "id": "brick.skill_lifecycle",
+   "kind": "brick"
+  }
+ ]
+}
