@@ -78,3 +78,31 @@ Ici les chances viennent des autres familles d'agents : ni exactes, ni indépend
 **24 décembre, 03 h 33. D1 et D2 manquées, D3 tenue sans le modèle.** 2 000 propositions de Gemma en dix recherches : aucune ne bat la règle usuelle, ni en recherche ni sur les instances neuves (4,63 % de boîtes gaspillées). Les mutations aveugles la battent 3 fois sur 5, au mieux 3,68 % ; elles font jeu égal les deux autres fois. Les réponses de Gemma sont lisibles (moins de 1 % écartées) mais se répètent : 77 règles différentes sur 200 quand il est seul, 133 quand on lui montre les meilleures, 161 pour les mutations. Le bras aveugle avait été lancé une première fois avant le modèle, sans changer ni critère ni code ; il est rejoué à l'identique. Portée : un petit modèle, une seule expression, cinq répétitions. Rien ne dit qu'un grand modèle échouerait. Leçon : **toute boucle de découverte doit avoir un bras aveugle**, sinon on crédite l'IA de ce que le hasard ferait.
 
 **24 décembre, 03 h 34. I1 et I2 tenues.** 25 réglages, llama.cpp b13559 : 17 tenus, 0 refusé, 8 acceptés puis rompus. **Précision faite après lecture** : quatre des huit ne sont pas promis par la documentation d'OpenAI (`uniqueItems`, `minProperties`, `not`) ou seulement « au mieux » (`seed`). Ils ne comptent pas pour I1. Restent quatre, pour trois annoncés : outil imposé (un autre est appelé, 8 fois sur 8), `multipleOf`, `format: email`, `json_object` (une liste rendue, 1 fois sur 8). Un réglage inventé reçoit 200.
+
+## 24 décembre, 03 h 52 : test K, écrit avant mesure
+
+### K. La règle ignorée en silence : propre à un serveur, ou générale ?
+
+Suite de I. Mêmes demandes, trois serveurs libres : llama.cpp b13559 (MIT), Ollama 0.40.25 (MIT), vLLM 0.35.0 version processeur (Apache-2.0, moteur indépendant des deux autres). Même modèle Gemma pour les deux premiers. vLLM reçoit Qwen3-0.6B (Apache-2.0), plus petit : un écart avec lui peut venir du modèle quand la règle n'est qu'une consigne. Une contrainte réellement imposée, elle, ne dépend pas du modèle.
+
+Correction de la sonde avant mesure : chaque demande a maintenant son témoin, la même sans la règle. Quatre verdicts : refusé, tenu (jamais rompu, et le témoin rompt au moins une fois), **ignoré en silence** (200, rompu au moins une fois sur 8), **indécis** (tenu, mais le témoin aussi : la demande ne prouve rien). Le test I comptait les indécis parmi les tenus : llama.cpp est donc mesuré à nouveau.
+
+Un petit moteur, `promises`, lit la demande et la réponse et dit quelles promesses sont rompues. Il ne connaît ni le serveur ni le modèle. Il sert de juge à la sonde et pourrait surveiller chaque réponse en usage réel.
+
+- **K1.** Chacun des deux nouveaux serveurs accepte puis rompt au moins trois réglages promis par OpenAI.
+- **K2.** Au moins trois réglages promis sont tenus par un serveur et rompus en silence par un autre.
+- **K3.** Le réglage inventé est accepté sans un mot par les trois.
+- **K4.** `promises` rend le même verdict que les tests écrits à la main du test I sur toutes les réponses enregistrées, et ne signale rien sur les demandes sans règle.
+Portée : trois serveurs, une version chacun, format « chat completions » sans flux. Exploratoire.
+Précisé avant mesure : deux réglages ajoutés (arguments d'un outil `strict`, liste `allowed_tools`), soit 27 avec `seed`. Pour K4, une réponse coupée par la limite de longueur est mise à part et comptée : le moteur dit « ne sait pas », l'ancien test disait « rompu ».
+
+**24 décembre, 04 h 13. K1 manquée, K2 et K3 tenues, K4 tenue puis mise en défaut.** 27 réglages, 8 demandes avec la règle et 8 sans.
+
+- **K1, manquée.** Promesses d'OpenAI acceptées puis rompues : llama.cpp 4, Ollama 8, **vLLM 0**. vLLM refuse avec une erreur claire ce qu'il ne sait pas faire (`uniqueItems`, `allowed_tools`).
+- **K2, tenue.** Six réglages tenus ici et rompus là : `n`, `parallel_tool_calls`, `multipleOf`, et `tool_choice` sous trois formes.
+- **K3, tenue.** Les trois répondent 200 au réglage inventé, vLLM compris.
+- **K4.** Au premier passage, accord total avec les tests écrits à la main sur 1 115 réponses, aucune alarme sans règle. Mais les deux accusaient vLLM à tort : la date `0000-01-01` est admise par la RFC 3339, Python la refuse, `jsonschema` aussi. Moteur corrigé **après lecture**, d'après la norme ; tests d'origine laissés tels quels, d'où 3 désaccords. Sans cette correction, vLLM aurait 1 promesse rompue ; K1 resterait manquée.
+- **Correction de I.** `json_object` rompu 1 fois sur 8 au test I (une liste), 0 fois sur 8 ici : rare, donc mal mesuré par 8 demandes.
+- **Contrôle ajouté après lecture (exploratoire).** llama.cpp, même version, avec Granite : l'outil imposé est respecté 8 fois sur 8, contre 0 avec Gemma. Cause connue : dix-sept analyseurs de formats ignorent encore ce réglage, correction ouverte (llama.cpp, demande 35231, 19 décembre).
+- **Ce que disent les serveurs eux-mêmes.** Ollama range `tool_choice` et `n` parmi les champs non gérés ; llama.cpp écrit que les règles de schéma non gérées sont sautées en silence. Le défaut n'est pas caché dans la documentation, il l'est dans la réponse.
+- **Incidents.** Première mesure d'Ollama coupée par ma limite de temps, relancée entière. Deux erreurs 500 d'Ollama, comptées comme refus. 38 réponses coupées : « ne sait pas ».

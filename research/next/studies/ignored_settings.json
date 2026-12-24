@@ -86,7 +86,7 @@
   }
  ],
  "limits": [
-  "One server, one version, one model. Other servers fail in other places.",
+  "One server, one version, one model. The experiment “Read the answer” repeats this on three servers, and corrects one point: the broken JSON object did not come back.",
   "The other broken ones are not promised by OpenAI’s documentation, or only as a best effort. This server accepts them all the same.",
   "Eight requests per setting: a promise broken once in a hundred would be missed.",
   "“Ignored” covers both a setting never read and a setting only partly applied."

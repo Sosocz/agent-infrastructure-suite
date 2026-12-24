@@ -282,5 +282,23 @@
     "https://www.nature.com/articles/s41586-023-06924-6"
    ]
   ]
+ },
+ {
+  "id": "read_the_answer",
+  "state": "being_tested",
+  "page": "promises",
+  "claim": "To know whether a setting was applied, reading each answer is enough, whatever the server and the model.",
+  "why": "Three free servers break different promises without an error, and one of them changes with the model. The engine named these breaks from the request and the answer alone.",
+  "test": "To do: run it on real exchanges of agents and count false alarms. Settings such as temperature stay out of reach.",
+  "sources": [
+   [
+    "am-i-openai-compatible",
+    "https://github.com/heiervang-technologies/am-i-openai-compatible"
+   ],
+   [
+    "llama.cpp, fix under way",
+    "https://github.com/ggml-org/llama.cpp/pull/35231"
+   ]
+  ]
  }
 ]

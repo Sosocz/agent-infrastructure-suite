@@ -13,6 +13,9 @@ Relevé du 24 décembre 2026, dans les dépôts eux-mêmes.
 | [jsonschema](https://github.com/python-jsonschema/jsonschema) | Code | MIT | Juge extérieur, dans l'environnement jetable des mesures |
 | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) et [Granite 4.2 8B](https://huggingface.co/ibm-granite) | Poids | Apache-2.0 | Instruments de mesure, déjà présents |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp) | Code | MIT | Serveur local |
+| [Ollama](https://github.com/ollama/ollama) 0.40.25 | Code | MIT | Test K. Déjà installé, instance séparée |
+| [vLLM](https://github.com/vllm-project/vllm) 0.35.0, version processeur | Code | Apache-2.0 | Test K. Dossier isolé sous Linux, hors dépôt |
+| [Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B), révision c1899de2 | Poids | Apache-2.0 | Test K, avec vLLM. Poids non copiés dans le dépôt |
 
 Aucun de ces éléments n'entre dans le cœur d'AIS. Aucune API payante appelée : les règles des trois fournisseurs sont lues dans leurs documentations, pas essayées chez eux.
 Composants repérés mais non utilisés : voir `CARTE.md`.
