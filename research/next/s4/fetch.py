@@ -83,3 +83,8 @@ rows = db.execute("select id, code, input, output from read_json_auto($1) order 
 rows = [r for r in rows if len(r[1]) + len(r[2]) <= 900]
 write("cruxeval", {"source": HUB + "cruxeval-org/cruxeval", "license": "MIT", "tasks": [
     {"id": f"{i.split('_')[1]}.0", "code": c, "call": f"f({x})", "answer": y} for i, c, x, y in random.Random("4042026crux").sample(rows, 200)]})  # fmt: skip
+
+# GSM8K (Cobbe and others 2021): MIT. School problems in words, one number to find.
+rows = db.execute("select question, answer from read_parquet($1) order by question", [HUB + "openai/gsm8k/resolve/main/main/test-00000-of-00001.parquet"]).fetchall()  # fmt: skip
+write("gsm8k", {"source": HUB + "openai/gsm8k", "license": "MIT", "tasks": [
+    {"id": f"{n}.0", "question": q, "answer": a.split("####")[1].strip().replace(",", "")} for n, (q, a) in enumerate(random.Random("4042026gsm").sample(rows, 200))]})  # fmt: skip

@@ -85,6 +85,34 @@
      "as": "int"
     }
    ]
+  },
+  {
+   "kind": "negative",
+   "text": "For the same tokens, a second look is not better than asking again and keeping the majority: {0} right against {1} on {2} school problems with Gemma. The first answer was already right {3} of the time, so there was little room to see a gain.",
+   "values": [
+    {
+     "result": "s4_models",
+     "at": "/R1/gemma/second_look",
+     "as": "pct"
+    },
+    {
+     "result": "s4_models",
+     "at": "/R1/gemma/majority_same_tokens",
+     "as": "pct"
+    },
+    {
+     "result": "s4_models",
+     "at": "/R1/gemma/tasks",
+     "as": "int"
+    },
+    {
+     "result": "s4_models",
+     "at": "/R1/gemma/first_answer",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
   }
  ],
  "figures": [
@@ -107,7 +135,8 @@
  "limits": [
   "One model, without reasoning, on short exact questions.",
   "The majority of five is wrong on ten questions only: a small use of the declared doubt cannot be excluded.",
-  "A model with reasoning may judge itself better."
+  "A model with reasoning may judge itself better.",
+  "The comparison at equal tokens could not be made with Granite: on three sets of tasks, too many of its answers ran past the limit, and the runs were stopped before any score was read."
  ],
  "prior": [
   [
@@ -124,6 +153,9 @@
   ]
  ],
  "bench": [
-  "bench_model3.py"
+  "bench_model3.py",
+  "s4/fetch.py",
+  "s4/collect.py",
+  "bench_s4_models.py"
  ]
 }

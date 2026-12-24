@@ -1,0 +1,52 @@
+{
+ "verdict": "go",
+ "checks": [
+  {
+   "check": "answers cut by the limit, second look",
+   "state": "ok",
+   "seen": "0 of 16",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, second look",
+   "state": "ok",
+   "seen": "0 of 16",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "same conditions in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "only nothing may differ"
+  },
+  {
+   "check": "same tasks in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "same tasks, same order"
+  },
+  {
+   "check": "enough tasks to see the effect",
+   "state": "ok",
+   "seen": "200 planned",
+   "wanted": "about 92 for 10%"
+  },
+  {
+   "check": "room for the effect",
+   "state": "warn",
+   "seen": "best arm at 100%",
+   "wanted": "90% or less"
+  }
+ ],
+ "blocking": [],
+ "invalid_answers_allowed_per_arm": 4,
+ "expected_tokens": 455450,
+ "assumptions": [
+  "the sample is drawn from the tasks to come",
+  "the skills listed are those the experiment relies on",
+  "each check is read alone: with many checks, some alarms are false"
+ ],
+ "model": "gemma",
+ "experiment": "review",
+ "tokens_spent": 30731
+}

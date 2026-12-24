@@ -124,3 +124,15 @@ Avec le calcul confié au code : 30 séries justes sur 30, 16,5 questions en moy
 **24 décembre, 01 h 12. R1 change de tâches, avant toute lecture de justesse.**
 Sur Granite, 36 réponses sur 82 atteignent 2 000 jetons avec les fonctions de ce dépôt : trop longues à dérouler. Collecte arrêtée à la main pendant l'échantillon. Nouvelles tâches, même nature : 200 fonctions de CRUXEval (Gu et coll. 2024, MIT), 900 caractères au plus, limite 1 500 jetons, une fonction par tâche. Hypothèse, budgets, notation et règle des 2 % inchangés. Jeu public depuis 2024 : il a pu servir à entraîner les modèles, ce qui touche les deux bras de la même façon.
 `harness.py` arrête désormais un échantillon dès que ses réponses inutilisables seraient un accident sur mille : ici, après une dizaine de réponses au lieu de 82.
+
+**24 décembre, 01 h 18. Gemma : L3 tenue, et un arrêt à tort.**
+- **L3 tenue sur les deux modèles** (exploratoire) : 30 séries justes sur 30 chacun, 16,5 questions pour Granite et 14,7 pour Gemma, au lieu de 24. Gemma aussi saute les étapes : à 12 prix, 0 juste sur 37 quand il annonce un total, 3 sur 3 quand il écrit ses additions.
+- La chaîne sur Gemma s'est arrêtée après deux réponses, à tort. Mémoire vide, le modèle répond un mot au lieu de « none ». Deux corrections : une réponse sans code montré n'est plus « illisible » (elle reste fausse), et l'arrêt pendant l'échantillon attend dix réponses. Aucun résultat de Granite ne change, sauf le décompte des réponses inutilisables, qui ne peut que baisser.
+
+**24 décembre, 01 h 37. R1 : troisième et dernier jeu de tâches, justesse toujours pas lue.**
+CRUXEval arrêté par la préqualification sur les deux modèles : 26 réponses coupées sur 64 pour Granite, 3 sur 80 pour Gemma. Ces modèles tournent en rond en déroulant du code. Dernier essai : 200 problèmes de GSM8K (Cobbe et coll. 2021, MIT), un nombre à trouver, limite 1 000 jetons. Hypothèse, budgets, notation et règle des 2 % inchangés. Ce n'est plus la même tâche qu'au départ : R1 porte désormais sur le calcul en mots. Si la préqualification échoue encore, R1 est déclarée non mesurable sur ces modèles.
+
+**24 décembre, 01 h 38. Gemma, chaîne et transfert.** C1 réfutée aussi (746 jetons contre 317). A1 tenue sur Gemma, manquée sur Granite, donc manquée. Seconde lecture : −3,7 points, de −5,4 à −2,1. T1 : 1,7 point perdu avec les effets de Qwen, critère de 3 points atteint sur les deux modèles, non confirmé (p = 0,24, limite 0,006).
+
+**24 décembre, 01 h 52. R1 close.** Granite arrêté dans l'échantillon, 5 réponses coupées sur 32 : non mesurable, comme annoncé. Gemma valable, 200 problèmes, aucune réponse inutilisable : seconde lecture 91,0 %, majorité 91,5 %, écart −0,5 point (de −3,0 à 1,5), 797 jetons contre 624. Il fallait un gain sur deux modèles : critère devenu inatteignable. Réserve : la première réponse est déjà juste à 90 %, peu de place pour un gain. `preflight` l'avait signalé sans arrêter.
+**Fin des collectes de S4.**

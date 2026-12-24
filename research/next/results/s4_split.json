@@ -1,6 +1,56 @@
 {
  "data": "model",
  "models": {
+  "gemma": {
+   "by_size": {
+    "1 prices": {
+     "added": 0.85,
+     "both": 1.0,
+     "read": 1.0
+    },
+    "12 prices": {
+     "added": 1.0,
+     "both": 0.075,
+     "read": 1.0
+    },
+    "2 prices": {
+     "added": 1.0,
+     "both": 1.0,
+     "read": 1.0
+    },
+    "4 prices": {
+     "added": 1.0,
+     "both": 1.0,
+     "read": 1.0
+    },
+    "8 prices": {
+     "added": 1.0,
+     "both": 0.75,
+     "read": 1.0
+    }
+   },
+   "search": {
+    "criterion_met": true,
+    "episodes": 30,
+    "fewer_questions": 0.3875,
+    "one_by_one": 24,
+    "one_by_one_right_sets": 1,
+    "questions": 14.7,
+    "right_sets": 1.0,
+    "right_sets_at_least": 0.905,
+    "tokens_saved": 0.2081
+   },
+   "steps written": {
+    "asked": 7,
+    "right": 7,
+    "success": 1.0
+   },
+   "total announced": {
+    "asked": 73,
+    "right": 26,
+    "success": 0.3562
+   }
+  },
   "granite": {
    "by_size": {
     "1 prices": {

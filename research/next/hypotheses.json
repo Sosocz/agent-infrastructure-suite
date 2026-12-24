@@ -196,6 +196,34 @@
   ]
  },
  {
+  "id": "all_engines_on",
+  "state": "refuted",
+  "page": "whole_chain",
+  "claim": "Memory, second look, learned rule and alarm together cost less per right task than any one of them alone.",
+  "why": "Each one repairs a different kind of error, on paper.",
+  "test": "On two language models the full chain cost more than twice as many tokens per right task as the memory alone.",
+  "sources": [
+   [
+    "Factorial study of agent components, 2026",
+    "https://arxiv.org/abs/2605.05716"
+   ]
+  ]
+ },
+ {
+  "id": "code_does_the_sums",
+  "state": "being_tested",
+  "page": "locate",
+  "claim": "A language model that only reads, with ordinary code for the sums, finds outdated memories with fewer questions than checking them one by one.",
+  "why": "Measured apart, both models read and add well. Asked to do both at once and briefly, they skip the steps and fail.",
+  "test": "Met on two small models, but thought of after a first failure. To redo on real memories and a third model.",
+  "sources": [
+   [
+    "Noisy adaptive group testing, 2019",
+    "https://arxiv.org/abs/1902.06002"
+   ]
+  ]
+ },
+ {
   "id": "slowing_before_failure",
   "state": "being_tested",
   "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",

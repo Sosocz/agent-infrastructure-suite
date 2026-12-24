@@ -31,16 +31,16 @@
   },
   {
    "kind": "result",
-   "text": "On a real language model (Granite), when the model only reads its notes and ordinary code adds up, it finds the right set in {0} of the searches, with {1} questions instead of {2}.",
+   "text": "When the language model only reads its notes and ordinary code adds up, every search ends right on Granite and on Gemma, with {0} and {1} questions instead of {2}.",
    "values": [
     {
      "result": "s4_split",
-     "at": "/models/granite/search/right_sets",
-     "as": "pct"
+     "at": "/models/granite/search/questions",
+     "as": "num"
     },
     {
      "result": "s4_split",
-     "at": "/models/granite/search/questions",
+     "at": "/models/gemma/search/questions",
      "as": "num"
     },
     {
@@ -153,6 +153,31 @@
     }
    ],
    "note": "240 runs per case. A task with a stale memory fails 95% of the time, another one 5%. Noisy tasks: 80% and 15%."
+  },
+  {
+   "kind": "bars",
+   "title": "Which skill fails? Gemma, by number of prices",
+   "evidence": "model",
+   "result": "s4_split",
+   "at": "/models/gemma/by_size",
+   "columns": [
+    {
+     "label": "Reads its notes",
+     "at": "/read",
+     "as": "pct"
+    },
+    {
+     "label": "Adds given numbers",
+     "at": "/added",
+     "as": "pct"
+    },
+    {
+     "label": "Both at once",
+     "at": "/both",
+     "as": "pct"
+    }
+   ],
+   "note": "Invented price lists of 24 notes, 40 questions per bar."
   },
   {
    "kind": "bars",

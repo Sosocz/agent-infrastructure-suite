@@ -115,6 +115,24 @@
      "as": "pct"
     }
    ]
+  },
+  {
+   "kind": "result",
+   "text": "Do the effects travel between models? Memories chosen with the effects measured on Qwen cost Granite {0} and Gemma {1}, for 3 announced. The uncertainty is too wide to call it confirmed.",
+   "values": [
+    {
+     "result": "s4_models",
+     "at": "/T1/granite reads, chosen with qwen/lost",
+     "as": "pts"
+    },
+    {
+     "result": "s4_models",
+     "at": "/T1/gemma reads, chosen with qwen/lost",
+     "as": "pts"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
   }
  ],
  "figures": [
@@ -202,6 +220,26 @@
     }
    ],
    "note": "Chosen on 1,200 answers of one local model, judged on 600 new ones. Invented rules. The best known afterwards is optimistic."
+  },
+  {
+   "kind": "bars",
+   "title": "Memories chosen with another model's effects",
+   "evidence": "model",
+   "result": "s4_models",
+   "at": "/T1",
+   "columns": [
+    {
+     "label": "Chosen with its own effects",
+     "at": "/own_effects",
+     "as": "pct"
+    },
+    {
+     "label": "Chosen with the other model's",
+     "at": "/effects_of_the_other",
+     "as": "pct"
+    }
+   ],
+   "note": "Three families, invented rules, success of the reader."
   }
  ],
  "form": [
@@ -4452,6 +4490,8 @@
  "bench": [
   "bench_credit.py",
   "bench_need.py",
-  "bench_model3.py"
+  "bench_model3.py",
+  "s4/collect.py",
+  "bench_s4_models.py"
  ]
 }

@@ -1,0 +1,160 @@
+{
+ "verdict": "go",
+ "checks": [
+  {
+   "check": "answers cut by the limit, ----",
+   "state": "ok",
+   "seen": "0 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, ----",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, ---K",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, --C-",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, --CK",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, -V--",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, -V-K",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, -VC-",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, -VCK",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, M---",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, M--K",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, M-C-",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, M-CK",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, MV--",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, MV-K",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, MVC-",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, MVCK",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, MVCK again",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, MVCk",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "answers in an unknown format, M-Ck",
+   "state": "warn",
+   "seen": "1 of 40",
+   "wanted": "at most 2%"
+  },
+  {
+   "check": "skill, use right memories",
+   "state": "ok",
+   "seen": "40 of 40, between 93% and 100%",
+   "wanted": "at least 70% shown"
+  },
+  {
+   "check": "same question asked twice",
+   "state": "ok",
+   "seen": "0 of 12 answers changed",
+   "wanted": "none, or measure this noise with a repeated arm"
+  },
+  {
+   "check": "same conditions in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "only nothing may differ"
+  },
+  {
+   "check": "same tasks in every arm",
+   "state": "ok",
+   "seen": "same",
+   "wanted": "same tasks, same order"
+  }
+ ],
+ "blocking": [],
+ "invalid_answers_allowed_per_arm": 6,
+ "expected_tokens": 1618380,
+ "assumptions": [
+  "the sample is drawn from the tasks to come",
+  "the skills listed are those the experiment relies on",
+  "each check is read alone: with many checks, some alarms are false"
+ ],
+ "model": "gemma",
+ "experiment": "chain-banking77-0",
+ "tokens_spent": 224489
+}
