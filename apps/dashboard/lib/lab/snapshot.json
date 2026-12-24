@@ -10605,7 +10605,7 @@
     {
      "kind": "bars",
      "title": "Memories chosen with another model's effects",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_models",
      "at": "/T1",
      "columns": [
@@ -10620,7 +10620,7 @@
        "as": "pct"
       }
      ],
-     "note": "Three families, invented rules, success of the reader."
+     "note": "Real answers of the models, invented rules. Three families, success of the reader."
     }
    ],
    "form": [
@@ -16692,7 +16692,7 @@
     {
      "kind": "bars",
      "title": "Which skill fails? Gemma, by number of prices",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_split",
      "at": "/models/gemma/by_size",
      "columns": [
@@ -16712,12 +16712,12 @@
        "as": "pct"
       }
      ],
-     "note": "Invented price lists of 24 notes, 40 questions per bar."
+     "note": "Real answers of the model, invented prices. Invented price lists of 24 notes, 40 questions per bar."
     },
     {
      "kind": "bars",
      "title": "Which skill fails? Granite, by number of prices",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_split",
      "at": "/models/granite/by_size",
      "columns": [
@@ -16737,7 +16737,7 @@
        "as": "pct"
       }
      ],
-     "note": "Invented price lists of 24 notes, 40 questions per bar."
+     "note": "Real answers of the model, invented prices. Invented price lists of 24 notes, 40 questions per bar."
     }
    ],
    "form": [
@@ -18269,7 +18269,7 @@
     {
      "kind": "bars",
      "title": "Gemma: tokens per right task",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_activation",
      "at": "/series/gemma, banking77/arms",
      "columns": [
@@ -18284,7 +18284,7 @@
     {
      "kind": "interval",
      "title": "Gemma: what each engine adds to success",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_activation",
      "at": "/series/gemma, banking77/pieces",
      "columns": [
@@ -18309,7 +18309,7 @@
     {
      "kind": "bars",
      "title": "Gemma: where the failures come from",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_activation",
      "at": "/series/gemma, banking77/where_was_the_right_code",
      "columns": [
@@ -18329,7 +18329,7 @@
     {
      "kind": "bars",
      "title": "Granite: tokens per right task",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_activation",
      "at": "/series/granite, banking77/arms",
      "columns": [
@@ -18344,7 +18344,7 @@
     {
      "kind": "interval",
      "title": "Granite: what each engine adds to success",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_activation",
      "at": "/series/granite, banking77/pieces",
      "columns": [
@@ -18369,7 +18369,7 @@
     {
      "kind": "bars",
      "title": "Granite: where the failures come from",
-     "evidence": "model",
+     "evidence": "real",
      "result": "s4_activation",
      "at": "/series/granite, banking77/where_was_the_right_code",
      "columns": [
