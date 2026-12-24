@@ -136,3 +136,5 @@ CRUXEval arrêté par la préqualification sur les deux modèles : 26 réponses 
 
 **24 décembre, 01 h 52. R1 close.** Granite arrêté dans l'échantillon, 5 réponses coupées sur 32 : non mesurable, comme annoncé. Gemma valable, 200 problèmes, aucune réponse inutilisable : seconde lecture 91,0 %, majorité 91,5 %, écart −0,5 point (de −3,0 à 1,5), 797 jetons contre 624. Il fallait un gain sur deux modèles : critère devenu inatteignable. Réserve : la première réponse est déjà juste à 90 %, peu de place pour un gain. `preflight` l'avait signalé sans arrêter.
 **Fin des collectes de S4.**
+
+**24 décembre, 02 h 39. Correction d'une note.** La page de la chaîne annonçait 20 sens : c'était 12, dont 6 codes échangés à mi-parcours. Aucun chiffre ne change.

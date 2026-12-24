@@ -136,7 +136,7 @@
      "as": "int"
     }
    ],
-   "note": "300 real customer messages (Banking77), 20 meanings, half of the true codes revealed, six codes change half of the way."
+   "note": "300 real customer messages (Banking77), 12 meanings, half of the true codes revealed, six codes change half of the way."
   },
   {
    "kind": "interval",
@@ -196,7 +196,7 @@
      "as": "int"
     }
    ],
-   "note": "300 real customer messages (Banking77), 20 meanings, half of the true codes revealed, six codes change half of the way."
+   "note": "300 real customer messages (Banking77), 12 meanings, half of the true codes revealed, six codes change half of the way."
   },
   {
    "kind": "interval",
