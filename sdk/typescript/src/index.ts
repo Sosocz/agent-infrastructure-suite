@@ -330,9 +330,10 @@ export class Signal {
   changeAuthority(feed:string,previous:string,publisher:string) {
     return this.call<Json>("POST","audit/signal/"+id(feed)+"/authority",{previous,publisher});
   }
-  changes(feed:string,after?:number,limit?:number) {
+  /** wait (seconds, at most 10): an empty page waits for a publication. */
+  changes(feed:string,after?:number,limit?:number,wait?:number) {
     return this.call<{events:Json[];next:number;has_more:boolean;cursor:number;head:number}>(
-      "GET","audit/signal/"+id(feed)+"/changes"+query({after,limit}));
+      "GET","audit/signal/"+id(feed)+"/changes"+query({after,limit,wait}));
   }
   ack(feed:string,cursor:number) {
     return this.call<{cursor:number;head:number}>("POST","audit/signal/"+id(feed)+"/ack",{cursor});
@@ -673,7 +674,8 @@ export class Client {
     return this.#call<Json>("GET","sync/"+id(workspace)+"/messages"+query({after}));
   }
   /** Unread messages after the server-side cursor; acknowledge with sync({op:"ack",seq}). */
-  syncInbox(workspace:string) { return this.#call<Json>("GET","sync/"+id(workspace)+"/inbox"); }
+  /** wait (seconds, at most 10): an empty inbox waits for a message. */
+  syncInbox(workspace:string,wait?:number) { return this.#call<Json>("GET","sync/"+id(workspace)+"/inbox"+query({wait})); }
   syncMembers(workspace:string) { return this.#call<Json>("GET","sync/"+id(workspace)+"/members"); }
   syncTasks(workspace:string) { return this.#call<Json>("GET","sync/"+id(workspace)+"/tasks"); }
   syncReservations(workspace:string) { return this.#call<Json>("GET","sync/"+id(workspace)+"/reservations"); }

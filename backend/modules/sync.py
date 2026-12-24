@@ -15,6 +15,7 @@ from pydantic import AfterValidator, Field
 
 from backend.canonical import ascii_digest
 from backend.core import Tenant
+from backend.modules import waiting
 from backend.schemas import Digest, Input
 
 router = APIRouter(prefix="/sync", tags=["Sync"])
@@ -574,14 +575,30 @@ def visible_messages(ctx, workspace, after, *, inbox):
 
 
 @router.get("/{workspace}/inbox")
-def inbox(workspace: Key, ctx: Tenant) -> dict[str, Any]:
+def inbox(
+    workspace: Key,
+    ctx: Tenant,
+    wait: Annotated[int, Query(ge=0, le=waiting.MAX_WAIT)] = 0,
+) -> dict[str, Any]:
     """Unread messages for the caller (direct or broadcast, not its own) after its server cursor.
 
     Reading does not acknowledge: call op=ack with the last handled seq, so a crash between
-    reading and handling loses nothing.
+    reading and handling loses nothing. With `wait`, an empty inbox waits up to that many seconds
+    for a message (bounded long polling, see backend.modules.waiting).
     """
     member(ctx, workspace)
-    cursor = (
+    if wait:
+        waiting.until(lambda: unread_count(ctx, workspace, read_cursor(ctx, workspace)) > 0, wait)
+    cursor = read_cursor(ctx, workspace)
+    return {
+        "cursor": cursor,
+        "unread": unread_count(ctx, workspace, cursor),
+        "messages": visible_messages(ctx, workspace, cursor, inbox=True),
+    }
+
+
+def read_cursor(ctx, workspace):
+    return (
         ctx.sql(
             """SELECT (body->>'seq')::bigint FROM resources
            WHERE org=:org AND kind='sync_cursor' AND id=:id""",
@@ -589,7 +606,10 @@ def inbox(workspace: Key, ctx: Tenant) -> dict[str, Any]:
         ).scalar_one_or_none()
         or 0
     )
-    unread = ctx.sql(
+
+
+def unread_count(ctx, workspace, cursor):
+    return ctx.sql(
         """SELECT count(*) FROM sync_events WHERE org=:org AND workspace=:workspace
         AND op='send_message' AND seq>:after
         AND (receipt->>'sender'<>:source OR (receipt->>'to'=:source AND receipt->>'kind'='attention'))
@@ -597,11 +617,6 @@ def inbox(workspace: Key, ctx: Tenant) -> dict[str, Any]:
         workspace=workspace,
         after=cursor,
     ).scalar_one()
-    return {
-        "cursor": cursor,
-        "unread": unread,
-        "messages": visible_messages(ctx, workspace, cursor, inbox=True),
-    }
 
 
 @router.get("/{workspace}/members")

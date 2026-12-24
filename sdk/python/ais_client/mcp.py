@@ -762,7 +762,8 @@ TOOLS["ais_sync_request_observation"] = (
     (
         "Ask the workspace for a measurement under a contract (unit, freshness, deadline): "
         "creates a journaled Sync task bound to the contract hash. An optional Audit plan pins "
-        "the initial observation. Orders nothing external."
+        "the initial observation. With tolerance, numeric readings agree within it. "
+        "Orders nothing external."
     ),
     obj(
         {
@@ -773,6 +774,10 @@ TOOLS["ais_sync_request_observation"] = (
             "max_age_seconds": {"type": "integer", "minimum": 1},
             "deadline": S,
             "plan_id": S,
+            "tolerance": {
+                **S,
+                "description": "Absolute decimal tolerance between the two readings.",
+            },
         },
         ["request_id", "workspace", "measurement", "unit", "max_age_seconds", "deadline"],
     ),
@@ -931,7 +936,10 @@ TOOLS["ais_sync_inspect_resource_inventory"] = (
 for _name, _description in (
     (
         "inbox",
-        "Unread untrusted messages after your server-side cursor. Reading never acknowledges.",
+        (
+            "Unread untrusted messages after your server-side cursor. Reading never acknowledges. "
+            "wait (seconds, at most 10) waits for a message when there is none yet."
+        ),
     ),
     ("members", "Stated availability and last observed activity of every member."),
     ("tasks", "All tasks with revision, owner and lease."),
@@ -939,8 +947,13 @@ for _name, _description in (
 ):
     TOOLS["ais_sync_" + _name] = (
         _description,
-        obj({"workspace": S}, ["workspace"]),
-        lambda c, a, _op=_name: getattr(c, "sync_" + _op)(a["workspace"]),
+        obj(
+            {"workspace": S, **({"wait": {**I, "maximum": 10}} if _name == "inbox" else {})},
+            ["workspace"],
+        ),
+        (lambda c, a: c.sync_inbox(a["workspace"], wait=a.get("wait")))
+        if _name == "inbox"
+        else (lambda c, a, _op=_name: getattr(c, "sync_" + _op)(a["workspace"])),
         True,
     )
 TOOLS.update(
@@ -1789,9 +1802,20 @@ def _register_measurements():
     )
     add(
         "signal_changes",
-        "Read changes after a sequence, or after this key's acknowledged cursor when omitted.",
-        obj({**feed, "after": I, "limit": {**I, "minimum": 1, "maximum": 100}}, ["feed"]),
-        lambda c, a: c.signal.changes(a["feed"], after=a.get("after"), limit=a.get("limit")),
+        "Read changes after a sequence, or after this key's acknowledged cursor when omitted. "
+        "wait (seconds, at most 10) waits for a publication when there is none yet.",
+        obj(
+            {
+                **feed,
+                "after": I,
+                "limit": {**I, "minimum": 1, "maximum": 100},
+                "wait": {**I, "maximum": 10},
+            },
+            ["feed"],
+        ),
+        lambda c, a: c.signal.changes(
+            a["feed"], after=a.get("after"), limit=a.get("limit"), wait=a.get("wait")
+        ),
         read=True,
     )
     add(

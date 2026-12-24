@@ -312,3 +312,84 @@ export async function createKnowledge(_: FormState, form: FormData): Promise<For
   revalidatePath("/app/knowledge");
   redirect(`/app/knowledge/${encodeURIComponent(result.data.id)}`);
 }
+
+// Transfer: the task ID of an artifact is its file name without the last extension.
+const TASK = /^[a-zA-Z0-9._:/-]{1,128}$/;
+function taskOf(file: File) {
+  const name = file.name.replace(/\.[^./]*$/, "") || file.name;
+  return TASK.test(name) ? name : null;
+}
+async function digestFile(file: File) {
+  const { createHash } = await import("node:crypto");
+  return createHash("sha256").update(Buffer.from(await file.arrayBuffer())).digest("hex");
+}
+function artifacts(form: FormData) {
+  const files = form.getAll("artifacts").filter((f): f is File => f instanceof File && f.size > 0);
+  const total = files.reduce((n, f) => n + f.size, 0);
+  return { files, total };
+}
+
+/** Parses "task: parent other" lines into the dependency map the API expects. */
+export async function parseTasks(raw: string): Promise<Record<string, string[]> | string> {
+  const out: Record<string, string[]> = {};
+  for (const line of raw.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    const [task, rest = ""] = line.split(":", 2).map((p) => p.trim());
+    const parents = rest.split(/[\s,]+/).filter(Boolean);
+    if (!task || !TASK.test(task) || parents.some((p) => !TASK.test(p))) return `Line not understood: "${line.slice(0, 60)}".`;
+    if (out[task]) return `Task "${task}" is listed twice.`;
+    out[task] = parents;
+  }
+  return Object.keys(out).length ? out : "List at least one task.";
+}
+
+export async function exportTransfer(_: FormState, form: FormData): Promise<FormState> {
+  const dependencies = await parseTasks(text(form, "tasks"));
+  if (typeof dependencies === "string") return { error: dependencies };
+  const { files, total } = artifacts(form);
+  if (total > MAX_UPLOAD) return { error: "Artifacts above 4 MB in all: use the API or SDK." };
+  const done: Record<string, string> = {};
+  for (const file of files) {
+    const task = taskOf(file);
+    if (!task || !(task in dependencies)) return { error: `"${file.name}" does not name a listed task (file name without extension = task ID).` };
+    if (done[task]) return { error: `Two files name the task "${task}".` };
+    done[task] = await digestFile(file);
+  }
+  const result = await call<{ id: string }>("POST", "transfers/export", {
+    mode: "manage",
+    body: { goal: text(form, "goal"), dependencies, completed: Object.keys(done), artifacts: done },
+  });
+  if (!result.ok) return { error: result.code === "invalid_dependencies" ? "The tasks do not form a valid plan: check every parent is listed and completed tasks only depend on completed tasks." : result.message };
+  revalidatePath("/app/transfers");
+  redirect(`/app/transfers/${encodeURIComponent(result.data.id)}`);
+}
+
+export type TransferCheck = FormState & { reusable?: string[]; mismatch?: string; missing?: string[] };
+
+/** The receiving side: sends the bytes it actually holds; the API recomputes each digest. */
+export async function checkTransfer(_: TransferCheck, form: FormData): Promise<TransferCheck> {
+  const id = text(form, "id");
+  if (!ID.test(id)) return { error: "Unknown transfer." };
+  const stored = await call<{ manifest: { goal: string; dependencies: Record<string, string[]>; completed: string[]; artifacts: Record<string, string> }; plan: { required_results: string[] } }>(
+    "GET", `transfers/${encodeURIComponent(id)}`, { mode: "console" });
+  if (!stored.ok) return { error: stored.message };
+  const { files, total } = artifacts(form);
+  if (total > MAX_UPLOAD) return { error: "Artifacts above 4 MB in all: use the API or SDK." };
+  const required = stored.data.plan.required_results;
+  const content: Record<string, string> = {};
+  for (const file of files) {
+    const task = taskOf(file);
+    if (task && required.includes(task)) content[task] = Buffer.from(await file.arrayBuffer()).toString("base64");
+  }
+  const missing = required.filter((t) => !(t in content));
+  if (missing.length) return { missing, error: `Give the artifact of: ${missing.join(", ")}.` };
+  const m = stored.data.manifest;
+  const result = await call<{ reusable: string[] }>("POST", "transfers/import", {
+    mode: "manage",
+    body: { goal: m.goal, dependencies: m.dependencies, completed: m.completed, artifacts: m.artifacts, content_b64: content },
+  });
+  if (!result.ok) return result.code === "artifact_mismatch"
+    ? { mismatch: "At least one file differs from what the sender recorded: nothing is reusable. Ask the sender for the exact artifacts." }
+    : { error: result.message };
+  revalidatePath("/app/transfers");
+  return { reusable: result.data.reusable, info: "Every required artifact matches the sender's digest." };
+}

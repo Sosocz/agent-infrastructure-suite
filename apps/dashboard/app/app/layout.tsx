@@ -6,7 +6,7 @@ import { me, session } from "@/lib/api.ts";
 import { logout, switchOrganization } from "../actions.ts";
 
 const NAV: [string, [string, string][]][] = [
-  ["Workspace", [["/app", "Overview"], ["/app/missions", "Missions"]]],
+  ["Workspace", [["/app", "Overview"], ["/app/missions", "Missions"], ["/app/audit", "Audit"], ["/app/sync", "Sync"]]],
   ["Records", [["/app/failures", "FailureBank"], ["/app/datasets", "Datasets"], ["/app/transfers", "Transfers"],
     ["/app/experiments", "Experiments"], ["/app/knowledge", "Knowledge"]]],
   ["Organization", [["/app/keys", "API keys"], ["/app/members", "Members"], ["/app/billing", "Usage & billing"], ["/app/account", "Account"]]],

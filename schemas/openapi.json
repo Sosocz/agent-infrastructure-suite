@@ -10548,6 +10548,18 @@
             "title": "Request Id",
             "type": "string"
           },
+          "tolerance": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{1,15}(\\.\\d{1,15})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tolerance"
+          },
           "unit": {
             "pattern": "^[a-zA-Z0-9._:/-]{1,128}$",
             "title": "Unit",
@@ -14356,7 +14368,7 @@
     },
     "/v1/audit/signal/{feed}/changes": {
       "get": {
-        "description": "Events after `after`, or after this consumer's acknowledged cursor when omitted.",
+        "description": "Events after `after`, or after this consumer's acknowledged cursor when omitted.\n\nWith `wait`, an empty page waits up to that many seconds for a publication (bounded long\npolling, see backend.modules.waiting); delivery stays at least once, by cursor.",
         "operationId": "changes_v1_audit_signal__feed__changes_get",
         "parameters": [
           {
@@ -14394,6 +14406,18 @@
               "maximum": 100,
               "minimum": 1,
               "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10,
+              "minimum": 0,
+              "title": "Wait",
               "type": "integer"
             }
           }
@@ -22303,7 +22327,7 @@
     },
     "/v1/sync/observations/{id}/validate": {
       "post": {
-        "description": "Compare a reviewer's timestamped reading to the contracted value, with exact text equality.",
+        "description": "Compare a reviewer's timestamped reading to the collected one: exact text, or within the tolerance.",
         "operationId": "validate_observation_v1_sync_observations__id__validate_post",
         "parameters": [
           {
@@ -22717,7 +22741,7 @@
     },
     "/v1/sync/{workspace}/inbox": {
       "get": {
-        "description": "Unread messages for the caller (direct or broadcast, not its own) after its server cursor.\n\nReading does not acknowledge: call op=ack with the last handled seq, so a crash between\nreading and handling loses nothing.",
+        "description": "Unread messages for the caller (direct or broadcast, not its own) after its server cursor.\n\nReading does not acknowledge: call op=ack with the last handled seq, so a crash between\nreading and handling loses nothing. With `wait`, an empty inbox waits up to that many seconds\nfor a message (bounded long polling, see backend.modules.waiting).",
         "operationId": "inbox_v1_sync__workspace__inbox_get",
         "parameters": [
           {
@@ -22728,6 +22752,18 @@
               "pattern": "^[a-f0-9]{32}$",
               "title": "Workspace",
               "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "wait",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "maximum": 10,
+              "minimum": 0,
+              "title": "Wait",
+              "type": "integer"
             }
           }
         ],

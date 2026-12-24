@@ -5,7 +5,7 @@ import { PAGE_SIZE, PRODUCTS, type Product, listProduct } from "@/lib/api.ts";
 import { TITLES } from "@/lib/titles.ts";
 import { dateTime } from "@/lib/format.ts";
 
-import { DatasetForm, FailureForm, KnowledgeForm } from "../../forms.tsx";
+import { DatasetForm, FailureForm, KnowledgeForm, TransferForm } from "../../forms.tsx";
 import { Problem } from "../../ui.tsx";
 
 
@@ -15,6 +15,7 @@ const FORMS: Partial<Record<Product, [string, React.ReactNode]>> = {
   failures: ["Record a failure", <FailureForm key="f" />],
   datasets: ["Register a dataset", <DatasetForm key="d" />],
   knowledge: ["Track a knowledge source", <KnowledgeForm key="k" />],
+  transfers: ["Export a transfer", <TransferForm key="t" />],
 };
 
 export default async function ProductList({

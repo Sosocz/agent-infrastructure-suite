@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { DETAIL, PRODUCTS, type Product, fetchDetail, listProduct } from "@/lib/api.ts";
+import { TransferCheckForm } from "../../../forms.tsx";
 
 import { Problem } from "../../../ui.tsx";
 import { TITLES } from "@/lib/titles.ts";
@@ -28,6 +29,15 @@ export default async function ProductItem({ params, searchParams }: {
       {own ? <div className="panel"><h2>Record</h2><pre className="json">{JSON.stringify(own, null, 2)}</pre></div> : null}
       {summary && !summary.ok ? <Problem message={summary.message} /> : null}
       {summary?.ok && !own ? <Problem message="This record is not on the list page it was opened from. Open it again from the list." /> : null}
+      {name === "transfers" && views[0]?.[1].ok ? (() => {
+        const body = views[0][1].data as { plan?: { ready?: string[]; required_results?: string[] }; reusable?: string[]; evidence?: string };
+        const required = body.plan?.required_results ?? [];
+        return <div className="panel">
+          <h2>Resume this mission</h2>
+          <p>Ready to start: <span className="mono">{(body.plan?.ready ?? []).join(", ") || "nothing"}</span> · results the next agent needs: <span className="mono">{required.join(", ") || "none"}</span> · evidence: {body.evidence === "computed" ? "bytes checked by the API" : "digests declared by the sender"}</p>
+          <TransferCheckForm id={id} required={required} />
+        </div>;
+      })() : null}
       {views.map(([title, result]) => (
         <div className="panel" key={title}>
           <h2>{title}</h2>

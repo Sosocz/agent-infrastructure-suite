@@ -2,6 +2,7 @@
 
     python scripts/test_postgres.py            # build both images, run the suite, remove the containers
     python scripts/test_postgres.py --python 3.12 --keep-images
+    python scripts/test_postgres.py --only tests/api/test_executor.py   # a few files while iterating
 
 The suite runs on Linux inside the image of tests/qualification/Dockerfile (every extra installed, alembic
 included), against a PostgreSQL container started for this run with a random password that is never printed.
@@ -32,6 +33,7 @@ def main():
     parser.add_argument(
         "--keep-images", action="store_true", help="accepted for clarity: images are always kept"
     )
+    parser.add_argument("--only", nargs="+", metavar="FILE", help="run these test files only")
     options = parser.parse_args()
     db_image, test_image = "ais-db:test", f"ais-tests:{options.python}"
     docker(
@@ -95,6 +97,7 @@ def main():
             sys.exit("PostgreSQL did not become ready in 60 s")
         env["AIS_TEST_SERVER"] = f"postgresql://suite_admin:{password}@127.0.0.1:5432"
         env["AIS_TEST_SHARDS"] = options.shards
+        env["AIS_TEST_ONLY"] = " ".join(options.only or [])
         result = docker(
             "run",
             "--rm",
@@ -107,6 +110,8 @@ def main():
             "AIS_TEST_SERVER",
             "-e",
             "AIS_TEST_SHARDS",
+            "-e",
+            "AIS_TEST_ONLY",
             test_image,
             check=False,
             env=env,

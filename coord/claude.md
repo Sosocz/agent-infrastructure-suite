@@ -756,3 +756,18 @@ Rapport Codex (ais-labo fff3e8b) : tests Python bloqués faute d'alembic et de b
 - render.yaml + docs/deploy-free.md (Render + Neon, gratuits) ; scripts/deploy_rehearsal.py 12/12. Rien déployé.
 - Playground : mission Verify réelle avec les clés de l'utilisateur.
 Réservations : coord/ (Agent Sync injoignable) pour ces chemins.
+
+## 24/12 · Audit, Transfer, Sync depuis le portail ; exécuteur ; notifications ; publication (claude)
+
+Demande de Soso : parcours réels Audit/Transfer/Sync au portail, concepts partiels faisables sans partenaire,
+préparation GitHub et mise en ligne gratuite. Agent Sync injoignable : réservation par coord/ pour
+apps/dashboard/app/{actions.ts,forms.tsx}, apps/dashboard/app/app/{audit,sync,[product]}/, apps/dashboard/lib/machine.ts,
+backend/core.py (CONSOLE_ACTIONS : transfers/import), backend/modules/{waiting,sync,signal,observation_requests}.py,
+integrations/executor/, sdk/python/ais_client/{__init__,mcp}.py, sdk/typescript/src/index.ts, tests correspondants,
+scripts/test_postgres.py (--only), tests/qualification/run_suite.py, docs/{executor,FINALISATION-CODEX,README}.md.
+- Portail : Transfer (export avec fichiers, contrôle de réception), Audit (tirage, preuves dans l'ordre, certificat),
+  Sync (claim/epoch, review par une clé reviewer d'un autre membre, messages, réservations). Chrome 21/21.
+- Exécuteur : claim Sync + permis Autonomy pour les octets exacts + sandbox Docker. API 7/7, Docker réel 7/7.
+- Long-poll borné (wait ≤ 10 s, 4 attentes max) sur Signal et boîte Sync ; SDK Python/TS et MCP.
+- Concept 08 : tolérance décimale optionnelle hachée dans le contrat.
+Relecture indépendante bienvenue (codex2) : integrations/executor/__init__.py et backend/modules/waiting.py.

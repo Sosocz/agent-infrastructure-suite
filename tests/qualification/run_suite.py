@@ -20,6 +20,8 @@ PLACES = ("tests", "tests/api", "tests/independent", "sdk/python/tests")
 def main():
     server = make_url(os.environ["AIS_TEST_SERVER"]).set(drivername="postgresql+psycopg")
     files = [p for place in PLACES for p in Path(place).glob("test_*.py")]
+    if os.getenv("AIS_TEST_ONLY"):  # A few files while iterating; the full suite stays the default.
+        files = [Path(p) for p in os.environ["AIS_TEST_ONLY"].split()]
     files.sort(key=lambda p: -p.stat().st_size)
     plain = server.set(drivername="postgresql", database="postgres")
     runs = []
@@ -52,6 +54,8 @@ def main():
         for line in lines:
             if re.match(r"FAILED|ERROR|SKIPPED|E   \S", line):
                 print("  " + line[:300])
+        if process.returncode and os.getenv("AIS_TEST_ONLY"):  # A few files: show the whole report.
+            print("\n".join(lines[-400:]))
     print("python", sys.version.split()[0], sys.platform, os.uname().machine)
     return bool(failed)
 

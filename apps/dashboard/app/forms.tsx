@@ -16,6 +16,9 @@ import {
   revokeKey,
   signup,
   verifyEmail,
+  exportTransfer,
+  checkTransfer,
+  type TransferCheck,
 } from "./actions.ts";
 
 function Feedback({ state }: { state: FormState }) {
@@ -252,6 +255,37 @@ export function KnowledgeForm() {
       <label>Version<input name="version" required maxLength={128} placeholder="2026-12-15" /></label>
       <label>Time to live (hours)<input name="ttl_hours" required inputMode="numeric" defaultValue="24" /></label>
       <button disabled={pending}>{pending ? "Saving…" : "Track source"}</button>
+      <Feedback state={state} />
+    </form>
+  );
+}
+
+export function TransferForm() {
+  const [state, action, pending] = useActionState(exportTransfer, undefined);
+  return (
+    <form action={action} className="form">
+      <label>Goal<input name="goal" required maxLength={512} placeholder="Publish the quarterly report" /></label>
+      <label>Tasks, one per line: <span className="mono">task: parent other</span>
+        <textarea name="tasks" className="mono" rows={5} required maxLength={20000} defaultValue={"extract:\nclean: extract\nreport: clean"} /></label>
+      <label>Artifacts of the completed tasks (file name without extension = task ID, 4 MB in all)<input name="artifacts" type="file" multiple /></label>
+      <p className="muted small">The portal computes each file&apos;s SHA-256 and sends only the digests. The API recomputes which tasks are ready and which results the next agent needs.</p>
+      <button disabled={pending}>{pending ? "Exporting…" : "Export the transfer"}</button>
+      <Feedback state={state} />
+    </form>
+  );
+}
+
+export function TransferCheckForm({ id, required }: { id: string; required: string[] }) {
+  const [state, action, pending] = useActionState<TransferCheck, FormData>(checkTransfer, {});
+  return (
+    <form action={action} className="form">
+      <input type="hidden" name="id" value={id} />
+      <label>The artifacts you received: {required.length ? <span className="mono">{required.join(", ")}</span> : "none needed"}
+        <input name="artifacts" type="file" multiple required={required.length > 0} /></label>
+      <p className="muted small">The files are sent to the API, which recomputes every digest. Only matching artifacts can be reused.</p>
+      <button disabled={pending}>{pending ? "Checking…" : "Check what I received"}</button>
+      {state?.mismatch ? <div className="alert" role="alert">{state.mismatch}</div> : null}
+      {state?.reusable ? <div className="alert neutral" role="status">Reusable without redoing: <span className="mono">{state.reusable.join(", ") || "none"}</span></div> : null}
       <Feedback state={state} />
     </form>
   );

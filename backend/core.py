@@ -188,6 +188,7 @@ CONSOLE_ACTIONS = {
     "/v1/experiments",
     "/v1/knowledge",
     "/v1/transfers/export",
+    "/v1/transfers/import",
 }
 
 

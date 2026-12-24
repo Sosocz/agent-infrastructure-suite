@@ -16,6 +16,7 @@ from pydantic import AwareDatetime, ConfigDict, Field, StrictBool
 from backend.core import Tenant
 from backend.engines import recheck
 from backend.modules import signal_journal as journal
+from backend.modules import waiting
 from backend.modules.assurance import Key
 from backend.modules.certification import digest
 from backend.modules.pulse import time_us
@@ -222,9 +223,28 @@ def changes(
     ctx: Tenant,
     after: Annotated[int, Query(ge=0)] | None = None,
     limit: Annotated[int, Query(ge=1, le=PAGE)] = PAGE,
+    wait: Annotated[int, Query(ge=0, le=waiting.MAX_WAIT)] = 0,
 ) -> dict[str, Any]:
-    """Events after `after`, or after this consumer's acknowledged cursor when omitted."""
+    """Events after `after`, or after this consumer's acknowledged cursor when omitted.
+
+    With `wait`, an empty page waits up to that many seconds for a publication (bounded long
+    polling, see backend.modules.waiting); delivery stays at least once, by cursor.
+    """
     ctx.allow("manager")
+    page = read_changes(ctx, feed, after, limit)
+    if wait and not page["events"]:
+        latest = [page]
+
+        def published():
+            latest[0] = read_changes(ctx, feed, after, limit)
+            return bool(latest[0]["events"])
+
+        waiting.until(published, wait)
+        page = latest[0]
+    return page
+
+
+def read_changes(ctx, feed, after, limit):
     data = journal.header(ctx, feed)["body"]
     if after is not None and after > journal.MAX_SEQ:
         raise HTTPException(422, "invalid_cursor")

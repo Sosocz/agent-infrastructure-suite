@@ -1,6 +1,8 @@
 """Persist measurement requirements as existing Sync tasks, without dispatching tools."""
 
+import re
 from datetime import datetime
+from decimal import Decimal
 from typing import Annotated, Any
 from uuid import uuid4
 
@@ -24,6 +26,9 @@ class ObservationRequest(Input):
     max_age_seconds: Annotated[int, Field(strict=True, ge=1, le=10**12)]
     deadline: AwareDatetime
     plan_id: Digest | None = None
+    # Absent: readings must be equal as text. Present: both readings are decimal numbers and agree when
+    # |collected - reviewed| <= tolerance. The tolerance is part of the hashed contract.
+    tolerance: Annotated[str, Field(pattern=r"^\d{1,15}(\.\d{1,15})?$")] | None = None
 
 
 @router.post("")
@@ -94,6 +99,16 @@ class MeasurementReading(Input):
     evidence_sha256: Digest
 
 
+NUMBER = re.compile(r"-?\d{1,30}(\.\d{1,30})?")
+
+
+def agree(collected, reviewed, tolerance):
+    """Exact text equality, or decimal distance within the contracted tolerance (no float rounding)."""
+    if tolerance is None:
+        return collected == reviewed
+    return abs(Decimal(collected) - Decimal(reviewed)) <= Decimal(tolerance)
+
+
 def _reading(id, reading, ctx, *, review):
     ctx.allow("reviewer" if review else "agent")
     row = ctx.get(KIND, id, lock=True)
@@ -123,6 +138,9 @@ def _reading(id, reading, ctx, *, review):
 
     if not fresh(reading.observed_at):
         raise HTTPException(422, "reading_outside_window")
+    tolerance = contract.get("tolerance")
+    if tolerance is not None and not NUMBER.fullmatch(reading.value):
+        raise HTTPException(422, "numeric_reading_required")
     fence = {
         "workspace": workspace,
         "task": id,
@@ -139,7 +157,7 @@ def _reading(id, reading, ctx, *, review):
             raise HTTPException(409, "collection_required")
         if not fresh(datetime.fromisoformat(collected["observed_at"])):
             raise HTTPException(409, "collection_expired")
-        if collected["value"] != reading.value:
+        if not agree(collected["value"], reading.value, tolerance):
             raise HTTPException(409, "measurement_mismatch")
         result = digest([id, task["input_sha256"], collected])
         sync.mutate(
@@ -173,7 +191,7 @@ def collect_observation(id: Digest, reading: MeasurementReading, ctx: Tenant) ->
 
 @router.post("/{id}/validate")
 def validate_observation(id: Digest, reading: MeasurementReading, ctx: Tenant) -> dict[str, Any]:
-    """Compare a reviewer's timestamped reading to the contracted value, with exact text equality."""
+    """Compare a reviewer's timestamped reading to the collected one: exact text, or within the tolerance."""
     return _reading(id, reading, ctx, review=True)
 
 

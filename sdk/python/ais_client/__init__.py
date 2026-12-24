@@ -330,9 +330,12 @@ class Client:
     def sync_read_messages(self, workspace: str, after: int = 0) -> Data:
         return self._call("GET", f"sync/{_identifier(workspace)}/messages", after=after)
 
-    def sync_inbox(self, workspace: str) -> Data:
-        """Unread messages after the server-side cursor. Acknowledge with sync("ack", seq=...)."""
-        return self._call("GET", f"sync/{_identifier(workspace)}/inbox")
+    def sync_inbox(self, workspace: str, *, wait: int | None = None) -> Data:
+        """Unread messages after the server-side cursor. Acknowledge with sync("ack", seq=...).
+
+        ``wait`` (seconds, at most 10): an empty inbox waits for a message instead of answering at once.
+        """
+        return self._call("GET", f"sync/{_identifier(workspace)}/inbox", wait=wait)
 
     def sync_members(self, workspace: str) -> Data:
         """Stated presence and last observed activity of every member."""
@@ -512,9 +515,21 @@ class Signal:
             {"previous": previous, "publisher": publisher},
         )
 
-    def changes(self, feed: str, *, after: int | None = None, limit: int | None = None) -> Data:
+    def changes(
+        self,
+        feed: str,
+        *,
+        after: int | None = None,
+        limit: int | None = None,
+        wait: int | None = None,
+    ) -> Data:
+        """``wait`` (seconds, at most 10): an empty page waits for a publication."""
         return self._client._call(
-            "GET", "audit/signal/" + _identifier(feed) + "/changes", after=after, limit=limit
+            "GET",
+            "audit/signal/" + _identifier(feed) + "/changes",
+            after=after,
+            limit=limit,
+            wait=wait,
         )
 
     def ack(self, feed: str, cursor: int) -> Data:
