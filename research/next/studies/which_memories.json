@@ -1,0 +1,189 @@
+{
+ "lab": 1,
+ "order": 207,
+ "id": "which_memories",
+ "title": "Which memories to show",
+ "access": "outcomes",
+ "question": "Eight memories fit in the prompt. Which eight?",
+ "summary": "The rules of a job change half of the way, and nothing says so. Five ways of choosing the memories to show are compared, with the same checked memories for all.",
+ "equation": "score = likeness of meaning · 2^(−age / 300),   a code that misleads twice in a row is retired",
+ "findings": [
+  {
+   "kind": "result",
+   "text": "Letting memories age beats telling the model to trust the most recent ones: {0} on Granite, {1} on Gemma.",
+   "values": [
+    {
+     "result": "s5_show",
+     "at": "/models/granite/V5/gain",
+     "as": "pts"
+    },
+    {
+     "result": "s5_show",
+     "at": "/models/gemma/V5/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Read that with care: the sentence itself does harm, {0} on Granite and {1} on Gemma. Against the same memories without it, the gain is {2} and {3}.",
+   "values": [
+    {
+     "result": "s5_show",
+     "at": "/models/granite/notice_alone/gain",
+     "as": "pts"
+    },
+    {
+     "result": "s5_show",
+     "at": "/models/gemma/notice_alone/gain",
+     "as": "pts"
+    },
+    {
+     "result": "s5_show",
+     "at": "/models/granite/chosen_without_any_notice/gain",
+     "as": "pts"
+    },
+    {
+     "result": "s5_show",
+     "at": "/models/gemma/chosen_without_any_notice/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "We had announced ten points over a plain word search. Measured: {0} and {1}. Goal missed.",
+   "values": [
+    {
+     "result": "s5_show",
+     "at": "/models/granite/V4/gain",
+     "as": "pts"
+    },
+    {
+     "result": "s5_show",
+     "at": "/models/gemma/V4/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Our own addition, retiring a code after two mistakes, adds only {0} to ageing alone. Ageing is a known method, and it does nearly all the work.",
+   "values": [
+    {
+     "result": "s5_views",
+     "at": "/V3/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "Comparing meanings instead of words changes almost nothing on contract clauses: {0}, for five announced.",
+   "values": [
+    {
+     "result": "s5_views",
+     "at": "/V1/gain",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Granite: tasks solved, before and after the change",
+   "evidence": "real",
+   "result": "s5_show",
+   "at": "/models/granite/ways",
+   "columns": [
+    {
+     "label": "Before",
+     "at": "/before",
+     "as": "pct"
+    },
+    {
+     "label": "After",
+     "at": "/after",
+     "as": "pct"
+    }
+   ],
+   "note": "1,200 real contract clauses (LEDGAR), 12 meanings. The codes are drawn at random and changed by us half of the way."
+  },
+  {
+   "kind": "bars",
+   "title": "Gemma: tasks solved, before and after the change",
+   "evidence": "real",
+   "result": "s5_show",
+   "at": "/models/gemma/ways",
+   "columns": [
+    {
+     "label": "Before",
+     "at": "/before",
+     "as": "pct"
+    },
+    {
+     "label": "After",
+     "at": "/after",
+     "as": "pct"
+    }
+   ],
+   "note": "Same clauses, same checked memories. “Dated” adds the sentence and sorts the memories from oldest to newest."
+  },
+  {
+   "kind": "bars",
+   "title": "The right code shown more often than the outdated one",
+   "evidence": "real",
+   "result": "s5_views",
+   "at": "/views/12 meanings",
+   "columns": [
+    {
+     "label": "Before",
+     "at": "/before",
+     "as": "pct"
+    },
+    {
+     "label": "After",
+     "at": "/after",
+     "as": "pct"
+    }
+   ],
+   "note": "No language model here: 40 series of 600 clauses. Gemma and Granite solve fewer tasks than this share."
+  }
+ ],
+ "limits": [
+  "The change of rules is caused by us, all at once, and half of the way. Real rules drift in other ways.",
+  "One trade, contracts, and two small models.",
+  "Two things change together in “dated”: the sentence and the order. We cannot say which one harms.",
+  "The ageing speed, half after 300 tasks, was chosen on other data and never tuned here."
+ ],
+ "prior": [
+  [
+   "Outdated facts harm more than unrelated ones, 2026",
+   "https://arxiv.org/abs/2610.36308"
+  ],
+  [
+   "MemStrata, 2026",
+   "https://arxiv.org/abs/2606.26511"
+  ],
+  [
+   "LEDGAR in LexGLUE (CC-BY-4.0)",
+   "https://huggingface.co/datasets/coastalcph/lex_glue"
+  ]
+ ],
+ "bench": [
+  "bench_views.py",
+  "s5/collect.py",
+  "bench_show.py"
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "G5a": {
+  "holds": true,
+  "share": 1.0
+ },
+ "G5b": {
+  "holds": false,
+  "wrong": 285
+ },
+ "data": "real",
+ "parts": {
+  "Github_easy": {
+   "accepted_everywhere_as_is": 52,
+   "declared_limit": 17,
+   "lost_values": 93,
+   "refused": 101,
+   "rewritten": 476,
+   "right_values": 19449,
+   "schemas": 577,
+   "schemas_with_a_disagreement": 5,
+   "values": 28560,
+   "why_refused": {
+    "cannot check patternProperties": 13,
+    "reference outside the schema": 8,
+    "the input of a tool must be an object": 79,
+    "the schema contains itself": 1
+   }
+  },
+  "Github_medium": {
+   "accepted_everywhere_as_is": 2,
+   "crashes": 2,
+   "declared_limit": 67,
+   "lost_values": 190,
+   "refused": 112,
+   "rewritten": 472,
+   "right_values": 13243,
+   "schemas": 586,
+   "schemas_with_a_disagreement": 18,
+   "values": 28320,
+   "why_refused": {
+    "AttributeError": 2,
+    "cannot check if, then": 2,
+    "cannot check patternProperties": 41,
+    "cannot check propertyNames": 1,
+    "reference outside the schema": 10,
+    "the input of a tool must be an object": 49,
+    "the schema contains itself": 9
+   }
+  },
+  "Glaiveai2K": {
+   "rewritten": 513,
+   "right_values": 22964,
+   "schemas": 513,
+   "schemas_with_a_disagreement": 0,
+   "values": 30780,
+   "why_refused": {}
+  }
+ },
+ "source": "JSONSchemaBench, revision 5bd0f464, test splits, MIT"
+}

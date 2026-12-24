@@ -1,0 +1,76 @@
+# Cycle S6 : plusieurs directions, petits tests qui tranchent
+
+Ouvert le 24 décembre 2026, 03 h 12, pendant la dernière collecte de S5, à la demande de Soso : ne pas tout concentrer sur la mémoire. Critères écrits avant mesure. Ajouts datés, rien n'est réécrit.
+
+Trois catégories, toutes utiles : **1** technologie existante à réutiliser, **2** amélioration technique différenciante, **3** innovation scientifique possible.
+
+## F. Moins de tâches pour noter un agent (optimisation, catégorie 1 ou 2)
+
+Noter un agent sur 89 tâches coûte cher. Déjà connu : [tinyBenchmarks](https://arxiv.org/abs/2402.14992), [points d'ancrage](https://arxiv.org/abs/2309.08638), estimateur par différence des sondages.
+Données : Terminal-Bench 2.0, agents publics déjà utilisés en S4. Un essai par tâche tirée. L'agent noté et toute sa famille sont exclus de l'apprentissage.
+- **F1.** Avec 20 tâches, tirer dans chaque tranche de difficulté puis corriger par la difficulté connue réduit l'erreur moyenne d'au moins 30 % par rapport à 20 tâches au hasard.
+- **F2.** Avec 20 tâches ainsi choisies, l'erreur est au plus celle de 40 tâches au hasard.
+
+## G. Un outil, trois familles d'IA (interopérabilité, catégorie 2)
+
+Claude, GPT et Gemini n'acceptent pas le même sous-ensemble de JSON Schema, et certaines limites sont **ignorées en silence**. Règles lues dans les trois documentations officielles le 24 décembre 2026.
+Moteur `portable` : dit ce que chaque fournisseur refuse, ce qu'il ignore, réécrit le schéma, et liste ce qu'il faut vérifier soi-même.
+- **G1.** Moins de la moitié des outils MCP d'AIS passent tels quels en mode strict chez les trois.
+- **G2.** Après réécriture, tous passent, selon les règles **et** selon le vérificateur hors ligne officiel d'OpenAI, écrit par d'autres.
+- **G3.** Rien n'est perdu : sur des valeurs tirées au hasard, schéma réécrit plus contrôles rendus donnent le même verdict que le schéma d'origine, zéro désaccord.
+
+## D. Une IA découvre-t-elle mieux qu'un tirage aveugle ? (découverte automatisée, catégorie 1 et 3)
+
+Déjà connu : FunSearch, AlphaEvolve, [ShinkaEvolve](https://arxiv.org/abs/2509.19349) (Apache-2.0) ; ces boucles peuvent gagner en sur-apprenant leur évaluateur ([2605.20086](https://arxiv.org/abs/2605.20086)).
+Problème : ranger des objets qui arrivent un par un dans des boîtes. Le programme est **une seule expression**, lue par une grammaire fermée : aucun code du modèle n'est exécuté. Données **simulées** (loi de Weibull, comme FunSearch), 20 instances pour chercher, 100 autres pour juger.
+Trois bras, 200 propositions chacun, 5 répétitions : évolution avec Gemma (les meilleures sont montrées), tirage indépendant avec Gemma, mutations aveugles sans modèle.
+- **D1.** L'évolution avec modèle bat les mutations aveugles sur les instances neuves.
+- **D2.** L'évolution avec modèle bat le tirage indépendant avec modèle.
+- **D3.** Au moins une expression trouvée bat « la boîte la plus juste » (best fit) sur les instances neuves, sans correction par un humain.
+Critère : 5 répétitions sur 5 dans le bon sens (p = 0,031 au test des signes). Pas de confirmation à attendre d'un test si petit : exploratoire, il dit seulement où creuser.
+
+## 24 décembre, 03 h 16 : F et G tranchés
+
+- **F1 et F2 manquées.** 20 tâches par tranche de difficulté : erreur −20 % (17 à 24), pour 30 % annoncés ; il faut environ 30 tâches au hasard pour la même erreur, pas 40. Méthode connue, à réutiliser telle quelle, pas un moteur.
+- **G1 tenue** : 74 outils sur 173 acceptés partout tels quels (43 %). Claude 78, GPT 101, Gemini 173, mais Gemini en ignore une règle en silence dans 10 outils et Claude dans 2.
+- **G2 tenue** : après réécriture, 173 sur 173, zéro remarque du vérificateur d'OpenAI (il en refusait 72 avant).
+- **G3 : manquée au premier passage** (7 désaccords sur nos outils, 506 sur des schémas aléatoires). Trois causes corrigées dans le moteur : champs libres perdus, unions ambiguës, `null` interdit pris pour « absent ». Au second passage, 0 désaccord sur 10 380 valeurs. Sur les schémas aléatoires, 2 sur 24 000, dus à une limite connue : un champ facultatif nul et un champ absent s'envoient de la même façon. Le moteur ayant été corrigé en voyant les cas, G3 est un test réussi, pas une confirmation indépendante.
+
+## 24 décembre, 03 h 17 : confirmation de G3 sur des outils écrits par d'autres (avant ouverture)
+
+Moteur gelé, SHA-256 `d0ecce4c49c14223…`. Schémas : fichiers publiés par le serveur MCP officiel de GitHub (dépôt `github/github-mcp-server`, dossier `__toolsnaps__`), jamais ouverts ici. Autre graine, valeurs neuves.
+- **G4.** Tous les outils se réécrivent ; zéro remarque de nos règles et du vérificateur d'OpenAI ; zéro désaccord et zéro valeur perdue. Un outil que le moteur refuse compte comme un échec.
+
+## 24 décembre, 03 h 19 : G4 manquée, puis nouveau jeu caché
+
+- **G4 manquée.** 159 outils de GitHub (7 fichiers écartés : ils ne contiennent pas d'entrée d'outil), tous réécrits et acceptés, mais 39 valeurs justes perdues sur 6 323, toutes dans un seul outil, `get_me` : il ne nomme aucun champ et accepte tout, je le réduisais à « rien ». Avant réécriture, 11 outils sur 159 passaient partout ; le vérificateur d'OpenAI en refusait 148. Moteur corrigé ; G4 rejouée passe, mais ce n'est plus un jeu caché.
+- **G5 (avant ouverture), moteur gelé `947907793bab95bd…`.** JSONSchemaBench (MIT, révision 5bd0f464), parties « test » de Glaiveai2K (fonctions d'outils), Github_easy et Github_medium (schémas réels). Le moteur a le droit de refuser un schéma s'il dit pourquoi, jamais de planter. **G5a** : au moins 95 % des fonctions Glaive réécrites. **G5b** : sur tout schéma réécrit, zéro désaccord et zéro valeur perdue, hors le cas déclaré « facultatif nul = absent », compté à part.
+
+## 24 décembre, 03 h 22 : G5 tranché, puis G6
+
+- **G5a tenue** : 513 fonctions d'outils sur 513 réécrites, 0 erreur sur 30 780 valeurs.
+- **G5b manquée** : 283 valeurs justes perdues et 2 plantages, dans 23 schémas sur 948 réécrits, tous des schémas généraux et non des outils. Causes : genre « objet » sous-entendu, plusieurs genres à la fois, multiples de 0,01, champ écrit `true`. Corrigées. Le résultat enregistré reste celui du moteur gelé.
+- **G6 (avant ouverture)**, moteur gelé `f764860434b75bd5…`, parties « val » des mêmes trois ensembles, jamais ouvertes : zéro plantage, zéro valeur acceptée à tort, zéro valeur perdue hors les deux cas annoncés par le moteur lui-même (genre sous-entendu listé dans `assumed`, facultatif nul = absent).
+
+## 24 décembre, 03 h 25 : G6 tenue ; test I écrit avant mesure
+
+- **G6 tenue** : 553 schémas jamais ouverts, 489 réécrits, 64 refusés avec leur raison, zéro plantage. Sur 29 340 valeurs : zéro acceptée à tort, zéro perdue hors cas annoncés (48 par genre sous-entendu, 7 facultatifs nuls). Le vérificateur d'OpenAI et nos règles n'y trouvent rien à redire (contrôle ajouté après l'ouverture, hors critère).
+
+### I. Quels réglages un serveur accepte-t-il sans les appliquer ? (fiabilité, interopérabilité)
+
+Suite de G : la règle acceptée puis ignorée. Serveur local déjà installé (llama.cpp, format « chat completions »), modèle Gemma, réglages documentés par OpenAI. Pour chacun, une demande qui pousse à enfreindre la promesse, 8 fois.
+Trois verdicts : refusé (erreur claire), tenu, **ignoré en silence** (réponse 200, promesse rompue au moins une fois).
+- **I1.** Au moins trois réglages documentés sont ignorés en silence.
+- **I2.** Un réglage inventé (`made_up_setting`) est accepté sans un mot.
+Portée : un serveur, une version. Exploratoire.
+
+## 24 décembre, 03 h 27 : test J, écrit avant mesure
+
+### J. Verdict certain avec moins de tâches (optimisation, catégorie 1)
+
+Question réelle d'un acheteur : « cet agent atteint-il le seuil ? », pas « quelle est sa note au dixième ». On s'arrête dès que les tâches restantes ne peuvent plus changer la réponse : verdict toujours exact. Reste l'**ordre** des tâches. Théorème connu (test d'un système « k parmi n », Ben-Dov 1981) : à coût égal, si les chances de réussite sont connues et indépendantes, l'ordre optimal est de tester la tâche classée k-ième par chance de réussite parmi les restantes, k étant le nombre de réussites encore nécessaires.
+Ici les chances viennent des autres familles d'agents : ni exactes, ni indépendantes. Terminal-Bench 2.0, 55 agents, seuil = note médiane des agents.
+- **J1.** Au moins 15 % de tâches en moins que l'ordre au hasard avec le même arrêt, borne basse à 95 % au-dessus de zéro (familles tirées à nouveau).
+- **J2.** Verdict identique à celui des 89 tâches dans tous les cas (vérification du code, pas une découverte).
+
+**24 décembre, 03 h 29. J1 et J2 tenues.** 53,6 tâches en moyenne au lieu de 70,5 au hasard : −24 % (19 à 30), et 89 sans arrêt. Zéro verdict changé sur 44 000 passages. La règle de 1981 égale le meilleur ordre possible sur 40 petites listes où tous les ordres ont été essayés. Une seule source de données : exploratoire. Rangée dans `settle` (0.2.0, champ `ask_first`).

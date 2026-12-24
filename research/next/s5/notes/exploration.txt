@@ -1,0 +1,64 @@
+banking77, 12 meanings: clean view, before | after the change | right code shown | outdated shown | vote right (all); possible 0.961
+words                              0.873 0.577 | 0.879 0.486 | 0.556
+sense                              0.913 0.559 | 0.914 0.501 | 0.639
+sense, age 150                     0.911 0.853 | 0.932 0.232 | 0.711
+sense, age 300                     0.911 0.807 | 0.931 0.344 | 0.728
+sense, age 600                     0.912 0.738 | 0.928 0.435 | 0.718
+local age 10                       0.911 0.769 | 0.932 0.416 | 0.720
+local age 20                       0.913 0.693 | 0.928 0.476 | 0.705
+local age 40                       0.913 0.632 | 0.923 0.497 | 0.680
+3 strikes                          0.904 0.826 | 0.908 0.153 | 0.709
+2 strikes, 3 of 3                  0.913 0.847 | 0.912 0.134 | 0.720
+3 strikes, 3 of 3                  0.913 0.715 | 0.913 0.308 | 0.691
+3 strikes, age 300                 0.904 0.859 | 0.920 0.142 | 0.723
+2 strikes of 3, age 300            0.911 0.873 | 0.922 0.123 | 0.728
+3 strikes of 3, age 300            0.911 0.832 | 0.929 0.235 | 0.732
+3 strikes of 3, age 600            0.912 0.793 | 0.927 0.280 | 0.730
+banking77, 40 meanings: clean view, before | after the change | right code shown | outdated shown | vote right (all); possible 0.872
+words                              0.602 0.534 | 0.638 0.349 | 0.307
+sense                              0.703 0.577 | 0.751 0.445 | 0.407
+sense, age 150                     0.662 0.694 | 0.705 0.153 | 0.346
+sense, age 300                     0.694 0.696 | 0.747 0.268 | 0.399
+sense, age 600                     0.702 0.654 | 0.758 0.371 | 0.422
+local age 10                       0.681 0.677 | 0.748 0.340 | 0.411
+local age 20                       0.702 0.626 | 0.758 0.408 | 0.423
+local age 40                       0.706 0.603 | 0.758 0.429 | 0.418
+3 strikes                          0.696 0.640 | 0.744 0.342 | 0.414
+2 strikes, 3 of 3                  0.703 0.613 | 0.750 0.398 | 0.417
+3 strikes, 3 of 3                  0.703 0.586 | 0.751 0.435 | 0.410
+3 strikes, age 300                 0.684 0.708 | 0.739 0.224 | 0.396
+2 strikes of 3, age 300            0.693 0.705 | 0.745 0.244 | 0.401
+3 strikes of 3, age 300            0.694 0.699 | 0.747 0.262 | 0.400
+3 strikes of 3, age 600            0.702 0.658 | 0.758 0.363 | 0.424
+clinc150, 12 meanings: clean view, before | after the change | right code shown | outdated shown | vote right (all); possible 0.962
+words                              0.884 0.581 | 0.887 0.477 | 0.605
+sense                              0.922 0.558 | 0.917 0.494 | 0.674
+sense, age 150                     0.922 0.828 | 0.941 0.303 | 0.777
+sense, age 300                     0.922 0.780 | 0.938 0.395 | 0.776
+sense, age 600                     0.922 0.720 | 0.935 0.455 | 0.758
+local age 10                       0.921 0.739 | 0.938 0.451 | 0.764
+local age 20                       0.921 0.675 | 0.934 0.481 | 0.742
+local age 40                       0.922 0.621 | 0.928 0.489 | 0.717
+3 strikes                          0.919 0.792 | 0.915 0.204 | 0.752
+2 strikes, 3 of 3                  0.922 0.847 | 0.918 0.148 | 0.765
+3 strikes, 3 of 3                  0.922 0.761 | 0.915 0.242 | 0.748
+3 strikes, age 300                 0.919 0.831 | 0.930 0.195 | 0.772
+2 strikes of 3, age 300            0.922 0.869 | 0.929 0.139 | 0.776
+3 strikes of 3, age 300            0.922 0.818 | 0.932 0.219 | 0.775
+3 strikes of 3, age 600            0.922 0.800 | 0.929 0.234 | 0.769
+clinc150, 60 meanings: clean view, before | after the change | right code shown | outdated shown | vote right (all); possible 0.803
+words                              0.514 0.507 | 0.588 0.379 | 0.316
+sense                              0.613 0.576 | 0.700 0.451 | 0.377
+sense, age 150                     0.600 0.660 | 0.675 0.247 | 0.360
+sense, age 300                     0.614 0.626 | 0.700 0.374 | 0.392
+sense, age 600                     0.615 0.598 | 0.705 0.426 | 0.386
+local age 10                       0.607 0.606 | 0.699 0.411 | 0.396
+local age 20                       0.614 0.589 | 0.703 0.436 | 0.386
+local age 40                       0.614 0.585 | 0.703 0.444 | 0.381
+3 strikes                          0.604 0.610 | 0.693 0.393 | 0.377
+2 strikes, 3 of 3                  0.613 0.589 | 0.699 0.435 | 0.381
+3 strikes, 3 of 3                  0.613 0.578 | 0.700 0.447 | 0.378
+3 strikes, age 300                 0.605 0.645 | 0.692 0.324 | 0.387
+2 strikes of 3, age 300            0.613 0.633 | 0.698 0.359 | 0.392
+3 strikes of 3, age 300            0.614 0.627 | 0.699 0.370 | 0.391
+3 strikes of 3, age 600            0.615 0.601 | 0.704 0.422 | 0.386

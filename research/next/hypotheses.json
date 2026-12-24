@@ -236,5 +236,33 @@
    ]
   ],
   "page": "equilibrium"
+ },
+ {
+  "id": "a_sentence_is_enough",
+  "state": "refuted",
+  "page": "which_memories",
+  "claim": "Telling a model that the most recent memory prevails is enough when rules change.",
+  "why": "A sentence costs a few tokens, and the order of the memories carries the answer.",
+  "test": "On two small models the sentence, with memories sorted by date, loses four points. Other wordings and larger models are not tested.",
+  "sources": [
+   [
+    "Outdated facts harm more than unrelated ones, 2026",
+    "https://arxiv.org/abs/2610.36308"
+   ]
+  ]
+ },
+ {
+  "id": "one_tool_for_all",
+  "state": "being_tested",
+  "page": "portable",
+  "claim": "One tool description can keep all its rules with Claude, GPT and Gemini, without trusting any of them to enforce them.",
+  "why": "Rewritten for the common part and checked against the original after decoding: no error on 489 schemas never seen.",
+  "test": "Rules were read in the documentations. To do: real calls to the three providers, which cost money and need approval.",
+  "sources": [
+   [
+    "JSONSchemaBench",
+    "https://huggingface.co/datasets/epfl-dlab/JSONSchemaBench"
+   ]
+  ]
  }
 ]

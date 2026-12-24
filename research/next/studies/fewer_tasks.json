@@ -1,0 +1,110 @@
+{
+ "lab": 1,
+ "order": 136,
+ "id": "fewer_tasks",
+ "title": "Fewer tasks, same mark",
+ "access": "outcomes",
+ "question": "Eighty-nine tasks are expensive. Do twenty say the same thing?",
+ "summary": "Agents are marked on a few tasks picked in every band of difficulty, instead of picked at random, and compared with their real mark on the whole test.",
+ "equation": "mark = Σ over bands (tasks in the band / all tasks) · mean success in the band",
+ "findings": [
+  {
+   "kind": "negative",
+   "text": "Twenty tasks spread over the bands of difficulty cut the error by {0}. We had announced {1}: goal missed.",
+   "values": [
+    {
+     "result": "s6_fewer_tasks",
+     "at": "/F1/less_error",
+     "as": "pct"
+    },
+    {
+     "result": "s6_fewer_tasks",
+     "at": "/F1/announced",
+     "as": "pct"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "They do not replace forty random tasks either: the error stays {0} against {1}.",
+   "values": [
+    {
+     "result": "s6_fewer_tasks",
+     "at": "/mean_error/20/by difficulty, corrected",
+     "as": "pts"
+    },
+    {
+     "result": "s6_fewer_tasks",
+     "at": "/mean_error/40/at random",
+     "as": "pts"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "result",
+   "text": "Still free to take. With the same twenty tasks the mean error goes from {0} to {1}, and the method is ordinary survey sampling.",
+   "values": [
+    {
+     "result": "s6_fewer_tasks",
+     "at": "/mean_error/20/at random",
+     "as": "pts"
+    },
+    {
+     "result": "s6_fewer_tasks",
+     "at": "/mean_error/20/by difficulty",
+     "as": "pts"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "reproduced"
+  }
+ ],
+ "figures": [
+  {
+   "kind": "bars",
+   "title": "Mean error on the mark, by number of tasks",
+   "evidence": "real",
+   "result": "s6_fewer_tasks",
+   "at": "/mean_error",
+   "columns": [
+    {
+     "label": "At random",
+     "at": "/at random",
+     "as": "pts"
+    },
+    {
+     "label": "By difficulty",
+     "at": "/by difficulty",
+     "as": "pts"
+    }
+   ],
+   "note": "55 public agents of 9 families on the 89 tasks of Terminal-Bench 2.0. Difficulty comes from the other families only: the agent being marked and its relatives are left out."
+  }
+ ],
+ "limits": [
+  "One benchmark. Another may have flatter difficulties and gain less.",
+  "The difficulty of each task must already be known from other agents.",
+  "A mean error is not a guarantee for one agent: for a promise, use the engines that stop when the answer is certain."
+ ],
+ "prior": [
+  [
+   "tinyBenchmarks, 2024",
+   "https://arxiv.org/abs/2402.14992"
+  ],
+  [
+   "Anchor points, 2023",
+   "https://arxiv.org/abs/2309.08638"
+  ],
+  [
+   "Terminal-Bench 2.0 (Apache-2.0)",
+   "https://github.com/harbor-framework/terminal-bench-2"
+  ]
+ ],
+ "bench": [
+  "bench_fewer_tasks.py"
+ ]
+}

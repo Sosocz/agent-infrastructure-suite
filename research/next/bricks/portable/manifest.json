@@ -1,0 +1,14 @@
+{
+  "id": "portable",
+  "version": "0.1.0",
+  "title": "One tool, every AI",
+  "status": "experimental",
+  "contract": 1,
+  "input": ["tools"],
+  "output": ["tools", "summary"],
+  "guarantee": "every value the original schema accepts can still be sent, and is checked against the original after decoding",
+  "dependencies": [],
+  "timeout_seconds": 10,
+  "data_access": "none",
+  "can_execute": false
+}

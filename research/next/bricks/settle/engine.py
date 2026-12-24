@@ -6,6 +6,11 @@ engine asks what the most favourable affordable answers could give. If even thos
 
 The stopping idea is Theorem 3 of Bhargavi and Kurni, arXiv 2612.31172, and curtailed sampling before it.
 Nothing here is statistical: no assumption on the order of the items or on how they were chosen.
+
+`ask_first` is optional. When every open item has the same width, the same cost and a `chance` of taking its high value,
+it names the item to observe next: the k-th most likely one, k being the number of high values still needed. With exact,
+independent chances and no budget limit this needs the fewest observations on average (Ben-Dov 1981). With rough chances
+the verdict stays certain, only the saving changes.
 """
 
 import json
@@ -44,6 +49,18 @@ def best(gains, costs, budget):
     return top[budget], sorted(take)
 
 
+def ask_first(items, gains, costs, missing):
+    """Index of the best item to observe next, or None when the rule does not apply."""
+    left = [i for i, g in enumerate(gains) if g > 0]
+    chances = [items[i].get("chance") for i in left]
+    if not left or None in chances or len({(gains[i], costs[i]) for i in left}) > 1:
+        return None
+    if any(type(c) is bool or not 0 <= c <= 1 for c in chances):
+        raise ValueError("a chance lies between 0 and 1")
+    k = -(-missing // gains[left[0]])
+    return sorted(left, key=lambda i: (items[i]["chance"], i))[-k]
+
+
 def settle(items, threshold, budget):
     low, high = [exact(i["low"]) for i in items], [exact(i["high"]) for i in items]
     costs = [i.get("cost", 1) for i in items]
@@ -74,6 +91,9 @@ def settle(items, threshold, budget):
         if can_reach or can_fail
         else "out of reach with this budget",
         "most_useful": [] if verdict != "open" or not (can_reach or can_fail) else chosen[:50],
+        "ask_first": ask_first(items, gains, costs, goal - least)
+        if verdict == "open" and (can_reach or can_fail)
+        else None,
         "assumptions": [
             "each_value_stays_within_its_bounds",
             "the_list_of_items_is_the_whole_question",

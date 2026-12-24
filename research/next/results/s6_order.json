@@ -1,0 +1,41 @@
+{
+ "J1": {
+  "announced": 0.15,
+  "from": 0.1862,
+  "holds": true,
+  "less_tasks": 0.2401,
+  "to": 0.3036
+ },
+ "J2": {
+  "holds": true,
+  "runs": 44000,
+  "wrong_verdicts": 0
+ },
+ "agents": 55,
+ "data": "real",
+ "needed": 26,
+ "orders": {
+  "at random": {
+   "share": 0.7919,
+   "tasks_run": 70.5
+  },
+  "easiest first": {
+   "share": 0.6467,
+   "tasks_run": 57.6
+  },
+  "hardest first": {
+   "share": 0.8256,
+   "tasks_run": 73.5
+  },
+  "k-th easiest": {
+   "share": 0.6018,
+   "tasks_run": 53.6
+  }
+ },
+ "rule_against_every_order": {
+  "lists": 40,
+  "worst_gap": 0.0
+ },
+ "source": "Terminal-Bench 2.0, public leaderboard runs, Apache-2.0",
+ "tasks": 89
+}
