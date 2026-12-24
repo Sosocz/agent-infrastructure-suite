@@ -144,3 +144,10 @@ export function readCatalogue(value: unknown): Catalogue {
   const open = (c.hypotheses ?? []).filter(h => Object.hasOwn(STATES, h.state) && h.sources.every(([, url]) => url.startsWith("https://")));
   return { ...c, pages: known, hypotheses: open, registry: c.registry ?? [], skipped: c.skipped ?? [] };
 }
+
+/** Ends of the axis of an interval chart: round, holding every value, always with zero. */
+export function span(values: (number | null | undefined)[]): [number, number] {
+  const known = values.filter(v => typeof v === "number"), round = (v: number) => v <= 0 ? 0 : [.05, .1, .2, .3, .4, .5].find(x => x >= v) ?? Math.ceil(v);
+  const low = 0 - round(-Math.min(0, ...known)), high = round(Math.max(0, ...known));
+  return [low || 0, high || (low ? 0 : 1)];
+}

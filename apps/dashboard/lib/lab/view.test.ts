@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 
-import { at, put, readCatalogue, rows, sentence, show, stage } from "./view.ts";
+import { at, put, readCatalogue, rows, sentence, show, span, stage } from "./view.ts";
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), "utf8").replaceAll("\r\n", "\n");
 const snapshot = readCatalogue(JSON.parse(read("./snapshot.json")));
@@ -54,4 +54,9 @@ test("unknown versions and unsafe pages are left out", () => {
 test("numbers are written for people", () => {
   assert.equal(show(0.0072, "pct"), "0.7%"); assert.equal(show(4248, "int"), "4,248");
   assert.equal(show(0.0000032, "num"), "0.0000032"); assert.equal(show(true, "yes"), "Yes"); assert.equal(show([], "list"), "none");
+});
+
+test("the axis of an interval chart holds every value and zero", () => {
+  assert.deepEqual(span([0.2, 0.9]), [0, 1]); assert.deepEqual(span([0.01, 0.054, null]), [0, 0.1]);
+  assert.deepEqual(span([-0.054, 0.358]), [-0.1, 0.4]); assert.deepEqual(span([-0.02, -0.01]), [-0.05, 0]); assert.deepEqual(span([]), [0, 1]);
 });

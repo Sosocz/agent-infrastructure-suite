@@ -2,7 +2,7 @@
 
 import { useId, useState, type CSSProperties } from "react";
 
-import { EVIDENCE, show, type Column, type Figure, type Kind, type Row } from "@/lib/lab/view.ts";
+import { EVIDENCE, show, span, type Column, type Figure, type Kind, type Row } from "@/lib/lab/view.ts";
 
 type Props = { title: string; note?: string; evidence?: Kind; kind: Figure["kind"]; columns: Column[]; rows: Row[]; target?: number; x?: string; threshold?: number };
 
@@ -13,7 +13,7 @@ export function Chart(props: Props) {
   return <figure className="chart">
     <figcaption><h3>{title}</h3>{evidence ? <span className={`badge ${EVIDENCE[evidence].tone}`} title={EVIDENCE[evidence].means}>{EVIDENCE[evidence].label}</span> : null}
       <button type="button" className="small secondary" aria-pressed={table} onClick={() => setTable(!table)}>{table ? "Chart" : "Table"}</button></figcaption>
-    {!table && series.length > 1 ? <ul className="legend">{(kind === "interval" ? [{ label: "Certified range" }, ...columns.slice(2)] : columns).map((c, i) =>
+    {!table && series.length > 1 ? <ul className="legend">{(kind === "interval" ? [{ label: columns[0]!.label.startsWith("Certified") ? "Certified range" : "Interval" }, ...columns.slice(2)] : columns).map((c, i) =>
       <li key={c.label}><i className={`s${i}`} />{c.label}</li>)}</ul> : null}
     {table ? <div className="table-wrap"><table><thead><tr><th>{props.x ?? "Case"}</th>{series.map(c => <th key={c.label} className="num">{c.label}</th>)}</tr></thead>
       <tbody>{rows.map((r, i) => <tr key={i}><td>{r.name}</td>{r.cells.map((v, j) => <td key={j} className="num">{show(v, columns[kind === "record" ? i : j]!.as)}</td>)}</tr>)}</tbody></table></div>
@@ -37,12 +37,13 @@ function Bars({ kind, columns, rows, target }: Props) {
 }
 
 function Intervals({ columns, rows }: Props) {
+  const [from, to] = span(rows.flatMap(r => r.cells)), at = (v: number) => (v - from) / (to - from), as = columns[0]!.as;
   return <div className="bars intervals">{rows.map((r, i) => { const [low, high, ...dots] = r.cells;
     return <div className="bar-row" key={i}><span className="bar-name">{r.name}</span>
       <span className="track" tabIndex={0} role="img" aria-label={columns.map((c, j) => `${c.label}: ${show(r.cells[j], c.as)}`).join(", ")} title={columns.map((c, j) => `${c.label}: ${show(r.cells[j], c.as)}`).join("\n")}>
-        <i className="range" style={place(low ?? 0, (high ?? 1) - (low ?? 0))} />{dots.map((d, j) => d === null ? null : <u key={j} className={`s${j + 1}`} style={place(d)} />)}
+        <i className="range" style={place(at(low ?? from), at(high ?? to) - at(low ?? from))} />{from < 0 ? <em style={place(at(0))} /> : null}{dots.map((d, j) => d === null ? null : <u key={j} className={`s${j + 1}`} style={place(at(d))} />)}
       </span></div>; })}
-    <div className="bar-row axis"><span /><span><span>0%</span><span>50%</span><span>100%</span></span></div></div>;
+    <div className="bar-row axis"><span /><span><span>{show(from, as)}</span><span>{show((from + to) / 2, as)}</span><span>{show(to, as)}</span></span></div>{from < 0 ? <p className="note">The vertical mark is zero: no effect.</p> : null}</div>;
 }
 
 const W = 640, H = 240, L = 46, R = 14, T = 12, B = 30;
