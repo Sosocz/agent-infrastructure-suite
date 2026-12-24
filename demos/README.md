@@ -1,5 +1,22 @@
 # Local demonstrations
 
+## Proof of what an agent really did (under five minutes)
+
+A manager asks for six refunds. A scripted agent asks a permit per action, then reports all six done; two
+claims are false. An observer process, holding only its own key, reads the payment provider's signed ledger
+and records what it can prove. AIS refuses the mission and signs that decision; a standalone verifier accepts the
+certificate and refuses a copy with one changed word. Same database rules as below:
+
+```powershell
+$env:PYTHONPATH = (Resolve-Path sdk/python).Path
+uv run --no-sync python -m demos.proof_of_actions --migrate
+```
+
+It prints eleven lines in about three seconds. `--json` prints everything; `--campaign 40` runs forty missions
+with drawn faults and prints the checks of [the offer study](../research/commercial/PROOF-OFFER.md). The provider is
+simulated on this machine and no model is called; one recorded answer of a local model illustrates the `promises`
+prototype.
+
 ## Booking, failure and recovery
 
 Run the API, independent producer and observer processes, and simulated booking provider on loopback.

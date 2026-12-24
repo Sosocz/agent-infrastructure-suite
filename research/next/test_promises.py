@@ -195,3 +195,19 @@ def test_the_host_runs_it_and_the_recorded_answers_agree():
 
     for server, before in kept["servers"].items():
         assert json.loads(json.dumps(bench_promises.read(server))) == before
+
+
+def test_a_partial_tool_list_says_cannot_tell():
+    asked = {"tools": [TOOL("weather")]}
+    said = answer(calls=[("population", '{"city":"Rome"}')], finish="tool_calls")
+    assert read(asked, said)["broken"][0]["setting"] == "tools"
+    partial = E.run({"request": asked, "response": said, "tools_complete": False})
+    assert not partial["broken"] and partial["all_kept"]
+    assert partial["cannot_tell"] == [
+        {"setting": "tools", "why": "the tool list given may be partial"}
+    ]
+    # A tool that was listed is still checked against its schema.
+    wrong = answer(calls=[("weather", '{"city":"Oslo"}')], finish="tool_calls")
+    assert E.run({"request": asked, "response": wrong, "tools_complete": False})["unfit_calls"]
+    with pytest.raises(ValueError):
+        E.run({"request": asked, "response": said, "tools_complete": "no"})

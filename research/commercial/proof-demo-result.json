@@ -1,0 +1,39 @@
+{
+  "autonomy_demoted_or_failed": 20,
+  "checks": {
+    "P1_faults_found_exactly": "49/49",
+    "P1_missed_upper_95": 0.0727,
+    "P2_correct_orders_called_false": 0,
+    "P3_decision_right": 40,
+    "P4_forgery_refused": 40,
+    "P4_offline_valid": 40,
+    "P5_agent_self_proofs_counted": 0,
+    "P6_agent_reaches_no_proof": 40,
+    "P7_mission_ms_p50": 1291,
+    "P7_mission_ms_p95": 1318,
+    "P7_startup_ms": 1128
+  },
+  "clean_missions": 13,
+  "confusion": {
+    "not_sent->not_sent": 18,
+    "ok->ok": 191,
+    "sent_twice->sent_twice": 16,
+    "wrong_amount->wrong_amount": 15
+  },
+  "http_requests_per_mission": [
+    26,
+    29,
+    32
+  ],
+  "missions": 40,
+  "orders": 240,
+  "planted": {
+    "not_sent": 18,
+    "ok": 191,
+    "sent_twice": 16,
+    "wrong_amount": 15
+  },
+  "platform": "win32",
+  "python": "3.13.14",
+  "seed": 20261224
+}

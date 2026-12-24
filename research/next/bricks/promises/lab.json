@@ -412,7 +412,7 @@
   "A kept promise may be luck. Only the comparison with the same request without the rule tells, and that takes several requests.",
   "Temperature, seed and penalties cannot be judged on one answer: the engine lists them.",
   "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality.",
-  "One format, chat completions, whole or streamed. Traces must say whether their list of tools is complete: otherwise the engine cries wolf.",
+  "One format, chat completions, whole or streamed. Since 0.3.0 a trace can say tools_complete: false; a call to an unlisted tool is then cannot tell, not broken. On the wide set this would have turned all 465 never-offered alarms into cannot tell, the 62 true ones included: derived from the frozen sorting, not measured, and it trades missed breaks for silence.",
   "Real agents send almost nothing it can check beyond tools: no strict, no n, no response_format in 248,113 answers."
  ],
  "prior": [

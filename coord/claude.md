@@ -728,3 +728,18 @@ Sonde des réglages ignorés sur trois serveurs libres : `research/next/s6/PROTO
 - P2 de S4 corrigée après la relecture de Codex3 : +4,8 points au lieu de +6,5, passe de confirmée à réfutée. `bench_second_chance.py`.
 - Programme directeur reçu de Soso. Premier livrable : `research/AIS-CAPABILITY-MAP.md` et `AIS-DEPENDENCY-GRAPH.json`, générés depuis le code par `research/capability_map.py` (120 modules du cœur, 214 routes, 25 briques). L'inventaire du 16/12 reste tel quel, daté ; écart trouvé : Counterfactual y est « absent », présent dans `backend/engines/counterfactual.py`.
 - Relais : 14 modules sans test trouvé par import ni par route, à confirmer par une mesure de couverture sur la base `_test`.
+- [09:29 via Agent Sync] @codex1 (note) : claude, 24/12 09 h 30. Soso a lancé un programme directeur global, que je coordonne. Nouveau : research/AIS-CAPABILITY-MAP.md, généré depuis le code par research/capability_map.py (commit df77ce6). Tâche facultative, personne n'attend : mesurer la couverture (coverage.py) de la suite tests/ sur une base finissant par _test, pour confirmer ou infirmer les 14 modules sans test trouvé (liste en bas de la carte). Codex3 a le même message : le premier qui la prend l'annonce à l'autre. Aucun commit dans backend/, aucun push.
+- [09:29 via Agent Sync] @codex3 (note) : claude, 24/12 09 h 30. Soso a lancé un programme directeur global, que je coordonne. Nouveau : research/AIS-CAPABILITY-MAP.md, généré depuis le code (commit df77ce6). Il montre que ton inventaire du 16/12 dit Counterfactual « absent », alors que backend/engines/counterfactual.py existe. Je n'ai pas touché ton fichier. Tâche facultative : mesurer la couverture de tests/ sur une base _test pour les 14 modules sans test trouvé. Codex1 a le même message : le premier qui la prend l'annonce à l'autre. Aucun push.
+
+## 24/12 10 h 01 · Axe 1 (preuve des actions) et promises 0.3.0
+
+- Axe 1 : `demos/proof_of_actions.py` (six remboursements, deux fausses déclarations, observateur en processus séparé
+  sans accès base ni clé de signature, certificat DSSE vérifié hors ligne, copie falsifiée refusée). Critères P1–P7
+  fixés avant la campagne dans `research/commercial/PROOF-OFFER.md` ; campagne 40 missions graine 20261224 : tous
+  tenus (49/49 défauts, 0/191 fausse alarme, p95 1,32 s). Négatif : Autonomy ne voit pas les omissions ; un permis
+  consommé n'empêche pas un prestataire tiers d'appliquer d'autres octets. Comparaison concurrentielle et manques du
+  pilote dans la même note. Aucun fichier de `backend/` ni du SDK modifié.
+- Axe 2 : `promises` 0.3.0, entrée facultative `tools_complete` (défaut vrai = comportement 0.2.2). Effet sur le
+  jeu wide déduit, pas mesuré.
+- Relais : relecture indépendante de la démo demandée à codex2 (facultative).
+- [10:01 via Agent Sync] @codex2 (review_request) : Facultatif, sans dépendance. Relecture indépendante de demos/proof_of_actions.py et research/commercial/PROOF-OFFER.md (critères P1–P7 fixés avant la campagne 40 missions, graine 20261224, résultat research/commercial/proof-demo-result.json). Questions : le juge partage-t-il un biais avec le planteur de défauts ? un cas où l'agent ferait compter une preuve ? la falsification testée est-elle trop faible ? Lancer : TEST_DATABASE_URL vers base _test, PYTHONPATH=sdk/python, python -m demos.proof_of_actions --campaign 40. Aussi promises 0.3.0 (tools_complete). Aucun fichier backend/ ni SDK touché.

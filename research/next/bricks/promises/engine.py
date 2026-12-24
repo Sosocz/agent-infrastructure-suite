@@ -243,7 +243,7 @@ def assemble(raw):
     return {"choices": [answers[i] for i in sorted(answers)], "usage": usage, "ended": ended}
 
 
-def study(request, response):
+def study(request, response, tools_complete=True):
     broken, kept, unsure, unfit = [], [], [], []
     asked = {k: v for k, v in request.items() if v is not None}
     unknown = sorted(asked.keys() - UNSEEN - SEEN - PLAIN)
@@ -323,6 +323,9 @@ def study(request, response):
 
         for call in calls:
             name = call.get("name")
+            if name not in tools and not tools_complete:
+                shrug("tools", "the tool list given may be partial")
+                continue
             rule("tools", name in tools, f"calls {name!r}, which was never offered", **where)
             if name not in tools:
                 continue
@@ -390,7 +393,10 @@ def run(data):
             "refused": not empty,
         }
     else:
-        out = study(request, response) | {"refused": False}
+        complete = data.get("tools_complete", True)
+        if type(complete) is not bool:
+            raise ValueError("tools_complete must be true or false")
+        out = study(request, response, complete) | {"refused": False}
     out["empty"] = empty
     out["all_kept"] = not out["refused"] and not empty and not out["broken"]
     said = "; ".join(f"{b['setting']}: {b['seen']}" for b in out["broken"])
@@ -406,6 +412,7 @@ def run(data):
             "chat completions format, whole or as the text of a stream",
             "a kept promise may be luck: only a request that pushes to break it proves something",
             "the token count is the one the server declares",
+            "the tools of the request are all the tools offered, unless tools_complete is false",
         ]
     }
 
