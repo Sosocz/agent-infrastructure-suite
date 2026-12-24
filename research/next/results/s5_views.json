@@ -1,0 +1,79 @@
+{
+ "V1": {
+  "from": -0.0004,
+  "gain": 0.004,
+  "holds": false,
+  "p": 0.03799,
+  "to": 0.0084
+ },
+ "V2": {
+  "before_the_change": {
+   "from": -0.0133,
+   "gain": -0.0108,
+   "p": 1.0,
+   "to": -0.0082
+  },
+  "from": 0.1719,
+  "gain": 0.1793,
+  "holds": false,
+  "p": 0.00025,
+  "to": 0.1864
+ },
+ "V3": {
+  "from": 0.0125,
+  "gain": 0.0159,
+  "holds": false,
+  "p": 0.00025,
+  "to": 0.0193
+ },
+ "data": "real",
+ "series": 40,
+ "source": "LEDGAR in LexGLUE, CC-BY-4.0",
+ "tasks": 600,
+ "views": {
+  "12 meanings": {
+   "chosen": {
+    "after": 0.8403,
+    "before": 0.8648,
+    "outdated_shown_after": 0.1343
+   },
+   "meaning and age": {
+    "after": 0.811,
+    "before": 0.8668,
+    "outdated_shown_after": 0.2413
+   },
+   "nearest meaning": {
+    "after": 0.5713,
+    "before": 0.8683,
+    "outdated_shown_after": 0.4685
+   },
+   "nearest words": {
+    "after": 0.5784,
+    "before": 0.8616,
+    "outdated_shown_after": 0.4672
+   }
+  },
+  "40 meanings": {
+   "chosen": {
+    "after": 0.619,
+    "before": 0.5967,
+    "outdated_shown_after": 0.1743
+   },
+   "meaning and age": {
+    "after": 0.6166,
+    "before": 0.5968,
+    "outdated_shown_after": 0.1841
+   },
+   "nearest meaning": {
+    "after": 0.5294,
+    "before": 0.6149,
+    "outdated_shown_after": 0.3886
+   },
+   "nearest words": {
+    "after": 0.5231,
+    "before": 0.6047,
+    "outdated_shown_after": 0.3849
+   }
+  }
+ }
+}

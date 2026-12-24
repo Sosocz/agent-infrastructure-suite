@@ -45,3 +45,5 @@ Exploration sur Banking77 et CLINC150, 12 séries de 600 tâches par case, envir
 - **V5.** « chosen » bat le sens avec consigne de 3 points, sur les deux modèles. Sinon, une phrase dans la consigne suffit et le moteur est inutile.
 
 Critère atteint : seuil sur l'estimation **et** borne basse à 95 % au-dessus de zéro. Holm sur les cinq. Un bras à plus de 2 % de réponses inutilisables annule la série. Ce qui serait exploratoire : « chosen » avec consigne, tâches avant et après séparées, coût en jetons.
+
+**24 décembre, 02 h 43. V1, V2, V3 manquées** (`../results/s5_views.json`). V1 : +0,4 point. V2 : +17,9 points après, mais 1,08 perdu avant pour 1 permis. V3 : +1,6 point pour 2 demandés. Le gain vient presque tout de l'âge, méthode connue. Méthode inchangée pour la suite.

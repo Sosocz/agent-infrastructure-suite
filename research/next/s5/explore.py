@@ -1,9 +1,8 @@
 """Exploration on Banking77 and CLINC150: which eight memories to show. No language model is called.
 
-    python s5/explore.py banking77 12      dataset, number of meanings
+python s5/explore.py banking77 12      dataset, number of meanings
 """
 
-import json
 import random
 import sys
 from pathlib import Path
@@ -11,7 +10,7 @@ from pathlib import Path
 import numpy as np
 
 sys.path[:0] = [str(Path(__file__).parent), str(Path(__file__).parents[1])]
-from embed import ROOT, vectors  # noqa: E402
+from embed import vectors
 
 SEED, SHOWN = 5052026, 8
 
@@ -25,12 +24,21 @@ def world(name, classes, seed, steps):
     rows = [i for i, y in enumerate(meaning) if y in picked]
     rows = rng.sample(rows, min(steps, len(rows)))
     truth = np.array([picked[meaning[i]] for i in rows])
-    words = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True).fit_transform([texts[i] for i in rows])
+    words = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True).fit_transform(
+        [texts[i] for i in rows]
+    )
     moved = rng.sample(range(classes), classes // 2)
     after = np.arange(classes)
     after[moved] = moved[1:] + moved[:1]
     shown_after = np.array([rng.random() < 0.5 for _ in rows])
-    return {"truth": truth, "after": after, "told": shown_after, "words": (words @ words.T).toarray(), "sense": v[rows] @ v[rows].T}
+    return {
+        "texts": [texts[i] for i in rows],
+        "truth": truth,
+        "after": after,
+        "told": shown_after,
+        "words": (words @ words.T).toarray(),
+        "sense": v[rows] @ v[rows].T,
+    }
 
 
 def both(w):
@@ -50,7 +58,15 @@ def play(w, sim, pick):
         right = votes.count(good)
         old = sum(w["truth"][j] == w["truth"][t] and code[j] != good for j in view)
         known = bool((code[have] == good).any()) if at else False
-        out.append((right > old, right > 0, old > 0, known, max(votes, key=votes.count) == good if votes else False))
+        out.append(
+            (
+                right > old,
+                right > 0,
+                old > 0,
+                known,
+                max(votes, key=votes.count) == good if votes else False,
+            )
+        )
         if w["told"][t]:
             code[t] = good
             at.append(t)
@@ -109,7 +125,11 @@ def strikes(limit, then=nearest, sure=2):
     """A code whose memories mislead `limit` times in a row is retired: its memories older than the first miss are left out."""
 
     def pick(sim, have, code, t, state):
-        run, born, seen = state.setdefault("run", {}), state.setdefault("born", {}), state.setdefault("seen", 0)
+        run, born, seen = (
+            state.setdefault("run", {}),
+            state.setdefault("born", {}),
+            state.setdefault("seen", 0),
+        )
         for j in have[seen:]:  # memories stored since the last call, in order
             before = have[have < j]
             before = before[[k >= born.get(code[k], 0) for k in before]] if len(before) else before
@@ -137,7 +157,9 @@ def local(half, close=10):
         front = have[np.argsort(-sim[t, have], kind="stable")][:60]
         near = np.argsort(-sim[np.ix_(front, have)], axis=1)[:, 1 : close + 1]
         age = (have[near] > front[:, None]).sum(1)
-        return front[np.argsort(-np.maximum(sim[t, front], 0) * 0.5 ** (age / half), kind="stable")[:SHOWN]]
+        return front[
+            np.argsort(-np.maximum(sim[t, front], 0) * 0.5 ** (age / half), kind="stable")[:SHOWN]
+        ]
 
     return pick
 
@@ -159,11 +181,15 @@ def main(name, classes, seeds=12, steps=600):
         w["both"] = both(w)
         for a, (sim, pick) in ARMS.items():
             got[a].append(play(w, w[sim], pick))
-    print(f"{name}, {classes} meanings: clean view, before | after the change | right code shown | outdated shown | vote right (all); possible {np.mean(got['words'], 0)[:, 3].mean():.3f}")
+    print(
+        f"{name}, {classes} meanings: clean view, before | after the change | right code shown | outdated shown | vote right (all); possible {np.mean(got['words'], 0)[:, 3].mean():.3f}"
+    )
     for a, x in got.items():
         x = np.array(x)
         h = x.shape[1] // 2
-        print(f"{a:34s} {x[:, :h, 0].mean():.3f} {x[:, h:, 0].mean():.3f} | {x[:, :, 1].mean():.3f} {x[:, h:, 2].mean():.3f} | {x[:, :, 4].mean():.3f}")
+        print(
+            f"{a:34s} {x[:, :h, 0].mean():.3f} {x[:, h:, 0].mean():.3f} | {x[:, :, 1].mean():.3f} {x[:, h:, 2].mean():.3f} | {x[:, :, 4].mean():.3f}"
+        )
 
 
 if __name__ == "__main__":
