@@ -10,6 +10,7 @@ does not say). Rules read on 24 December 2026 in the official pages listed in SO
 - an object about which nothing is said becomes a text holding JSON;
 - free keys beside named ones go into one more field, `_more`;
 - a union whose branches had to change says which branch it uses: {case, value};
+- a rule that names fields without saying "object" is read as an object, and listed in `assumed`;
 - bounds, lengths, patterns, uniqueness, exclusive unions are listed in `check_yourself` and repeated in the description.
 `decode` undoes this on the answer of the model, then `errors` checks it against the ORIGINAL schema. The rewritten schema
 is a help for the model. The guarantee comes from that last check.
@@ -18,6 +19,7 @@ is a help for the model. The guarantee comes from that last check.
 import json
 import re
 import sys
+from fractions import Fraction
 
 READ_ON = "2026-12-24"
 SOURCES = {
@@ -97,6 +99,57 @@ def resolve(node, root, seen=()):
     return out
 
 
+def tidy(node, path="", assumed=None):
+    """The same rules with every kind written down. What the author left implicit is listed in `assumed`."""
+    assumed = [] if assumed is None else assumed
+    if node is True:
+        return {}
+    if not isinstance(node, dict):
+        raise NotPortable("a field that accepts nothing")
+    node = dict(node)
+    if len(types(node)) == 1:
+        node["type"] = types(node)[0]
+    if not types(node) and not node.get("properties"):
+        node.pop("properties", None)
+    if not types(node) and not node.keys() & {"enum", "const"}:
+        word = (
+            "object"
+            if node.get("properties")
+            else "array"
+            if isinstance(node.get("items"), dict)
+            else None
+        )
+        if word:
+            node["type"] = word
+            assumed.append([path or "/", word])
+    if (
+        len(types(node)) > 1
+        and {"object", "array"} & set(types(node))
+        and not node.keys() & {"anyOf", "oneOf"}
+    ):
+        return {"anyOf": [tidy(node | {"type": t}, path, assumed) for t in types(node)]}
+    if "properties" in node:
+        node["properties"] = {
+            k: tidy(s, f"{path}/{k}", assumed) for k, s in node["properties"].items()
+        }
+    if isinstance(node.get("items"), list):
+        raise NotPortable("a list with a fixed order of kinds")
+    if node.get("items") is True:
+        node.pop("items")
+    if node.get("items") is False:
+        raise NotPortable("a list that accepts nothing")
+    if isinstance(node.get("items"), dict):
+        node["items"] = tidy(node["items"], path + "/*", assumed)
+    if isinstance(node.get("additionalProperties"), dict):
+        node["additionalProperties"] = tidy(node["additionalProperties"], path + "/{key}", assumed)
+    for k in ("anyOf", "oneOf", "allOf"):
+        if k in node:
+            node[k] = [tidy(s, f"{path}/{k}[{i}]", assumed) for i, s in enumerate(node[k])]
+    if isinstance(node.get("not"), bool):
+        raise NotPortable("a rule that is always true or always false")
+    return node
+
+
 def inspect(schema):
     """Per provider, what is refused, ignored or not documented: [path, keyword]."""
     found = {p: {"refused": [], "ignored": [], "unstated": []} for p in RULES}
@@ -105,6 +158,8 @@ def inspect(schema):
         found[provider][outcome].append([path or "/", word])
 
     def walk(node, path):
+        if not isinstance(node, dict):
+            return
         for p, rules in RULES.items():
             for outcome, words in rules.items():
                 for w in sorted(words & node.keys()):
@@ -263,7 +318,7 @@ def rewrite(node, path="", checks=None):
 
 
 def optional(s):
-    if "null" in types(s):
+    if "null" in types(s) and None in s.get("enum", [None]):
         return s
     if "anyOf" in s:
         return s | {"anyOf": [*s["anyOf"], {"type": "null"}]}
@@ -387,7 +442,7 @@ def errors(v, s, path=""):
     if "const" in s and not same(v, s["const"]):
         bad("const")
     if isinstance(v, (int, float)) and not isinstance(v, bool):
-        for word, ok in (("minimum", lambda b: v >= b), ("maximum", lambda b: v <= b), ("exclusiveMinimum", lambda b: v > b), ("exclusiveMaximum", lambda b: v < b), ("multipleOf", lambda b: v % b == 0)):  # fmt: skip
+        for word, ok in (("minimum", lambda b: v >= b), ("maximum", lambda b: v <= b), ("exclusiveMinimum", lambda b: v > b), ("exclusiveMaximum", lambda b: v < b), ("multipleOf", lambda b: Fraction(str(v)) % Fraction(str(b)) == 0)):  # fmt: skip
             if word in s and not ok(s[word]):
                 bad(word)
     if isinstance(v, str):
@@ -443,16 +498,19 @@ def study(tool):
     try:
         if not isinstance(tool["schema"], dict):
             raise NotPortable("no input schema")
-        whole = resolve(tool["schema"], tool["schema"])
+        assumed = []
+        written = resolve(tool["schema"], tool["schema"])
+        whole = tidy(written, "", assumed)
         known(whole)
         if types(whole) != ["object"]:
             raise NotPortable("the input of a tool must be an object")
         checks = []
         out |= {
             "portable": True,
-            "as_is": inspect(whole),
+            "as_is": inspect(written),
             "schema": rewrite(whole, "", checks),
             "check_yourself": checks,
+            "assumed": assumed,
         }
         if not whole.get("properties"):
             inner = free_root(whole)
@@ -467,6 +525,11 @@ def study(tool):
     except NotPortable as why:
         out |= {"portable": False, "why": str(why)}
     return out
+
+
+def original(schema):
+    """The schema `send`, `receive` and `errors` work on."""
+    return tidy(resolve(schema, schema))
 
 
 def run(data):

@@ -104,7 +104,7 @@ def judge(tools, rng, official):
         assert t["portable"], t
         whole = next(x["schema"] for x in tools if x["name"] == t["name"])
         V.check_schema(t["schema"])
-        old, new = V(whole), V(t["schema"])
+        old, new, whole = V(whole), V(t["schema"]), P.original(whole)
         out["official_checker_refuses"] += bool(official(t["schema"]))
         left = P.inspect(t["schema"])
         out["own_rules_refuse"] += any(left[p][o] for p in left for o in left[p])

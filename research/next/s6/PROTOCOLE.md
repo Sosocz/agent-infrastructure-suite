@@ -45,3 +45,9 @@ Moteur gelé, SHA-256 `d0ecce4c49c14223…`. Schémas : fichiers publiés par le
 
 - **G4 manquée.** 159 outils de GitHub (7 fichiers écartés : ils ne contiennent pas d'entrée d'outil), tous réécrits et acceptés, mais 39 valeurs justes perdues sur 6 323, toutes dans un seul outil, `get_me` : il ne nomme aucun champ et accepte tout, je le réduisais à « rien ». Avant réécriture, 11 outils sur 159 passaient partout ; le vérificateur d'OpenAI en refusait 148. Moteur corrigé ; G4 rejouée passe, mais ce n'est plus un jeu caché.
 - **G5 (avant ouverture), moteur gelé `947907793bab95bd…`.** JSONSchemaBench (MIT, révision 5bd0f464), parties « test » de Glaiveai2K (fonctions d'outils), Github_easy et Github_medium (schémas réels). Le moteur a le droit de refuser un schéma s'il dit pourquoi, jamais de planter. **G5a** : au moins 95 % des fonctions Glaive réécrites. **G5b** : sur tout schéma réécrit, zéro désaccord et zéro valeur perdue, hors le cas déclaré « facultatif nul = absent », compté à part.
+
+## 24 décembre, 03 h 22 : G5 tranché, puis G6
+
+- **G5a tenue** : 513 fonctions d'outils sur 513 réécrites, 0 erreur sur 30 780 valeurs.
+- **G5b manquée** : 283 valeurs justes perdues et 2 plantages, dans 23 schémas sur 948 réécrits, tous des schémas généraux et non des outils. Causes : genre « objet » sous-entendu, plusieurs genres à la fois, multiples de 0,01, champ écrit `true`. Corrigées. Le résultat enregistré reste celui du moteur gelé.
+- **G6 (avant ouverture)**, moteur gelé `f764860434b75bd5…`, parties « val » des mêmes trois ensembles, jamais ouvertes : zéro plantage, zéro valeur acceptée à tort, zéro valeur perdue hors les deux cas annoncés par le moteur lui-même (genre sous-entendu listé dans `assumed`, facultatif nul = absent).
