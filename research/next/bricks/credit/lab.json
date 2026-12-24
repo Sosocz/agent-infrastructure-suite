@@ -224,7 +224,7 @@
   {
    "kind": "bars",
    "title": "Memories chosen with another model's effects",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_models",
    "at": "/T1",
    "columns": [
@@ -239,7 +239,7 @@
      "as": "pct"
     }
    ],
-   "note": "Three families, invented rules, success of the reader."
+   "note": "Real answers of the models, invented rules. Three families, success of the reader."
   }
  ],
  "form": [
