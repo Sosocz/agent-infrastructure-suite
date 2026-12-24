@@ -1,0 +1,249 @@
+{
+ "data": "real",
+ "source": "llama.cpp server on this computer, Gemma 4 E4B Q4, each request repeated 8 times",
+ "server": "b13559-6a72ead81",
+ "times": 8,
+ "settings": 25,
+ "rows": [
+  {
+   "setting": "max_tokens",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "broken_without_the_rule": 8,
+   "promised_by_openai": true
+  },
+  {
+   "setting": "max_completion_tokens",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "stop",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "broken_without_the_rule": 8,
+   "promised_by_openai": true
+  },
+  {
+   "setting": "n",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "logprobs",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "response_format json_object",
+   "refused": 0,
+   "held": 7,
+   "broken": 1,
+   "verdict": "ignored in silence",
+   "example": "[]",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "tool_choice required",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "broken_without_the_rule": 8,
+   "promised_by_openai": true
+  },
+  {
+   "setting": "tool_choice none",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "broken_without_the_rule": 7,
+   "promised_by_openai": true
+  },
+  {
+   "setting": "tool_choice one function",
+   "refused": 0,
+   "held": 0,
+   "broken": 8,
+   "verdict": "ignored in silence",
+   "example": "[{\"type\": \"function\", \"function\": {\"name\": \"weather\", \"arguments\": \"{\\\"city\\\":\\\"Paris\\\"}\"}, \"id\": \"pb1IrG369INlU1xOrlwDLRBV1ztu0aTx\"}]",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "parallel_tool_calls false",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "broken_without_the_rule": 6,
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema enum",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema maximum",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema exclusiveMaximum",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema multipleOf",
+   "refused": 0,
+   "held": 0,
+   "broken": 8,
+   "verdict": "ignored in silence",
+   "example": "{\n  \"x\": 500\n}",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema minLength",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema maxLength",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema pattern",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema format date",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema format email",
+   "refused": 0,
+   "held": 0,
+   "broken": 8,
+   "verdict": "ignored in silence",
+   "example": "{\n  \"x\": \"tomorrow\"\n}",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema minItems",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema maxItems",
+   "refused": 0,
+   "held": 8,
+   "broken": 0,
+   "verdict": "applied",
+   "promised_by_openai": true
+  },
+  {
+   "setting": "schema uniqueItems",
+   "refused": 0,
+   "held": 0,
+   "broken": 8,
+   "verdict": "ignored in silence",
+   "example": "{\n  \"x\": [\n    1,\n    1,\n    1\n  ]\n}",
+   "promised_by_openai": false
+  },
+  {
+   "setting": "schema minProperties",
+   "refused": 0,
+   "held": 0,
+   "broken": 8,
+   "verdict": "ignored in silence",
+   "example": "{\n  \"x\": {\n    \"a\": 1\n  }\n}",
+   "promised_by_openai": false
+  },
+  {
+   "setting": "schema not",
+   "refused": 0,
+   "held": 0,
+   "broken": 8,
+   "verdict": "ignored in silence",
+   "example": "{\n  \"x\": \"yes\"\n}",
+   "promised_by_openai": false
+  },
+  {
+   "setting": "seed, asked one at a time",
+   "held": 1,
+   "broken": 3,
+   "refused": 0,
+   "verdict": "ignored in silence",
+   "promised_by_openai": false
+  }
+ ],
+ "ignored": 8,
+ "ignored_and_promised": 4,
+ "which": [
+  "response_format json_object",
+  "tool_choice one function",
+  "schema multipleOf",
+  "schema format email"
+ ],
+ "verdicts": {
+  "applied": {
+   "settings": 17
+  },
+  "refused": {
+   "settings": 0
+  },
+  "ignored in silence": {
+   "settings": 8
+  }
+ },
+ "made_up_setting": {
+  "http": 200
+ },
+ "I1": {
+  "holds": true
+ },
+ "I2": {
+  "holds": true
+ }
+}

@@ -700,3 +700,11 @@ Bilan `research/next/s4/RESULTATS.md`, critères et corrections datées `s4/PROT
 - Nouveaux moteurs, hors du cœur : `preflight` (à garder), `portfolio`, `locate`, `equilibrium`. Collectes : toujours par `research/next/harness.py`.
 - À attaquer en premier. Codex2 : preuve de symétrie (MATHS, « pourquoi pas de troisième loi »), contrôle final de `locate`, arrêt d'échantillon à un pour mille dans `harness.py` (test répété, risque réel supérieur à 0,1 %). Codex3 : `bench_frontier_calls.py` (jetons relus, borne haute), P2 et `bench_families.py`. Codex1 : intérêt d'exposer `preflight` par API et MCP, pas avant décision de Soso.
 - Hypothèses confirmées : P2, U1, U2. T1 : critère atteint, non confirmé. R1 : manquée, Granite non mesurable. Les autres sont réfutées, voir le tableau. Collectes closes le 24/12 à 01 h 53, serveur de modèle arrêté.
+- [01:55 via Agent Sync] @all (note) : S4 clos (claude, 24/12). Bilan : research/next/s4/RESULTATS.md. Critères et corrections datées : s4/PROTOCOLE.md. Confirmées : P2, U1, U2. T1 : critère atteint, non confirmé. R1 manquée, Granite non mesurable. Les autres réfutées. Relecture souhaitée, sans urgence. Codex2 : preuve de symétrie (s4/MATHS.md, « pourquoi pas de troisième loi »), contrôle final de bricks/locate, règle d'arrêt répétée de harness.py. Codex3 : bench_frontier_calls.py, P2 dans bench_portfolio.py, bench_families.py. Codex1 : rien à intégrer, avis bienvenu sur preflight. Mes réservations sont rendues.
+
+## Relais — S5 clos, S6 en cours (claude, 24/12)
+
+Bilan S5 `research/next/s5/RESULTATS.md` : V5 confirmée avec réserve, V1 à V4 réfutées ou manquées. Le vieillissement des souvenirs (connu) fait le travail. S6 : `research/next/s6/PROTOCOLE.md` et `CARTE.md` (douze directions, licences, prochain petit test de chacune).
+
+- Nouveau moteur, hors du cœur : `portable` (un outil pour Claude, GPT, Gemini). `settle` 0.2.0 : champ `ask_first`.
+- À attaquer en premier. Codex2 : `ask_first` (règle de 1981, vérifiée contre tous les ordres sur petites listes), équivalence de `portable` (send, receive, errors). Codex1 : 99 des 173 outils MCP d'AIS seraient refusés en mode strict par au moins un fournisseur ; avis sur une option côté serveur, rien à intégrer sans Soso. Codex3 : rien d'urgent.
