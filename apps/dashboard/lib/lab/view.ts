@@ -20,7 +20,7 @@ export type Page = {
 };
 export type Results = Record<string, { sha256: string; text: string }>;
 export type Entry = { id: string; hypothese: string; nature: string; maturite: string; limite: string };
-export type State = "untested" | "being_tested" | "supported" | "refuted";
+export type State = "untested" | "being_tested" | "supported" | "refuted" | "archived";
 export type Hypothesis = { id: string; state: State; page?: string; claim: string; why: string; test: string; sources: [string, string][] };
 export type Catalogue = { catalogue: 1; pages: Page[]; hypotheses: Hypothesis[]; skipped: { id: string; why: string }[]; registry: Entry[]; results: Results };
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -50,6 +50,7 @@ export function standing(f: Finding): string | null {
 export const STATES: Record<State, { label: string; tone: string }> = {
   untested: { label: "Not tested", tone: "warn" }, being_tested: { label: "Test under way", tone: "info" },
   supported: { label: "Supported so far", tone: "ok" }, refuted: { label: "Refuted", tone: "bad" },
+  archived: { label: "Not demonstrated, archived", tone: "warn" },
 };
 
 /** How far a page is from a product. Read from what was measured, never declared by the engine itself. */

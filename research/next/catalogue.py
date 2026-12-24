@@ -103,7 +103,8 @@ def registry():
     ]
 
 
-STATES = {"untested", "being_tested", "supported", "refuted"}
+# "archived": closed at V1.0 without a verdict. Never read as supported.
+STATES = {"untested", "being_tested", "supported", "refuted", "archived"}
 
 
 def hypotheses(known, skipped):

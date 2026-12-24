@@ -5047,7 +5047,7 @@
     "A kept promise may be luck. Only the comparison with the same request without the rule tells, and that takes several requests.",
     "Temperature, seed and penalties cannot be judged on one answer: the engine lists them.",
     "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality.",
-    "One format, chat completions, whole or streamed. Traces must say whether their list of tools is complete: otherwise the engine cries wolf.",
+    "One format, chat completions, whole or streamed. Since 0.3.0 a trace can say tools_complete: false; a call to an unlisted tool is then cannot tell, not broken. On the wide set this would have turned all 465 never-offered alarms into cannot tell, the 62 true ones included: derived from the frozen sorting, not measured, and it trades missed breaks for silence.",
     "Real agents send almost nothing it can check beyond tools: no strict, no n, no response_format in 248,113 answers."
    ],
    "prior": [
@@ -5094,7 +5094,7 @@
    "title": "Read the answer",
    "engine": {
     "id": "promises",
-    "version": "0.2.2",
+    "version": "0.3.0",
     "title": "Read the answer",
     "status": "experimental",
     "contract": 1,
@@ -5119,7 +5119,7 @@
     "s6_exchanges",
     "s6_promises"
    ],
-   "code_sha256": "ab37dec07b74873c5449fc1dc6736207efdcadba30ed6daa30f27a5720c7f08e"
+   "code_sha256": "4b410b0d4c0bb110d7682f7b61ecce7de0dc1bf86014b93dbab6f62d1492f692"
   },
   {
    "lab": 1,
@@ -20633,10 +20633,10 @@
   },
   {
    "id": "safe_forgetting",
-   "state": "being_tested",
+   "state": "archived",
    "claim": "There is a checkable condition under which raw episodes can be deleted: no future and no declared question can tell the two memories apart.",
    "why": "Lessons rewritten again and again become worse than the episodes they came from. No published rule says when an episode is no longer needed.",
-   "test": "Delete only what the condition allows, then ask questions unknown at that time. One wrong answer that the episodes would have prevented refutes the condition.",
+   "test": "Delete only what the condition allows, then ask questions unknown at that time. One wrong answer that the episodes would have prevented refutes the condition. Archived at V1.0, 24 December 2026: the deletion test needs long real memories and questions written later; not run.",
    "sources": [
     [
      "Useful memories become faulty, 2026",
@@ -20665,10 +20665,10 @@
   },
   {
    "id": "certificate_under_change",
-   "state": "being_tested",
+   "state": "archived",
    "claim": "A certificate can carry its own alarm: a cheap signal that says when the tasks have changed too much for it to hold.",
    "why": "Certified stopping rules exceeded their risk in 18 of 44 task changes. Recalibration works, but nobody is told when to do it.",
-   "test": "Move from one task family to another. The alarm must sound before the promised loss is exceeded, and stay silent otherwise.",
+   "test": "Move from one task family to another. The alarm must sound before the promised loss is exceeded, and stay silent otherwise. Archived at V1.0, 24 December 2026: the task-change protocol was not run.",
    "sources": [
     [
      "When does learning to stop help, 2026",
@@ -20807,11 +20807,11 @@
   },
   {
    "id": "code_does_the_sums",
-   "state": "being_tested",
+   "state": "archived",
    "page": "locate",
    "claim": "A language model that only reads, with ordinary code for the sums, finds outdated memories with fewer questions than checking them one by one.",
    "why": "Measured apart, both models read and add well. Asked to do both at once and briefly, they skip the steps and fail.",
-   "test": "Met on two small models, but thought of after a first failure. To redo on real memories and a third model.",
+   "test": "Met on two small models, but thought of after a first failure. To redo on real memories and a third model. Archived at V1.0, 24 December 2026: met on two small models after a first failure; the confirmatory rerun on real memories was not done.",
    "sources": [
     [
      "Noisy adaptive group testing, 2019",
@@ -20821,10 +20821,10 @@
   },
   {
    "id": "slowing_before_failure",
-   "state": "being_tested",
+   "state": "archived",
    "claim": "The results of an agent fluctuate more slowly shortly before it fails for good.",
    "why": "Many physical and ecological systems show rising variance and autocorrelation before a transition. For an agent that stores its own answers, the signals saw nothing: refuted there.",
-   "test": "Still to do, long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments.",
+   "test": "Still to do, long runs with a growing context: compare both signals before real collapses and before the same number of ordinary moments. Archived at V1.0, 24 December 2026: refuted for agents storing their own answers; the long-context test was not run.",
    "sources": [
     [
      "Early-warning signals for critical transitions, 2009",
@@ -20849,11 +20849,11 @@
   },
   {
    "id": "one_tool_for_all",
-   "state": "being_tested",
+   "state": "archived",
    "page": "portable",
    "claim": "One tool description can keep all its rules with Claude, GPT and Gemini, without trusting any of them to enforce them.",
    "why": "Rewritten for the common part and checked against the original after decoding: on 489 schemas never seen, no error outside two cases the engine announces.",
-   "test": "Rules were read in the documentations. To do: real calls to the three providers, which cost money and need approval.",
+   "test": "Rules were read in the documentations. To do: real calls to the three providers, which cost money and need approval. Archived at V1.0, 24 December 2026: real calls to three paid providers need spending approval; not run.",
    "sources": [
     [
      "JSONSchemaBench",
