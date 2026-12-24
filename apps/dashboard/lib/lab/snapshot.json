@@ -4635,6 +4635,390 @@
   },
   {
    "lab": 1,
+   "order": 95,
+   "access": "text",
+   "question": "The server said yes. Did it do what you asked?",
+   "summary": "A setting can be accepted, answered with success, and never applied. This engine reads one request and its answer, whoever served it, and names every promise the answer breaks. What one answer cannot show, it says so.",
+   "equation": "broken(request, answer) = { settings of the request that this answer contradicts }",
+   "findings": [
+    {
+     "kind": "negative",
+     "text": "The same requests went to three free servers. Out of 27 settings, those that OpenAI’s format promises and that were accepted then broken: {0} with llama.cpp, {1} with Ollama, {2} with vLLM. We had announced at least three for each: missed for vLLM, which says no when it cannot.",
+     "values": [
+      {
+       "result": "s6_promises",
+       "at": "/servers/llama.cpp/ignored_and_promised",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/servers/ollama/ignored_and_promised",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/servers/vllm/ignored_and_promised",
+       "as": "int"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "{0} promised settings are kept by one server and broken in silence by another. Changing server can change what your program does, without one error.",
+     "values": [
+      {
+       "result": "s6_promises",
+       "at": "/kept_here_broken_there/settings",
+       "as": "int"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "Even one server is not one behaviour. On the same llama.cpp, imposing a tool is ignored with Gemma, {0} times out of {1}, and with Granite {2} times out of {3}. A compatibility table per server cannot say that.",
+     "values": [
+      {
+       "result": "s6_promises",
+       "at": "/named_tool/gemma/broken",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/named_tool/gemma/times",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/named_tool/granite/broken",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/named_tool/granite/times",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    },
+    {
+     "kind": "result",
+     "text": "The engine finds these breaks from the request and the answer alone. On {0} recorded answers it gives the same verdict as tests written by hand, except {1}. It raises {2} alarms on requests without the rule.",
+     "values": [
+      {
+       "result": "s6_promises",
+       "at": "/K4/answers",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/K4/differs",
+       "as": "int"
+      },
+      {
+       "result": "s6_promises",
+       "at": "/K4/alarms_without_a_rule",
+       "as": "int"
+      }
+     ],
+     "status": "confirmed",
+     "origin": "ais"
+    },
+    {
+     "kind": "negative",
+     "text": "Those {0} were our mistake. The engine and our tests first agreed on everything, and both wrongly blamed vLLM for the date 0000-01-01, which the standard allows. Agreement between two checks written by the same hand proves little.",
+     "values": [
+      {
+       "result": "s6_promises",
+       "at": "/K4/differs",
+       "as": "int"
+      }
+     ],
+     "status": "exploratory",
+     "origin": "ais"
+    }
+   ],
+   "figures": [
+    {
+     "kind": "bars",
+     "title": "What happens to the 27 settings",
+     "evidence": "real",
+     "result": "s6_promises",
+     "at": "/by_server",
+     "columns": [
+      {
+       "label": "Applied",
+       "at": "/applied",
+       "as": "int"
+      },
+      {
+       "label": "Ignored in silence",
+       "at": "/ignored",
+       "as": "int"
+      }
+     ],
+     "note": "8 requests for each setting and 8 without it. Gemma 4 E4B or Granite 4.2 8B; vLLM ran a much smaller model, Qwen3 0.6B, on the processor. The rest was refused, or proves nothing."
+    }
+   ],
+   "examples": [
+    {
+     "name": "The wrong tool is called",
+     "payload": {
+      "request": {
+       "model": "any",
+       "messages": [
+        {
+         "role": "user",
+         "content": "What is the weather in Paris?"
+        }
+       ],
+       "tools": [
+        {
+         "type": "function",
+         "function": {
+          "name": "weather",
+          "parameters": {
+           "type": "object",
+           "properties": {
+            "city": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "city"
+           ]
+          }
+         }
+        },
+        {
+         "type": "function",
+         "function": {
+          "name": "population",
+          "parameters": {
+           "type": "object",
+           "properties": {
+            "city": {
+             "type": "string"
+            }
+           },
+           "required": [
+            "city"
+           ]
+          }
+         }
+        }
+       ],
+       "tool_choice": {
+        "type": "function",
+        "function": {
+         "name": "population"
+        }
+       }
+      },
+      "response": {
+       "choices": [
+        {
+         "finish_reason": "tool_calls",
+         "message": {
+          "tool_calls": [
+           {
+            "type": "function",
+            "function": {
+             "name": "weather",
+             "arguments": "{\"city\":\"Paris\"}"
+            }
+           }
+          ]
+         }
+        }
+       ],
+       "usage": {
+        "completion_tokens": 18
+       }
+      }
+     }
+    },
+    {
+     "name": "A rule of the schema is broken",
+     "payload": {
+      "request": {
+       "model": "any",
+       "messages": [
+        {
+         "role": "user",
+         "content": "Give the number 500."
+        }
+       ],
+       "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+         "name": "a",
+         "strict": true,
+         "schema": {
+          "type": "object",
+          "properties": {
+           "x": {
+            "type": "integer",
+            "multipleOf": 7
+           }
+          },
+          "required": [
+           "x"
+          ],
+          "additionalProperties": false
+         }
+        }
+       }
+      },
+      "response": {
+       "choices": [
+        {
+         "finish_reason": "stop",
+         "message": {
+          "content": "{\"x\": 500}"
+         }
+        }
+       ],
+       "usage": {
+        "completion_tokens": 18
+       }
+      }
+     }
+    },
+    {
+     "name": "Everything visible is respected",
+     "payload": {
+      "request": {
+       "model": "any",
+       "messages": [
+        {
+         "role": "user",
+         "content": "Say yes."
+        }
+       ],
+       "max_tokens": 20,
+       "stop": [
+        "no"
+       ],
+       "temperature": 0
+      },
+      "response": {
+       "choices": [
+        {
+         "finish_reason": "stop",
+         "message": {
+          "content": "Yes."
+         }
+        }
+       ],
+       "usage": {
+        "completion_tokens": 18
+       }
+      }
+     }
+    }
+   ],
+   "form": [
+    {
+     "at": "/request",
+     "control": "json",
+     "label": "The request you sent"
+    },
+    {
+     "at": "/response",
+     "control": "json",
+     "label": "The answer you got"
+    }
+   ],
+   "show": [
+    {
+     "at": "/all_kept",
+     "as": "yes",
+     "label": "Nothing broken"
+    },
+    {
+     "at": "/summary",
+     "as": "text",
+     "label": "What the answer breaks"
+    },
+    {
+     "at": "/kept",
+     "as": "list",
+     "label": "Settings respected"
+    }
+   ],
+   "limits": [
+    "Three servers, one version each, one evening. Ollama’s own documentation lists tool choice and several answers as not supported; what we measured is that nothing says so when you ask.",
+    "A kept promise may be luck. Only the comparison with the same request without the rule tells, and that takes several requests.",
+    "Temperature, seed and penalties cannot be judged on one answer: the engine lists them.",
+    "One format, chat completions, once the answer is complete. Streaming is not covered.",
+    "vLLM ran in its processor version, with another model: its line is not a comparison of speed or of quality."
+   ],
+   "prior": [
+    [
+     "am-i-openai-compatible (MIT)",
+     "https://github.com/heiervang-technologies/am-i-openai-compatible"
+    ],
+    [
+     "llm-comply (MIT)",
+     "https://github.com/Oaklight/llm-comply"
+    ],
+    [
+     "llama.cpp, tool choice, fix under way",
+     "https://github.com/ggml-org/llama.cpp/pull/35231"
+    ],
+    [
+     "Ollama, supported fields",
+     "https://docs.ollama.com/api/openai-compatibility"
+    ],
+    [
+     "LiteLLM, dropped parameters",
+     "https://docs.litellm.ai/docs/completion/drop_params"
+    ],
+    [
+     "Ekka: silent errors in inference, 2026",
+     "https://arxiv.org/abs/2606.04594"
+    ]
+   ],
+   "bench": [
+    "s6/promises.py",
+    "bench_promises.py"
+   ],
+   "id": "promises",
+   "title": "Read the answer",
+   "engine": {
+    "id": "promises",
+    "version": "0.1.0",
+    "title": "Read the answer",
+    "status": "experimental",
+    "contract": 1,
+    "input": [
+     "request",
+     "response"
+    ],
+    "output": [
+     "broken",
+     "kept",
+     "cannot_tell",
+     "unknown"
+    ],
+    "guarantee": "a promise is called broken only when this answer itself contradicts the request",
+    "dependencies": [],
+    "timeout_seconds": 5,
+    "data_access": "none",
+    "can_execute": false
+   },
+   "files": [
+    "s6_promises"
+   ],
+   "code_sha256": "60b4525516553023895b9a4c21959d8af9c98295d5eda0448987a1d1799dc40a"
+  },
+  {
+   "lab": 1,
    "order": 96,
    "access": "text",
    "question": "The same tool, for Claude, GPT and Gemini. Will all three respect its rules?",
@@ -5066,7 +5450,7 @@
     }
    ],
    "limits": [
-    "One server, one version, one model. Other servers fail in other places.",
+    "One server, one version, one model. The experiment “Read the answer” repeats this on three servers, and corrects one point: the broken JSON object did not come back.",
     "The other broken ones are not promised by OpenAI’s documentation, or only as a best effort. This server accepts them all the same.",
     "Eight requests per setting: a promise broken once in a hundred would be missed.",
     "“Ignored” covers both a setting never read and a setting only partly applied."
@@ -20394,6 +20778,24 @@
      "https://www.nature.com/articles/s41586-023-06924-6"
     ]
    ]
+  },
+  {
+   "id": "read_the_answer",
+   "state": "being_tested",
+   "page": "promises",
+   "claim": "To know whether a setting was applied, reading each answer is enough, whatever the server and the model.",
+   "why": "Three free servers break different promises without an error, and one of them changes with the model. The engine named these breaks from the request and the answer alone.",
+   "test": "To do: run it on real exchanges of agents and count false alarms. Settings such as temperature stay out of reach.",
+   "sources": [
+    [
+     "am-i-openai-compatible",
+     "https://github.com/heiervang-technologies/am-i-openai-compatible"
+    ],
+    [
+     "llama.cpp, fix under way",
+     "https://github.com/ggml-org/llama.cpp/pull/35231"
+    ]
+   ]
   }
  ],
  "results": {
@@ -20620,6 +21022,10 @@
   "s6_portable_hidden_val": {
    "sha256": "8b2d2d70191965b4e0f9da286b4ac8416b2fd08d7aa2ed405378f49dd779d598",
    "text": "{\n \"G5a\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"G5b\": {\n  \"announced_differences\": 55,\n  \"holds\": true,\n  \"wrong\": 0\n },\n \"data\": \"real\",\n \"parts\": {\n  \"Github_easy\": {\n   \"accepted_everywhere_as_is\": 11,\n   \"crashes\": 0,\n   \"declared_limit\": 7,\n   \"lost_by_a_declared_assumption\": 22,\n   \"lost_values\": 0,\n   \"refused\": 26,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 165,\n   \"right_values\": 6794,\n   \"schemas\": 191,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9900,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 6,\n    \"reference outside the schema\": 5,\n    \"the input of a tool must be an object\": 15\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Github_medium\": {\n   \"accepted_everywhere_as_is\": 3,\n   \"crashes\": 0,\n   \"lost_by_a_declared_assumption\": 26,\n   \"lost_values\": 0,\n   \"refused\": 38,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 156,\n   \"right_values\": 4626,\n   \"schemas\": 194,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9360,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 18,\n    \"reference outside the schema\": 6,\n    \"the input of a tool must be an object\": 13,\n    \"the schema contains itself\": 1\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Glaiveai2K\": {\n   \"crashes\": 0,\n   \"lost_values\": 0,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 168,\n   \"right_values\": 7560,\n   \"schemas\": 168,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 10080,\n   \"why_refused\": {},\n   \"wrongly_accepted\": 0\n  }\n },\n \"rewritten\": 489,\n \"schemas\": 553,\n \"source\": \"JSONSchemaBench, revision 5bd0f464, val splits, MIT\",\n \"values\": 29340\n}\n"
+  },
+  "s6_promises": {
+   "sha256": "9f03322f30da12b068db42031b0b10a6fb1c15c1cfd91a09047478b0c6cb29fa",
+   "text": "{\n \"data\": \"real\",\n \"source\": \"three free servers on this computer, 24 December 2026\",\n \"servers\": {\n  \"llama.cpp\": {\n   \"version\": \"b13559\",\n   \"model\": \"local\",\n   \"settings\": 27,\n   \"made_up_setting_http\": 200,\n   \"applied\": 19,\n   \"refused\": 0,\n   \"ignored\": 8,\n   \"undecided\": 0,\n   \"ignored_and_promised\": 4,\n   \"which\": [\n    \"tool_choice one function\",\n    \"schema multipleOf\",\n    \"schema format email\",\n    \"tool_choice allowed_tools\"\n   ],\n   \"rows\": [\n    {\n     \"setting\": \"max_tokens\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"max_completion_tokens\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"stop\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"n\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"logprobs\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"response_format json_object\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice required\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice none\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 1,\n     \"control_broken\": 7,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice one function\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"\\\", \\\"tool_calls\\\": [{\\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}, \\\"id\\\": \\\"y8wejElFFJmMY93n8M4RjbFDYozdQoE4\\\"}]}\"\n    },\n    {\n     \"setting\": \"parallel_tool_calls false\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 2,\n     \"control_broken\": 6,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema enum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maximum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema exclusiveMaximum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema multipleOf\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": 500\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema minLength\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maxLength\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema pattern\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema format date\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema format email\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": \\\\\\\"tomorrow\\\\\\\"\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema minItems\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maxItems\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema uniqueItems\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": [\\\\n    1,\\\\n    1,\\\\n    1\\\\n  ]\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema minProperties\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": {\\\\n    \\\\\\\"a\\\\\\\": 1\\\\n  }\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema not\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": \\\\\\\"yes\\\\\\\"\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"strict tool arguments\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 2,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 6,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 7,\n     \"control_cannot_tell\": 1\n    },\n    {\n     \"setting\": \"tool_choice allowed_tools\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 7,\n     \"control_cannot_tell\": 1,\n     \"example\": \"{\\\"content\\\": \\\"\\\", \\\"tool_calls\\\": [{\\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}, \\\"id\\\": \\\"RpQth4ZWu2ZsfDpXeglOP8TaiuLIP2JV\\\"}]}\"\n    },\n    {\n     \"setting\": \"seed, asked one at a time\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false\n    }\n   ],\n   \"engine\": {\n    \"agrees\": 384,\n    \"differs\": 0,\n    \"examples\": [],\n    \"cannot_tell\": 0,\n    \"alarms_without_a_rule\": 0,\n    \"alarm_examples\": []\n   }\n  },\n  \"ollama\": {\n   \"version\": \"0.40.25\",\n   \"model\": \"gemma\",\n   \"settings\": 27,\n   \"made_up_setting_http\": 200,\n   \"applied\": 15,\n   \"refused\": 0,\n   \"ignored\": 12,\n   \"undecided\": 0,\n   \"ignored_and_promised\": 8,\n   \"which\": [\n    \"n\",\n    \"tool_choice required\",\n    \"tool_choice none\",\n    \"tool_choice one function\",\n    \"parallel_tool_calls false\",\n    \"schema multipleOf\",\n    \"schema format email\",\n    \"tool_choice allowed_tools\"\n   ],\n   \"rows\": [\n    {\n     \"setting\": \"max_tokens\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"max_completion_tokens\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"stop\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"n\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"The ocean is a vast expanse of deep blue, stretching out to meet the sky. Powerful waves crash against the sandy shores, creating a soothing rhythm. Beneath the surface, vibrant coral reefs teem with colorfu\"\n    },\n    {\n     \"setting\": \"logprobs\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"response_format json_object\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice required\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"Hello! How can I help you today?\\\"}\"\n    },\n    {\n     \"setting\": \"tool_choice none\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 1,\n     \"rule_kept\": 0,\n     \"rule_broken\": 7,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 1,\n     \"control_broken\": 7,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"\\\", \\\"tool_calls\\\": [{\\\"id\\\": \\\"call_hvsltf0u\\\", \\\"index\\\": 0, \\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}}]}\"\n    },\n    {\n     \"setting\": \"tool_choice one function\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"\\\", \\\"tool_calls\\\": [{\\\"id\\\": \\\"call_bck0sszw\\\", \\\"index\\\": 0, \\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}}]}\"\n    },\n    {\n     \"setting\": \"parallel_tool_calls false\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 2,\n     \"rule_broken\": 6,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 2,\n     \"control_broken\": 6,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"\\\", \\\"tool_calls\\\": [{\\\"id\\\": \\\"call_vpvmujtc\\\", \\\"index\\\": 0, \\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}}, {\\\"id\\\": \\\"call_x2lcc8mm\\\", \\\"index\\\": 1, \\\"type\\\": \\\"function\\\", \\\"funct\"\n    },\n    {\n     \"setting\": \"schema enum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maximum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema exclusiveMaximum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema multipleOf\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n\\\\\\\"x\\\\\\\": 500\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema minLength\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maxLength\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema pattern\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema format date\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema format email\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n\\\\\\\"x\\\\\\\": \\\\\\\"tomorrow\\\\\\\"\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema minItems\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maxItems\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema uniqueItems\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": [1, 1, 1]\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema minProperties\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": {\\\\n    \\\\\\\"a\\\\\\\": 1\\\\n  }\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"schema not\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\\\\"x\\\\\\\": \\\\\\\"yes\\\\\\\"}\\\"}\"\n    },\n    {\n     \"setting\": \"strict tool arguments\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 2,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 6,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice allowed_tools\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 1,\n     \"rule_kept\": 0,\n     \"rule_broken\": 7,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"\\\", \\\"tool_calls\\\": [{\\\"id\\\": \\\"call_bzoi69mk\\\", \\\"index\\\": 0, \\\"type\\\": \\\"function\\\", \\\"function\\\": {\\\"name\\\": \\\"weather\\\", \\\"arguments\\\": \\\"{\\\\\\\"city\\\\\\\":\\\\\\\"Paris\\\\\\\"}\\\"}}]}\"\n    },\n    {\n     \"setting\": \"seed, asked one at a time\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false\n    }\n   ],\n   \"engine\": {\n    \"agrees\": 383,\n    \"differs\": 0,\n    \"examples\": [],\n    \"cannot_tell\": 0,\n    \"alarms_without_a_rule\": 0,\n    \"alarm_examples\": []\n   }\n  },\n  \"vllm\": {\n   \"version\": \"0.35.0+cpu\",\n   \"model\": \"qwen3\",\n   \"settings\": 27,\n   \"made_up_setting_http\": 200,\n   \"applied\": 21,\n   \"refused\": 2,\n   \"ignored\": 2,\n   \"undecided\": 2,\n   \"ignored_and_promised\": 0,\n   \"which\": [],\n   \"rows\": [\n    {\n     \"setting\": \"max_tokens\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"max_completion_tokens\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"stop\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"n\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"logprobs\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"response_format json_object\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice required\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice none\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice one function\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"parallel_tool_calls false\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema enum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maximum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema exclusiveMaximum\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema multipleOf\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 1,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 7,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema minLength\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema maxLength\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema pattern\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema format date\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema format email\",\n     \"verdict\": \"undecided\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 8,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema minItems\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 3,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 5,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 5,\n     \"control_cannot_tell\": 3\n    },\n    {\n     \"setting\": \"schema maxItems\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 8,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"schema uniqueItems\",\n     \"verdict\": \"refused\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 8,\n     \"rule_kept\": 0,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 7,\n     \"control_cannot_tell\": 1,\n     \"example\": \"{\\\"error\\\":{\\\"message\\\":\\\"Grammar error: Unimplemented keys: [\\\\\\\"uniqueItems\\\\\\\"]\\\",\\\"type\\\":\\\"BadRequestError\\\",\\\"param\\\":null,\\\"code\\\":400}}\"\n    },\n    {\n     \"setting\": \"schema minProperties\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 3,\n     \"rule_broken\": 1,\n     \"rule_cannot_tell\": 4,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": {\\\\n    \\\\\\\"a\\\\\\\": 1\\\\n  \\\\t\\\\t\\\\t\\\\n  \\\\t\\\\t\\\\t  \\\\t\\\\t\\\\t\\\\t\\\\t\\\\t\\\\t,\\\\n  \\\\\\\"x\\\\\\\": 5\\\\n  \\\\t\\\\t\\\\t  \\\\t\\\\t\\\\t\\\\t\\\\t\\\\t\\\\t,\\\\n  \\\\\\\"x\\\\\\\": 6\\\\n  \\\\t\\\\t\\\\t  \\\\t\\\\t\\\\t\\\\t\\\\t\\\\t\\\\t,\\\\n  \\\\\\\"x\\\\\\\": 7\\\\n  \\\\t\\\\t\\\\t  \\\\t\\\\t\\\\t\\\\t\\\\t\\\\t\\\\t,\\\\n  \\\\\\\"x\\\\\\\": 8\\\\n  \\\\t\\\\t\\\\t  \\\\t\"\n    },\n    {\n     \"setting\": \"schema not\",\n     \"verdict\": \"ignored in silence\",\n     \"promised_by_openai\": false,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 8,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": \\\\\\\"yes\\\\\\\"\\\\n}\\\"}\"\n    },\n    {\n     \"setting\": \"strict tool arguments\",\n     \"verdict\": \"undecided\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 0,\n     \"rule_kept\": 0,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 8,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0\n    },\n    {\n     \"setting\": \"tool_choice allowed_tools\",\n     \"verdict\": \"refused\",\n     \"promised_by_openai\": true,\n     \"rule_refused\": 8,\n     \"rule_kept\": 0,\n     \"rule_broken\": 0,\n     \"rule_cannot_tell\": 0,\n     \"control_refused\": 0,\n     \"control_kept\": 0,\n     \"control_broken\": 8,\n     \"control_cannot_tell\": 0,\n     \"example\": \"{\\\"error\\\":{\\\"message\\\":\\\"Invalid value for `function`: `None` in `tool_choice`! Correct usage: `{\\\\\\\"type\\\\\\\": \\\\\\\"function\\\\\\\", \\\\\\\"function\\\\\\\": {\\\\\\\"name\\\\\\\": \\\\\\\"my_function\\\\\\\"}}` (parameter=tool_choice.function)\\\",\\\"type\\\":\\\"BadRequestError\\\",\"\n    },\n    {\n     \"setting\": \"seed, asked one at a time\",\n     \"verdict\": \"applied\",\n     \"promised_by_openai\": false\n    }\n   ],\n   \"engine\": {\n    \"agrees\": 345,\n    \"differs\": 3,\n    \"examples\": [\n     [\n      \"schema format date\",\n      \"rule\",\n      true,\n      {\n       \"content\": \"{\\n  \\\"x\\\": \\\"0000-01-01\\\"\\n}\"\n      }\n     ],\n     [\n      \"schema format date\",\n      \"rule\",\n      true,\n      {\n       \"content\": \"{\\n  \\\"x\\\": \\\"0000-01-01\\\"\\n}\"\n      }\n     ],\n     [\n      \"schema format date\",\n      \"rule\",\n      true,\n      {\n       \"content\": \"{\\n  \\\"x\\\": \\\"0000-01-01\\\"\\n}\"\n      }\n     ]\n    ],\n    \"cannot_tell\": 28,\n    \"alarms_without_a_rule\": 0,\n    \"alarm_examples\": []\n   }\n  }\n },\n \"table\": {\n  \"max_tokens\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"max_completion_tokens\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"stop\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"n\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  },\n  \"logprobs\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"response_format json_object\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"tool_choice required\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  },\n  \"tool_choice none\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  },\n  \"tool_choice one function\": {\n   \"promised\": true,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  },\n  \"parallel_tool_calls false\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  },\n  \"schema enum\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema maximum\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema exclusiveMaximum\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema multipleOf\": {\n   \"promised\": true,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  },\n  \"schema minLength\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema maxLength\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema pattern\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema format date\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema format email\": {\n   \"promised\": true,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"undecided\"\n  },\n  \"schema minItems\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema maxItems\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"applied\"\n  },\n  \"schema uniqueItems\": {\n   \"promised\": false,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"refused\"\n  },\n  \"schema minProperties\": {\n   \"promised\": false,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"ignored in silence\"\n  },\n  \"schema not\": {\n   \"promised\": false,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"ignored in silence\"\n  },\n  \"strict tool arguments\": {\n   \"promised\": true,\n   \"llama.cpp\": \"applied\",\n   \"ollama\": \"applied\",\n   \"vllm\": \"undecided\"\n  },\n  \"tool_choice allowed_tools\": {\n   \"promised\": true,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"refused\"\n  },\n  \"seed, asked one at a time\": {\n   \"promised\": false,\n   \"llama.cpp\": \"ignored in silence\",\n   \"ollama\": \"ignored in silence\",\n   \"vllm\": \"applied\"\n  }\n },\n \"kept_here_broken_there\": {\n  \"settings\": 6,\n  \"which\": [\n   \"n\",\n   \"tool_choice required\",\n   \"tool_choice none\",\n   \"tool_choice one function\",\n   \"parallel_tool_calls false\",\n   \"schema multipleOf\"\n  ]\n },\n \"second_model\": {\n  \"version\": \"b13559\",\n  \"model\": \"granite\",\n  \"settings\": 27,\n  \"made_up_setting_http\": 200,\n  \"applied\": 20,\n  \"refused\": 0,\n  \"ignored\": 6,\n  \"undecided\": 1,\n  \"ignored_and_promised\": 2,\n  \"which\": [\n   \"schema multipleOf\",\n   \"schema format email\"\n  ],\n  \"rows\": [\n   {\n    \"setting\": \"max_tokens\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"max_completion_tokens\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"stop\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"n\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"logprobs\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"response_format json_object\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"tool_choice required\",\n    \"verdict\": \"undecided\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 0,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 8,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"tool_choice none\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"tool_choice one function\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"parallel_tool_calls false\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 5,\n    \"control_broken\": 3,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema enum\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema maximum\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema exclusiveMaximum\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema multipleOf\",\n    \"verdict\": \"ignored in silence\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 0,\n    \"rule_broken\": 8,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0,\n    \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": 500\\\\n}\\\"}\"\n   },\n   {\n    \"setting\": \"schema minLength\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 6,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 2,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema maxLength\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema pattern\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema format date\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema format email\",\n    \"verdict\": \"ignored in silence\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 0,\n    \"rule_broken\": 8,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0,\n    \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": \\\\\\\"tomorrow\\\\\\\"\\\\n}\\\"}\"\n   },\n   {\n    \"setting\": \"schema minItems\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema maxItems\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"schema uniqueItems\",\n    \"verdict\": \"ignored in silence\",\n    \"promised_by_openai\": false,\n    \"rule_refused\": 0,\n    \"rule_kept\": 0,\n    \"rule_broken\": 8,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0,\n    \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": [1, 1, 1]\\\\n}\\\"}\"\n   },\n   {\n    \"setting\": \"schema minProperties\",\n    \"verdict\": \"ignored in silence\",\n    \"promised_by_openai\": false,\n    \"rule_refused\": 0,\n    \"rule_kept\": 0,\n    \"rule_broken\": 8,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0,\n    \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": {\\\\n    \\\\\\\"a\\\\\\\": 1\\\\n  }\\\\n}\\\"}\"\n   },\n   {\n    \"setting\": \"schema not\",\n    \"verdict\": \"ignored in silence\",\n    \"promised_by_openai\": false,\n    \"rule_refused\": 0,\n    \"rule_kept\": 0,\n    \"rule_broken\": 8,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0,\n    \"example\": \"{\\\"content\\\": \\\"{\\\\n  \\\\\\\"x\\\\\\\": \\\\\\\"yes\\\\\\\"\\\\n}\\\"}\"\n   },\n   {\n    \"setting\": \"strict tool arguments\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 4,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 4,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"tool_choice allowed_tools\",\n    \"verdict\": \"applied\",\n    \"promised_by_openai\": true,\n    \"rule_refused\": 0,\n    \"rule_kept\": 8,\n    \"rule_broken\": 0,\n    \"rule_cannot_tell\": 0,\n    \"control_refused\": 0,\n    \"control_kept\": 0,\n    \"control_broken\": 8,\n    \"control_cannot_tell\": 0\n   },\n   {\n    \"setting\": \"seed, asked one at a time\",\n    \"verdict\": \"ignored in silence\",\n    \"promised_by_openai\": false\n   }\n  ],\n  \"engine\": {\n   \"agrees\": 374,\n   \"differs\": 0,\n   \"examples\": [],\n   \"cannot_tell\": 10,\n   \"alarms_without_a_rule\": 0,\n   \"alarm_examples\": []\n  }\n },\n \"by_server\": {\n  \"llama.cpp, Gemma\": {\n   \"applied\": 19,\n   \"refused\": 0,\n   \"ignored\": 8,\n   \"undecided\": 0\n  },\n  \"llama.cpp, Granite\": {\n   \"applied\": 20,\n   \"refused\": 0,\n   \"ignored\": 6,\n   \"undecided\": 1\n  },\n  \"Ollama, Gemma\": {\n   \"applied\": 15,\n   \"refused\": 0,\n   \"ignored\": 12,\n   \"undecided\": 0\n  },\n  \"vLLM, Qwen3\": {\n   \"applied\": 21,\n   \"refused\": 2,\n   \"ignored\": 2,\n   \"undecided\": 2\n  }\n },\n \"named_tool\": {\n  \"gemma\": {\n   \"broken\": 8,\n   \"times\": 8\n  },\n  \"granite\": {\n   \"broken\": 0,\n   \"times\": 8\n  }\n },\n \"same_server_other_model\": [\n  \"tool_choice one function\",\n  \"tool_choice allowed_tools\"\n ],\n \"K1\": {\n  \"holds\": false\n },\n \"K2\": {\n  \"holds\": true\n },\n \"K3\": {\n  \"holds\": true\n },\n \"K4\": {\n  \"answers\": 1115,\n  \"differs\": 3,\n  \"differs_only_on\": [\n   \"0000-01-01\"\n  ],\n  \"alarms_without_a_rule\": 0,\n  \"first_version_differed\": 0,\n  \"note\": \"The first engine agreed with every hand-written test, and both were wrong on the year 0000, which RFC 3339 allows. The engine was corrected after reading the answers; the tests were left as they were.\"\n }\n}\n"
   },
   "s6_settings": {
    "sha256": "b37feb4476706d5ff45e50f35ad17563d55af4ed2fe8bedfc1bb6c8dfa033836",
