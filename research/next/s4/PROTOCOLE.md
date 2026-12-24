@@ -113,3 +113,14 @@ Avec le calcul confié au code : 30 séries justes sur 30, 16,5 questions en moy
 - Seconde lecture à la demande : mêmes souvenirs dans les bras M--- et MV--, donc réponses appariées question par question. Règle fixée ici : seconde lecture seulement si moins de six souvenirs proches sur huit portent le même code. Comparée à jamais et à toujours.
 
 **24 décembre, 00 h 52. Note sur A1.** Pour vérifier le code d'analyse, il a tourné sur la chaîne annulée : la chaîne conditionnelle y perd 6 points. A1 n'est donc plus aveugle pour Banking77 sur Granite. Critère inchangé.
+
+**24 décembre, 00 h 56. Arrêt anticipé de C1, décidé avant lecture.** C1 doit tenir sur chaque jeu et chaque modèle : un seul échec la réfute. Si Banking77 sur Granite la réfute, CLINC150 sur Granite n'est pas collecté. Gemma sur Banking77 reste mesuré, pour les contributions et A1.
+
+**24 décembre, 01 h 01. Chaîne refaite sur Granite, Banking77 : 6 réponses inutilisables sur 5 700, collecte valable.**
+- **C1 réfutée** : 669 jetons par tâche juste pour la chaîne complète, 316 pour les souvenirs proches seuls, avec 67 % et 61,3 % de réussite. CLINC150 sur Granite n'est pas collecté, règle d'arrêt ci-dessus.
+- **A1 manquée** : la chaîne conditionnelle économise 57 % des jetons mais perd 5,7 points (de −0,3 à 12,7), pour 2 permis. Son alarme ne s'est jamais armée.
+- La règle apprise n'a jamais été certifiée : zéro tâche sans modèle. Deux bras identiques donnent donc le bruit : même configuration, 67 % et 64,7 %. Un écart de 2 points ne se lit pas ici.
+
+**24 décembre, 01 h 12. R1 change de tâches, avant toute lecture de justesse.**
+Sur Granite, 36 réponses sur 82 atteignent 2 000 jetons avec les fonctions de ce dépôt : trop longues à dérouler. Collecte arrêtée à la main pendant l'échantillon. Nouvelles tâches, même nature : 200 fonctions de CRUXEval (Gu et coll. 2024, MIT), 900 caractères au plus, limite 1 500 jetons, une fonction par tâche. Hypothèse, budgets, notation et règle des 2 % inchangés. Jeu public depuis 2024 : il a pu servir à entraîner les modèles, ce qui touche les deux bras de la même façon.
+`harness.py` arrête désormais un échantillon dès que ses réponses inutilisables seraient un accident sur mille : ici, après une dizaine de réponses au lieu de 82.

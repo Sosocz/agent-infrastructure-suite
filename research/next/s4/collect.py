@@ -56,7 +56,7 @@ def reader(model):
 
 
 # ---------------------------------------------------------------- R1: a second look, or more answers, for the same tokens
-VOTES, SIZE, EACH = 4, 900, 8
+VOTES, LONGEST = 4, 1500
 
 
 def last_value(text):
@@ -66,22 +66,18 @@ def last_value(text):
 
 
 def review(model):
-    tasks, seen = [], {}
-    for t in json.loads((ROOT / "data/code-tasks.json").read_text("utf-8")):
-        seen[t["function"]] = seen.get(t["function"], 0) + (len(t["code"]) + len(t["call"]) <= SIZE)
-        if len(t["code"]) + len(t["call"]) <= SIZE and seen[t["function"]] <= EACH:
-            tasks.append(t)
+    tasks = json.loads((ROOT / "data/cruxeval.json").read_text("utf-8"))["tasks"]
 
     def one(t):
         text = f"```python\n{t['code']}\n```\nWhat does `{t['call']}` return? Work it out step by step, briefly. Finish with one line: Answer: <the exact Python value>"
-        got = [ask(text, 2000, 0.7, SEED + s) for s in range(VOTES)]
+        got = [ask(text, LONGEST, 0.7, SEED + s) for s in range(VOTES)]
         first = [
             {"role": "user", "content": text},
             {"role": "assistant", "content": got[0]["text"]},
         ]
         again = ask(
             "Check your answer again. Keep it if it is right, correct it if it is wrong. Finish with one line: Answer: <the exact Python value>",
-            2000,
+            LONGEST,
             0.7,
             SEED + 99,
             first,
@@ -109,7 +105,7 @@ def review(model):
                                   "tokens": sum(a["in"] + a["out"] for a in answers(r)), "right": answers(r)[-1]["said"] == r["truth"]} for r in rows]  # fmt: skip
     H.qualify({
         "arms": {"second look": arm(sample, lambda r: [r["votes"][0], r["again"]]), "more answers": arm(sample, lambda r: r["votes"])},
-        "planned": len(tasks), "effect": 0.1, "settings": {k: {"limit": 2000, "temperature": 0.7} for k in ("second look", "more answers")},
+        "planned": len(tasks), "effect": 0.1, "settings": {k: {"limit": LONGEST, "temperature": 0.7} for k in ("second look", "more answers")},
     })  # fmt: skip
     H.planned = {
         "second look": 2 * len(tasks),

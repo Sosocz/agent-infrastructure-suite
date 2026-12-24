@@ -30,6 +30,65 @@
    "origin": "ais"
   },
   {
+   "kind": "result",
+   "text": "On a real language model (Granite), when the model only reads its notes and ordinary code adds up, it finds the right set in {0} of the searches, with {1} questions instead of {2}.",
+   "values": [
+    {
+     "result": "s4_split",
+     "at": "/models/granite/search/right_sets",
+     "as": "pct"
+    },
+    {
+     "result": "s4_split",
+     "at": "/models/granite/search/questions",
+     "as": "num"
+    },
+    {
+     "result": "s4_split",
+     "at": "/models/granite/search/one_by_one",
+     "as": "int"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "When the model had to do both, the announced gain was refuted: {0} right sets out of {1} searches.",
+   "values": [
+    {
+     "result": "s4_models",
+     "at": "/L1/granite/found",
+     "as": "int"
+    },
+    {
+     "result": "s4_models",
+     "at": "/L1/granite/episodes",
+     "as": "int"
+    }
+   ],
+   "status": "confirmed",
+   "origin": "ais"
+  },
+  {
+   "kind": "negative",
+   "text": "We first wrote that this model cannot add. Wrong: with 8 or 12 prices it is right {0} of the time when it writes its additions, {1} when it announces a total. Our question asked to be brief.",
+   "values": [
+    {
+     "result": "s4_split",
+     "at": "/models/granite/steps written/success",
+     "as": "pct"
+    },
+    {
+     "result": "s4_split",
+     "at": "/models/granite/total announced/success",
+     "as": "pct"
+    }
+   ],
+   "status": "exploratory",
+   "origin": "ais"
+  },
+  {
    "kind": "negative",
    "text": "Told that at most 3 memories are stale when 4 are, the search alone is wrong {0} of the time.",
    "values": [
@@ -94,6 +153,31 @@
     }
    ],
    "note": "240 runs per case. A task with a stale memory fails 95% of the time, another one 5%. Noisy tasks: 80% and 15%."
+  },
+  {
+   "kind": "bars",
+   "title": "Which skill fails? Granite, by number of prices",
+   "evidence": "model",
+   "result": "s4_split",
+   "at": "/models/granite/by_size",
+   "columns": [
+    {
+     "label": "Reads its notes",
+     "at": "/read",
+     "as": "pct"
+    },
+    {
+     "label": "Adds given numbers",
+     "at": "/added",
+     "as": "pct"
+    },
+    {
+     "label": "Both at once",
+     "at": "/both",
+     "as": "pct"
+    }
+   ],
+   "note": "Invented price lists of 24 notes, 40 questions per bar."
   }
  ],
  "form": [
@@ -379,11 +463,21 @@
   [
    "Delta debugging, Zeller and Hildebrandt 2002",
    "https://doi.org/10.1109/32.988498"
+  ],
+  [
+   "Group testing, an information theory perspective, 2019",
+   "https://arxiv.org/abs/1902.06002"
+  ],
+  [
+   "Noise that depends on the size of the group, 2018",
+   "https://arxiv.org/abs/1803.06105"
   ]
  ],
  "bench": [
   "bench_locate.py",
   "s4/collect.py",
-  "bench_s4_models.py"
+  "bench_s4_models.py",
+  "s4/steps.py",
+  "bench_split.py"
  ]
 }

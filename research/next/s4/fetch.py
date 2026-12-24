@@ -77,3 +77,9 @@ write(
         "texts": kept,
     },
 )
+
+# CRUXEval (Gu and others 2024): code and data under MIT. What does a short function return?
+rows = db.execute("select id, code, input, output from read_json_auto($1) order by id", [HUB + "cruxeval-org/cruxeval/resolve/main/test.jsonl"]).fetchall()  # fmt: skip
+rows = [r for r in rows if len(r[1]) + len(r[2]) <= 900]
+write("cruxeval", {"source": HUB + "cruxeval-org/cruxeval", "license": "MIT", "tasks": [
+    {"id": f"{i.split('_')[1]}.0", "code": c, "call": f"f({x})", "answer": y} for i, c, x, y in random.Random("4042026crux").sample(rows, 200)]})  # fmt: skip

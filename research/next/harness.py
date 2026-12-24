@@ -47,7 +47,8 @@ class Harness:
             "CREATE TABLE IF NOT EXISTS answers (key TEXT PRIMARY KEY, model TEXT, experiment TEXT, request TEXT, answer TEXT, at REAL)"
         )
         self.asked, self.reused, self.tokens = 0, 0, 0
-        self.planned, self.max_invalid, self.bad, self.void = {}, 0.02, Counter(), None
+        self.planned, self.max_invalid, self.void = {}, 0.02, None
+        self.bad, self.seen = Counter(), Counter()
 
     def close(self):
         self.db.close()
@@ -84,12 +85,19 @@ class Harness:
         return out
 
     def note(self, arm, invalid):
-        """To call for every answer that counts. Stops everything once the arm is void for certain."""
-        if not invalid or arm not in self.planned:
-            return
+        """To call for every answer that counts. Stops everything once the arm is void for certain.
+
+        During the sample, stops as soon as so many invalid answers would be a one in a thousand accident.
+        """
         with self.lock:
-            self.bad[arm] += 1
-            if self.bad[arm] > P.allowed(self.planned[arm], self.max_invalid) and not self.void:
+            self.seen[arm] += 1
+            self.bad[arm] += bool(invalid)
+            if not self.planned:
+                if invalid and not self.void and P.tail(self.bad[arm], self.seen[arm], self.max_invalid) <= 0.001:  # fmt: skip
+                    self.void = f"{arm}: {self.bad[arm]} invalid answers in the first {self.seen[arm]} of the sample"
+            elif arm not in self.planned:
+                return
+            elif self.bad[arm] > P.allowed(self.planned[arm], self.max_invalid) and not self.void:
                 self.void = f"{arm}: {self.bad[arm]} invalid answers, {self.max_invalid:.0%} of {self.planned[arm]} allowed"
         if self.void:
             raise Invalid(self.void)
@@ -117,6 +125,7 @@ class Harness:
         )
         if receipt["verdict"] != "go":
             raise Invalid(f"preflight says {receipt['verdict']}: {', '.join(receipt['blocking'])}")
+        self.bad.clear()  # the sample was judged, the collection starts from zero
         self.planned = dict.fromkeys(payload["arms"], payload["planned"])
         self.max_invalid = payload.get("max_invalid", 0.02)
         return receipt

@@ -1,5 +1,170 @@
 {
- "C1": {},
+ "C1": {
+  "granite banking77": {
+   "arms": {
+    "----": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 505
+    },
+    "---K": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3867,
+     "tokens_per_right_task": 501
+    },
+    "--C-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3867,
+     "tokens_per_right_task": 500
+    },
+    "--CK": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 505
+    },
+    "-V--": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1135
+    },
+    "-V-K": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1137
+    },
+    "-VC-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1137
+    },
+    "-VCK": {
+     "alarms": 7,
+     "answered_without_model": 0,
+     "success": 0.3833,
+     "tokens_per_right_task": 1137
+    },
+    "M---": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 316
+    },
+    "M--K": {
+     "alarms": 2,
+     "answered_without_model": 0,
+     "success": 0.65,
+     "tokens_per_right_task": 304
+    },
+    "M-C-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 316
+    },
+    "M-CK": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.6733,
+     "tokens_per_right_task": 297
+    },
+    "M-Ck": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.6133,
+     "tokens_per_right_task": 316
+    },
+    "MV--": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 704
+    },
+    "MV-K": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.67,
+     "tokens_per_right_task": 669
+    },
+    "MVC-": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 704
+    },
+    "MVCK": {
+     "alarms": 1,
+     "answered_without_model": 0,
+     "success": 0.67,
+     "tokens_per_right_task": 669
+    },
+    "MVCK again": {
+     "alarms": 2,
+     "answered_without_model": 0,
+     "success": 0.6467,
+     "tokens_per_right_task": 687
+    },
+    "MVCk": {
+     "alarms": 0,
+     "answered_without_model": 0,
+     "success": 0.62,
+     "tokens_per_right_task": 704
+    }
+   },
+   "cheapest": "M-CK",
+   "cut": 6,
+   "effect_of_each_piece": {
+    "learned rule": {
+     "success": 0.0029,
+     "tokens": 0
+    },
+    "nearest memories": {
+     "success": 0.2571,
+     "tokens": 5
+    },
+    "second look": {
+     "success": 0.0029,
+     "tokens": 244
+    },
+    "sentinel": {
+     "success": 0.0246,
+     "tokens": 4
+    }
+   },
+   "full_against_each_piece": {
+    "learned rule": {
+     "p": 1.0,
+     "success_gained": 0.2833,
+     "tokens_saved_per_right_task": -169
+    },
+    "nearest memories": {
+     "p": 1.0,
+     "success_gained": 0.0567,
+     "tokens_saved_per_right_task": -353
+    },
+    "second look": {
+     "p": 0.0005,
+     "success_gained": 0.2867,
+     "tokens_saved_per_right_task": 466
+    },
+    "sentinel": {
+     "p": 0.9995,
+     "success_gained": 0.2833,
+     "tokens_saved_per_right_task": -169
+    }
+   },
+   "holds": false,
+   "most_right": "M-CK",
+   "noise_of_the_server": 0.0233,
+   "p": 1.0
+  }
+ },
  "E2": {
   "granite": {
    "E1_holds": false,
@@ -96,7 +261,30 @@
    "wrong_sets": 0.0
   }
  },
- "L2": {},
+ "L2": {
+  "granite": {
+   "episodes": 16,
+   "failure_with_a_stale_memory": {
+    "1": 0.98,
+    "2": 0.98,
+    "3": 0.98,
+    "4": 0.98,
+    "5": 0.98
+   },
+   "failure_without": {
+    "1": 0.02,
+    "2": 0.02,
+    "3": 0.22,
+    "4": 0.42,
+    "5": 0.42
+   },
+   "found": 1,
+   "one_by_one": 24,
+   "questions": 41.31,
+   "tokens": 8473,
+   "wrong_sets": 0
+  }
+ },
  "M1": {
   "granite": {
    "by_share": {
@@ -159,9 +347,9 @@
  "main_hypotheses": {
   "C1": {
    "confirmed": false,
-   "criterion_met": null,
-   "limit": null,
-   "p": null
+   "criterion_met": false,
+   "limit": 0.0125,
+   "p": 1.0
   },
   "C2": {
    "confirmed": false,
@@ -172,13 +360,13 @@
   "E1": {
    "confirmed": false,
    "criterion_met": false,
-   "limit": 0.0125,
+   "limit": 0.01667,
    "p": 1.0
   },
   "E2": {
    "confirmed": false,
    "criterion_met": false,
-   "limit": 0.01667,
+   "limit": 0.025,
    "p": 1.0
   },
   "L1": {
@@ -219,7 +407,9 @@
   }
  },
  "models": {
-  "C1": [],
+  "C1": [
+   "granite"
+  ],
   "E2": [
    "granite"
   ],

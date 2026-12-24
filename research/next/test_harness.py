@@ -124,6 +124,19 @@ def test_a_void_arm_stops_everything_as_soon_as_it_is_certain(tmp_path):
     h.close()
 
 
+def test_a_hopeless_sample_stops_after_a_few_answers(tmp_path):
+    h = Harness("m", "x", folder=tmp_path, send=Model())
+    with pytest.raises(Invalid):
+        for n in range(80):
+            h.note("a", n % 2)  # one answer in two is cut, as in the first run of R1
+    assert h.seen["a"] == 6
+    h.close()
+    h = Harness("m", "x", folder=tmp_path, send=Model())
+    for n in range(300):
+        h.note("a", n in (40, 110, 200))  # one in a hundred is accepted
+    h.close()
+
+
 def test_no_go_no_collection(tmp_path, monkeypatch):
     import harness
 
