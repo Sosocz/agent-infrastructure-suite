@@ -157,7 +157,7 @@
   {
    "kind": "bars",
    "title": "Which skill fails? Gemma, by number of prices",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_split",
    "at": "/models/gemma/by_size",
    "columns": [
@@ -177,12 +177,12 @@
      "as": "pct"
     }
    ],
-   "note": "Invented price lists of 24 notes, 40 questions per bar."
+   "note": "Real answers of the model, invented prices. Invented price lists of 24 notes, 40 questions per bar."
   },
   {
    "kind": "bars",
    "title": "Which skill fails? Granite, by number of prices",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_split",
    "at": "/models/granite/by_size",
    "columns": [
@@ -202,7 +202,7 @@
      "as": "pct"
     }
    ],
-   "note": "Invented price lists of 24 notes, 40 questions per bar."
+   "note": "Real answers of the model, invented prices. Invented price lists of 24 notes, 40 questions per bar."
   }
  ],
  "form": [

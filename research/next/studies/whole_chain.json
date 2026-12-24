@@ -126,7 +126,7 @@
   {
    "kind": "bars",
    "title": "Gemma: tokens per right task",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_activation",
    "at": "/series/gemma, banking77/arms",
    "columns": [
@@ -141,7 +141,7 @@
   {
    "kind": "interval",
    "title": "Gemma: what each engine adds to success",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_activation",
    "at": "/series/gemma, banking77/pieces",
    "columns": [
@@ -166,7 +166,7 @@
   {
    "kind": "bars",
    "title": "Gemma: where the failures come from",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_activation",
    "at": "/series/gemma, banking77/where_was_the_right_code",
    "columns": [
@@ -186,7 +186,7 @@
   {
    "kind": "bars",
    "title": "Granite: tokens per right task",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_activation",
    "at": "/series/granite, banking77/arms",
    "columns": [
@@ -201,7 +201,7 @@
   {
    "kind": "interval",
    "title": "Granite: what each engine adds to success",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_activation",
    "at": "/series/granite, banking77/pieces",
    "columns": [
@@ -226,7 +226,7 @@
   {
    "kind": "bars",
    "title": "Granite: where the failures come from",
-   "evidence": "model",
+   "evidence": "real",
    "result": "s4_activation",
    "at": "/series/granite, banking77/where_was_the_right_code",
    "columns": [
