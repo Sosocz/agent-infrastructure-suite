@@ -51,7 +51,7 @@ export function Runner({ page, live }: { page: Page; live: boolean }) {
 }
 
 function Table({ column, value }: { column: Column; value: unknown }) {
-  const list: Record<string, unknown>[] = Array.isArray(value) ? value : value && typeof value === "object" ? Object.entries(value).map(([part, v]) => ({ part: named(part), value: v })) : [];
+  const list: Record<string, unknown>[] = Array.isArray(value) ? value : value && typeof value === "object" ? Object.entries(value).map(([part, v]) => ({ part: named(part), ...(v && typeof v === "object" && !Array.isArray(v) ? v : { value: v }) })) : [];
   const keys = list[0] ? Object.keys(list[0]) : [];
   return <div><h3>{column.label}</h3>{list.length ? <div className="table-wrap"><table><thead><tr>{keys.map(k => <th key={k}>{named(k)}</th>)}</tr></thead>
     <tbody>{list.map((r, i) => <tr key={i}>{keys.map(k => <td key={k}>{show(r[k], "num")}</td>)}</tr>)}</tbody></table></div> : <p className="muted">None</p>}</div>;
