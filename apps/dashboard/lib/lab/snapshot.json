@@ -4689,7 +4689,7 @@
     },
     {
      "kind": "result",
-     "text": "On {0} public schemas the engine had never seen, {1} were rewritten. OpenAI’s own offline checker finds nothing to say, and {2} answers out of {3} get a different verdict from the original schema.",
+     "text": "On {0} public schemas the engine had never seen, {1} were rewritten, and OpenAI’s own offline checker finds nothing to say. Out of {3} answers, {4} get another verdict than with the original schema, all in two cases the engine announces. Outside them: {2}.",
      "values": [
       {
        "result": "s6_portable_hidden_val",
@@ -4710,6 +4710,11 @@
        "result": "s6_portable_hidden_val",
        "at": "/values",
        "as": "int"
+      },
+      {
+       "result": "s6_portable_hidden_val",
+       "at": "/G5b/announced_differences",
+       "as": "int"
       }
      ],
      "status": "confirmed",
@@ -4717,7 +4722,7 @@
     },
     {
      "kind": "negative",
-     "text": "It took three attempts. The first version, frozen before opening another hidden set, lost right answers or crashed {0} times, always on general schemas, never on tool functions.",
+     "text": "It took several attempts. One version failed on a tool of GitHub’s server. The next, frozen before opening another hidden set, lost right answers or crashed {0} times, all on general schemas.",
      "values": [
       {
        "result": "s6_portable_hidden",
@@ -4768,7 +4773,7 @@
        "as": "int"
       }
      ],
-     "note": "Values drawn at random, right and wrong, judged by an outside library. The two that differ come from one declared limit: an optional field that is null is sent as absent."
+     "note": "Values drawn at random, right and wrong, judged by an outside library, after the engine was corrected on these same tools. The two that differ come from one declared limit: an optional field that is null is sent as absent."
     }
    ],
    "examples": [
@@ -4980,7 +4985,7 @@
    "title": "Accepted, then ignored",
    "access": "text",
    "question": "The server said yes. Did it do what you asked?",
-   "summary": "Each documented setting of the common chat format is sent with a request that pushes the model to break it. A refusal is fine. A yes followed by a broken promise is not.",
+   "summary": "Settings of the common chat format are sent one by one, each with a request that pushes the model to break it. A refusal is fine. A yes followed by a broken promise is not.",
    "equation": "silent failure = answer accepted (200) and promise broken",
    "findings": [
     {
@@ -5008,7 +5013,7 @@
        "as": "int"
       }
      ],
-     "status": "exploratory",
+     "status": "confirmed",
      "origin": "ais"
     },
     {
@@ -5039,7 +5044,7 @@
        "as": "int"
       }
      ],
-     "status": "exploratory",
+     "status": "confirmed",
      "origin": "ais"
     }
    ],
@@ -9662,7 +9667,7 @@
        "as": "int"
       }
      ],
-     "status": "exploratory",
+     "status": "confirmed",
      "origin": "ais"
     },
     {
@@ -20006,7 +20011,7 @@
        "as": "pct"
       }
      ],
-     "status": "exploratory",
+     "status": "confirmed",
      "origin": "ais"
     },
     {
@@ -20024,7 +20029,7 @@
        "as": "int"
       }
      ],
-     "status": "exploratory",
+     "status": "confirmed",
      "origin": "ais"
     },
     {
@@ -20363,7 +20368,7 @@
    "state": "being_tested",
    "page": "portable",
    "claim": "One tool description can keep all its rules with Claude, GPT and Gemini, without trusting any of them to enforce them.",
-   "why": "Rewritten for the common part and checked against the original after decoding: no error on 489 schemas never seen.",
+   "why": "Rewritten for the common part and checked against the original after decoding: on 489 schemas never seen, no error outside two cases the engine announces.",
    "test": "Rules were read in the documentations. To do: real calls to the three providers, which cost money and need approval.",
    "sources": [
     [
@@ -20613,8 +20618,8 @@
    "text": "{\n \"G5a\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"G5b\": {\n  \"holds\": false,\n  \"wrong\": 285\n },\n \"data\": \"real\",\n \"parts\": {\n  \"Github_easy\": {\n   \"accepted_everywhere_as_is\": 52,\n   \"declared_limit\": 17,\n   \"lost_values\": 93,\n   \"refused\": 101,\n   \"rewritten\": 476,\n   \"right_values\": 19449,\n   \"schemas\": 577,\n   \"schemas_with_a_disagreement\": 5,\n   \"values\": 28560,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 13,\n    \"reference outside the schema\": 8,\n    \"the input of a tool must be an object\": 79,\n    \"the schema contains itself\": 1\n   }\n  },\n  \"Github_medium\": {\n   \"accepted_everywhere_as_is\": 2,\n   \"crashes\": 2,\n   \"declared_limit\": 67,\n   \"lost_values\": 190,\n   \"refused\": 112,\n   \"rewritten\": 472,\n   \"right_values\": 13243,\n   \"schemas\": 586,\n   \"schemas_with_a_disagreement\": 18,\n   \"values\": 28320,\n   \"why_refused\": {\n    \"AttributeError\": 2,\n    \"cannot check if, then\": 2,\n    \"cannot check patternProperties\": 41,\n    \"cannot check propertyNames\": 1,\n    \"reference outside the schema\": 10,\n    \"the input of a tool must be an object\": 49,\n    \"the schema contains itself\": 9\n   }\n  },\n  \"Glaiveai2K\": {\n   \"rewritten\": 513,\n   \"right_values\": 22964,\n   \"schemas\": 513,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 30780,\n   \"why_refused\": {}\n  }\n },\n \"source\": \"JSONSchemaBench, revision 5bd0f464, test splits, MIT\"\n}\n"
   },
   "s6_portable_hidden_val": {
-   "sha256": "ce7657b2d0d22e5107c1efa3fad385dc8562c5c017fcf771d29c2706df5d2cb1",
-   "text": "{\n \"G5a\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"G5b\": {\n  \"holds\": true,\n  \"wrong\": 0\n },\n \"data\": \"real\",\n \"parts\": {\n  \"Github_easy\": {\n   \"accepted_everywhere_as_is\": 11,\n   \"crashes\": 0,\n   \"declared_limit\": 7,\n   \"lost_by_a_declared_assumption\": 22,\n   \"lost_values\": 0,\n   \"refused\": 26,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 165,\n   \"right_values\": 6794,\n   \"schemas\": 191,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9900,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 6,\n    \"reference outside the schema\": 5,\n    \"the input of a tool must be an object\": 15\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Github_medium\": {\n   \"accepted_everywhere_as_is\": 3,\n   \"crashes\": 0,\n   \"lost_by_a_declared_assumption\": 26,\n   \"lost_values\": 0,\n   \"refused\": 38,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 156,\n   \"right_values\": 4626,\n   \"schemas\": 194,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9360,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 18,\n    \"reference outside the schema\": 6,\n    \"the input of a tool must be an object\": 13,\n    \"the schema contains itself\": 1\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Glaiveai2K\": {\n   \"crashes\": 0,\n   \"lost_values\": 0,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 168,\n   \"right_values\": 7560,\n   \"schemas\": 168,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 10080,\n   \"why_refused\": {},\n   \"wrongly_accepted\": 0\n  }\n },\n \"rewritten\": 489,\n \"schemas\": 553,\n \"source\": \"JSONSchemaBench, revision 5bd0f464, val splits, MIT\",\n \"values\": 29340\n}\n"
+   "sha256": "8b2d2d70191965b4e0f9da286b4ac8416b2fd08d7aa2ed405378f49dd779d598",
+   "text": "{\n \"G5a\": {\n  \"holds\": true,\n  \"share\": 1.0\n },\n \"G5b\": {\n  \"announced_differences\": 55,\n  \"holds\": true,\n  \"wrong\": 0\n },\n \"data\": \"real\",\n \"parts\": {\n  \"Github_easy\": {\n   \"accepted_everywhere_as_is\": 11,\n   \"crashes\": 0,\n   \"declared_limit\": 7,\n   \"lost_by_a_declared_assumption\": 22,\n   \"lost_values\": 0,\n   \"refused\": 26,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 165,\n   \"right_values\": 6794,\n   \"schemas\": 191,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9900,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 6,\n    \"reference outside the schema\": 5,\n    \"the input of a tool must be an object\": 15\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Github_medium\": {\n   \"accepted_everywhere_as_is\": 3,\n   \"crashes\": 0,\n   \"lost_by_a_declared_assumption\": 26,\n   \"lost_values\": 0,\n   \"refused\": 38,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 156,\n   \"right_values\": 4626,\n   \"schemas\": 194,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 9360,\n   \"why_refused\": {\n    \"cannot check patternProperties\": 18,\n    \"reference outside the schema\": 6,\n    \"the input of a tool must be an object\": 13,\n    \"the schema contains itself\": 1\n   },\n   \"wrongly_accepted\": 0\n  },\n  \"Glaiveai2K\": {\n   \"crashes\": 0,\n   \"lost_values\": 0,\n   \"refused_after_by_our_rules\": 0,\n   \"refused_after_by_the_official_checker\": 0,\n   \"rewritten\": 168,\n   \"right_values\": 7560,\n   \"schemas\": 168,\n   \"schemas_with_a_disagreement\": 0,\n   \"values\": 10080,\n   \"why_refused\": {},\n   \"wrongly_accepted\": 0\n  }\n },\n \"rewritten\": 489,\n \"schemas\": 553,\n \"source\": \"JSONSchemaBench, revision 5bd0f464, val splits, MIT\",\n \"values\": 29340\n}\n"
   },
   "s6_settings": {
    "sha256": "b37feb4476706d5ff45e50f35ad17563d55af4ed2fe8bedfc1bb6c8dfa033836",
