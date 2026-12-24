@@ -1,5 +1,7 @@
 # Matrice officielle des 22 concepts · T98
 
+Mise à jour du 24/12/2026 : exécuteur isolé (16, 17, 21), attente bornée (03), tolérance numérique (08). Niveaux inchangés : ces ajouts attendent une validation terrain.
+
 Page produite par `python -m scripts.t98_matrix`. Échelle : 0 absent, 1 spécification, 2 prototype, 3 implémentation complète, 4 intégration à AIS, 5 validation expérimentale reproductible, 6 qualification sécurité, performance et résilience, 7 missions externes représentatives, 8 aptitude commerciale.
 
 Concepts : 10 au niveau 5, 11 au niveau 4, 1 au niveau 2. Aucun ne dépasse 5 : les niveaux 6 à 8 demandent une revue de sécurité par un tiers, une charge prolongée et des missions externes.
@@ -18,12 +20,12 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 |---|---|---|---|---|---|
 | 01 Verify avancé | 4 | partiel | interne | [test_c3_recovery.py](../tests/api/test_c3_recovery.py) | Tester l’attestation d’effet d’un fournisseur coopératif et le mode inconnu. |
 | 02 Recheck | 4 | terminé | assemblage | [test_recheck.py](../tests/test_recheck.py), [test_t75_signal.py](../tests/api/test_t75_signal.py) | Mesurer la réévaluation sur un flux terrain avec révisions. |
-| 03 Signal | 5 | partiel | interne | [t86-signal-v2-perf.json](../research/program/results/t86-signal-v2-perf.json), [test_t75_signal.py](../tests/api/test_t75_signal.py) | Qualifier Signal v2 en montée, en RLS et sous forte charge. |
+| 03 Signal | 5 | partiel | interne | [t86-signal-v2-perf.json](../research/program/results/t86-signal-v2-perf.json), [test_long_poll.py](../tests/api/test_long_poll.py), [test_t75_signal.py](../tests/api/test_t75_signal.py) | Mesurer l’attente longue sous charge réelle de clients. |
 | 04 Preview | 4 | terminé | interne | [test_preview_api.py](../tests/api/test_preview_api.py), [test_t79_client.py](../tests/api/test_t79_client.py), [t77-preview-perf.json](../research/program/results/t77-preview-perf.json) | Comparer les verdicts à des opérations déclarées par un fournisseur coopératif. |
 | 05 Web de conclusions corrigibles | 5 | terminé | assemblage | [conclusion-web-t92.json](../research/program/results/conclusion-web-t92.json), [test_conclusion_web_api.py](../tests/api/test_conclusion_web_api.py), [test_conclusion_web.py](../tests/independent/test_conclusion_web.py) | Mesurer au-delà de 10 000 conclusions et sur des révisions réelles. |
 | 06 Contrat d'observation | 4 | terminé | assemblage | [test_observation_api.py](../tests/api/test_observation_api.py), [test_observation.py](../tests/independent/test_observation.py), [T77-STATUS.md](../docs/T77-STATUS.md) | Éprouver les contrats sur hypothèses et budgets observés. |
 | 07 Réseau mondial de connaissances | 5 | partiel | assemblage | [federation-t94.json](../research/program/results/federation-t94.json), [test_federation_api.py](../tests/api/test_federation_api.py), [test_federation.py](../tests/independent/test_federation.py) | Piloter entre deux organisations réelles sur deux réseaux. |
-| 08 Production d'informations | 4 | partiel | interne | [test_observation_measurements.py](../tests/api/test_observation_measurements.py), [test_observation_requests.py](../tests/api/test_observation_requests.py), [test_observation.py](../tests/independent/test_observation.py) | Essayer avec des capteurs ou sources réels et indépendants. |
+| 08 Production d'informations | 4 | partiel | interne | [test_observation_measurements.py](../tests/api/test_observation_measurements.py), [test_observation_tolerance.py](../tests/api/test_observation_tolerance.py), [test_observation_requests.py](../tests/api/test_observation_requests.py) | Essayer avec des capteurs ou sources réels et indépendants. |
 | 09 Mutualisation des observations | 4 | terminé | interne | [test_t77_pool.py](../tests/api/test_t77_pool.py), [T77-STATUS.md](../docs/T77-STATUS.md) | Mesurer la valeur du pooling consensuel sur des cohortes comparables. |
 | 10 Compression des connaissances | 5 | partiel | assemblage | [context-t95.json](../research/program/results/context-t95.json), [test_t94_clients.py](../tests/api/test_t94_clients.py), [test_computation.py](../tests/independent/test_computation.py) | Mesurer le succès des missions et le coût total avec un modèle réel. |
 | 11 Calcul collectif | 5 | partiel | interne | [computation-t88.json](../research/program/results/computation-t88.json), [test_computation_bitsets.py](../tests/independent/test_computation_bitsets.py), [test_computation.py](../tests/independent/test_computation.py) | Étendre le rejeu exact à d’autres types de calcul. |
@@ -31,12 +33,12 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 | 13 DNS agentique | 4 | partiel | interne | [test_registry_activity.py](../tests/api/test_registry_activity.py), [test_a2a_cache_c3.py](../tests/api/test_a2a_cache_c3.py), [test_discovery.py](../tests/api/test_discovery.py) | Essayer entre deux organisations réelles. |
 | 14 TCP de l'attention | 5 | partiel | assemblage | [attention-t98.json](../research/program/results/attention-t98.json), [test_attention.py](../tests/api/test_attention.py), [t78-perf.json](../research/program/results/t78-perf.json) | Mesurer avec des personnes qui répondent réellement. |
 | 15 CDN agentique | 5 | partiel | assemblage | [replicas-t96.json](../research/program/results/replicas-t96.json), [test_replicas.py](../tests/test_replicas.py), [test_t82_cache.py](../tests/api/test_t82_cache.py) | Mesurer entre régions réelles. |
-| 16 OS agentique | 5 | partiel | interne | [t82-flow-v2-perf.json](../research/program/results/t82-flow-v2-perf.json), [test_flow_kernel.py](../tests/test_flow_kernel.py), [test_flow_api.py](../tests/api/test_flow_api.py) | Qualifier Flow distribué avec visibilité cohérente en cas de partition. |
-| 17 Virtualisation agentique | 4 | partiel | interne | [test_flow_kernel.py](../tests/test_flow_kernel.py), [test_flow_api.py](../tests/api/test_flow_api.py), [test_t82_typescript.py](../tests/api/test_t82_typescript.py) | Brancher un environnement d’exécution isolé. |
+| 16 OS agentique | 5 | partiel | interne | [t82-flow-v2-perf.json](../research/program/results/t82-flow-v2-perf.json), [test_executor.py](../tests/api/test_executor.py), [test_executor_docker.py](../tests/test_executor_docker.py) | Faire tourner l’exécuteur chez un utilisateur réel sur ses propres tâches. |
+| 17 Virtualisation agentique | 4 | partiel | interne | [test_executor_docker.py](../tests/test_executor_docker.py), [test_executor.py](../tests/api/test_executor.py), [test_flow_kernel.py](../tests/test_flow_kernel.py) | Essayer l’exécuteur avec un runtime renforcé et sur une machine Linux distante. |
 | 18 Cycle de vie des ressources | 4 | partiel | interne | [test_lifecycle.py](../tests/test_lifecycle.py), [test_lifecycle_integration_c3.py](../tests/api/test_lifecycle_integration_c3.py) | Brancher l’inventaire réel d’un hébergeur. |
 | 19 Rejeu des missions | 4 | terminé | interne | [test_replay_restart.py](../tests/api/test_replay_restart.py), [test_mcp.py](../tests/api/test_mcp.py), [test_replay.py](../tests/api/test_replay.py) | Tester une divergence réelle d’un fournisseur. |
 | 20 Échanges multilatéraux | 4 | partiel | assemblage | [test_exchange_engine.py](../tests/test_exchange_engine.py), [test_exchange.py](../tests/api/test_exchange.py), [test_t82_typescript.py](../tests/api/test_t82_typescript.py) | Valider les échanges en équipe réelle avec mesure du coût et délais. |
-| 21 Autonomie graduée | 5 | partiel | assemblage | [autonomy-t93.json](../research/program/results/autonomy-t93.json), [test_autonomy_api.py](../tests/api/test_autonomy_api.py), [test_autonomy.py](../tests/independent/test_autonomy.py) | Piloter avec un exécuteur réel et des résultats observés. |
+| 21 Autonomie graduée | 5 | partiel | assemblage | [autonomy-t93.json](../research/program/results/autonomy-t93.json), [test_executor.py](../tests/api/test_executor.py), [test_autonomy_api.py](../tests/api/test_autonomy_api.py) | Mesurer les courses de révocation avec un exécuteur réel en service. |
 | 22 Interopérabilité latente | 2 | expérimental | hypothèse | [test_latent_artifact.py](../tests/api/test_latent_artifact.py), [test_latent_transfer.py](../tests/test_latent_transfer.py), [t81-latent-v2.json](../research/program/results/t81-latent-v2.json) | Trouver une tâche où le procédé bat l’envoi direct. Sinon, le garder expérimental. |
 
 ## Détail par concept
@@ -55,7 +57,8 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 03 Signal
 
-- Limite : No push; consumers poll. Feed limited to 2048 events per feed.
+- Contenu : Depuis le 24/12, lecture avec attente bornée (paramètre wait, 10 s au plus) sur les flux Signal et la boîte Sync, dans l’API, les SDK Python et TypeScript et MCP.
+- Limite : Pas d’envoi vers une adresse du client (choix de sécurité). Attente bornée à 10 s et 4 lecteurs simultanés par processus. Flux limité à 2048 événements.
 - Références : [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html)
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
@@ -89,8 +92,8 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 08 Production d'informations
 
-- Contenu : Chaîne complète : demande datée, relevé par l’agent qui tient la tâche, second relevé par un relecteur distinct, puis comparaison exacte.
-- Limite : Égalité de texte stricte, sans tolérance numérique. AIS compare deux relevés déclarés et ne mesure rien lui-même. Aucun achat ni envoi automatique.
+- Contenu : Chaîne complète : demande datée, relevé par l’agent qui tient la tâche, second relevé par un relecteur distinct, puis comparaison exacte. Depuis le 24/12, tolérance numérique facultative, inscrite dans le contrat haché et comparée en décimal exact.
+- Limite : AIS compare deux relevés déclarés et ne mesure rien lui-même. Aucun achat ni envoi automatique.
 - Références : aucune source externe retenue
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
@@ -148,14 +151,15 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 16 OS agentique
 
-- Limite : Logical control on one authoritative PostgreSQL database; No worker execution or OS sandbox; Bounded concurrent histories and single-cluster measurements; no equivalence between Sync writes and Flow
+- Contenu : Depuis le 24/12, exécuteur facultatif (integrations/executor) : une action ne s’exécute que sous claim Sync à l’époque courante, avec un permis Autonomy pour ses octets exacts, dans un conteneur Docker isolé ; le résultat est soumis avec la même époque.
+- Limite : L’exécuteur lance une commande par permis dans un conteneur Docker, mais ne suspend ni ne reprend un processus. Contrôle logique dans une seule base PostgreSQL.
 - Références : aucune source externe retenue
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
 ### 17 Virtualisation agentique
 
-- Contenu : Point de reprise de 64 Kio au plus, lisible une fois le flux repris, seulement par son détenteur courant et avec empreinte vérifiée.
-- Limite : Contrôle logique dans une base PostgreSQL. AIS n’exécute pas les agents et n’isole pas leur système.
+- Contenu : Point de reprise de 64 Kio au plus, lisible une fois le flux repris, seulement par son détenteur courant et avec empreinte vérifiée. Depuis le 24/12, exécuteur facultatif : conteneur Docker sans réseau, système en lecture seule, sans privilèges, utilisateur 65534, mémoire, processus et durée bornés, entrées vérifiées par empreinte.
+- Limite : Pas de migration d’un processus vivant entre machines. Isolation Docker seulement : aucun runtime renforcé (gVisor, Kata) essayé.
 - Références : aucune source externe retenue
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
@@ -181,9 +185,9 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 21 Autonomie graduée
 
-- Contenu : Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration.
+- Contenu : Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration. Depuis le 24/12, l’exécuteur rachète le permis avec l’empreinte de l’action avant tout lancement.
 - Résultat : Agent exactement au seuil de risque : 4 % de promotions injustifiées, contre 33 % (postérieur à 95 %) et 100 % (30 succès de suite). Agent sûr : coût 2 467 contre 4 000 sous supervision totale.
-- Limite : Simulation. Sous dérive, la règle des 30 succès coûte moins (3 450 contre 4 650). Le système qui agit doit exiger le permis.
+- Limite : Simulation pour les taux de promotion. Sous dérive, la règle des 30 succès coûte moins (3 450 contre 4 650). L’exécuteur exige le permis et n’exécute que les octets autorisés, une fois ; les effets hors du conteneur ne sont pas couverts.
 - Références : [Shin, Ramdas, Rinaldo, e-detectors](https://arxiv.org/abs/2203.03532)
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 

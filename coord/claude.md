@@ -771,3 +771,8 @@ scripts/test_postgres.py (--only), tests/qualification/run_suite.py, docs/{execu
 - Long-poll borné (wait ≤ 10 s, 4 attentes max) sur Signal et boîte Sync ; SDK Python/TS et MCP.
 - Concept 08 : tolérance décimale optionnelle hachée dans le contrat.
 Relecture indépendante bienvenue (codex2) : integrations/executor/__init__.py et backend/modules/waiting.py.
+
+## 24/12 · Matrice mise à jour, vérification Oracle Always Free
+
+- scripts/t98_matrix.py : entrées 03, 08, 16, 17, 21 (attente bornée, tolérance, exécuteur). Niveaux inchangés. docs/MATRIX.md et research/program/matrix-t98.json régénérés, tests/test_t98_matrix.py vert.
+- Images épinglées du pilote : toutes publiées en linux/arm64 (vérifié sur les registres).

@@ -72,10 +72,13 @@ BASIS = {
 LEVEL5 = {"14": "attention-t98.json"}
 NEW = {
     "08": {
-        "ajouté": "Chaîne complète : demande datée, relevé par l’agent qui tient la tâche, second relevé par un relecteur distinct, puis comparaison exacte.",
-        "limite": "Égalité de texte stricte, sans tolérance numérique. AIS compare deux relevés déclarés et ne mesure rien lui-même. Aucun achat ni envoi automatique.",
+        "ajouté": "Chaîne complète : demande datée, relevé par l’agent qui tient la tâche, second relevé par un relecteur distinct, puis comparaison exacte. Depuis le 24/12, tolérance numérique facultative, inscrite dans le contrat haché et comparée en décimal exact.",
+        "limite": "AIS compare deux relevés déclarés et ne mesure rien lui-même. Aucun achat ni envoi automatique.",
         "reste": "Essayer avec des capteurs ou sources réels et indépendants.",
-        "preuves": ["tests/api/test_observation_measurements.py"],
+        "preuves": [
+            "tests/api/test_observation_measurements.py",
+            "tests/api/test_observation_tolerance.py",
+        ],
     },
     "11": {
         "ajouté": "Opérations sur ensembles de bits (et, ou, ou exclusif) dans le calcul rejouable.",
@@ -90,9 +93,22 @@ NEW = {
         "preuves": ["tests/api/test_registry_activity.py", "tests/api/test_a2a_cache_c3.py"],
     },
     "17": {
-        "ajouté": "Point de reprise de 64 Kio au plus, lisible une fois le flux repris, seulement par son détenteur courant et avec empreinte vérifiée.",
-        "limite": "Contrôle logique dans une base PostgreSQL. AIS n’exécute pas les agents et n’isole pas leur système.",
-        "reste": "Brancher un environnement d’exécution isolé.",
+        "ajouté": "Point de reprise de 64 Kio au plus, lisible une fois le flux repris, seulement par son détenteur courant et avec empreinte vérifiée. Depuis le 24/12, exécuteur facultatif : conteneur Docker sans réseau, système en lecture seule, sans privilèges, utilisateur 65534, mémoire, processus et durée bornés, entrées vérifiées par empreinte.",
+        "limite": "Pas de migration d’un processus vivant entre machines. Isolation Docker seulement : aucun runtime renforcé (gVisor, Kata) essayé.",
+        "reste": "Essayer l’exécuteur avec un runtime renforcé et sur une machine Linux distante.",
+        "preuves": ["tests/test_executor_docker.py", "tests/api/test_executor.py"],
+    },
+    "03": {
+        "ajouté": "Depuis le 24/12, lecture avec attente bornée (paramètre wait, 10 s au plus) sur les flux Signal et la boîte Sync, dans l’API, les SDK Python et TypeScript et MCP.",
+        "limite": "Pas d’envoi vers une adresse du client (choix de sécurité). Attente bornée à 10 s et 4 lecteurs simultanés par processus. Flux limité à 2048 événements.",
+        "reste": "Mesurer l’attente longue sous charge réelle de clients.",
+        "preuves": ["tests/api/test_long_poll.py"],
+    },
+    "16": {
+        "ajouté": "Depuis le 24/12, exécuteur facultatif (integrations/executor) : une action ne s’exécute que sous claim Sync à l’époque courante, avec un permis Autonomy pour ses octets exacts, dans un conteneur Docker isolé ; le résultat est soumis avec la même époque.",
+        "limite": "L’exécuteur lance une commande par permis dans un conteneur Docker, mais ne suspend ni ne reprend un processus. Contrôle logique dans une seule base PostgreSQL.",
+        "reste": "Faire tourner l’exécuteur chez un utilisateur réel sur ses propres tâches.",
+        "preuves": ["tests/api/test_executor.py", "tests/test_executor_docker.py"],
     },
     "18": {
         "ajouté": "Inventaire authentifié : enregistré par un gestionnaire, daté par le serveur, puis comparé aux réservations courantes.",
@@ -111,6 +127,12 @@ NEW = {
         "limite": "Aucun avantage démontré sur l’envoi du texte ou de la réponse, dans aucune des six paires essayées. AIS vérifie l’intégrité, pas le sens.",
         "reste": "Trouver une tâche où le procédé bat l’envoi direct. Sinon, le garder expérimental.",
         "preuves": ["tests/api/test_latent_artifact.py", "tests/test_latent_transfer.py"],
+    },
+    "21": {
+        "ajouté": "Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration. Depuis le 24/12, l’exécuteur rachète le permis avec l’empreinte de l’action avant tout lancement.",
+        "limite": "Simulation pour les taux de promotion. Sous dérive, la règle des 30 succès coûte moins (3 450 contre 4 650). L’exécuteur exige le permis et n’exécute que les octets autorisés, une fois ; les effets hors du conteneur ne sont pas couverts.",
+        "reste": "Mesurer les courses de révocation avec un exécuteur réel en service.",
+        "preuves": ["tests/api/test_executor.py"],
     },
     "12": {
         "ajouté": "Statistiques bruitées avec budget zCDP. Depuis T98, somme sécurisée : chaque participant masque son vecteur et ajoute sa part de bruit, l’hôte ne lit que le total bruité.",
@@ -153,6 +175,8 @@ def page(data):
     tally = ", ".join(f"{levels.count(n)} au niveau {n}" for n in sorted(set(levels), reverse=True))
     lines = [
         "# Matrice officielle des 22 concepts · T98",
+        "",
+        "Mise à jour du 24/12/2026 : exécuteur isolé (16, 17, 21), attente bornée (03), tolérance numérique (08). Niveaux inchangés : ces ajouts attendent une validation terrain.",
         "",
         "Page produite par `python -m scripts.t98_matrix`. Échelle : "
         + ", ".join(f"{k} {v}" for k, v in data["échelle"].items())
