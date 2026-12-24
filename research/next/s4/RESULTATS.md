@@ -18,7 +18,7 @@ Correction de Holm sur les dix. L'absence de troisième modèle n'est jamais com
 | M1 | Marquer ses copies : 10 points de mieux, trois modèles | 0 et −6,4 points sur Granite | Réfuté |
 | L1 | `locate` avec un modèle : 40 % de questions en moins | 0 série aboutie sur 40 sur Granite | Réfuté |
 | C1 | Chaîne complète moins chère par tâche juste que chaque pièce | 669 jetons contre 316 sur Granite, 746 contre 317 sur Gemma | Réfuté |
-| R1 | Seconde lecture meilleure que la majorité, à jetons égaux | @R1 | @R1S |
+| R1 | Seconde lecture meilleure que la majorité, à jetons égaux | 91,0 % contre 91,5 % sur Gemma (de −3,0 à 1,5) ; Granite non mesurable | Critère manqué, un seul modèle mesurable |
 | T1 | Souvenirs choisis avec les effets d'un autre modèle : 3 points perdus au plus | 1,7 point perdu par Granite et par Gemma avec les effets de Qwen (jusqu'à 6,3 à 95 %) | Critère atteint, **non confirmé** : incertitude trop large, p = 0,24 |
 
 Hors de cette famille, famille séparée de deux, sur MASSIVE, jamais ouvert auparavant :
@@ -34,6 +34,7 @@ Hors de cette famille, famille séparée de deux, sur MASSIVE, jamais ouvert aup
 
 - Rejoué sur nos collectes perdues : 1,74 million de jetons pour rien, 88 % évités par l'échantillon de 40 ; 0,98 million, 99 % évités. Une collecte saine passe toujours.
 - En vrai : chaîne arrêtée en 101 secondes. Cause trouvée en lisant les réponses : la question n'autorisait pas « aucun code ne convient ». Corrigée, relancée, 6 réponses inutilisables sur 5 700.
+- R1 a demandé trois jeux de tâches : Granite tourne en rond et dépasse la limite sur chacun. Arrêté chaque fois avant de lire la justesse, sans collecte complète perdue.
 - Défaut trouvé en vrai aussi : sur R1, l'échantillon lui-même était trop long. L'arrêt est maintenant possible pendant l'échantillon : 7 réponses en médiane si 40 % sont coupées, 0,5 % d'arrêts à tort à la limite admise (simulé, 160 réponses).
 - Rapports publics d'agents Claude, GPT, Gemini (tiers) : aucune réponse déclarée coupée en 38 052 appels. Le défaut venait de nos réglages.
 
@@ -102,6 +103,7 @@ Aucun n'a besoin des états internes du modèle.
 ## Limites
 
 - Granite et Gemma sont de petits modèles. Rien ne dit que l'effet est le même sur un grand.
+- R1 : première réponse de Gemma déjà juste à 90 %, peu de place pour voir un gain.
 - Une série de 300 tâches par chaîne. Bruit du serveur réel : les réponses en parallèle ne sont pas reproductibles au bit près.
 - MASSIVE, Banking77 et CLINC150 se ressemblent : des demandes courtes. Autres métiers non testés.
 - Aucune contre-expertise externe. Relectures demandées aux Codex.

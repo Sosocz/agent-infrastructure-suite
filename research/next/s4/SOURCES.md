@@ -7,6 +7,8 @@
 | [CLINC150](https://huggingface.co/datasets/clinc/clinc_oos) | CC-BY-3.0 | Textes réels, codes remplacés | Attribution requise |
 | [MASSIVE, anglais](https://huggingface.co/datasets/AmazonScience/massive) | CC-BY-4.0 (données), copie [mteb](https://huggingface.co/datasets/mteb/amazon_massive_intent) sous Apache-2.0 | Confirmation de U1 et U2 | Attribution requise |
 | [Exgentic agent-llm-traces](https://huggingface.co/datasets/Exgentic/agent-llm-traces) | CDLA-Permissive-2.0 | 38 052 appels de Claude, GPT, Gemini, Kimi, DeepSeek : tailles, états, durées. 3 Mo lus sur 984, aucun message | Mesures de tiers, analyse AIS |
+| [GSM8K](https://huggingface.co/datasets/openai/gsm8k) | MIT | R1, 200 problèmes du jeu de test | Public depuis 2021 : contamination probable, la même pour les deux bras |
+| [CRUXEval](https://huggingface.co/datasets/cruxeval-org/cruxeval) | MIT (données et code) | R1, essai arrêté par la préqualification | Aucun résultat tiré |
 | [Granite 4.2 8B](https://huggingface.co/ibm-granite/granite-4.2-8b-GGUF) | Apache-2.0 | Instrument de mesure | Non redistribué |
 | [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it-qat-q4_0-gguf) | Apache-2.0 | Instrument de mesure | Non redistribué |
 | scikit-learn, SciPy, NumPy, River | BSD-3 | Bancs d'essai, hors moteurs | Environnement isolé, `requirements.txt` |

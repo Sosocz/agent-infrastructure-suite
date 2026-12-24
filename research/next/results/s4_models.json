@@ -476,7 +476,26 @@
    "p": 1.0
   }
  },
- "R1": {},
+ "R1": {
+  "gemma": {
+   "answers_in_the_majority": 2.18,
+   "cut_or_unreadable": 0.0,
+   "first_answer": 0.9,
+   "functions": 200,
+   "gain": -0.005,
+   "interval": [
+    -0.03,
+    0.015
+   ],
+   "majority_same_tokens": 0.915,
+   "p": 0.7566,
+   "second_look": 0.91,
+   "tasks": 200,
+   "tokens_majority": 624,
+   "tokens_second_look": 797,
+   "void": false
+  }
+ },
  "T1": {
   "gemma reads, chosen with granite": {
    "effects_of_the_other": 0.878,
@@ -602,7 +621,7 @@
   },
   "R1": {
    "confirmed": false,
-   "criterion_met": null,
+   "criterion_met": false,
    "limit": null,
    "p": null
   },
@@ -627,6 +646,8 @@
   "M1": [
    "granite"
   ],
-  "R1": []
+  "R1": [
+   "gemma"
+  ]
  }
 }
