@@ -1,6 +1,6 @@
 # Matrice officielle des 22 concepts · T98
 
-Mise à jour du 24/12/2026 : exécuteur isolé (16, 17, 21), attente bornée (03), tolérance numérique (08). Niveaux inchangés : ces ajouts attendent une validation terrain.
+Mise à jour du 24/12/2026 : exécuteur isolé (16, 17, 21), attente bornée (03), tolérance numérique (08). Mise à jour du 25/12/2026 : opérations ordonnées (11), noms modifiables et recherche (13), suspension et reprise réelles d’un processus (16), inventaire Docker (18), courses de révocation (21). Niveaux inchangés : ces ajouts attendent une validation terrain.
 
 Page produite par `python -m scripts.t98_matrix`. Échelle : 0 absent, 1 spécification, 2 prototype, 3 implémentation complète, 4 intégration à AIS, 5 validation expérimentale reproductible, 6 qualification sécurité, performance et résilience, 7 missions externes représentatives, 8 aptitude commerciale.
 
@@ -28,17 +28,17 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 | 08 Production d'informations | 4 | partiel | interne | [test_observation_measurements.py](../tests/api/test_observation_measurements.py), [test_observation_tolerance.py](../tests/api/test_observation_tolerance.py), [test_observation_requests.py](../tests/api/test_observation_requests.py) | Essayer avec des capteurs ou sources réels et indépendants. |
 | 09 Mutualisation des observations | 4 | terminé | interne | [test_t77_pool.py](../tests/api/test_t77_pool.py), [T77-STATUS.md](../docs/T77-STATUS.md) | Mesurer la valeur du pooling consensuel sur des cohortes comparables. |
 | 10 Compression des connaissances | 5 | partiel | assemblage | [context-t95.json](../research/program/results/context-t95.json), [test_t94_clients.py](../tests/api/test_t94_clients.py), [test_computation.py](../tests/independent/test_computation.py) | Mesurer le succès des missions et le coût total avec un modèle réel. |
-| 11 Calcul collectif | 5 | partiel | interne | [computation-t88.json](../research/program/results/computation-t88.json), [test_computation_bitsets.py](../tests/independent/test_computation_bitsets.py), [test_computation.py](../tests/independent/test_computation.py) | Étendre le rejeu exact à d’autres types de calcul. |
+| 11 Calcul collectif | 5 | partiel | interne | [computation-t88.json](../research/program/results/computation-t88.json), [test_computation_bitsets.py](../tests/independent/test_computation_bitsets.py), [test_computation_ordered.py](../tests/independent/test_computation_ordered.py) | Trouver un calcul réel d’un utilisateur où la preuve et le rejeu servent. |
 | 12 Connaissances privées | 5 | partiel | assemblage | [privacy-t97.json](../research/program/results/privacy-t97.json), [test_secure_sum_api.py](../tests/api/test_secure_sum_api.py), [test_secure_sum.py](../tests/independent/test_secure_sum.py) | Faire relire le protocole par un cryptographe, puis essayer entre organisations réelles. |
-| 13 DNS agentique | 4 | partiel | interne | [test_registry_activity.py](../tests/api/test_registry_activity.py), [test_a2a_cache_c3.py](../tests/api/test_a2a_cache_c3.py), [test_discovery.py](../tests/api/test_discovery.py) | Essayer entre deux organisations réelles. |
+| 13 DNS agentique | 4 | partiel | interne | [test_directory.py](../tests/api/test_directory.py), [test_registry_activity.py](../tests/api/test_registry_activity.py), [test_a2a_cache_c3.py](../tests/api/test_a2a_cache_c3.py) | Essayer entre deux organisations réelles. |
 | 14 TCP de l'attention | 5 | partiel | assemblage | [attention-t98.json](../research/program/results/attention-t98.json), [test_attention.py](../tests/api/test_attention.py), [t78-perf.json](../research/program/results/t78-perf.json) | Mesurer avec des personnes qui répondent réellement. |
 | 15 CDN agentique | 5 | partiel | assemblage | [replicas-t96.json](../research/program/results/replicas-t96.json), [test_replicas.py](../tests/test_replicas.py), [test_t82_cache.py](../tests/api/test_t82_cache.py) | Mesurer entre régions réelles. |
 | 16 OS agentique | 5 | partiel | interne | [t82-flow-v2-perf.json](../research/program/results/t82-flow-v2-perf.json), [test_executor.py](../tests/api/test_executor.py), [test_executor_docker.py](../tests/test_executor_docker.py) | Faire tourner l’exécuteur chez un utilisateur réel sur ses propres tâches. |
 | 17 Virtualisation agentique | 4 | partiel | interne | [test_executor_docker.py](../tests/test_executor_docker.py), [test_executor.py](../tests/api/test_executor.py), [test_flow_kernel.py](../tests/test_flow_kernel.py) | Essayer l’exécuteur avec un runtime renforcé et sur une machine Linux distante. |
-| 18 Cycle de vie des ressources | 4 | partiel | interne | [test_lifecycle.py](../tests/test_lifecycle.py), [test_lifecycle_integration_c3.py](../tests/api/test_lifecycle_integration_c3.py) | Brancher l’inventaire réel d’un hébergeur. |
+| 18 Cycle de vie des ressources | 4 | partiel | interne | [test_inventory.py](../tests/api/test_inventory.py), [test_inventory_docker.py](../tests/test_inventory_docker.py), [test_lifecycle.py](../tests/test_lifecycle.py) | Observer une machine réelle en service ; écrire le connecteur d’un hébergeur avec un compte chez lui. |
 | 19 Rejeu des missions | 4 | terminé | interne | [test_replay_restart.py](../tests/api/test_replay_restart.py), [test_mcp.py](../tests/api/test_mcp.py), [test_replay.py](../tests/api/test_replay.py) | Tester une divergence réelle d’un fournisseur. |
 | 20 Échanges multilatéraux | 4 | partiel | assemblage | [test_exchange_engine.py](../tests/test_exchange_engine.py), [test_exchange.py](../tests/api/test_exchange.py), [test_t82_typescript.py](../tests/api/test_t82_typescript.py) | Valider les échanges en équipe réelle avec mesure du coût et délais. |
-| 21 Autonomie graduée | 5 | partiel | assemblage | [autonomy-t93.json](../research/program/results/autonomy-t93.json), [test_executor.py](../tests/api/test_executor.py), [test_autonomy_api.py](../tests/api/test_autonomy_api.py) | Mesurer les courses de révocation avec un exécuteur réel en service. |
+| 21 Autonomie graduée | 5 | partiel | assemblage | [autonomy-t93.json](../research/program/results/autonomy-t93.json), [test_autonomy_api.py](../tests/api/test_autonomy_api.py), [test_executor.py](../tests/api/test_executor.py) | Mesurer les taux de promotion et les courses avec un exécuteur en service chez un utilisateur réel. |
 | 22 Interopérabilité latente | 2 | expérimental | hypothèse | [test_latent_artifact.py](../tests/api/test_latent_artifact.py), [test_latent_transfer.py](../tests/test_latent_transfer.py), [t81-latent-v2.json](../research/program/results/t81-latent-v2.json) | Trouver une tâche où le procédé bat l’envoi direct. Sinon, le garder expérimental. |
 
 ## Détail par concept
@@ -113,7 +113,7 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 11 Calcul collectif
 
-- Contenu : Opérations sur ensembles de bits (et, ou, ou exclusif) dans le calcul rejouable.
+- Contenu : Opérations sur ensembles de bits (et, ou, ou exclusif) dans le calcul rejouable. Depuis le 25/12, opérations ordonnées : différence, quotient, reste, égalité, comparaison et choix conditionnel, sans changer les empreintes déjà émises.
 - Limite : Arithmétique entière déclarée. Le gain dépend des expressions répétées. Une simple mise en cache est plus rapide si la preuve et le rejeu ne servent pas.
 - Références : [RFC 9162](https://www.rfc-editor.org/rfc/rfc9162.html)
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
@@ -122,14 +122,14 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 - Contenu : Statistiques bruitées avec budget zCDP. Depuis T98, somme sécurisée : chaque participant masque son vecteur et ajoute sa part de bruit, l’hôte ne lit que le total bruité.
 - Résultat : Attaquant le plus informé : 57 à 60 % de réussite avec budget (borne 61 %), 100 % après 200 réponses sans registre. Erreur moyenne d’un comptage à rho 0,1 : 1,7.
-- Limite : Les entrées ne sont pas vérifiées : un participant peut fausser le total. Aucune revue cryptographique externe. L’hôte peut interrompre un tour ou publier un faux total.
+- Limite : Les entrées ne sont pas vérifiées : un participant peut fausser le total. Les vérifier demande un second serveur indépendant, donc un partenaire. Aucune revue cryptographique externe. L’hôte peut interrompre un tour ou publier un faux total.
 - Références : [Canonne, Kamath, Steinke](https://arxiv.org/abs/2004.00010), [Bun, Steinke, zCDP](https://arxiv.org/abs/1605.02065), [Bonawitz et al., secure aggregation](https://arxiv.org/abs/1611.04482), [Kairouz, Liu, Steinke](https://arxiv.org/abs/2102.06387)
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg, cryptography
 
 ### 13 DNS agentique
 
-- Contenu : Noms d’agents enregistrés à la création de l’espace, dernière activité observée, disponibilité déclarée, carte A2A confirmée par la fédération.
-- Limite : Noms fixés à la création et propres à un espace. La disponibilité est déclarée, pas garantie. Trouver un agent ne donne aucun droit.
+- Contenu : Noms d’agents enregistrés à la création de l’espace et, depuis le 25/12, modifiables par un gestionnaire, avec recherche d’un agent ou d’une capacité dans tous les espaces de l’appelant, dernière activité observée, disponibilité déclarée, carte A2A confirmée par la fédération.
+- Limite : Noms propres à un espace : deux espaces peuvent donner un nom à deux agents. La disponibilité est déclarée, pas garantie. Trouver un agent ne donne aucun droit.
 - Références : [A2A](https://github.com/a2aproject/A2A)
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
@@ -151,8 +151,8 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 16 OS agentique
 
-- Contenu : Depuis le 24/12, exécuteur facultatif (integrations/executor) : une action ne s’exécute que sous claim Sync à l’époque courante, avec un permis Autonomy pour ses octets exacts, dans un conteneur Docker isolé ; le résultat est soumis avec la même époque.
-- Limite : L’exécuteur lance une commande par permis dans un conteneur Docker, mais ne suspend ni ne reprend un processus. Contrôle logique dans une seule base PostgreSQL.
+- Contenu : Depuis le 24/12, exécuteur facultatif (integrations/executor) : une action ne s’exécute que sous claim Sync à l’époque courante, avec un permis Autonomy pour ses octets exacts, dans un conteneur Docker isolé ; le résultat est soumis avec la même époque. Depuis le 25/12, il renouvelle le bail pendant l’exécution, arrête le conteneur si le claim est perdu, et suit un flux AIS : suspension et reprise réelles du processus, arrêt à l’annulation.
+- Limite : Un processus suspendu reste sur sa machine. Si l’exécuteur est tué, son conteneur reste jusqu’à ce que l’opérateur le retire. Contrôle logique dans une seule base PostgreSQL.
 - Références : aucune source externe retenue
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
@@ -165,8 +165,8 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 18 Cycle de vie des ressources
 
-- Contenu : Inventaire authentifié : enregistré par un gestionnaire, daté par le serveur, puis comparé aux réservations courantes.
-- Limite : Le gestionnaire déclare ce qui existe. Aucune suppression automatique, aucun connecteur vers un hébergeur.
+- Contenu : Inventaire authentifié : enregistré par un gestionnaire, daté par le serveur, puis comparé aux réservations courantes. Depuis le 25/12, connecteur Docker en lecture seule (integrations/inventory) : conteneurs, volumes et réseaux réellement présents, comparés aux baux.
+- Limite : Les étiquettes sont écrites par le créateur de la ressource. Aucune suppression automatique. Docker seulement, aucun connecteur vers un hébergeur.
 - Références : aucune source externe retenue
 - Composants libres : PostgreSQL, SQLAlchemy, psycopg
 
@@ -185,7 +185,7 @@ Les liens vers les tests et résultats s’ouvrent dans le dépôt de développe
 
 ### 21 Autonomie graduée
 
-- Contenu : Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration. Depuis le 24/12, l’exécuteur rachète le permis avec l’empreinte de l’action avant tout lancement.
+- Contenu : Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration. Depuis le 24/12, l’exécuteur rachète le permis avec l’empreinte de l’action avant tout lancement. Depuis le 25/12, courses mesurées contre PostgreSQL : 40 rachats lancés en même temps qu’une réinitialisation, et une clé révoquée pendant une série de rachats ; aucun permis utilisé après le retrait.
 - Résultat : Agent exactement au seuil de risque : 4 % de promotions injustifiées, contre 33 % (postérieur à 95 %) et 100 % (30 succès de suite). Agent sûr : coût 2 467 contre 4 000 sous supervision totale.
 - Limite : Simulation pour les taux de promotion. Sous dérive, la règle des 30 succès coûte moins (3 450 contre 4 650). L’exécuteur exige le permis et n’exécute que les octets autorisés, une fois ; les effets hors du conteneur ne sont pas couverts.
 - Références : [Shin, Ramdas, Rinaldo, e-detectors](https://arxiv.org/abs/2203.03532)

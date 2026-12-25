@@ -171,14 +171,16 @@ Howard et al. and Waudby-Smith and Ramdas. [Confidence sequences](https://arxiv.
 
 POST `/v1/audit/computation` evaluates `values`, `nodes` and requested `outputs`
 with a `request_id`. A node declares `operation` as sum, product, min, max, or a bitset operation (bit_and, bit_or, bit_xor on nonnegative masks),
+or one whose operand order counts (difference, quotient and remainder rounded as in Python, equal, less, and select: condition, value if not zero, value otherwise),
 and a nonempty `parents` list. Repeated parents preserve operand multiplicity.
 Python exposes `evaluate_computation(payload)` and `computation_result(id)`.
 GET `/v1/audit/computation/{id}` reads a saved computation under Audit permissions.
 
 The engine validates the complete DAG, retains the ancestor closure of requested
 outputs, and evaluates that closure in topological order. Constants and operations
-receive structural hashes. Operation hashes include the operation and sorted
-parent hashes, preserving multiplicity. These operations are commutative.
+receive structural hashes. Operation hashes include the operation and parent
+hashes, sorted for the commutative operations and in the declared order for the others, preserving multiplicity.
+A division by zero refuses the whole request, even inside the branch a select does not take: both are evaluated.
 Identical expressions within one request share an exact integer result. This
 provides a batch computation primitive for explicitly supplied inputs.
 

@@ -93,6 +93,7 @@ You need the project files, a backup folder and the offline key.
 ```sh
 python infrastructure/pilot/pilot.py init
 # copy the former settings to state/pilot.env, and the former backups to state/backups/
+sudo chown -R 70:70 infrastructure/pilot/state/backups/*   # Linux: the account of the backup container
 python infrastructure/pilot/pilot.py up
 python infrastructure/pilot/pilot.py restore <latest> --identity <offline key>
 python infrastructure/pilot/pilot.py import-keys <latest signing-keys file> --identity <offline key>

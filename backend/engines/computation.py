@@ -3,7 +3,7 @@
 import json
 from functools import reduce
 from hashlib import sha256
-from operator import and_, or_, xor
+from operator import and_, eq, floordiv, lt, mod, or_, sub, xor
 from typing import Annotated, Literal
 
 from pydantic import Field, model_validator
@@ -14,9 +14,40 @@ from backend.schemas import Id, Input
 Integer = Annotated[int, Field(strict=True, ge=-(10**9), le=10**9)]
 
 
+# The order of the parents matters for these: it enters the digest as given, never sorted.
+# quotient and remainder follow floor division, so a == quotient * b + remainder. equal and less give 1 or 0.
+BINARY = {"difference": sub, "quotient": floordiv, "remainder": mod, "equal": eq, "less": lt}
+ORDERED = {**dict.fromkeys(BINARY, 2), "select": 3}
+
+
 class CalculationNode(Input):
-    operation: Literal["sum", "product", "min", "max", "bit_and", "bit_or", "bit_xor"]
+    operation: Literal[
+        "sum",
+        "product",
+        "min",
+        "max",
+        "bit_and",
+        "bit_or",
+        "bit_xor",
+        "difference",
+        "quotient",
+        "remainder",
+        "equal",
+        "less",
+        "select",
+    ]
     parents: list[Id] = Field(min_length=1, max_length=32)
+
+    @model_validator(mode="after")
+    def arity(self):
+        if len(self.parents) != ORDERED.get(self.operation, len(self.parents)):
+            raise ValueError("wrong_number_of_parents")
+        return self
+
+
+def arrange(operation, operands):
+    """One spelling per expression: operands are sorted only where their order changes nothing."""
+    return list(operands) if operation in ORDERED else sorted(operands)
 
 
 class Computation(Input):
@@ -52,6 +83,12 @@ def fingerprint(value):
 
 
 def _apply(operation, operands, bit_limit):
+    if operation == "select":  # both branches are evaluated: an error in either one is an error
+        return operands[1] if operands[0] else operands[2]
+    if operation in BINARY:
+        if operation in ("quotient", "remainder") and operands[1] == 0:
+            raise ValueError("division_by_zero")
+        return int(BINARY[operation](*operands))
     if operation == "product":
         if 0 in operands:
             return 0
@@ -88,7 +125,9 @@ def _evaluate_source(spec: Computation):
             key = fingerprint(["integer", value])
         else:
             node = spec.nodes[name]
-            key = fingerprint([node.operation, sorted(hashes[p] for p in node.parents)])
+            key = fingerprint(
+                [node.operation, arrange(node.operation, (hashes[p] for p in node.parents))]
+            )
             if key in cache:
                 value = cache[key]
                 reused += 1
@@ -143,14 +182,16 @@ def _evaluate_compact(spec: Computation):
                 records.append((structure, value, fingerprint(["integer", value])))
         else:
             node = spec.nodes[name]
-            parents = tuple(sorted(identities[p] for p in node.parents))
+            parents = tuple(arrange(node.operation, (identities[p] for p in node.parents)))
             structure = (node.operation, parents)
             if structure in cache:
                 reused += 1
             else:
                 operands = [records[p][1] for p in parents]
                 value = _apply(node.operation, operands, spec.max_result_bits)
-                digest = fingerprint([node.operation, sorted(records[p][2] for p in parents)])
+                digest = fingerprint(
+                    [node.operation, arrange(node.operation, (records[p][2] for p in parents))]
+                )
                 cache[structure] = len(records)
                 records.append((structure, value, digest))
                 operations += 1

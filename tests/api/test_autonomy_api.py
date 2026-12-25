@@ -224,3 +224,89 @@ def test_concurrent_redemption_consumes_once(world):
     with ThreadPoolExecutor(8) as pool:
         codes = list(pool.map(attempt, range(8)))
     assert sorted(codes) == [200] + [409] * 7
+
+
+def test_redemption_racing_a_reset_is_ordered_by_the_database(world):
+    """Withdrawing trust against the use of a permit, started together. The reset wins or the use came first.
+
+    Never both: no permit is consumed after the reset that voided it, whatever the interleaving.
+    """
+    from threading import Barrier
+
+    from backend.core import issue
+    from backend.main import app
+
+    climb(world, 1)
+    keys = [issue(world.org, "manager", ("audit",))[1] for _ in range(2)]
+    base = f"/v1/audit/autonomy/{world.id}"
+    seen = {"used_first": 0, "reset_first": 0}
+    with ThreadPoolExecutor(2) as pool, TestClient(app) as client:
+
+        def send(gate, key, path, body):
+            gate.wait()
+            return client.post(base + path, json=body, headers={"X-API-Key": key})
+
+        for n in range(40):
+            p = world.permit()
+            if p["state"] == "awaiting_approval":
+                world("second", "POST", f"/{world.id}/permits/{p['id']}/approve")
+            gate = Barrier(2)
+            jobs = [
+                (f"/permits/{p['id']}/redeem", {"action_sha256": ACTION}),
+                ("/reset", {"model_revision": "m1", "reason": f"race{n}"}),
+            ]
+            used, reset = pool.map(
+                lambda job: send(*job), [(gate, keys[i], *job) for i, job in enumerate(jobs)]
+            )
+            assert reset.status_code == 200 and used.status_code in (200, 409), used.text
+            state = world("boss", "GET", f"/{world.id}")
+            at = next(c["at_us"] for c in state["journal"] if c.get("reason") == f"race{n}")
+            if used.status_code == 200:
+                assert used.json()["redeemed_us"] <= at
+                seen["used_first"] += 1
+            else:
+                assert used.json()["detail"] == "issued_before_the_last_reset"
+                seen["reset_first"] += 1
+    assert sum(seen.values()) == 40
+
+
+def test_a_revoked_key_stops_redeeming_at_its_revocation(world):
+    """Permits used in a loop while their key is revoked: nothing passes once the revocation is committed."""
+    from threading import Thread
+    from time import sleep
+
+    from backend.core import engine, issue
+    from backend.main import app
+
+    kid, key = issue(world.org, "manager", ("audit",))
+    permits = []
+    for _ in range(20):
+        p = world.permit()
+        world("second", "POST", f"/{world.id}/permits/{p['id']}/approve")
+        permits.append(p["id"])
+    results = []
+
+    def use():
+        with TestClient(app) as client:
+            for ident in permits:
+                path = f"/v1/audit/autonomy/{world.id}/permits/{ident}/redeem"
+                answer = client.post(
+                    path, json={"action_sha256": ACTION}, headers={"X-API-Key": key}
+                )
+                results.append((answer.status_code, answer.json().get("redeemed_us")))
+
+    worker = Thread(target=use)
+    worker.start()
+    while len(results) < 5 and worker.is_alive():
+        sleep(0.001)
+    with engine.begin() as conn:
+        conn.execute(text("SELECT set_config('suite.org', :org, true)"), {"org": world.org})
+        conn.execute(text("UPDATE api_keys SET revoked=true WHERE id=:id"), {"id": kid})
+        done = conn.execute(
+            text("SELECT (EXTRACT(EPOCH FROM clock_timestamp())*1000000)::bigint")
+        ).scalar_one()
+    worker.join()
+    codes = [code for code, _ in results]
+    passed = codes.count(200)
+    assert codes == [200] * passed + [401] * (20 - passed) and 5 <= passed < 20
+    assert all(at <= done for code, at in results if code == 200)

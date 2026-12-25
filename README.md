@@ -8,7 +8,8 @@ The six independently accessible product capabilities are Verify, Audit, Transfe
 Topology. Each has a product-scoped API key and MCP tools. The eight original module APIs remain available:
 
 **Status: pre-release.** Runs locally against PostgreSQL. Local API, MCP and Compose profiles have been exercised
-with disposable tenants. No payment or mail provider is connected. Read [the documentation](docs/README.md) first.
+with disposable tenants. The source is public to read; no licence to reuse it is granted yet ([terms](LICENSE.md)).
+No payment or mail provider is connected. Read [the documentation](docs/README.md) first.
 AI clients start with the [MCP quickstart](docs/mcp.md). For a crash and recovery walkthrough using separate
 processes and a simulated provider, see the [booking demo](demos/README.md).
 

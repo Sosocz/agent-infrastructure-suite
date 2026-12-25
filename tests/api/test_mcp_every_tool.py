@@ -324,6 +324,17 @@ def test_sync_observation_registry_and_inventory(team):
     )["workspace"]
     found = team("manager", "ais_sync_resolve_agent", workspace=named, name="writer")
     assert found["member"] == team.ids["agent"]
+    team(
+        "manager",
+        "ais_sync_set_agent_names",
+        request_id="rename",
+        workspace=named,
+        directory_revision=found["directory_revision"],
+        agent_names={"editor": team.ids["agent"]},
+    )
+    [match] = team("agent", "ais_sync_find_agent", name="editor")["agents"]
+    assert (match["workspace"], match["member"]) == (named, team.ids["agent"])
+    assert team("agent", "ais_sync_find_agent", name="writer")["agents"] == []
     team("agent", "ais_sync_reserve", request_id="lock", workspace=ws, resources=["vm"])
     team(
         "agent",

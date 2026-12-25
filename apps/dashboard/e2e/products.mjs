@@ -143,6 +143,33 @@ await check("agent A receives the message", await until(`document.body.textConte
 await type('input[name="resources"]', "docs/report.md");
 await click('form:has(input[name="resources"]) button');
 await check("agent A reserves a path", await until(`[...document.querySelectorAll("td")].some(td => td.textContent === "docs/report.md")`));
+// Presence, then a reservation held by someone else: neither may break the page nor the release of one's own paths.
+await click('form:has(select[name="status"]) button');
+await check("agent A states its presence", await until(`[...document.querySelectorAll("td")].some(td => td.textContent === "active" && td.previousElementSibling?.textContent === "active")`));
+const reopen = async (key) => { await type('input[type="password"]', key); await js(`[...document.querySelectorAll("button")].find(b => b.textContent === "Open").click()`); await pause(1500); };
+await reopen(setup.agent_b);
+await type('input[name="resources"]', "docs/other.md");
+await click('form:has(input[name="resources"]) button');
+await check("agent B reserves another path", await until(`[...document.querySelectorAll("td")].some(td => td.textContent === "docs/other.md")`));
+await reopen(setup.agent_a);
+await js(`[...document.querySelectorAll("button")].find(b => b.textContent === "Release the paths I hold").click()`);
+await check("agent A releases its own path only", await until(`(() => { const t = [...document.querySelectorAll("td")].map(td => td.textContent); return !t.includes("docs/report.md") && t.includes("docs/other.md"); })()`));
+
+// Names: the manager names agent A, who is then found by that name from an agent's key.
+await type('input[type="password"]', setup.sync_manager); await js(`[...document.querySelectorAll("button")].find(b => b.textContent === "Open").click()`);
+await pause(1500);
+await js(`[...document.querySelectorAll("details")].find(d => d.textContent.includes("Name the agents")).open = true`);
+await type('textarea[name="agent_names"]', "constructor " + setup.agent_a_id + "\nwrong line here");
+await click('form:has(textarea[name="agent_names"]) button');
+await check("a wrong line is named and the text is kept", await until(`document.querySelector("[role=alert]")?.textContent.includes('check "wrong line here"') && document.querySelector('textarea[name="agent_names"]').value.startsWith("constructor ")`));
+await type('textarea[name="agent_names"]', "builder " + setup.agent_a_id);
+await click('form:has(textarea[name="agent_names"]) button');
+await check("the manager names agent A", await until(`[...document.querySelectorAll("td")].some(td => td.textContent === "builder")`));
+await type('input[type="password"]', setup.agent_b);
+await js(`[...document.querySelectorAll("details")].find(d => d.textContent.includes("Find an agent by name")).open = true`);
+await type('input[name="name"]', "builder");
+await click('form:has(input[name="name"]) button');
+await check("agent B finds it by name", await until(`[...document.querySelectorAll("details")].find(d => d.textContent.includes("Find an agent by name")).textContent.includes(${JSON.stringify(setup.agent_a_id.slice(0, 8))})`));
 await check("no key is stored by the browser", !(await js(`[${JSON.stringify(setup.manager)}, ${JSON.stringify(setup.agent_a)}].some(k =>
   document.cookie.includes(k) || Object.values(localStorage).some(v => v.includes(k)) || Object.values(sessionStorage).some(v => v.includes(k)))`)));
 await check("no script error", errors.length === 0);

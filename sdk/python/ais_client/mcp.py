@@ -460,6 +460,16 @@ _register_sync(
     {"agent_names": {"type": "object", "additionalProperties": S}},
 )
 _register_sync(
+    "set_agent_names",
+    ("manager",),
+    "Replace the public names of a workspace, against the directory_revision given by members.",
+    {
+        "workspace": S,
+        "directory_revision": POSITIVE,
+        "agent_names": {"type": "object", "additionalProperties": S},
+    },
+)
+_register_sync(
     "add_task",
     ("manager",),
     "Add work with immutable prerequisites.",
@@ -831,6 +841,8 @@ CAPABILITY_FIELDS = {
 SYNC_ROLES.update(
     ais_sync_register_capability=("manager", "agent"),
     ais_sync_resolve_capability=ALL_SYNC,
+    ais_sync_find_agent=ALL_SYNC,
+    ais_sync_find_capability=ALL_SYNC,
     ais_sync_reservation_flow=ALL_SYNC,
 )
 TOOLS["ais_sync_register_capability"] = (
@@ -863,6 +875,27 @@ TOOLS["ais_sync_resolve_capability"] = (
         min_units=a.get("min_units"),
         max_unit_cost_micros=a.get("max_unit_cost_micros"),
     ),
+    True,
+)
+TOOLS["ais_sync_find_agent"] = (
+    "Find live agents by name in every workspace you belong to. A match grants no right.",
+    obj({"name": S}, ["name"]),
+    lambda c, a: c.find_agent(a["name"]),
+    True,
+)
+TOOLS["ais_sync_find_capability"] = (
+    "Rank declared capacities over every workspace you belong to. A match grants no execution right.",
+    obj(
+        {
+            "capability": S,
+            "version": S,
+            "protocol": CAPABILITY_PROTOCOL,
+            "min_units": CAPABILITY_UNITS,
+            "max_unit_cost_micros": CAPABILITY_PRICE,
+        },
+        ["capability"],
+    ),
+    lambda c, a: c.find_capability(**a),
     True,
 )
 TOOLS["ais_sync_reservation_flow"] = (
@@ -1714,7 +1747,10 @@ def _register_measurements():
                 "additionalProperties": obj(
                     {
                         "operation": {
-                            "enum": ["sum", "product", "min", "max", "bit_and", "bit_or", "bit_xor"]
+                            "enum": [
+                                *("sum", "product", "min", "max", "bit_and", "bit_or", "bit_xor"),
+                                *("difference", "quotient", "remainder", "equal", "less", "select"),
+                            ]
                         },
                         "parents": {"type": "array", "items": S, "minItems": 1, "maxItems": 32},
                     },
@@ -1728,7 +1764,8 @@ def _register_measurements():
     )
     add(
         "evaluate_computation",
-        "Exact integer DAG (sum, product, min, max, bit_and, bit_or, bit_xor): shared subexpressions computed once, "
+        "Exact integer DAG (sum, product, min, max, bit_and, bit_or, bit_xor, and in the order given: difference, "
+        "quotient, remainder, equal, less, select condition/then/else): shared subexpressions computed once, "
         "and a closure packet of the requested outputs that can be re-executed. Runs no code.",
         computation_schema,
         lambda c, a: c.evaluate_computation(a),

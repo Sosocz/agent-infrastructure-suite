@@ -16,6 +16,7 @@ Secrets are never printed. AIS_STATE moves the state folder, default infrastruct
 """
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -87,7 +88,15 @@ def settings():
 
 def command_line(*args):
     base = ["docker", "compose", "-f", str(HERE / "compose.yml"), "--env-file", str(SETTINGS)]
-    return [*base, *args], os.environ | {"AIS_STATE": STATE.as_posix()}
+    digest = lambda *files: hashlib.sha256(
+        b"".join(f.read_bytes() for f in files if f.exists())  # a delivery has no laboratory
+    ).hexdigest()
+    lab = HERE.parents[1] / "research" / "next"
+    return [*base, *args], os.environ | {
+        "AIS_STATE": STATE.as_posix(),
+        "AIS_CADDYFILE_SHA256": digest(HERE / "Caddyfile"),
+        "AIS_LAB_SHA256": digest(*(lab / f"{name}.py" for name in ("serve", "host", "catalogue"))),
+    }
 
 
 def compose(*args, check=True, **options):
@@ -279,7 +288,9 @@ def backup(_):
 
 
 def manifest(name):
-    lines = (BACKUPS / name / "manifest.txt").read_text().split("\n")
+    # Read by the backup container's account, the only one with access to the folder.
+    script = ("run", "--rm", "--no-deps", "-T", "--entrypoint", "cat", "backup")
+    lines = output(*script, f"/backups/{name}/manifest.txt").split("\n")
     values = dict(line.rsplit(" ", 1) for line in lines if line)
     return values, {k[5:]: int(v) for k, v in values.items() if k.startswith("rows ")}
 

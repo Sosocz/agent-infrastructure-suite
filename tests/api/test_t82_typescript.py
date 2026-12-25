@@ -51,6 +51,10 @@ assert.equal((await a.registerCapability(ws,offer)).provider,user);
 assert.equal((await m.resolveCapability(ws,'inspect',{version:'2.0',protocol:'mcp',
                                                       min_units:8,max_unit_cost_micros:15})).providers.length,1);
 assert.equal((await m.resolveCapability(ws,'inspect',{min_units:13})).providers.length,0);
+assert.deepEqual((await m.findCapability('inspect',{protocol:'mcp'})).providers.map(p=>p.workspace),[ws]);
+const {directory_revision}=await m.syncMembers(ws);
+await m.sync({op:'set_agent_names',workspace:ws,request_id:'names',directory_revision,agent_names:{node:user}});
+assert.deepEqual((await a.findAgent('node')).agents.map(x=>[x.workspace,x.member]),[[ws,user]]);
 const {flows,can_execute}=await m.reservationFlow(ws,['registry/missing','registry/node']);
 assert.equal(can_execute,false);
 assert.deepEqual(flows.map(({holder,epoch})=>[holder,epoch]),[[user,1]]);

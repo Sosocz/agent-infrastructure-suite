@@ -275,6 +275,8 @@ and organization routes. Request and response schemas: `schemas/openapi.json`.
 | `POST` | `/v1/sync/attention/drain` | Drain |
 | `POST` | `/v1/sync/attention/from-preview` | Escalate Preview |
 | `POST` | `/v1/sync/attention/policy` | Set Policy |
+| `GET` | `/v1/sync/directory/agents/{name}` | Find Agent |
+| `GET` | `/v1/sync/directory/capabilities/{capability}` | Find Capability |
 | `GET` | `/v1/sync/exchanges/{workspace}` | Discover |
 | `POST` | `/v1/sync/exchanges/{workspace}/offers` | Publish |
 | `POST` | `/v1/sync/exchanges/{workspace}/offers/{offer_id}/withdraw` | Withdraw |

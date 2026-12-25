@@ -1,5 +1,9 @@
 # Repository boundaries
 
+The owner made this repository public on 25 December 2026, history included. Public means readable: the terms in
+`LICENSE.md` still reserve all rights, so nobody may reuse the code until a licence is chosen. The classes below
+still decide what each delivery contains.
+
 One repository, four audiences. `scripts/boundaries.py` gives every tracked file a class, and
 `tests/independent/test_boundaries.py` fails when a client file imports the server or when an archive carries
 a file of the wrong class.
@@ -26,7 +30,8 @@ List them with `python -m scripts.boundaries` or `python -m scripts.boundaries c
    proprietary either way. This is a business decision and has not been made.
 2. Export the files listed by `python -m scripts.boundaries client` with `schemas/openapi.json` and the notices.
 3. Keep this repository as the source, and publish exports. Two sources would drift.
-4. Do not publish this history: it holds the server, research and coordination journals.
+4. This history also holds the server, research and coordination journals. The owner accepted that when opening
+   it: a client repository made for customers should still start from the exported files only.
 
 ## Dependency licences
 

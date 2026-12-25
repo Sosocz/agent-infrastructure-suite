@@ -286,6 +286,7 @@ type Revision = {workspace:string; task:string; revision:number};
 type Fenced = Revision & {epoch:number};
 export type SyncCommand = {request_id:string} & (
   | {op:"create_workspace"; members:string[]; agent_names?:Record<string,string>}
+  | {op:"set_agent_names"; workspace:string; directory_revision:number; agent_names:Record<string,string>}
   | {op:"send_message"; workspace:string; text:string; to?:string;
      kind?:"note"|"review_request"|"handoff"|"alert"; task?:string}
   | {op:"ack"; workspace:string; seq:number}
@@ -470,7 +471,7 @@ export class Pulse {
 }
 
 export type MeasurementReading = {revision:number;epoch:number;value:string;observed_at:string;evidence_sha256:string};
-export type ComputationSpec = {request_id:string;values:Record<string,number>;nodes:Record<string,{operation:"sum"|"product"|"min"|"max"|"bit_and"|"bit_or"|"bit_xor";parents:string[]}>;outputs:string[];max_result_bits?:number};
+export type ComputationSpec = {request_id:string;values:Record<string,number>;nodes:Record<string,{operation:"sum"|"product"|"min"|"max"|"bit_and"|"bit_or"|"bit_xor"|"difference"|"quotient"|"remainder"|"equal"|"less"|"select";parents:string[]}>;outputs:string[];max_result_bits?:number};
 
 export class Client {
   readonly #base: string;
@@ -575,6 +576,12 @@ export class Client {
     return this.#call<Json>("POST","audit/cache/check",{items});
   }
   cachedArtifact(key:string){return this.#call<Json>("GET","audit/cache/"+id(key));}
+  /** Live agents with this name in every workspace you belong to. */
+  findAgent(name:string){return this.#call<Json>("GET","sync/directory/agents/"+id(name));}
+  /** resolveCapability over every workspace you belong to. */
+  findCapability(capability:string, filters:{version?:string;protocol?:"rest"|"mcp"|"python"|"typescript";min_units?:number;max_unit_cost_micros?:number}={}) {
+    return this.#call<Json>("GET","sync/directory/capabilities/"+id(capability)+query(filters));
+  }
   resolveAgent(workspace:string,name:string){return this.#call<Json>("GET","sync/"+id(workspace)+"/resolve/"+id(name));}
   registerCapability(workspace:string, spec:{resource:string;epoch:number;capability:string;version:string;protocol:"rest"|"mcp"|"python"|"typescript";unit_cost_micros:number;max_units:number}) {
     return this.#call<Json>("POST","sync/"+id(workspace)+"/capabilities",spec);

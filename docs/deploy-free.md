@@ -1,5 +1,8 @@
 # Free public deployment: Render and Neon
 
+This option cannot run the executor, the laboratory engines or an always-on service. To host all of AIS, see
+[Oracle Cloud Always Free](deploy-oracle.md).
+
 This puts the API and the portal on the internet at no cost: two free Render web services built from
 this repository's Dockerfiles, and a free Neon PostgreSQL database. `render.yaml` holds the services.
 Nothing is deployed until the operator creates both accounts and applies the blueprint: these steps need

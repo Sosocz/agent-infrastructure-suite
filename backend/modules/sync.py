@@ -40,6 +40,14 @@ class Member(Command):
     workspace: Key
 
 
+class Names(Member):
+    """Replace the public names of a workspace, all at once, against the revision last read."""
+
+    op: Literal["set_agent_names"]
+    directory_revision: Annotated[int, Field(strict=True, ge=1, le=2**53 - 1)]
+    agent_names: dict[Name, Key] = Field(max_length=256)
+
+
 class Message(Member):
     op: Literal["send_message"]
     text: str = Field(min_length=1, max_length=2048, pattern=r"^[^\x00]+$")
@@ -151,6 +159,7 @@ class ReleaseTask(Fenced):
 
 Mutation = Annotated[
     Workspace
+    | Names
     | Message
     | Add
     | Revise
@@ -250,7 +259,9 @@ def reserve(ctx, cmd):
         expected = epochs.get(state["resource"])
         if (live and expected != state["epoch"]) or (not live and expected is not None):
             raise HTTPException(409, "reservation_lost")
-        state.update(owner=ctx.source, epoch=state["epoch"] + 1)
+        # An unbroken hold keeps its first epoch: what was created under it is still covered after a renewal.
+        first = state.get("first_epoch", state["epoch"]) if live else state["epoch"] + 1
+        state.update(owner=ctx.source, epoch=state["epoch"] + 1, first_epoch=first)
         state.update(expires_at=until, purpose=cmd.purpose)
         held.append({"resource": state["resource"], "epoch": state["epoch"]})
     updates = [
@@ -337,6 +348,24 @@ def create(ctx, cmd):
     return {"workspace": ctx.create("sync_workspace", body)["id"], **body}
 
 
+def rename(ctx, cmd):
+    ctx.allow("manager")
+    row = ctx.get("sync_workspace", cmd.workspace, lock=True)
+    body = row["body"]
+    if ctx.source not in body["members"]:
+        raise HTTPException(404, "not_found")
+    if row["version"] != cmd.directory_revision:
+        raise HTTPException(409, "stale_version")
+    if not set(cmd.agent_names.values()) <= set(body["members"]):
+        raise HTTPException(422, "named_agent_not_member")
+    ctx.save(row, body | {"agent_names": cmd.agent_names})
+    return {
+        "workspace": cmd.workspace,
+        "agent_names": cmd.agent_names,
+        "directory_revision": row["version"] + 1,
+    }
+
+
 def task_row(ctx, workspace, task, *, lock=False):
     return ctx.get("sync_task", workspace + "." + task, lock=lock)
 
@@ -377,6 +406,8 @@ def expiry(ctx, seconds):
 def transition(ctx, cmd):
     if isinstance(cmd, Workspace):
         return create(ctx, cmd)
+    if isinstance(cmd, Names):
+        return rename(ctx, cmd)
     # Serialize message sequence allocation per workspace so a cursor cannot skip
     # an earlier still-uncommitted message. Tasks lock only their own rows.
     members = member(ctx, cmd.workspace, lock=isinstance(cmd, Message))
@@ -652,6 +683,7 @@ def members(workspace: Key, ctx: Tenant) -> dict[str, Any]:
     }
     return {
         "observed_at": now(ctx),
+        "you": ctx.source,
         "directory_revision": directory["version"],
         "agent_names": aliases,
         "members": [
@@ -692,14 +724,11 @@ def tasks(workspace: Key, ctx: Tenant) -> dict[str, Any]:
 def reservations(workspace: Key, ctx: Tenant) -> dict[str, Any]:
     """Live reservations only. An expired reservation can be taken by anyone."""
     member(ctx, workspace)
-    clock = now(ctx)
     rows = ctx.sql(
         """SELECT body FROM resources WHERE org=:org AND kind='sync_reservation'
-           AND body->>'workspace'=:workspace ORDER BY body->>'resource' LIMIT 1000""",
+           AND body->>'workspace'=:workspace AND (body->>'expires_at')::timestamptz>clock_timestamp()
+           ORDER BY body->>'resource' LIMIT 1001""",
         workspace=workspace,
     ).scalars()
-    return {
-        "reservations": [
-            b for b in rows if b["expires_at"] and datetime.fromisoformat(b["expires_at"]) > clock
-        ]
-    }
+    live = list(rows)
+    return {"reservations": live[:1000], "truncated": len(live) > 1000}

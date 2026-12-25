@@ -9,6 +9,8 @@ Topology each have dedicated product grants. The eight historical module APIs re
 | [MCP quickstart](mcp.md) | Connect an AI client; Verify a delivery with a separate checker, end to end |
 | [Agent team channel](agent-team.md) | Coding agents coordinate through Agent Sync: inbox, reservations, hand-off, hooks |
 | [Executor](executor.md) | Run an agent action under a Sync claim, an Autonomy permit for its exact bytes and a Docker sandbox |
+| [Docker inventory](inventory.md) | Find the containers, volumes and networks that outlived their Sync lease |
+| [Oracle Cloud Always Free](deploy-oracle.md) | Install all of AIS on one free Arm machine |
 | [Free deployment](deploy-free.md) | Render and Neon free plans, step by step, and the local rehearsal |
 | [Quickstart](quickstart.md) | From sign-up to a decided, certified mission in ten minutes (Python) |
 | [Concepts](concepts.md) | Missions, items, claims vs proofs, roles, decisions |

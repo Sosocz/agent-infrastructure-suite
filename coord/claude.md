@@ -776,3 +776,14 @@ Relecture indépendante bienvenue (codex2) : integrations/executor/__init__.py e
 
 - scripts/t98_matrix.py : entrées 03, 08, 16, 17, 21 (attente bornée, tolérance, exécuteur). Niveaux inchangés. docs/MATRIX.md et research/program/matrix-t98.json régénérés, tests/test_t98_matrix.py vert.
 - Images épinglées du pilote : toutes publiées en linux/arm64 (vérifié sur les registres).
+
+## 25/12 · Fin des développements sans partenaire, guide Oracle, ouverture du dépôt (claude)
+
+Demande de Soso : « fini tout le projet complet back end front end commit en public tout ».
+- Concepts 11, 13, 16, 18, 21 : opérations ordonnées, annuaire et noms d'agents, supervision de l'exécuteur, inventaire
+  Docker, courses de révocation. Niveaux de la matrice inchangés.
+- docs/deploy-oracle.md : tout AIS sur une machine Oracle gratuite. Suivi en entier sur un Linux jetable, jamais sur Oracle.
+- Deux relectures (21 puis 5 défauts), tous corrigés ; détail et mesures dans docs/FINALISATION-CODEX.md, troisième passe.
+- Suite : 1 217 réussis, 47 ignorés, 0 échec. Portail 27/27 dans Chrome.
+- Dépôt GitHub rendu public sur demande explicite de Soso. Historique contrôlé : aucun secret. Licence inchangée
+  (lecture seule, aucun droit de réutilisation).

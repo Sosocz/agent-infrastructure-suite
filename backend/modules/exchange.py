@@ -192,6 +192,7 @@ def transfer(ctx, workspace, plan):
         ):
             raise HTTPException(409, "reservation_lost")
         new = lease | {"owner": move["to"], "epoch": move["epoch"] + 1, "purpose": None}
+        new["first_epoch"] = new["epoch"]
         updates.append({"id": row["id"], "version": row["version"], "body": new})
     changed = ctx.sql(
         """UPDATE resources AS r SET body=u.body, version=r.version+1

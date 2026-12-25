@@ -1,6 +1,9 @@
 """Local service of the laboratory: catalogue and engine runs. Read by the portal, server side.
 
-python research/next/serve.py [port]            (127.0.0.1 only, 8095 by default)
+python research/next/serve.py [port] [name]     (127.0.0.1 only, 8095 by default)
+
+With a name, the service listens on every interface and answers to that host name too: only for a container whose
+network the portal alone shares.
 
 GET  /catalogue        pages and results, read from disk at each call
 POST /run/<engine>     JSON in, result and receipt out, through host.py (own process, timeout, size limits)
@@ -34,10 +37,8 @@ class Handler(BaseHTTPRequestHandler):
     def local(self):
         """A web page reaching this port through a renamed host or a cross-site form is refused."""
         port = self.server.server_address[1]
-        if self.headers.get("Host") in (
-            f"127.0.0.1:{port}",
-            f"localhost:{port}",
-        ) and not self.headers.get("Origin"):
+        names = [f"{name}:{port}" for name in ("127.0.0.1", "localhost", self.server.name) if name]
+        if self.headers.get("Host") in names and not self.headers.get("Origin"):
             return True
         self.reply(403, {"error": "local_callers_only"})
         return False
@@ -82,11 +83,13 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def server(port=8095):
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+def server(port=8095, name=None):
+    service = ThreadingHTTPServer(("0.0.0.0" if name else "127.0.0.1", port), Handler)
+    service.name = name
+    return service
 
 
 if __name__ == "__main__":
-    with server(int(sys.argv[1]) if sys.argv[1:] else 8095) as s:
-        print(f"laboratory on http://127.0.0.1:{s.server_address[1]}", flush=True)
+    with server(int(sys.argv[1]) if sys.argv[1:] else 8095, *sys.argv[2:3]) as s:
+        print(f"laboratory on http://{s.name or '127.0.0.1'}:{s.server_address[1]}", flush=True)
         s.serve_forever()

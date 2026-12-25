@@ -187,6 +187,29 @@ class Client:
     def resolve_agent(self, workspace: str, name: str) -> Data:
         return self._call("GET", "sync/" + _identifier(workspace) + "/resolve/" + _identifier(name))
 
+    def find_agent(self, name: str) -> Data:
+        """Live agents with this name in every workspace you belong to. Rename: sync("set_agent_names")."""
+        return self._call("GET", "sync/directory/agents/" + _identifier(name))
+
+    def find_capability(
+        self,
+        capability: str,
+        *,
+        version: str | None = None,
+        protocol: str | None = None,
+        min_units: int | None = None,
+        max_unit_cost_micros: int | None = None,
+    ) -> Data:
+        """``resolve_capability`` over every workspace you belong to."""
+        return self._call(
+            "GET",
+            "sync/directory/capabilities/" + _identifier(capability),
+            version=version,
+            protocol=protocol,
+            min_units=min_units,
+            max_unit_cost_micros=max_unit_cost_micros,
+        )
+
     def register_capability(self, workspace: str, spec: Data) -> Data:
         return self._call("POST", "sync/" + _identifier(workspace) + "/capabilities", spec)
 

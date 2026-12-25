@@ -627,7 +627,13 @@
               "max",
               "bit_and",
               "bit_or",
-              "bit_xor"
+              "bit_xor",
+              "difference",
+              "quotient",
+              "remainder",
+              "equal",
+              "less",
+              "select"
             ],
             "title": "Operation",
             "type": "string"
@@ -4087,6 +4093,53 @@
           "unit"
         ],
         "title": "Mission",
+        "type": "object"
+      },
+      "Names": {
+        "additionalProperties": false,
+        "description": "Replace the public names of a workspace, all at once, against the revision last read.",
+        "properties": {
+          "agent_names": {
+            "maxProperties": 256,
+            "patternProperties": {
+              "^[A-Za-z0-9_-]{1,96}$": {
+                "pattern": "^[a-f0-9]{32}$",
+                "type": "string"
+              }
+            },
+            "title": "Agent Names",
+            "type": "object"
+          },
+          "directory_revision": {
+            "maximum": 9007199254740991.0,
+            "minimum": 1.0,
+            "title": "Directory Revision",
+            "type": "integer"
+          },
+          "op": {
+            "const": "set_agent_names",
+            "title": "Op",
+            "type": "string"
+          },
+          "request_id": {
+            "pattern": "^[A-Za-z0-9_-]{1,96}$",
+            "title": "Request Id",
+            "type": "string"
+          },
+          "workspace": {
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Workspace",
+            "type": "string"
+          }
+        },
+        "required": [
+          "request_id",
+          "workspace",
+          "op",
+          "directory_revision",
+          "agent_names"
+        ],
+        "title": "Names",
         "type": "object"
       },
       "NewKey": {
@@ -21177,6 +21230,7 @@
                     "review": "#/components/schemas/Review",
                     "revise_task": "#/components/schemas/Revise",
                     "send_message": "#/components/schemas/backend__modules__sync__Message",
+                    "set_agent_names": "#/components/schemas/Names",
                     "submit_result": "#/components/schemas/Submit"
                   },
                   "propertyName": "op"
@@ -21184,6 +21238,9 @@
                 "oneOf": [
                   {
                     "$ref": "#/components/schemas/Workspace"
+                  },
+                  {
+                    "$ref": "#/components/schemas/Names"
                   },
                   {
                     "$ref": "#/components/schemas/backend__modules__sync__Message"
@@ -21468,6 +21525,177 @@
           }
         ],
         "summary": "Set Policy",
+        "tags": [
+          "Sync"
+        ]
+      }
+    },
+    "/v1/sync/directory/agents/{name}": {
+      "get": {
+        "description": "Every live agent known by this name in the workspaces the caller belongs to.\n\nNames are local to a workspace, so two workspaces may give one name to two agents: all are returned.\nWorkspaces the caller is not a member of are neither searched nor counted.",
+        "operationId": "find_agent_v1_sync_directory_agents__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Find Agent V1 Sync Directory Agents  Name  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Find Agent",
+        "tags": [
+          "Sync"
+        ]
+      }
+    },
+    "/v1/sync/directory/capabilities/{capability}": {
+      "get": {
+        "description": "The same ranking over every workspace the caller belongs to. Each offer names its workspace.",
+        "operationId": "find_capability_v1_sync_directory_capabilities__capability__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "capability",
+            "required": true,
+            "schema": {
+              "pattern": "^[A-Za-z0-9_-]{1,96}$",
+              "title": "Capability",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "pattern": "^[A-Za-z0-9][A-Za-z0-9_.+-]{0,63}$",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          },
+          {
+            "in": "query",
+            "name": "protocol",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "rest",
+                    "mcp",
+                    "python",
+                    "typescript"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Protocol"
+            }
+          },
+          {
+            "in": "query",
+            "name": "min_units",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "maximum": 1000000000,
+              "minimum": 1,
+              "title": "Min Units",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "max_unit_cost_micros",
+            "required": false,
+            "schema": {
+              "default": 9007199254740991,
+              "maximum": 9007199254740991,
+              "minimum": 0,
+              "title": "Max Unit Cost Micros",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "title": "Response Find Capability V1 Sync Directory Capabilities  Capability  Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          },
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Find Capability",
         "tags": [
           "Sync"
         ]

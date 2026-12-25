@@ -38,7 +38,9 @@ def classify(observation, lease, clock, max_age_seconds):
         return "absent"
     if lease is None:
         return "unknown"
-    if lease["epoch"] != observation.epoch or lease["owner"] != observation.owner:
+    # A renewal raises the epoch of the same hold: every epoch since its first one names this lease.
+    first = lease.get("first_epoch", lease["epoch"])
+    if lease["owner"] != observation.owner or not first <= observation.epoch <= lease["epoch"]:
         return "unknown"
     if lease["expires_at"] and datetime.fromisoformat(lease["expires_at"]) > clock:
         return "retained"

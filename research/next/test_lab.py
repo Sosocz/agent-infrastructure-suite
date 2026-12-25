@@ -82,3 +82,15 @@ def test_service_runs_an_engine_and_refuses_the_rest(call):
     assert call("GET", "/catalogue", headers={"Host": "evil.example"})[0] == 403
     assert call("POST", "/run/effects", good, {"Origin": "https://evil.example"})[0] == 403
     assert call("POST", "/run/effects", b"", {"Content-Length": str(host.MAX_BYTES + 1)})[0] == 413
+
+
+def test_a_named_service_answers_to_its_name_only():
+    with serve.server(0, "lab") as s:
+        Thread(target=s.serve_forever, daemon=True).start()
+        port = s.server_address[1]
+        for name, status in ((f"lab:{port}", 200), (f"evil.example:{port}", 403)):
+            c = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+            c.request("GET", "/catalogue", headers={"Host": name})
+            assert c.getresponse().status == status
+            c.close()
+        s.shutdown()

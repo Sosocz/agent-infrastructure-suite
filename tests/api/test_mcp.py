@@ -141,6 +141,8 @@ def test_scope_and_sync(transport):  # noqa: F811
                 "resolve_agent",
                 "register_capability",
                 "resolve_capability",
+                "find_agent",
+                "find_capability",
                 "reservation_flow",
                 "observation_status",
                 "collect_observation",

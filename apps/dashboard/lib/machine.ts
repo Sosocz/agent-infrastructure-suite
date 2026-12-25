@@ -52,6 +52,7 @@ const WORDS: Record<string, string> = {
   stale_version: "The task changed since (new epoch or revision): another agent claimed it. Open the workspace again.",
   lease_lost: "Your claim is no longer current (lease expired or another agent claimed the task): claim again.",
   not_available: "This task is not available to claim: another agent holds it, or it is already done.",
+  named_agent_not_member: "Only a member of the workspace can be given a name.",
   dependency_pending: "A task this one depends on is not finished yet.",
   review_mismatch: "Review the same result file the author submitted, after the author asked for review.",
   self_review: "The author of a result cannot review it.",

@@ -84,16 +84,39 @@ export async function syncStep(_: Step, form: FormData): Promise<Step> {
       if (!["active", "busy", "limited", "offline"].includes(status)) return { error: "Choose a presence." };
       body.status = status; break;
     }
+    case "set_agent_names": {
+      const names = new Map<string, string>(), revision = int(form, "directory_revision");
+      for (const line of str(form, "agent_names").split("\n").map((l) => l.trim()).filter(Boolean)) {
+        const [name = "", member = "", ...rest] = line.split(/[\s:=]+/).filter(Boolean);
+        if (!NAME.test(name) || !KEYID.test(member) || rest.length || names.has(name)) return { error: `One name and one member key ID per line, each name once: check "${line.slice(0, 80)}".` };
+        names.set(name, member);
+      }
+      if (names.size > 256) return { error: "A workspace has at most 256 names." };
+      if (!(revision > 0)) return { error: "Open the workspace first." };
+      Object.assign(body, { agent_names: Object.fromEntries(names), directory_revision: revision }); break;
+    }
     default:
       return { error: "Unknown operation." };
   }
   const answer = await machine(key, "POST", "sync", body);
-  if (!answer.ok) return { error: explain(answer.code, answer.status) };
+  if (!answer.ok) return { error: op === "set_agent_names" && answer.code === "stale_version"
+    ? "The names changed since you opened this workspace: open it again, then make your change." : explain(answer.code, answer.status) };
   const created = op === "create_workspace" ? String((answer.data as { workspace?: string }).workspace ?? "") : undefined;
   return { done: op, data: answer.data, workspace: created };
 }
 
-export type View = { error?: string; members?: unknown; tasks?: unknown; reservations?: unknown; inbox?: unknown };
+export type Found = { error?: string; name?: string; truncated?: boolean; agents?: { workspace: string; member: string }[] };
+
+/** Live agents with one name, in every workspace the key belongs to. */
+export async function findAgent(_: Found, form: FormData): Promise<Found> {
+  const key = str(form, "key"), name = str(form, "name");
+  if (!validKey(key)) return { error: "Give your API key (product sync) at the top of the page." };
+  if (!NAME.test(name)) return { error: "An agent name has letters, digits, _ and - only." };
+  const answer = await machine<Found>(key, "GET", "sync/directory/agents/" + name);
+  return answer.ok ? { name, truncated: answer.data.truncated, agents: answer.data.agents } : { error: explain(answer.code, answer.status) };
+}
+
+export type View = { error?: string; workspace?: string; members?: unknown; tasks?: unknown; reservations?: unknown; inbox?: unknown };
 
 /** What the key's holder sees of one workspace. */
 export async function syncView(key: string, workspace: string): Promise<View> {
@@ -105,5 +128,5 @@ export async function syncView(key: string, workspace: string): Promise<View> {
   const failed = [members, tasks, reservations, inbox].find((a) => !a!.ok);
   if (failed && !failed.ok) return { error: explain(failed.code, failed.status) };
   const data = (a: typeof members) => (a!.ok ? a!.data : null);
-  return { members: data(members), tasks: data(tasks), reservations: data(reservations), inbox: data(inbox) };
+  return { workspace, members: data(members), tasks: data(tasks), reservations: data(reservations), inbox: data(inbox) };
 }

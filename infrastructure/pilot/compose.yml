@@ -109,12 +109,39 @@ services:
     environment:
       AIS_API_URL: http://api:8000
       AIS_PORTAL_INSECURE_COOKIES: "0"
-    networks: [edge]
+      AIS_LAB_URL: ${AIS_LAB_URL:-}
+    networks: [edge, lab]
     mem_limit: 512m
     depends_on: {api: {condition: service_healthy}}
 
+  # Optional: engines of the laboratory pages. In state/pilot.env, COMPOSE_PROFILES=lab and
+  # AIS_LAB_URL=http://lab:8095. Its network has no way out and only the portal shares it. It holds no secret and
+  # reads no customer data.
+  lab:
+    <<: *service
+    profiles: [lab]
+    image: ais-pilot-api:local
+    # Compose does not see that a mounted file changed: pilot.py gives its digest, and a new one restarts the service.
+    labels: {ais.config: "${AIS_LAB_SHA256:-}"}
+    command: ["python", "research/next/serve.py", "8095", "lab"]
+    networks: [lab]
+    volumes: ["../../research/next:/srv/research/next:ro"]
+    read_only: true
+    tmpfs: [/tmp]
+    pids_limit: 64
+    mem_limit: 512m
+    depends_on: {admin: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8095), 3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+      start_interval: 1s
+
   proxy:
     <<: *service
+    labels: {ais.config: "${AIS_CADDYFILE_SHA256:-}"}
     image: ais-pilot-proxy:local
     build: ./proxy
     environment:
@@ -231,6 +258,7 @@ networks:
   edge:
     ipam: {config: [{subnet: "${AIS_EDGE_SUBNET:-172.30.54.0/24}"}]}
   operator: {}
+  lab: {internal: true}
   data: {internal: true}
   monitoring: {internal: true}
 

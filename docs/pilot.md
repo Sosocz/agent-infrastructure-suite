@@ -6,7 +6,7 @@ Nothing is reachable from outside the machine until you change one setting. Inci
 
 ## Requirements
 
-A Linux server with Docker Engine 27 or later and Compose, 4 cores, 8 GB of memory, 40 GB of disk, Python 3.10 or
+A Linux server with Docker Engine 27 or later and Compose, 4 cores, 8 GB of memory, 40 GB of disk, Python 3.11 or
 later for the operator tool (standard library only). It also runs on Docker Desktop for evaluation, with two
 limits: Docker Desktop hides the clients' addresses, so limits per address count everyone together, and file
 permissions on Windows do not protect the state folder.
@@ -45,6 +45,9 @@ whoever takes the server takes the backups too.
 
 Monthly quotas per plan are in `infrastructure/pilot/plans.json`. A plan change by the operator:
 `pilot.py admin set-plan <org> <plan>`.
+
+The laboratory pages show saved results by default. To run their engines too, set `COMPOSE_PROFILES=lab` and
+`AIS_LAB_URL=http://lab:8095`. The engines run in one container without secrets, reachable by the portal only.
 
 Alerts leave through one webhook: put its address in `state/secrets/alert_webhook`, then `pilot.py up`. Until then
 they are only visible on `http://127.0.0.1:9093`. Prometheus is on `http://127.0.0.1:9090`. Both listen on the machine

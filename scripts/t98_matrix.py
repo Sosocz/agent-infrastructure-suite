@@ -81,16 +81,23 @@ NEW = {
         ],
     },
     "11": {
-        "ajouté": "Opérations sur ensembles de bits (et, ou, ou exclusif) dans le calcul rejouable.",
+        "ajouté": "Opérations sur ensembles de bits (et, ou, ou exclusif) dans le calcul rejouable. Depuis le 25/12, opérations ordonnées : différence, quotient, reste, égalité, comparaison et choix conditionnel, sans changer les empreintes déjà émises.",
         "limite": "Arithmétique entière déclarée. Le gain dépend des expressions répétées. Une simple mise en cache est plus rapide si la preuve et le rejeu ne servent pas.",
-        "reste": "Étendre le rejeu exact à d’autres types de calcul.",
-        "preuves": ["tests/independent/test_computation_bitsets.py"],
+        "reste": "Trouver un calcul réel d’un utilisateur où la preuve et le rejeu servent.",
+        "preuves": [
+            "tests/independent/test_computation_bitsets.py",
+            "tests/independent/test_computation_ordered.py",
+        ],
     },
     "13": {
-        "ajouté": "Noms d’agents enregistrés à la création de l’espace, dernière activité observée, disponibilité déclarée, carte A2A confirmée par la fédération.",
-        "limite": "Noms fixés à la création et propres à un espace. La disponibilité est déclarée, pas garantie. Trouver un agent ne donne aucun droit.",
+        "ajouté": "Noms d’agents enregistrés à la création de l’espace et, depuis le 25/12, modifiables par un gestionnaire, avec recherche d’un agent ou d’une capacité dans tous les espaces de l’appelant, dernière activité observée, disponibilité déclarée, carte A2A confirmée par la fédération.",
+        "limite": "Noms propres à un espace : deux espaces peuvent donner un nom à deux agents. La disponibilité est déclarée, pas garantie. Trouver un agent ne donne aucun droit.",
         "reste": "Essayer entre deux organisations réelles.",
-        "preuves": ["tests/api/test_registry_activity.py", "tests/api/test_a2a_cache_c3.py"],
+        "preuves": [
+            "tests/api/test_directory.py",
+            "tests/api/test_registry_activity.py",
+            "tests/api/test_a2a_cache_c3.py",
+        ],
     },
     "17": {
         "ajouté": "Point de reprise de 64 Kio au plus, lisible une fois le flux repris, seulement par son détenteur courant et avec empreinte vérifiée. Depuis le 24/12, exécuteur facultatif : conteneur Docker sans réseau, système en lecture seule, sans privilèges, utilisateur 65534, mémoire, processus et durée bornés, entrées vérifiées par empreinte.",
@@ -105,15 +112,16 @@ NEW = {
         "preuves": ["tests/api/test_long_poll.py"],
     },
     "16": {
-        "ajouté": "Depuis le 24/12, exécuteur facultatif (integrations/executor) : une action ne s’exécute que sous claim Sync à l’époque courante, avec un permis Autonomy pour ses octets exacts, dans un conteneur Docker isolé ; le résultat est soumis avec la même époque.",
-        "limite": "L’exécuteur lance une commande par permis dans un conteneur Docker, mais ne suspend ni ne reprend un processus. Contrôle logique dans une seule base PostgreSQL.",
+        "ajouté": "Depuis le 24/12, exécuteur facultatif (integrations/executor) : une action ne s’exécute que sous claim Sync à l’époque courante, avec un permis Autonomy pour ses octets exacts, dans un conteneur Docker isolé ; le résultat est soumis avec la même époque. Depuis le 25/12, il renouvelle le bail pendant l’exécution, arrête le conteneur si le claim est perdu, et suit un flux AIS : suspension et reprise réelles du processus, arrêt à l’annulation.",
+        "limite": "Un processus suspendu reste sur sa machine. Si l’exécuteur est tué, son conteneur reste jusqu’à ce que l’opérateur le retire. Contrôle logique dans une seule base PostgreSQL.",
         "reste": "Faire tourner l’exécuteur chez un utilisateur réel sur ses propres tâches.",
         "preuves": ["tests/api/test_executor.py", "tests/test_executor_docker.py"],
     },
     "18": {
-        "ajouté": "Inventaire authentifié : enregistré par un gestionnaire, daté par le serveur, puis comparé aux réservations courantes.",
-        "limite": "Le gestionnaire déclare ce qui existe. Aucune suppression automatique, aucun connecteur vers un hébergeur.",
-        "reste": "Brancher l’inventaire réel d’un hébergeur.",
+        "ajouté": "Inventaire authentifié : enregistré par un gestionnaire, daté par le serveur, puis comparé aux réservations courantes. Depuis le 25/12, connecteur Docker en lecture seule (integrations/inventory) : conteneurs, volumes et réseaux réellement présents, comparés aux baux.",
+        "limite": "Les étiquettes sont écrites par le créateur de la ressource. Aucune suppression automatique. Docker seulement, aucun connecteur vers un hébergeur.",
+        "reste": "Observer une machine réelle en service ; écrire le connecteur d’un hébergeur avec un compte chez lui.",
+        "preuves": ["tests/api/test_inventory.py", "tests/test_inventory_docker.py"],
     },
     "19": {
         "ajouté": "Rejeu accessible par MCP et vérifié après redémarrage du serveur.",
@@ -129,14 +137,14 @@ NEW = {
         "preuves": ["tests/api/test_latent_artifact.py", "tests/test_latent_transfer.py"],
     },
     "21": {
-        "ajouté": "Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration. Depuis le 24/12, l’exécuteur rachète le permis avec l’empreinte de l’action avant tout lancement.",
+        "ajouté": "Niveaux gagnés par preuves séquentielles, permis à usage unique, audit aléatoire, rétrogradation, expiration. Depuis le 24/12, l’exécuteur rachète le permis avec l’empreinte de l’action avant tout lancement. Depuis le 25/12, courses mesurées contre PostgreSQL : 40 rachats lancés en même temps qu’une réinitialisation, et une clé révoquée pendant une série de rachats ; aucun permis utilisé après le retrait.",
         "limite": "Simulation pour les taux de promotion. Sous dérive, la règle des 30 succès coûte moins (3 450 contre 4 650). L’exécuteur exige le permis et n’exécute que les octets autorisés, une fois ; les effets hors du conteneur ne sont pas couverts.",
-        "reste": "Mesurer les courses de révocation avec un exécuteur réel en service.",
-        "preuves": ["tests/api/test_executor.py"],
+        "reste": "Mesurer les taux de promotion et les courses avec un exécuteur en service chez un utilisateur réel.",
+        "preuves": ["tests/api/test_autonomy_api.py", "tests/api/test_executor.py"],
     },
     "12": {
         "ajouté": "Statistiques bruitées avec budget zCDP. Depuis T98, somme sécurisée : chaque participant masque son vecteur et ajoute sa part de bruit, l’hôte ne lit que le total bruité.",
-        "limite": "Les entrées ne sont pas vérifiées : un participant peut fausser le total. Aucune revue cryptographique externe. L’hôte peut interrompre un tour ou publier un faux total.",
+        "limite": "Les entrées ne sont pas vérifiées : un participant peut fausser le total. Les vérifier demande un second serveur indépendant, donc un partenaire. Aucune revue cryptographique externe. L’hôte peut interrompre un tour ou publier un faux total.",
         "reste": "Faire relire le protocole par un cryptographe, puis essayer entre organisations réelles.",
         "preuves": ["tests/api/test_secure_sum_api.py", "tests/independent/test_secure_sum.py"],
     },
@@ -176,7 +184,7 @@ def page(data):
     lines = [
         "# Matrice officielle des 22 concepts · T98",
         "",
-        "Mise à jour du 24/12/2026 : exécuteur isolé (16, 17, 21), attente bornée (03), tolérance numérique (08). Niveaux inchangés : ces ajouts attendent une validation terrain.",
+        "Mise à jour du 24/12/2026 : exécuteur isolé (16, 17, 21), attente bornée (03), tolérance numérique (08). Mise à jour du 25/12/2026 : opérations ordonnées (11), noms modifiables et recherche (13), suspension et reprise réelles d’un processus (16), inventaire Docker (18), courses de révocation (21). Niveaux inchangés : ces ajouts attendent une validation terrain.",
         "",
         "Page produite par `python -m scripts.t98_matrix`. Échelle : "
         + ", ".join(f"{k} {v}" for k, v in data["échelle"].items())

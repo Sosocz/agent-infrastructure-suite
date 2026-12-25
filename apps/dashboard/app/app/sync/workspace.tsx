@@ -2,7 +2,7 @@
 
 import { useActionState, useEffect, useState, useTransition } from "react";
 
-import { type Step, type View, syncStep, syncView } from "./actions.ts";
+import { type Found, type Step, type View, findAgent, syncStep, syncView } from "./actions.ts";
 
 type Task = { task: string; epoch: number; owner: string | null; state: string; revision: number; lease_active?: boolean; dependencies: string[] };
 type Message = { seq: number; text: string; sender: string; recorded_at: string; kind?: string };
@@ -13,26 +13,36 @@ export function SyncWorkspace() {
   const [key, setKey] = useState(""), [workspace, setWorkspace] = useState("");
   const [view, setView] = useState<View>({}), [loading, load] = useTransition();
   const [step, act, acting] = useActionState<Step, FormData>(syncStep, {});
+  const [found, find, finding] = useActionState<Found, FormData>(findAgent, {});
   // Controlled: React resets uncontrolled fields after each action; a claim's epoch fills itself in.
   const [task, setTask] = useState(""), [revision, setRevision] = useState("1"), [epoch, setEpoch] = useState("");
-  const refresh = (ws = workspace) => load(async () => setView(await syncView(key, ws)));
+  // The names being typed, for the workspace and revision they were read from: another one starts from its own list.
+  const [draft, setDraft] = useState<{ of: string; text: string } | null>(null);
+  const refresh = (ws = view.workspace ?? workspace) => load(async () => setView(await syncView(key, ws)));
   useEffect(() => {
     const claimed = step.done === "claim_task" ? (step.data as { epoch?: number; revision?: number }) : null;
     if (claimed?.epoch) { setEpoch(String(claimed.epoch)); if (claimed.revision) setRevision(String(claimed.revision)); }
     if (step.workspace) { setWorkspace(step.workspace); refresh(step.workspace); }
-    else if (step.done && workspace) refresh();
+    else if (step.done && view.workspace) refresh();
   }, [step]); // eslint-disable-line react-hooks/exhaustive-deps
-  const hidden = <><input type="hidden" name="key" value={key} /><input type="hidden" name="workspace" value={workspace} /></>;
+  // Every action goes to the workspace on screen, not to an ID being typed.
+  const hidden = <><input type="hidden" name="key" value={key} /><input type="hidden" name="workspace" value={view.workspace ?? ""} /></>;
   const tasks = ((view.tasks as { tasks?: Task[] })?.tasks ?? []);
   const inbox = ((view.inbox as { messages?: Message[]; unread?: number }) ?? {});
-  const members = ((view.members as { members?: { member: string; active: boolean; stated: string | null; last_activity: string | null }[] })?.members ?? []);
+  const members = ((view.members as { members?: { member: string; active: boolean; stated: { status: string; note?: string | null } | null; last_activity: string | null }[] })?.members ?? []);
+  const directory = ((view.members as { you?: string; directory_revision?: number; agent_names?: Record<string, string> }) ?? {});
+  const names = Object.entries(directory.agent_names ?? {});
+  const saved = names.map(([name, member]) => name + " " + member).join("\n"), listed = `${view.workspace}:${directory.directory_revision}`;
+  const nameOf = (id: string) => names.filter(([, member]) => member === id).map(([name]) => name).join(", ");
   const reservations = ((view.reservations as { reservations?: { resource: string; epoch: number; owner: string; expires_at: string }[] })?.reservations ?? []);
+  // A request releases 64 paths at most, all held by the caller.
+  const mine = reservations.filter((r) => r.owner === directory.you).slice(0, 64);
   return <>
     <div className="panel form">
       <label>Your API key (product sync: manager to create, agent to work, reviewer to review)<input type="password" autoComplete="off" value={key} onChange={(e) => setKey(e.target.value.trim())} placeholder="ais_…" maxLength={140} /></label>
       <div className="row">
         <label style={{ flex: 1 }}>Workspace ID<input className="mono" value={workspace} onChange={(e) => setWorkspace(e.target.value.trim())} maxLength={32} placeholder="32 hexadecimal characters" /></label>
-        <button type="button" disabled={loading || !key || !workspace} onClick={() => refresh()}>{loading ? "Loading…" : "Open"}</button>
+        <button type="button" disabled={loading || !key || !workspace} onClick={() => refresh(workspace)}>{loading ? "Loading…" : "Open"}</button>
       </div>
       {view.error ? <p className="alert" role="alert">{view.error}</p> : null}
       {step.error ? <p className="alert" role="alert">{step.error}</p> : null}
@@ -44,6 +54,19 @@ export function SyncWorkspace() {
         <label>Member key IDs (agents, separated by spaces)<input name="members" className="mono" required maxLength={9000} /></label>
         <button disabled={acting || !key}>Create</button>
       </form>
+    </details>
+
+    <details className="panel"><summary>Find an agent by name in all your workspaces</summary>
+      <form action={find} className="form">{hidden}
+        <label>Agent name<input name="name" required maxLength={96} placeholder="builder" /></label>
+        <button disabled={finding || !key}>Find</button>
+      </form>
+      {found.error ? <p className="alert" role="alert">{found.error}</p> : null}
+      {found.agents ? found.agents.length ? <table><thead><tr><th>Workspace</th><th>Key</th><th></th></tr></thead>
+        <tbody>{found.agents.map((a) => <tr key={a.workspace}><td className="mono">{a.workspace}</td><td className="mono">{short(a.member)}</td><td><button type="button" className="link" onClick={() => { setWorkspace(a.workspace); refresh(a.workspace); }}>Open</button></td></tr>)}</tbody></table>
+        : <p className="muted">No live agent is named {found.name} in the workspaces of this key.</p> : null}
+      {found.truncated ? <p className="muted small">Only the first 100 workspaces are listed.</p> : null}
+      <p className="muted small">Names are local to a workspace: two workspaces can give one name to two agents. A name grants no permission.</p>
     </details>
 
     {view.tasks ? <>
@@ -103,19 +126,25 @@ export function SyncWorkspace() {
           <label>Purpose<input name="purpose" maxLength={280} /></label>
           <button disabled={acting}>Reserve for 10 minutes</button>
         </form>
-        {reservations.some((r) => r.owner) ? <form action={act} className="form">{hidden}<input type="hidden" name="op" value="release" />
-          <input type="hidden" name="epochs" value={JSON.stringify(Object.fromEntries(reservations.map((r) => [r.resource, r.epoch])))} />
+        {mine.length ? <form action={act} className="form">{hidden}<input type="hidden" name="op" value="release" />
+          <input type="hidden" name="epochs" value={JSON.stringify(Object.fromEntries(mine.map((r) => [r.resource, r.epoch])))} />
           <button className="secondary" disabled={acting}>Release the paths I hold</button>
         </form> : null}
       </div>
 
       <div className="panel"><h2>Members</h2>
-        <table><thead><tr><th>Key</th><th>Observed</th><th>Stated</th><th>Last activity</th></tr></thead>
-          <tbody>{members.map((m) => <tr key={m.member}><td className="mono">{short(m.member)}</td><td>{m.active ? "active" : "inactive"}</td><td>{m.stated ?? "—"}</td><td className="muted">{m.last_activity ? new Date(m.last_activity).toLocaleTimeString() : "never"}</td></tr>)}</tbody></table>
+        <table><thead><tr><th>Name</th><th>Key</th><th>Observed</th><th>Stated</th><th>Last activity</th></tr></thead>
+          <tbody>{members.map((m) => <tr key={m.member}><td>{nameOf(m.member) || "—"}</td><td className="mono" title={m.member}>{short(m.member)}</td><td>{m.active ? "active" : "inactive"}</td><td>{m.stated?.status ?? "—"}</td><td className="muted">{m.last_activity ? new Date(m.last_activity).toLocaleTimeString() : "never"}</td></tr>)}</tbody></table>
         <form action={act} className="form inline">{hidden}<input type="hidden" name="op" value="presence" />
           <select name="status" defaultValue="active" aria-label="My presence"><option>active</option><option>busy</option><option>limited</option><option>offline</option></select>
           <button className="secondary" disabled={acting}>State my presence</button>
         </form>
+        <details><summary>Name the agents (manager)</summary>
+          <form action={act} className="form">{hidden}<input type="hidden" name="op" value="set_agent_names" /><input type="hidden" name="directory_revision" value={directory.directory_revision ?? ""} />
+            <label>One name and one member key ID per line. This list replaces the current one.<textarea name="agent_names" className="mono" rows={4} maxLength={40000} value={draft?.of === listed ? draft.text : saved} onChange={(e) => setDraft({ of: listed, text: e.target.value })} /></label>
+            <button disabled={acting}>Save the names</button>
+          </form>
+        </details>
       </div>
     </> : null}
   </>;

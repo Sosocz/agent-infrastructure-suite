@@ -14,6 +14,7 @@ network). Only reviewed code may be placed in bricks/.
 
 import ast
 import hashlib
+import importlib.util
 import json
 import os
 import subprocess
@@ -26,6 +27,8 @@ FIELDS = {
     "dependencies", "timeout_seconds", "data_access", "can_execute",
 }  # fmt: skip
 MAX_BYTES = 1_000_000
+# Runs the engine given as the first argument. Only the folders of its declared dependencies are added to the path.
+START = "import sys; sys.path += sys.argv[2:]; exec(compile(sys.argv[1], 'engine.py', 'exec'))"
 
 
 class Refused(ValueError):
@@ -61,6 +64,13 @@ def load(name, root=BRICKS):
     return manifest, code
 
 
+def folders(dependencies):
+    found = [importlib.util.find_spec(name) for name in dependencies]
+    if None in found:
+        raise Refused("missing_dependency")
+    return sorted({str(Path(spec.origin).parents[1]) for spec in found})
+
+
 def run(name, payload, root=BRICKS):
     manifest, code = load(name, root)
     missing = set(manifest["input"]) - set(payload)
@@ -73,7 +83,14 @@ def run(name, payload, root=BRICKS):
     try:
         # The checked bytes are the executed bytes: the file is not read a second time.
         done = subprocess.run(
-            [sys.executable, "-I", "-c", code.decode("utf-8")],
+            [
+                sys.executable,
+                "-I",
+                "-c",
+                START,
+                code.decode("utf-8"),
+                *folders(manifest["dependencies"]),
+            ],
             check=False,
             input=sent,
             capture_output=True,

@@ -39,11 +39,14 @@ uv run --no-sync python -m ais_client.mcp
 In an MCP client configuration, use the absolute path to the Python interpreter in that environment and
 provide these variables through the client's secret configuration. The same command works for every product.
 Change the product grant on the key to change the available tools.
-The server has 173 tools in total. `tests/api/test_mcp_every_tool.py` and the product tests run each of
+The server has 176 tools in total. `tests/api/test_mcp_every_tool.py` and the product tests run each of
 them against the real API.
 
 To let agents find each other by name, pass `agent_names` (name to member key ID) to
-`ais_sync_create_workspace`, then call `ais_sync_resolve_agent`.
+`ais_sync_create_workspace`, then call `ais_sync_resolve_agent`. A manager changes the names later with
+`ais_sync_set_agent_names`, giving the `directory_revision` returned by `ais_sync_members`: a change made meanwhile
+answers `stale_version`. `ais_sync_find_agent` and `ais_sync_find_capability` search every workspace the caller
+belongs to, and no other.
 
 ## 2. Keys: the checker is someone else
 
@@ -164,7 +167,7 @@ not that the checks were right.
 |---|---|---|---|
 | Audit (statistical) | `ais_audit_prepare` (requires `consent: true` and a campaign budget), `ais_audit_start`, `ais_audit_observe`, `ais_audit_progress`, `ais_audit_finalize`, `ais_audit_certificate` | the probability of certifying a false coverage claim is at most the risk limit, for that draw; every draw spends the campaign budget | not a bound per item or per subset; a different population (one file removed) is a new campaign. See [Certification](certification.md) |
 | Transfer | `ais_export_transfer`, `ais_import_transfer`, `ais_validate_transfer`, `ais_revalidate_transfer` | which recorded results are still reusable after an input, rule or source changed | no model state, no secrets, no claim that a new model call would give the same result |
-| Sync | `ais_sync_create_workspace`, `ais_sync_add_task`, `ais_sync_claim_task`, `ais_sync_heartbeat`, `ais_sync_submit_result`, `ais_sync_request_review`, `ais_sync_review`, `ais_sync_release_task`, `ais_sync_send_message`, `ais_sync_read_messages`, `ais_sync_inbox`, `ais_sync_ack`, `ais_sync_presence`, `ais_sync_resolve_agent`, `ais_sync_task_status`, `ais_sync_revise_task` | one live lease per task; a late result from an expired lease is refused; retries with the same `request_id` return the first receipt | no exactly-once effect outside AIS; a claim does not authorize an external action; messages are untrusted text |
+| Sync | `ais_sync_create_workspace`, `ais_sync_add_task`, `ais_sync_claim_task`, `ais_sync_heartbeat`, `ais_sync_submit_result`, `ais_sync_request_review`, `ais_sync_review`, `ais_sync_release_task`, `ais_sync_send_message`, `ais_sync_read_messages`, `ais_sync_inbox`, `ais_sync_ack`, `ais_sync_presence`, `ais_sync_resolve_agent`, `ais_sync_find_agent`, `ais_sync_set_agent_names`, `ais_sync_task_status`, `ais_sync_revise_task` | one live lease per task; a late result from an expired lease is refused; retries with the same `request_id` return the first receipt | no exactly-once effect outside AIS; a claim does not authorize an external action; messages are untrusted text |
 
 Older tool names (`ais_create_job`, `ais_record_event`, …) keep working for existing integrations.
 

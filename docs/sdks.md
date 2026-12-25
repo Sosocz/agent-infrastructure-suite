@@ -73,3 +73,4 @@ with current leases in the same workspace. Stale observations return `unknown`.
 An `orphan_candidate` is advisory. AIS leaves the resource and its lease intact.
 TypeScript exposes `submitResourceInventory` and `inspectResourceInventory`.
 MCP exposes `ais_sync_submit_resource_inventory` and `ais_sync_inspect_resource_inventory`.
+For Docker, [`integrations/inventory`](inventory.md) builds the observations from what really exists on the machine.

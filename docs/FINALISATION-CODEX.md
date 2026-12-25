@@ -59,7 +59,19 @@ suite above.
 - **Concepts 16, 17, 21 — executor** (`integrations/executor`, [executor.md](executor.md)): an action runs only
   with a current Sync claim (stale epoch refused before the permit is spent), a permit redeemed for its exact
   bytes, and a Docker sandbox without network, capabilities or write access. Not covered: kernel escapes from
-  Docker, suspension or migration of a running process.
+  Docker, migration of a running process.
+- **Concept 16 — supervision** (25 December): the executor renews its lease while the action runs, stops the
+  container when the claim is lost or cannot be confirmed, and follows an AIS flow: the process is suspended,
+  resumed where it was, or ended.
+- **Concept 11** (25 December): difference, quotient, remainder, equality, comparison and conditional choice in the
+  replayable computation. Digests issued before are unchanged.
+- **Concept 13** (25 December): a manager changes the agents' names; an agent or a capability is found across the
+  caller's own workspaces, in the API, both SDKs, MCP and the portal.
+- **Concept 18** (25 December): a read-only [Docker inventory](inventory.md) of what outlived its lease.
+- **Concept 21** (25 December): redemptions racing a reset and a key revocation, against PostgreSQL. No permit was
+  used after the withdrawal.
+- **Hosting**: [all of AIS on one free Oracle machine](deploy-oracle.md), laboratory engines included. Not yet run on
+  a real Oracle machine.
 - **Concept 03 and the Sync inbox — notifications**: `GET /v1/audit/signal/{feed}/changes?wait=` and
   `GET /v1/sync/{workspace}/inbox?wait=` wait up to 10 s for new data (bounded long polling, at most four
   waiters per process, then an immediate answer). SDK Python and TypeScript, and the MCP tools, take `wait`.
@@ -68,6 +80,31 @@ suite above.
   contract; without it, readings must still be equal as text.
 - `scripts/test_postgres.py --only FILE…` runs a few test files while iterating; the whole suite stays the
   default.
+
+## Third pass, 25 December 2026: review before opening the repository
+
+A first review of the changes found 21 defects, a second one of the corrections found 5. All are fixed. The main ones:
+
+- **Executor**: a frozen request can no longer delay the end of the lease; a container suspended or resumed by hand,
+  a client that dies, an endless output, a flow taken over and given back are all handled; a result is submitted
+  again after a network failure; a flow that changed before the start spends no permit.
+- **Sync**: a renewed reservation still covers what was created under it (`first_epoch`); the list of live
+  reservations says when it is truncated.
+- **Portal**: the Sync page failed as soon as one agent had stated its presence, and nobody could release paths while
+  another agent held some. Both are fixed and replayed in Chrome.
+- **Pilot**: restoring a copied backup on another Linux machine, a changed Caddyfile applied by `up`, laboratory
+  engines on their own network without any way out.
+
+| Check on 25 December | Result |
+|---|---|
+| Whole Python suite on Linux against PostgreSQL | 1 217 passed, 47 skipped, 0 failed |
+| Executor and inventory in real containers | 12 and 1 passed |
+| Audit, Transfer and Sync in Chrome | 27/27 |
+| Public and laboratory pages in Chrome, with journeys | 0 problems |
+| SDK TypeScript, portal unit tests | 14/14, 20/20 |
+| Hosting guide followed on a disposable Linux host (x86-64, Docker in Docker): installation, 25 laboratory engines, portal stopped and restarted, configuration change, backup, restore from a copy | passed |
+
+Not tried: a real Oracle machine, arm64 for this version, public certificates from Let's Encrypt.
 
 ## Points that need something outside this repository
 
@@ -82,9 +119,9 @@ repository: no code change here can prove them, and simulating them would presen
 | Sync: epochs at the worker | The executor checks the epoch before every run and submits with it. A worker that writes to its own disk outside the executor must still check epochs itself: AIS cannot lock a disk it does not own. |
 | Independence: hidden common origin | Provenance attested by external systems. The decision says `scope: disjoint_on_recorded_origins`. |
 | Topology: real costs and durations | The operator's measured inputs. The solver is installed with the `topology` extra (Docker profile `topology`, clean install, `render.yaml`). |
-| Concepts 07, 12, 13, 15, 20: between organisations or regions | Real partner organisations or regions. |
+| Concepts 07, 12, 13, 15, 20: between organisations or regions | Real partner organisations or regions. For 12, checking each participant's input needs a second independent server, so a partner too. |
 | Concepts 08, 10, 14, 18 | Real sensors (the tolerance is in place), a large model, real people and queues, a hosting provider's inventory. |
-| Concepts 16, 17: beyond one sandboxed run | Suspending, resuming or moving a running process between machines; a stronger runtime than Docker (gVisor, microVM) to test against. |
+| Concepts 16, 17: beyond one sandboxed run | Moving a running process between machines; a stronger runtime than Docker (gVisor, microVM) to test against. |
 | Concept 21: effects outside the sandbox | The executor binds the permit to the exact bytes it runs. An effect performed by other code, outside the executor, is not bound, and the documentation says so. |
 | Concept 22, latent interoperability | Stays experimental: no gain shown on six pairs. Not offered as a product feature. |
 | Public service | Legal entity for the terms and privacy pages, a payment provider (the payment flow is a local simulator), a mailer, a third-party security audit. |
